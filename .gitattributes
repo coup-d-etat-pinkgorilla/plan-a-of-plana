@@ -40,3 +40,53 @@ docs/plana-converter/sources.json -text whitespace=blank-at-eol,blank-at-eof,spa
 # Public tree (CF 12-07): recognition assets keep the exact bytes their manifests pin, whatever the
 # receiver's core.autocrlf is. This line comes last so it overrides the text/eol lines above.
 backend/assets/recognition/** -text
+
+# Public tree (CF 12-07 11:20): these text files are stored with CR bytes in main's HEAD and tests pin
+# those bytes. -text keeps the public blobs identical to main's whatever core.autocrlf is.
+backend/core/application_protocol_v1.py -text
+backend/core/asset_preparation_cache.py -text
+backend/core/inventory_order_rules.py -text
+backend/core/inventory_quantity_reader/rtl_reader.py -text
+backend/core/recognition_diagnostics.py -text
+backend/tests/test_asset_preparation_heartbeat.py -text
+backend/tests/test_equipment_first_selection.py -text
+backend/tests/test_swimsuit_shun_refs.py -text
+backend/tests/test_ui_slot_backgrounds.py -text
+backend/tools/release_payload_content.py -text
+contracts/asset-map-v1.schema.json -text
+contracts/fixtures/inventory-selection-diagnostic-v1.json -text
+contracts/fixtures/metadata-provenance-v1.json -text
+contracts/fixtures/scan_report_detail_count_dic1_v1.json -text
+contracts/fixtures/scanner-review-quantity-crop-v1.json -text
+contracts/fixtures/scanner_session_input_v1.json -text
+contracts/fixtures/scanner_weapon_panel_wpd1_v1.json -text
+contracts/inventory-selection-diagnostic-v1.schema.json -text
+contracts/metadata-provenance-v1.schema.json -text
+contracts/repository-history-query-v1.schema.json -text
+contracts/scan-report-v1.md -text
+frontend/lib/services/diagnostics_service.dart -text
+frontend/lib/services/mock_app_service.dart -text
+frontend/lib/services/planning_protocol_client.dart -text
+frontend/lib/services/process_app_service.dart -text
+frontend/lib/services/repository_history_query.dart -text
+frontend/lib/services/repository_history_service.dart -text
+frontend/lib/services/scanner_service.dart -text
+frontend/lib/ui/pages/home_page.dart -text
+frontend/lib/ui/pages/settings_page.dart -text
+frontend/lib/ui/scan/scan_item_queue.dart -text
+frontend/lib/ui/scan/scan_reasons.dart -text
+frontend/lib/ui/scan/scan_run_logic.dart -text
+frontend/lib/ui/scan/scan_run_sections.dart -text
+frontend/lib/ui/scan/scan_session_controller.dart -text
+frontend/lib/ui/widgets/repository_profile_panel.dart -text
+frontend/lib/ui/widgets/scan_companion_dock.dart -text
+frontend/test/fixtures/update_last_result/failed.json -text
+frontend/test/fixtures/update_last_result/invalid-schema.json -text
+frontend/test/fixtures/update_last_result/rolled_back.json -text
+frontend/test/fixtures/update_last_result/up_to_date.json -text
+frontend/test/fixtures/update_last_result/updated_app.json -text
+frontend/test/fixtures/update_last_result/updated_data.json -text
+frontend/test/planning_protocol_client_test.dart -text
+frontend/test/r42_auto_resume_ui_test.dart -text
+frontend/test/widget_test.dart -text
+frontend/windows/runner/CMakeLists.txt -text
