@@ -1,0 +1,237 @@
+{
+  "version": 1,
+  "scope": "isolated v2 producer with deterministic synthetic ports; not committed/main/native game evidence",
+  "requests": [
+    {
+      "protocol": 1,
+      "type": "request",
+      "id": "example",
+      "method": "scanner.session.start",
+      "payload": {
+        "scan_kind": "student",
+        "target_id": "example-target",
+        "student_scan_mode": "full",
+        "include_diagnostics": true
+      }
+    },
+    {
+      "protocol": 1,
+      "type": "request",
+      "id": "example",
+      "method": "scanner.session.snapshot",
+      "payload": {
+        "session_id": "example-session",
+        "generation": 1,
+        "include_diagnostics": true
+      }
+    },
+    {
+      "protocol": 1,
+      "type": "request",
+      "id": "example",
+      "method": "scanner.report.summary",
+      "payload": {
+        "session_id": "example-session",
+        "generation": 1,
+        "include_diagnostics": true
+      }
+    }
+  ],
+  "examples": [
+    {
+      "name": "full_cycle",
+      "terminal_event": {
+        "protocol": 1,
+        "type": "event",
+        "method": "scanner.session.event",
+        "payload": {
+          "session_id": "example-session",
+          "generation": 1,
+          "sequence": 6,
+          "scan_kind": "student",
+          "event_kind": "terminal",
+          "outcome": "completed",
+          "termination": {
+            "version": 1,
+            "reason": "full_complete",
+            "last_student_id": "mika",
+            "last_student_index": 1,
+            "processed_students": 4,
+            "collected_candidates": 4,
+            "total_students": null,
+            "coverage_complete": true
+          }
+        }
+      },
+      "summary_response": {
+        "protocol": 1,
+        "id": "example",
+        "type": "response",
+        "method": "scanner.report.summary",
+        "payload": {
+          "fallback_cells": 0,
+          "unconfirmed_cells": 0,
+          "failed_slots": 0,
+          "candidate_count": 4,
+          "review_required_count": 0,
+          "evidence_status_counts": {},
+          "unlock_recaptures": 0,
+          "limits": {
+            "fallback_cells": null,
+            "unconfirmed_cells": null,
+            "failed_slots": null
+          },
+          "limit_exceeded": null,
+          "limit_calibration": "pending",
+          "diagnostics": {
+            "version": 1,
+            "readiness": null,
+            "termination": {
+              "version": 1,
+              "reason": "full_complete",
+              "last_student_id": "mika",
+              "last_student_index": 1,
+              "processed_students": 4,
+              "collected_candidates": 4,
+              "total_students": null,
+              "coverage_complete": true
+            },
+            "dpi": 144
+          }
+        }
+      }
+    },
+    {
+      "name": "identity_review_limit",
+      "terminal_event": {
+        "protocol": 1,
+        "type": "event",
+        "method": "scanner.session.event",
+        "payload": {
+          "session_id": "example-session",
+          "generation": 1,
+          "sequence": 10,
+          "scan_kind": "student",
+          "event_kind": "terminal",
+          "outcome": "completed",
+          "termination": {
+            "version": 1,
+            "reason": "identity_review_limit",
+            "last_student_id": null,
+            "last_student_index": 8,
+            "processed_students": 8,
+            "collected_candidates": 8,
+            "total_students": null,
+            "coverage_complete": false
+          }
+        }
+      },
+      "summary_response": {
+        "protocol": 1,
+        "id": "example",
+        "type": "response",
+        "method": "scanner.report.summary",
+        "payload": {
+          "fallback_cells": 0,
+          "unconfirmed_cells": 8,
+          "failed_slots": 0,
+          "candidate_count": 8,
+          "review_required_count": 8,
+          "evidence_status_counts": {
+            "uncertain": 8
+          },
+          "unlock_recaptures": 0,
+          "limits": {
+            "fallback_cells": null,
+            "unconfirmed_cells": null,
+            "failed_slots": null
+          },
+          "limit_exceeded": null,
+          "limit_calibration": "pending",
+          "diagnostics": {
+            "version": 1,
+            "readiness": null,
+            "termination": {
+              "version": 1,
+              "reason": "identity_review_limit",
+              "last_student_id": null,
+              "last_student_index": 8,
+              "processed_students": 8,
+              "collected_candidates": 8,
+              "total_students": null,
+              "coverage_complete": false
+            },
+            "dpi": 144
+          }
+        }
+      }
+    },
+    {
+      "name": "capture_failed",
+      "terminal_event": {
+        "protocol": 1,
+        "type": "event",
+        "method": "scanner.session.event",
+        "payload": {
+          "session_id": "example-session",
+          "generation": 1,
+          "sequence": 4,
+          "scan_kind": "student",
+          "event_kind": "terminal",
+          "outcome": "failed",
+          "error": {
+            "code": "capture_failed",
+            "message": "unavailable"
+          },
+          "termination": {
+            "version": 1,
+            "reason": "failed",
+            "last_student_id": null,
+            "last_student_index": null,
+            "processed_students": 2,
+            "collected_candidates": 2,
+            "total_students": null,
+            "coverage_complete": false
+          }
+        }
+      },
+      "summary_response": {
+        "protocol": 1,
+        "id": "example",
+        "type": "response",
+        "method": "scanner.report.summary",
+        "payload": {
+          "fallback_cells": 0,
+          "unconfirmed_cells": 0,
+          "failed_slots": 0,
+          "candidate_count": 2,
+          "review_required_count": 0,
+          "evidence_status_counts": {},
+          "unlock_recaptures": 0,
+          "limits": {
+            "fallback_cells": null,
+            "unconfirmed_cells": null,
+            "failed_slots": null
+          },
+          "limit_exceeded": null,
+          "limit_calibration": "pending",
+          "diagnostics": {
+            "version": 1,
+            "readiness": null,
+            "termination": {
+              "version": 1,
+              "reason": "failed",
+              "last_student_id": null,
+              "last_student_index": null,
+              "processed_students": 2,
+              "collected_candidates": 2,
+              "total_students": null,
+              "coverage_complete": false
+            },
+            "dpi": 144
+          }
+        }
+      }
+    }
+  ]
+}

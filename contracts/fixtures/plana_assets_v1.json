@@ -1,0 +1,139 @@
+{
+  "description": "Synthetic producer only. Fake source pins/texture, no original game data; local paths are placeholders.",
+  "request": {
+    "protocol": 1,
+    "type": "request",
+    "id": "fixture",
+    "method": "plana.assets.status",
+    "payload": {}
+  },
+  "responses": [
+    {
+      "protocol": 1,
+      "type": "response",
+      "id": "fixture-missing",
+      "method": "plana.assets.status",
+      "payload": {
+        "format_version": 1,
+        "state": "missing",
+        "reason": "assets_not_prepared",
+        "source_pin_id": "ac05c89df6ca2170fbcd8346c0b26caba85ed5f2128c91be9caa8cd63e65004c",
+        "expected_source": {
+          "skel_sha256": "ba9b521330b6f4d81ae866480a628add631243945d70c2ad1135b7848c8a1874",
+          "atlas_text_sha256": "375074d782a110f619407c3ada287c1c07471d6b87610d745a5c49f5a0eb93ff",
+          "texture_raw_sha256": "0971136ef29c4fd5445ac72fb34cb47cf88dba3b8cd2d483dfbbc1150a789061",
+          "texture_width": 2,
+          "texture_height": 2,
+          "texture_format": 4,
+          "texture_raw_bytes": 16,
+          "mip_count": 1
+        },
+        "actual_source": null,
+        "required": 2,
+        "available": 0,
+        "failed": null,
+        "bundle": {
+          "manifest_path": "Z:/synthetic-plana/manifest.json",
+          "geometry_path": "Z:/synthetic-plana/geometry.json",
+          "clips_path": "Z:/synthetic-plana/clips.bin"
+        },
+        "texture": null,
+        "atlas": null
+      }
+    },
+    {
+      "protocol": 1,
+      "type": "response",
+      "id": "fixture-ready",
+      "method": "plana.assets.status",
+      "payload": {
+        "format_version": 1,
+        "state": "ready",
+        "reason": "ready",
+        "source_pin_id": "ac05c89df6ca2170fbcd8346c0b26caba85ed5f2128c91be9caa8cd63e65004c",
+        "expected_source": {
+          "skel_sha256": "ba9b521330b6f4d81ae866480a628add631243945d70c2ad1135b7848c8a1874",
+          "atlas_text_sha256": "375074d782a110f619407c3ada287c1c07471d6b87610d745a5c49f5a0eb93ff",
+          "texture_raw_sha256": "0971136ef29c4fd5445ac72fb34cb47cf88dba3b8cd2d483dfbbc1150a789061",
+          "texture_width": 2,
+          "texture_height": 2,
+          "texture_format": 4,
+          "texture_raw_bytes": 16,
+          "mip_count": 1
+        },
+        "actual_source": {
+          "skel_sha256": "ba9b521330b6f4d81ae866480a628add631243945d70c2ad1135b7848c8a1874",
+          "atlas_text_sha256": "375074d782a110f619407c3ada287c1c07471d6b87610d745a5c49f5a0eb93ff",
+          "texture_raw_sha256": "0971136ef29c4fd5445ac72fb34cb47cf88dba3b8cd2d483dfbbc1150a789061",
+          "texture_width": 2,
+          "texture_height": 2,
+          "texture_format": 4,
+          "texture_raw_bytes": 16,
+          "mip_count": 1
+        },
+        "required": 2,
+        "available": 2,
+        "failed": 0,
+        "bundle": {
+          "manifest_path": "Z:/synthetic-plana/manifest.json",
+          "geometry_path": "Z:/synthetic-plana/geometry.json",
+          "clips_path": "Z:/synthetic-plana/clips.bin"
+        },
+        "texture": {
+          "path": "Z:/synthetic-plana/texture.png",
+          "bytes": 78,
+          "sha256": "15acda8fc254145e10c6493c58773637c9bb664315584ff2c654a9d3f912ef4b",
+          "width": 2,
+          "height": 2
+        },
+        "atlas": {
+          "path": "Z:/synthetic-plana/atlas.txt",
+          "bytes": 40,
+          "sha256": "375074d782a110f619407c3ada287c1c07471d6b87610d745a5c49f5a0eb93ff"
+        }
+      }
+    },
+    {
+      "protocol": 1,
+      "type": "response",
+      "id": "fixture-pin_mismatch",
+      "method": "plana.assets.status",
+      "payload": {
+        "format_version": 1,
+        "state": "pin_mismatch",
+        "reason": "installed_source_mismatch",
+        "source_pin_id": "ac05c89df6ca2170fbcd8346c0b26caba85ed5f2128c91be9caa8cd63e65004c",
+        "expected_source": {
+          "skel_sha256": "ba9b521330b6f4d81ae866480a628add631243945d70c2ad1135b7848c8a1874",
+          "atlas_text_sha256": "375074d782a110f619407c3ada287c1c07471d6b87610d745a5c49f5a0eb93ff",
+          "texture_raw_sha256": "0971136ef29c4fd5445ac72fb34cb47cf88dba3b8cd2d483dfbbc1150a789061",
+          "texture_width": 2,
+          "texture_height": 2,
+          "texture_format": 4,
+          "texture_raw_bytes": 16,
+          "mip_count": 1
+        },
+        "actual_source": {
+          "skel_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "atlas_text_sha256": "375074d782a110f619407c3ada287c1c07471d6b87610d745a5c49f5a0eb93ff",
+          "texture_raw_sha256": "0971136ef29c4fd5445ac72fb34cb47cf88dba3b8cd2d483dfbbc1150a789061",
+          "texture_width": 2,
+          "texture_height": 2,
+          "texture_format": 4,
+          "texture_raw_bytes": 16,
+          "mip_count": 1
+        },
+        "required": 2,
+        "available": 0,
+        "failed": 2,
+        "bundle": {
+          "manifest_path": "Z:/synthetic-plana/manifest.json",
+          "geometry_path": "Z:/synthetic-plana/geometry.json",
+          "clips_path": "Z:/synthetic-plana/clips.bin"
+        },
+        "texture": null,
+        "atlas": null
+      }
+    }
+  ]
+}

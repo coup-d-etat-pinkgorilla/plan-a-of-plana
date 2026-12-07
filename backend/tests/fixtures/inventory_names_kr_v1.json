@@ -1,0 +1,1327 @@
+{
+  "version": 1,
+  "source": "v7 school_labels.dart + existing inventory tier terminology",
+  "all_non_display_fields_sha256": "cc7568f4540bfd74f199ec91022469089f0a85b29e6e6e9176672713ffe90858",
+  "rows": [
+    {
+      "before": {
+        "resource_key": "Item_Icon_SkillBook_Hyakkiyako_0",
+        "item_id": "Item_Icon_SkillBook_Hyakkiyako_0",
+        "display_name": "Hyakkiyako Note T1",
+        "category": "tech_notes",
+        "profile_id": "tech_notes",
+        "order_index": 0,
+        "zero_fill_allowed": true,
+        "school": "Hyakkiyako",
+        "family": "tech_notes",
+        "tier": 1
+      },
+      "display_name_kr": "백귀야행 기술 노트 (초급)"
+    },
+    {
+      "before": {
+        "resource_key": "Item_Icon_SkillBook_Hyakkiyako_1",
+        "item_id": "Item_Icon_SkillBook_Hyakkiyako_1",
+        "display_name": "Hyakkiyako Note T2",
+        "category": "tech_notes",
+        "profile_id": "tech_notes",
+        "order_index": 1,
+        "zero_fill_allowed": true,
+        "school": "Hyakkiyako",
+        "family": "tech_notes",
+        "tier": 2
+      },
+      "display_name_kr": "백귀야행 기술 노트 (일반)"
+    },
+    {
+      "before": {
+        "resource_key": "Item_Icon_SkillBook_Hyakkiyako_2",
+        "item_id": "Item_Icon_SkillBook_Hyakkiyako_2",
+        "display_name": "Hyakkiyako Note T3",
+        "category": "tech_notes",
+        "profile_id": "tech_notes",
+        "order_index": 2,
+        "zero_fill_allowed": true,
+        "school": "Hyakkiyako",
+        "family": "tech_notes",
+        "tier": 3
+      },
+      "display_name_kr": "백귀야행 기술 노트 (상급)"
+    },
+    {
+      "before": {
+        "resource_key": "Item_Icon_SkillBook_Hyakkiyako_3",
+        "item_id": "Item_Icon_SkillBook_Hyakkiyako_3",
+        "display_name": "Hyakkiyako Note T4",
+        "category": "tech_notes",
+        "profile_id": "tech_notes",
+        "order_index": 3,
+        "zero_fill_allowed": true,
+        "school": "Hyakkiyako",
+        "family": "tech_notes",
+        "tier": 4
+      },
+      "display_name_kr": "백귀야행 기술 노트 (최상급)"
+    },
+    {
+      "before": {
+        "resource_key": "Item_Icon_SkillBook_RedWinter_0",
+        "item_id": "Item_Icon_SkillBook_RedWinter_0",
+        "display_name": "RedWinter Note T1",
+        "category": "tech_notes",
+        "profile_id": "tech_notes",
+        "order_index": 4,
+        "zero_fill_allowed": true,
+        "school": "RedWinter",
+        "family": "tech_notes",
+        "tier": 1
+      },
+      "display_name_kr": "붉은겨울 기술 노트 (초급)"
+    },
+    {
+      "before": {
+        "resource_key": "Item_Icon_SkillBook_RedWinter_1",
+        "item_id": "Item_Icon_SkillBook_RedWinter_1",
+        "display_name": "RedWinter Note T2",
+        "category": "tech_notes",
+        "profile_id": "tech_notes",
+        "order_index": 5,
+        "zero_fill_allowed": true,
+        "school": "RedWinter",
+        "family": "tech_notes",
+        "tier": 2
+      },
+      "display_name_kr": "붉은겨울 기술 노트 (일반)"
+    },
+    {
+      "before": {
+        "resource_key": "Item_Icon_SkillBook_RedWinter_2",
+        "item_id": "Item_Icon_SkillBook_RedWinter_2",
+        "display_name": "RedWinter Note T3",
+        "category": "tech_notes",
+        "profile_id": "tech_notes",
+        "order_index": 6,
+        "zero_fill_allowed": true,
+        "school": "RedWinter",
+        "family": "tech_notes",
+        "tier": 3
+      },
+      "display_name_kr": "붉은겨울 기술 노트 (상급)"
+    },
+    {
+      "before": {
+        "resource_key": "Item_Icon_SkillBook_RedWinter_3",
+        "item_id": "Item_Icon_SkillBook_RedWinter_3",
+        "display_name": "RedWinter Note T4",
+        "category": "tech_notes",
+        "profile_id": "tech_notes",
+        "order_index": 7,
+        "zero_fill_allowed": true,
+        "school": "RedWinter",
+        "family": "tech_notes",
+        "tier": 4
+      },
+      "display_name_kr": "붉은겨울 기술 노트 (최상급)"
+    },
+    {
+      "before": {
+        "resource_key": "Item_Icon_SkillBook_Trinity_0",
+        "item_id": "Item_Icon_SkillBook_Trinity_0",
+        "display_name": "Trinity Note T1",
+        "category": "tech_notes",
+        "profile_id": "tech_notes",
+        "order_index": 8,
+        "zero_fill_allowed": true,
+        "school": "Trinity",
+        "family": "tech_notes",
+        "tier": 1
+      },
+      "display_name_kr": "트리니티 기술 노트 (초급)"
+    },
+    {
+      "before": {
+        "resource_key": "Item_Icon_SkillBook_Trinity_1",
+        "item_id": "Item_Icon_SkillBook_Trinity_1",
+        "display_name": "Trinity Note T2",
+        "category": "tech_notes",
+        "profile_id": "tech_notes",
+        "order_index": 9,
+        "zero_fill_allowed": true,
+        "school": "Trinity",
+        "family": "tech_notes",
+        "tier": 2
+      },
+      "display_name_kr": "트리니티 기술 노트 (일반)"
+    },
+    {
+      "before": {
+        "resource_key": "Item_Icon_SkillBook_Trinity_2",
+        "item_id": "Item_Icon_SkillBook_Trinity_2",
+        "display_name": "Trinity Note T3",
+        "category": "tech_notes",
+        "profile_id": "tech_notes",
+        "order_index": 10,
+        "zero_fill_allowed": true,
+        "school": "Trinity",
+        "family": "tech_notes",
+        "tier": 3
+      },
+      "display_name_kr": "트리니티 기술 노트 (상급)"
+    },
+    {
+      "before": {
+        "resource_key": "Item_Icon_SkillBook_Trinity_3",
+        "item_id": "Item_Icon_SkillBook_Trinity_3",
+        "display_name": "Trinity Note T4",
+        "category": "tech_notes",
+        "profile_id": "tech_notes",
+        "order_index": 11,
+        "zero_fill_allowed": true,
+        "school": "Trinity",
+        "family": "tech_notes",
+        "tier": 4
+      },
+      "display_name_kr": "트리니티 기술 노트 (최상급)"
+    },
+    {
+      "before": {
+        "resource_key": "Item_Icon_SkillBook_Gehenna_0",
+        "item_id": "Item_Icon_SkillBook_Gehenna_0",
+        "display_name": "Gehenna Note T1",
+        "category": "tech_notes",
+        "profile_id": "tech_notes",
+        "order_index": 12,
+        "zero_fill_allowed": true,
+        "school": "Gehenna",
+        "family": "tech_notes",
+        "tier": 1
+      },
+      "display_name_kr": "게헨나 기술 노트 (초급)"
+    },
+    {
+      "before": {
+        "resource_key": "Item_Icon_SkillBook_Gehenna_1",
+        "item_id": "Item_Icon_SkillBook_Gehenna_1",
+        "display_name": "Gehenna Note T2",
+        "category": "tech_notes",
+        "profile_id": "tech_notes",
+        "order_index": 13,
+        "zero_fill_allowed": true,
+        "school": "Gehenna",
+        "family": "tech_notes",
+        "tier": 2
+      },
+      "display_name_kr": "게헨나 기술 노트 (일반)"
+    },
+    {
+      "before": {
+        "resource_key": "Item_Icon_SkillBook_Gehenna_2",
+        "item_id": "Item_Icon_SkillBook_Gehenna_2",
+        "display_name": "Gehenna Note T3",
+        "category": "tech_notes",
+        "profile_id": "tech_notes",
+        "order_index": 14,
+        "zero_fill_allowed": true,
+        "school": "Gehenna",
+        "family": "tech_notes",
+        "tier": 3
+      },
+      "display_name_kr": "게헨나 기술 노트 (상급)"
+    },
+    {
+      "before": {
+        "resource_key": "Item_Icon_SkillBook_Gehenna_3",
+        "item_id": "Item_Icon_SkillBook_Gehenna_3",
+        "display_name": "Gehenna Note T4",
+        "category": "tech_notes",
+        "profile_id": "tech_notes",
+        "order_index": 15,
+        "zero_fill_allowed": true,
+        "school": "Gehenna",
+        "family": "tech_notes",
+        "tier": 4
+      },
+      "display_name_kr": "게헨나 기술 노트 (최상급)"
+    },
+    {
+      "before": {
+        "resource_key": "Item_Icon_SkillBook_Abydos_0",
+        "item_id": "Item_Icon_SkillBook_Abydos_0",
+        "display_name": "Abydos Note T1",
+        "category": "tech_notes",
+        "profile_id": "tech_notes",
+        "order_index": 16,
+        "zero_fill_allowed": true,
+        "school": "Abydos",
+        "family": "tech_notes",
+        "tier": 1
+      },
+      "display_name_kr": "아비도스 기술 노트 (초급)"
+    },
+    {
+      "before": {
+        "resource_key": "Item_Icon_SkillBook_Abydos_1",
+        "item_id": "Item_Icon_SkillBook_Abydos_1",
+        "display_name": "Abydos Note T2",
+        "category": "tech_notes",
+        "profile_id": "tech_notes",
+        "order_index": 17,
+        "zero_fill_allowed": true,
+        "school": "Abydos",
+        "family": "tech_notes",
+        "tier": 2
+      },
+      "display_name_kr": "아비도스 기술 노트 (일반)"
+    },
+    {
+      "before": {
+        "resource_key": "Item_Icon_SkillBook_Abydos_2",
+        "item_id": "Item_Icon_SkillBook_Abydos_2",
+        "display_name": "Abydos Note T3",
+        "category": "tech_notes",
+        "profile_id": "tech_notes",
+        "order_index": 18,
+        "zero_fill_allowed": true,
+        "school": "Abydos",
+        "family": "tech_notes",
+        "tier": 3
+      },
+      "display_name_kr": "아비도스 기술 노트 (상급)"
+    },
+    {
+      "before": {
+        "resource_key": "Item_Icon_SkillBook_Abydos_3",
+        "item_id": "Item_Icon_SkillBook_Abydos_3",
+        "display_name": "Abydos Note T4",
+        "category": "tech_notes",
+        "profile_id": "tech_notes",
+        "order_index": 19,
+        "zero_fill_allowed": true,
+        "school": "Abydos",
+        "family": "tech_notes",
+        "tier": 4
+      },
+      "display_name_kr": "아비도스 기술 노트 (최상급)"
+    },
+    {
+      "before": {
+        "resource_key": "Item_Icon_SkillBook_Millennium_0",
+        "item_id": "Item_Icon_SkillBook_Millennium_0",
+        "display_name": "Millennium Note T1",
+        "category": "tech_notes",
+        "profile_id": "tech_notes",
+        "order_index": 20,
+        "zero_fill_allowed": true,
+        "school": "Millennium",
+        "family": "tech_notes",
+        "tier": 1
+      },
+      "display_name_kr": "밀레니엄 기술 노트 (초급)"
+    },
+    {
+      "before": {
+        "resource_key": "Item_Icon_SkillBook_Millennium_1",
+        "item_id": "Item_Icon_SkillBook_Millennium_1",
+        "display_name": "Millennium Note T2",
+        "category": "tech_notes",
+        "profile_id": "tech_notes",
+        "order_index": 21,
+        "zero_fill_allowed": true,
+        "school": "Millennium",
+        "family": "tech_notes",
+        "tier": 2
+      },
+      "display_name_kr": "밀레니엄 기술 노트 (일반)"
+    },
+    {
+      "before": {
+        "resource_key": "Item_Icon_SkillBook_Millennium_2",
+        "item_id": "Item_Icon_SkillBook_Millennium_2",
+        "display_name": "Millennium Note T3",
+        "category": "tech_notes",
+        "profile_id": "tech_notes",
+        "order_index": 22,
+        "zero_fill_allowed": true,
+        "school": "Millennium",
+        "family": "tech_notes",
+        "tier": 3
+      },
+      "display_name_kr": "밀레니엄 기술 노트 (상급)"
+    },
+    {
+      "before": {
+        "resource_key": "Item_Icon_SkillBook_Millennium_3",
+        "item_id": "Item_Icon_SkillBook_Millennium_3",
+        "display_name": "Millennium Note T4",
+        "category": "tech_notes",
+        "profile_id": "tech_notes",
+        "order_index": 23,
+        "zero_fill_allowed": true,
+        "school": "Millennium",
+        "family": "tech_notes",
+        "tier": 4
+      },
+      "display_name_kr": "밀레니엄 기술 노트 (최상급)"
+    },
+    {
+      "before": {
+        "resource_key": "Item_Icon_SkillBook_Arius_0",
+        "item_id": "Item_Icon_SkillBook_Arius_0",
+        "display_name": "Arius Note T1",
+        "category": "tech_notes",
+        "profile_id": "tech_notes",
+        "order_index": 24,
+        "zero_fill_allowed": true,
+        "school": "Arius",
+        "family": "tech_notes",
+        "tier": 1
+      },
+      "display_name_kr": "아리우스 기술 노트 (초급)"
+    },
+    {
+      "before": {
+        "resource_key": "Item_Icon_SkillBook_Arius_1",
+        "item_id": "Item_Icon_SkillBook_Arius_1",
+        "display_name": "Arius Note T2",
+        "category": "tech_notes",
+        "profile_id": "tech_notes",
+        "order_index": 25,
+        "zero_fill_allowed": true,
+        "school": "Arius",
+        "family": "tech_notes",
+        "tier": 2
+      },
+      "display_name_kr": "아리우스 기술 노트 (일반)"
+    },
+    {
+      "before": {
+        "resource_key": "Item_Icon_SkillBook_Arius_2",
+        "item_id": "Item_Icon_SkillBook_Arius_2",
+        "display_name": "Arius Note T3",
+        "category": "tech_notes",
+        "profile_id": "tech_notes",
+        "order_index": 26,
+        "zero_fill_allowed": true,
+        "school": "Arius",
+        "family": "tech_notes",
+        "tier": 3
+      },
+      "display_name_kr": "아리우스 기술 노트 (상급)"
+    },
+    {
+      "before": {
+        "resource_key": "Item_Icon_SkillBook_Arius_3",
+        "item_id": "Item_Icon_SkillBook_Arius_3",
+        "display_name": "Arius Note T4",
+        "category": "tech_notes",
+        "profile_id": "tech_notes",
+        "order_index": 27,
+        "zero_fill_allowed": true,
+        "school": "Arius",
+        "family": "tech_notes",
+        "tier": 4
+      },
+      "display_name_kr": "아리우스 기술 노트 (최상급)"
+    },
+    {
+      "before": {
+        "resource_key": "Item_Icon_SkillBook_Shanhaijing_0",
+        "item_id": "Item_Icon_SkillBook_Shanhaijing_0",
+        "display_name": "Shanhaijing Note T1",
+        "category": "tech_notes",
+        "profile_id": "tech_notes",
+        "order_index": 28,
+        "zero_fill_allowed": true,
+        "school": "Shanhaijing",
+        "family": "tech_notes",
+        "tier": 1
+      },
+      "display_name_kr": "산해경 기술 노트 (초급)"
+    },
+    {
+      "before": {
+        "resource_key": "Item_Icon_SkillBook_Shanhaijing_1",
+        "item_id": "Item_Icon_SkillBook_Shanhaijing_1",
+        "display_name": "Shanhaijing Note T2",
+        "category": "tech_notes",
+        "profile_id": "tech_notes",
+        "order_index": 29,
+        "zero_fill_allowed": true,
+        "school": "Shanhaijing",
+        "family": "tech_notes",
+        "tier": 2
+      },
+      "display_name_kr": "산해경 기술 노트 (일반)"
+    },
+    {
+      "before": {
+        "resource_key": "Item_Icon_SkillBook_Shanhaijing_2",
+        "item_id": "Item_Icon_SkillBook_Shanhaijing_2",
+        "display_name": "Shanhaijing Note T3",
+        "category": "tech_notes",
+        "profile_id": "tech_notes",
+        "order_index": 30,
+        "zero_fill_allowed": true,
+        "school": "Shanhaijing",
+        "family": "tech_notes",
+        "tier": 3
+      },
+      "display_name_kr": "산해경 기술 노트 (상급)"
+    },
+    {
+      "before": {
+        "resource_key": "Item_Icon_SkillBook_Shanhaijing_3",
+        "item_id": "Item_Icon_SkillBook_Shanhaijing_3",
+        "display_name": "Shanhaijing Note T4",
+        "category": "tech_notes",
+        "profile_id": "tech_notes",
+        "order_index": 31,
+        "zero_fill_allowed": true,
+        "school": "Shanhaijing",
+        "family": "tech_notes",
+        "tier": 4
+      },
+      "display_name_kr": "산해경 기술 노트 (최상급)"
+    },
+    {
+      "before": {
+        "resource_key": "Item_Icon_SkillBook_Valkyrie_0",
+        "item_id": "Item_Icon_SkillBook_Valkyrie_0",
+        "display_name": "Valkyrie Note T1",
+        "category": "tech_notes",
+        "profile_id": "tech_notes",
+        "order_index": 32,
+        "zero_fill_allowed": true,
+        "school": "Valkyrie",
+        "family": "tech_notes",
+        "tier": 1
+      },
+      "display_name_kr": "발키리 기술 노트 (초급)"
+    },
+    {
+      "before": {
+        "resource_key": "Item_Icon_SkillBook_Valkyrie_1",
+        "item_id": "Item_Icon_SkillBook_Valkyrie_1",
+        "display_name": "Valkyrie Note T2",
+        "category": "tech_notes",
+        "profile_id": "tech_notes",
+        "order_index": 33,
+        "zero_fill_allowed": true,
+        "school": "Valkyrie",
+        "family": "tech_notes",
+        "tier": 2
+      },
+      "display_name_kr": "발키리 기술 노트 (일반)"
+    },
+    {
+      "before": {
+        "resource_key": "Item_Icon_SkillBook_Valkyrie_2",
+        "item_id": "Item_Icon_SkillBook_Valkyrie_2",
+        "display_name": "Valkyrie Note T3",
+        "category": "tech_notes",
+        "profile_id": "tech_notes",
+        "order_index": 34,
+        "zero_fill_allowed": true,
+        "school": "Valkyrie",
+        "family": "tech_notes",
+        "tier": 3
+      },
+      "display_name_kr": "발키리 기술 노트 (상급)"
+    },
+    {
+      "before": {
+        "resource_key": "Item_Icon_SkillBook_Valkyrie_3",
+        "item_id": "Item_Icon_SkillBook_Valkyrie_3",
+        "display_name": "Valkyrie Note T4",
+        "category": "tech_notes",
+        "profile_id": "tech_notes",
+        "order_index": 35,
+        "zero_fill_allowed": true,
+        "school": "Valkyrie",
+        "family": "tech_notes",
+        "tier": 4
+      },
+      "display_name_kr": "발키리 기술 노트 (최상급)"
+    },
+    {
+      "before": {
+        "resource_key": "Item_Icon_SkillBook_Highlander_0",
+        "item_id": "Item_Icon_SkillBook_Highlander_0",
+        "display_name": "Highlander Note T1",
+        "category": "tech_notes",
+        "profile_id": "tech_notes",
+        "order_index": 36,
+        "zero_fill_allowed": true,
+        "school": "Highlander",
+        "family": "tech_notes",
+        "tier": 1
+      },
+      "display_name_kr": "하이랜더 기술 노트 (초급)"
+    },
+    {
+      "before": {
+        "resource_key": "Item_Icon_SkillBook_Highlander_1",
+        "item_id": "Item_Icon_SkillBook_Highlander_1",
+        "display_name": "Highlander Note T2",
+        "category": "tech_notes",
+        "profile_id": "tech_notes",
+        "order_index": 37,
+        "zero_fill_allowed": true,
+        "school": "Highlander",
+        "family": "tech_notes",
+        "tier": 2
+      },
+      "display_name_kr": "하이랜더 기술 노트 (일반)"
+    },
+    {
+      "before": {
+        "resource_key": "Item_Icon_SkillBook_Highlander_2",
+        "item_id": "Item_Icon_SkillBook_Highlander_2",
+        "display_name": "Highlander Note T3",
+        "category": "tech_notes",
+        "profile_id": "tech_notes",
+        "order_index": 38,
+        "zero_fill_allowed": true,
+        "school": "Highlander",
+        "family": "tech_notes",
+        "tier": 3
+      },
+      "display_name_kr": "하이랜더 기술 노트 (상급)"
+    },
+    {
+      "before": {
+        "resource_key": "Item_Icon_SkillBook_Highlander_3",
+        "item_id": "Item_Icon_SkillBook_Highlander_3",
+        "display_name": "Highlander Note T4",
+        "category": "tech_notes",
+        "profile_id": "tech_notes",
+        "order_index": 39,
+        "zero_fill_allowed": true,
+        "school": "Highlander",
+        "family": "tech_notes",
+        "tier": 4
+      },
+      "display_name_kr": "하이랜더 기술 노트 (최상급)"
+    },
+    {
+      "before": {
+        "resource_key": "Item_Icon_SkillBook_Wildhunt_0",
+        "item_id": "Item_Icon_SkillBook_Wildhunt_0",
+        "display_name": "Wildhunt Note T1",
+        "category": "tech_notes",
+        "profile_id": "tech_notes",
+        "order_index": 40,
+        "zero_fill_allowed": true,
+        "school": "Wildhunt",
+        "family": "tech_notes",
+        "tier": 1
+      },
+      "display_name_kr": "와일드헌트 기술 노트 (초급)"
+    },
+    {
+      "before": {
+        "resource_key": "Item_Icon_SkillBook_Wildhunt_1",
+        "item_id": "Item_Icon_SkillBook_Wildhunt_1",
+        "display_name": "Wildhunt Note T2",
+        "category": "tech_notes",
+        "profile_id": "tech_notes",
+        "order_index": 41,
+        "zero_fill_allowed": true,
+        "school": "Wildhunt",
+        "family": "tech_notes",
+        "tier": 2
+      },
+      "display_name_kr": "와일드헌트 기술 노트 (일반)"
+    },
+    {
+      "before": {
+        "resource_key": "Item_Icon_SkillBook_Wildhunt_2",
+        "item_id": "Item_Icon_SkillBook_Wildhunt_2",
+        "display_name": "Wildhunt Note T3",
+        "category": "tech_notes",
+        "profile_id": "tech_notes",
+        "order_index": 42,
+        "zero_fill_allowed": true,
+        "school": "Wildhunt",
+        "family": "tech_notes",
+        "tier": 3
+      },
+      "display_name_kr": "와일드헌트 기술 노트 (상급)"
+    },
+    {
+      "before": {
+        "resource_key": "Item_Icon_SkillBook_Wildhunt_3",
+        "item_id": "Item_Icon_SkillBook_Wildhunt_3",
+        "display_name": "Wildhunt Note T4",
+        "category": "tech_notes",
+        "profile_id": "tech_notes",
+        "order_index": 43,
+        "zero_fill_allowed": true,
+        "school": "Wildhunt",
+        "family": "tech_notes",
+        "tier": 4
+      },
+      "display_name_kr": "와일드헌트 기술 노트 (최상급)"
+    },
+    {
+      "before": {
+        "resource_key": "Item_Icon_Material_ExSkill_Hyakkiyako_0",
+        "item_id": "Item_Icon_Material_ExSkill_Hyakkiyako_0",
+        "display_name": "Hyakkiyako BD T1",
+        "category": "tactical_bd",
+        "profile_id": "tactical_bd",
+        "order_index": 0,
+        "zero_fill_allowed": true,
+        "school": "Hyakkiyako",
+        "family": "tactical_bd",
+        "tier": 1
+      },
+      "display_name_kr": "백귀야행 전술 교육 BD (초급)"
+    },
+    {
+      "before": {
+        "resource_key": "Item_Icon_Material_ExSkill_Hyakkiyako_1",
+        "item_id": "Item_Icon_Material_ExSkill_Hyakkiyako_1",
+        "display_name": "Hyakkiyako BD T2",
+        "category": "tactical_bd",
+        "profile_id": "tactical_bd",
+        "order_index": 1,
+        "zero_fill_allowed": true,
+        "school": "Hyakkiyako",
+        "family": "tactical_bd",
+        "tier": 2
+      },
+      "display_name_kr": "백귀야행 전술 교육 BD (일반)"
+    },
+    {
+      "before": {
+        "resource_key": "Item_Icon_Material_ExSkill_Hyakkiyako_2",
+        "item_id": "Item_Icon_Material_ExSkill_Hyakkiyako_2",
+        "display_name": "Hyakkiyako BD T3",
+        "category": "tactical_bd",
+        "profile_id": "tactical_bd",
+        "order_index": 2,
+        "zero_fill_allowed": true,
+        "school": "Hyakkiyako",
+        "family": "tactical_bd",
+        "tier": 3
+      },
+      "display_name_kr": "백귀야행 전술 교육 BD (상급)"
+    },
+    {
+      "before": {
+        "resource_key": "Item_Icon_Material_ExSkill_Hyakkiyako_3",
+        "item_id": "Item_Icon_Material_ExSkill_Hyakkiyako_3",
+        "display_name": "Hyakkiyako BD T4",
+        "category": "tactical_bd",
+        "profile_id": "tactical_bd",
+        "order_index": 3,
+        "zero_fill_allowed": true,
+        "school": "Hyakkiyako",
+        "family": "tactical_bd",
+        "tier": 4
+      },
+      "display_name_kr": "백귀야행 전술 교육 BD (최상급)"
+    },
+    {
+      "before": {
+        "resource_key": "Item_Icon_Material_ExSkill_RedWinter_0",
+        "item_id": "Item_Icon_Material_ExSkill_RedWinter_0",
+        "display_name": "RedWinter BD T1",
+        "category": "tactical_bd",
+        "profile_id": "tactical_bd",
+        "order_index": 4,
+        "zero_fill_allowed": true,
+        "school": "RedWinter",
+        "family": "tactical_bd",
+        "tier": 1
+      },
+      "display_name_kr": "붉은겨울 전술 교육 BD (초급)"
+    },
+    {
+      "before": {
+        "resource_key": "Item_Icon_Material_ExSkill_RedWinter_1",
+        "item_id": "Item_Icon_Material_ExSkill_RedWinter_1",
+        "display_name": "RedWinter BD T2",
+        "category": "tactical_bd",
+        "profile_id": "tactical_bd",
+        "order_index": 5,
+        "zero_fill_allowed": true,
+        "school": "RedWinter",
+        "family": "tactical_bd",
+        "tier": 2
+      },
+      "display_name_kr": "붉은겨울 전술 교육 BD (일반)"
+    },
+    {
+      "before": {
+        "resource_key": "Item_Icon_Material_ExSkill_RedWinter_2",
+        "item_id": "Item_Icon_Material_ExSkill_RedWinter_2",
+        "display_name": "RedWinter BD T3",
+        "category": "tactical_bd",
+        "profile_id": "tactical_bd",
+        "order_index": 6,
+        "zero_fill_allowed": true,
+        "school": "RedWinter",
+        "family": "tactical_bd",
+        "tier": 3
+      },
+      "display_name_kr": "붉은겨울 전술 교육 BD (상급)"
+    },
+    {
+      "before": {
+        "resource_key": "Item_Icon_Material_ExSkill_RedWinter_3",
+        "item_id": "Item_Icon_Material_ExSkill_RedWinter_3",
+        "display_name": "RedWinter BD T4",
+        "category": "tactical_bd",
+        "profile_id": "tactical_bd",
+        "order_index": 7,
+        "zero_fill_allowed": true,
+        "school": "RedWinter",
+        "family": "tactical_bd",
+        "tier": 4
+      },
+      "display_name_kr": "붉은겨울 전술 교육 BD (최상급)"
+    },
+    {
+      "before": {
+        "resource_key": "Item_Icon_Material_ExSkill_Trinity_0",
+        "item_id": "Item_Icon_Material_ExSkill_Trinity_0",
+        "display_name": "Trinity BD T1",
+        "category": "tactical_bd",
+        "profile_id": "tactical_bd",
+        "order_index": 8,
+        "zero_fill_allowed": true,
+        "school": "Trinity",
+        "family": "tactical_bd",
+        "tier": 1
+      },
+      "display_name_kr": "트리니티 전술 교육 BD (초급)"
+    },
+    {
+      "before": {
+        "resource_key": "Item_Icon_Material_ExSkill_Trinity_1",
+        "item_id": "Item_Icon_Material_ExSkill_Trinity_1",
+        "display_name": "Trinity BD T2",
+        "category": "tactical_bd",
+        "profile_id": "tactical_bd",
+        "order_index": 9,
+        "zero_fill_allowed": true,
+        "school": "Trinity",
+        "family": "tactical_bd",
+        "tier": 2
+      },
+      "display_name_kr": "트리니티 전술 교육 BD (일반)"
+    },
+    {
+      "before": {
+        "resource_key": "Item_Icon_Material_ExSkill_Trinity_2",
+        "item_id": "Item_Icon_Material_ExSkill_Trinity_2",
+        "display_name": "Trinity BD T3",
+        "category": "tactical_bd",
+        "profile_id": "tactical_bd",
+        "order_index": 10,
+        "zero_fill_allowed": true,
+        "school": "Trinity",
+        "family": "tactical_bd",
+        "tier": 3
+      },
+      "display_name_kr": "트리니티 전술 교육 BD (상급)"
+    },
+    {
+      "before": {
+        "resource_key": "Item_Icon_Material_ExSkill_Trinity_3",
+        "item_id": "Item_Icon_Material_ExSkill_Trinity_3",
+        "display_name": "Trinity BD T4",
+        "category": "tactical_bd",
+        "profile_id": "tactical_bd",
+        "order_index": 11,
+        "zero_fill_allowed": true,
+        "school": "Trinity",
+        "family": "tactical_bd",
+        "tier": 4
+      },
+      "display_name_kr": "트리니티 전술 교육 BD (최상급)"
+    },
+    {
+      "before": {
+        "resource_key": "Item_Icon_Material_ExSkill_Gehenna_0",
+        "item_id": "Item_Icon_Material_ExSkill_Gehenna_0",
+        "display_name": "Gehenna BD T1",
+        "category": "tactical_bd",
+        "profile_id": "tactical_bd",
+        "order_index": 12,
+        "zero_fill_allowed": true,
+        "school": "Gehenna",
+        "family": "tactical_bd",
+        "tier": 1
+      },
+      "display_name_kr": "게헨나 전술 교육 BD (초급)"
+    },
+    {
+      "before": {
+        "resource_key": "Item_Icon_Material_ExSkill_Gehenna_1",
+        "item_id": "Item_Icon_Material_ExSkill_Gehenna_1",
+        "display_name": "Gehenna BD T2",
+        "category": "tactical_bd",
+        "profile_id": "tactical_bd",
+        "order_index": 13,
+        "zero_fill_allowed": true,
+        "school": "Gehenna",
+        "family": "tactical_bd",
+        "tier": 2
+      },
+      "display_name_kr": "게헨나 전술 교육 BD (일반)"
+    },
+    {
+      "before": {
+        "resource_key": "Item_Icon_Material_ExSkill_Gehenna_2",
+        "item_id": "Item_Icon_Material_ExSkill_Gehenna_2",
+        "display_name": "Gehenna BD T3",
+        "category": "tactical_bd",
+        "profile_id": "tactical_bd",
+        "order_index": 14,
+        "zero_fill_allowed": true,
+        "school": "Gehenna",
+        "family": "tactical_bd",
+        "tier": 3
+      },
+      "display_name_kr": "게헨나 전술 교육 BD (상급)"
+    },
+    {
+      "before": {
+        "resource_key": "Item_Icon_Material_ExSkill_Gehenna_3",
+        "item_id": "Item_Icon_Material_ExSkill_Gehenna_3",
+        "display_name": "Gehenna BD T4",
+        "category": "tactical_bd",
+        "profile_id": "tactical_bd",
+        "order_index": 15,
+        "zero_fill_allowed": true,
+        "school": "Gehenna",
+        "family": "tactical_bd",
+        "tier": 4
+      },
+      "display_name_kr": "게헨나 전술 교육 BD (최상급)"
+    },
+    {
+      "before": {
+        "resource_key": "Item_Icon_Material_ExSkill_Abydos_0",
+        "item_id": "Item_Icon_Material_ExSkill_Abydos_0",
+        "display_name": "Abydos BD T1",
+        "category": "tactical_bd",
+        "profile_id": "tactical_bd",
+        "order_index": 16,
+        "zero_fill_allowed": true,
+        "school": "Abydos",
+        "family": "tactical_bd",
+        "tier": 1
+      },
+      "display_name_kr": "아비도스 전술 교육 BD (초급)"
+    },
+    {
+      "before": {
+        "resource_key": "Item_Icon_Material_ExSkill_Abydos_1",
+        "item_id": "Item_Icon_Material_ExSkill_Abydos_1",
+        "display_name": "Abydos BD T2",
+        "category": "tactical_bd",
+        "profile_id": "tactical_bd",
+        "order_index": 17,
+        "zero_fill_allowed": true,
+        "school": "Abydos",
+        "family": "tactical_bd",
+        "tier": 2
+      },
+      "display_name_kr": "아비도스 전술 교육 BD (일반)"
+    },
+    {
+      "before": {
+        "resource_key": "Item_Icon_Material_ExSkill_Abydos_2",
+        "item_id": "Item_Icon_Material_ExSkill_Abydos_2",
+        "display_name": "Abydos BD T3",
+        "category": "tactical_bd",
+        "profile_id": "tactical_bd",
+        "order_index": 18,
+        "zero_fill_allowed": true,
+        "school": "Abydos",
+        "family": "tactical_bd",
+        "tier": 3
+      },
+      "display_name_kr": "아비도스 전술 교육 BD (상급)"
+    },
+    {
+      "before": {
+        "resource_key": "Item_Icon_Material_ExSkill_Abydos_3",
+        "item_id": "Item_Icon_Material_ExSkill_Abydos_3",
+        "display_name": "Abydos BD T4",
+        "category": "tactical_bd",
+        "profile_id": "tactical_bd",
+        "order_index": 19,
+        "zero_fill_allowed": true,
+        "school": "Abydos",
+        "family": "tactical_bd",
+        "tier": 4
+      },
+      "display_name_kr": "아비도스 전술 교육 BD (최상급)"
+    },
+    {
+      "before": {
+        "resource_key": "Item_Icon_Material_ExSkill_Millennium_0",
+        "item_id": "Item_Icon_Material_ExSkill_Millennium_0",
+        "display_name": "Millennium BD T1",
+        "category": "tactical_bd",
+        "profile_id": "tactical_bd",
+        "order_index": 20,
+        "zero_fill_allowed": true,
+        "school": "Millennium",
+        "family": "tactical_bd",
+        "tier": 1
+      },
+      "display_name_kr": "밀레니엄 전술 교육 BD (초급)"
+    },
+    {
+      "before": {
+        "resource_key": "Item_Icon_Material_ExSkill_Millennium_1",
+        "item_id": "Item_Icon_Material_ExSkill_Millennium_1",
+        "display_name": "Millennium BD T2",
+        "category": "tactical_bd",
+        "profile_id": "tactical_bd",
+        "order_index": 21,
+        "zero_fill_allowed": true,
+        "school": "Millennium",
+        "family": "tactical_bd",
+        "tier": 2
+      },
+      "display_name_kr": "밀레니엄 전술 교육 BD (일반)"
+    },
+    {
+      "before": {
+        "resource_key": "Item_Icon_Material_ExSkill_Millennium_2",
+        "item_id": "Item_Icon_Material_ExSkill_Millennium_2",
+        "display_name": "Millennium BD T3",
+        "category": "tactical_bd",
+        "profile_id": "tactical_bd",
+        "order_index": 22,
+        "zero_fill_allowed": true,
+        "school": "Millennium",
+        "family": "tactical_bd",
+        "tier": 3
+      },
+      "display_name_kr": "밀레니엄 전술 교육 BD (상급)"
+    },
+    {
+      "before": {
+        "resource_key": "Item_Icon_Material_ExSkill_Millennium_3",
+        "item_id": "Item_Icon_Material_ExSkill_Millennium_3",
+        "display_name": "Millennium BD T4",
+        "category": "tactical_bd",
+        "profile_id": "tactical_bd",
+        "order_index": 23,
+        "zero_fill_allowed": true,
+        "school": "Millennium",
+        "family": "tactical_bd",
+        "tier": 4
+      },
+      "display_name_kr": "밀레니엄 전술 교육 BD (최상급)"
+    },
+    {
+      "before": {
+        "resource_key": "Item_Icon_Material_ExSkill_Arius_0",
+        "item_id": "Item_Icon_Material_ExSkill_Arius_0",
+        "display_name": "Arius BD T1",
+        "category": "tactical_bd",
+        "profile_id": "tactical_bd",
+        "order_index": 24,
+        "zero_fill_allowed": true,
+        "school": "Arius",
+        "family": "tactical_bd",
+        "tier": 1
+      },
+      "display_name_kr": "아리우스 전술 교육 BD (초급)"
+    },
+    {
+      "before": {
+        "resource_key": "Item_Icon_Material_ExSkill_Arius_1",
+        "item_id": "Item_Icon_Material_ExSkill_Arius_1",
+        "display_name": "Arius BD T2",
+        "category": "tactical_bd",
+        "profile_id": "tactical_bd",
+        "order_index": 25,
+        "zero_fill_allowed": true,
+        "school": "Arius",
+        "family": "tactical_bd",
+        "tier": 2
+      },
+      "display_name_kr": "아리우스 전술 교육 BD (일반)"
+    },
+    {
+      "before": {
+        "resource_key": "Item_Icon_Material_ExSkill_Arius_2",
+        "item_id": "Item_Icon_Material_ExSkill_Arius_2",
+        "display_name": "Arius BD T3",
+        "category": "tactical_bd",
+        "profile_id": "tactical_bd",
+        "order_index": 26,
+        "zero_fill_allowed": true,
+        "school": "Arius",
+        "family": "tactical_bd",
+        "tier": 3
+      },
+      "display_name_kr": "아리우스 전술 교육 BD (상급)"
+    },
+    {
+      "before": {
+        "resource_key": "Item_Icon_Material_ExSkill_Arius_3",
+        "item_id": "Item_Icon_Material_ExSkill_Arius_3",
+        "display_name": "Arius BD T4",
+        "category": "tactical_bd",
+        "profile_id": "tactical_bd",
+        "order_index": 27,
+        "zero_fill_allowed": true,
+        "school": "Arius",
+        "family": "tactical_bd",
+        "tier": 4
+      },
+      "display_name_kr": "아리우스 전술 교육 BD (최상급)"
+    },
+    {
+      "before": {
+        "resource_key": "Item_Icon_Material_ExSkill_Shanhaijing_0",
+        "item_id": "Item_Icon_Material_ExSkill_Shanhaijing_0",
+        "display_name": "Shanhaijing BD T1",
+        "category": "tactical_bd",
+        "profile_id": "tactical_bd",
+        "order_index": 28,
+        "zero_fill_allowed": true,
+        "school": "Shanhaijing",
+        "family": "tactical_bd",
+        "tier": 1
+      },
+      "display_name_kr": "산해경 전술 교육 BD (초급)"
+    },
+    {
+      "before": {
+        "resource_key": "Item_Icon_Material_ExSkill_Shanhaijing_1",
+        "item_id": "Item_Icon_Material_ExSkill_Shanhaijing_1",
+        "display_name": "Shanhaijing BD T2",
+        "category": "tactical_bd",
+        "profile_id": "tactical_bd",
+        "order_index": 29,
+        "zero_fill_allowed": true,
+        "school": "Shanhaijing",
+        "family": "tactical_bd",
+        "tier": 2
+      },
+      "display_name_kr": "산해경 전술 교육 BD (일반)"
+    },
+    {
+      "before": {
+        "resource_key": "Item_Icon_Material_ExSkill_Shanhaijing_2",
+        "item_id": "Item_Icon_Material_ExSkill_Shanhaijing_2",
+        "display_name": "Shanhaijing BD T3",
+        "category": "tactical_bd",
+        "profile_id": "tactical_bd",
+        "order_index": 30,
+        "zero_fill_allowed": true,
+        "school": "Shanhaijing",
+        "family": "tactical_bd",
+        "tier": 3
+      },
+      "display_name_kr": "산해경 전술 교육 BD (상급)"
+    },
+    {
+      "before": {
+        "resource_key": "Item_Icon_Material_ExSkill_Shanhaijing_3",
+        "item_id": "Item_Icon_Material_ExSkill_Shanhaijing_3",
+        "display_name": "Shanhaijing BD T4",
+        "category": "tactical_bd",
+        "profile_id": "tactical_bd",
+        "order_index": 31,
+        "zero_fill_allowed": true,
+        "school": "Shanhaijing",
+        "family": "tactical_bd",
+        "tier": 4
+      },
+      "display_name_kr": "산해경 전술 교육 BD (최상급)"
+    },
+    {
+      "before": {
+        "resource_key": "Item_Icon_Material_ExSkill_Valkyrie_0",
+        "item_id": "Item_Icon_Material_ExSkill_Valkyrie_0",
+        "display_name": "Valkyrie BD T1",
+        "category": "tactical_bd",
+        "profile_id": "tactical_bd",
+        "order_index": 32,
+        "zero_fill_allowed": true,
+        "school": "Valkyrie",
+        "family": "tactical_bd",
+        "tier": 1
+      },
+      "display_name_kr": "발키리 전술 교육 BD (초급)"
+    },
+    {
+      "before": {
+        "resource_key": "Item_Icon_Material_ExSkill_Valkyrie_1",
+        "item_id": "Item_Icon_Material_ExSkill_Valkyrie_1",
+        "display_name": "Valkyrie BD T2",
+        "category": "tactical_bd",
+        "profile_id": "tactical_bd",
+        "order_index": 33,
+        "zero_fill_allowed": true,
+        "school": "Valkyrie",
+        "family": "tactical_bd",
+        "tier": 2
+      },
+      "display_name_kr": "발키리 전술 교육 BD (일반)"
+    },
+    {
+      "before": {
+        "resource_key": "Item_Icon_Material_ExSkill_Valkyrie_2",
+        "item_id": "Item_Icon_Material_ExSkill_Valkyrie_2",
+        "display_name": "Valkyrie BD T3",
+        "category": "tactical_bd",
+        "profile_id": "tactical_bd",
+        "order_index": 34,
+        "zero_fill_allowed": true,
+        "school": "Valkyrie",
+        "family": "tactical_bd",
+        "tier": 3
+      },
+      "display_name_kr": "발키리 전술 교육 BD (상급)"
+    },
+    {
+      "before": {
+        "resource_key": "Item_Icon_Material_ExSkill_Valkyrie_3",
+        "item_id": "Item_Icon_Material_ExSkill_Valkyrie_3",
+        "display_name": "Valkyrie BD T4",
+        "category": "tactical_bd",
+        "profile_id": "tactical_bd",
+        "order_index": 35,
+        "zero_fill_allowed": true,
+        "school": "Valkyrie",
+        "family": "tactical_bd",
+        "tier": 4
+      },
+      "display_name_kr": "발키리 전술 교육 BD (최상급)"
+    },
+    {
+      "before": {
+        "resource_key": "Item_Icon_Material_ExSkill_Highlander_0",
+        "item_id": "Item_Icon_Material_ExSkill_Highlander_0",
+        "display_name": "Highlander BD T1",
+        "category": "tactical_bd",
+        "profile_id": "tactical_bd",
+        "order_index": 36,
+        "zero_fill_allowed": true,
+        "school": "Highlander",
+        "family": "tactical_bd",
+        "tier": 1
+      },
+      "display_name_kr": "하이랜더 전술 교육 BD (초급)"
+    },
+    {
+      "before": {
+        "resource_key": "Item_Icon_Material_ExSkill_Highlander_1",
+        "item_id": "Item_Icon_Material_ExSkill_Highlander_1",
+        "display_name": "Highlander BD T2",
+        "category": "tactical_bd",
+        "profile_id": "tactical_bd",
+        "order_index": 37,
+        "zero_fill_allowed": true,
+        "school": "Highlander",
+        "family": "tactical_bd",
+        "tier": 2
+      },
+      "display_name_kr": "하이랜더 전술 교육 BD (일반)"
+    },
+    {
+      "before": {
+        "resource_key": "Item_Icon_Material_ExSkill_Highlander_2",
+        "item_id": "Item_Icon_Material_ExSkill_Highlander_2",
+        "display_name": "Highlander BD T3",
+        "category": "tactical_bd",
+        "profile_id": "tactical_bd",
+        "order_index": 38,
+        "zero_fill_allowed": true,
+        "school": "Highlander",
+        "family": "tactical_bd",
+        "tier": 3
+      },
+      "display_name_kr": "하이랜더 전술 교육 BD (상급)"
+    },
+    {
+      "before": {
+        "resource_key": "Item_Icon_Material_ExSkill_Highlander_3",
+        "item_id": "Item_Icon_Material_ExSkill_Highlander_3",
+        "display_name": "Highlander BD T4",
+        "category": "tactical_bd",
+        "profile_id": "tactical_bd",
+        "order_index": 39,
+        "zero_fill_allowed": true,
+        "school": "Highlander",
+        "family": "tactical_bd",
+        "tier": 4
+      },
+      "display_name_kr": "하이랜더 전술 교육 BD (최상급)"
+    },
+    {
+      "before": {
+        "resource_key": "Item_Icon_Material_ExSkill_Wildhunt_0",
+        "item_id": "Item_Icon_Material_ExSkill_Wildhunt_0",
+        "display_name": "Wildhunt BD T1",
+        "category": "tactical_bd",
+        "profile_id": "tactical_bd",
+        "order_index": 40,
+        "zero_fill_allowed": true,
+        "school": "Wildhunt",
+        "family": "tactical_bd",
+        "tier": 1
+      },
+      "display_name_kr": "와일드헌트 전술 교육 BD (초급)"
+    },
+    {
+      "before": {
+        "resource_key": "Item_Icon_Material_ExSkill_Wildhunt_1",
+        "item_id": "Item_Icon_Material_ExSkill_Wildhunt_1",
+        "display_name": "Wildhunt BD T2",
+        "category": "tactical_bd",
+        "profile_id": "tactical_bd",
+        "order_index": 41,
+        "zero_fill_allowed": true,
+        "school": "Wildhunt",
+        "family": "tactical_bd",
+        "tier": 2
+      },
+      "display_name_kr": "와일드헌트 전술 교육 BD (일반)"
+    },
+    {
+      "before": {
+        "resource_key": "Item_Icon_Material_ExSkill_Wildhunt_2",
+        "item_id": "Item_Icon_Material_ExSkill_Wildhunt_2",
+        "display_name": "Wildhunt BD T3",
+        "category": "tactical_bd",
+        "profile_id": "tactical_bd",
+        "order_index": 42,
+        "zero_fill_allowed": true,
+        "school": "Wildhunt",
+        "family": "tactical_bd",
+        "tier": 3
+      },
+      "display_name_kr": "와일드헌트 전술 교육 BD (상급)"
+    },
+    {
+      "before": {
+        "resource_key": "Item_Icon_Material_ExSkill_Wildhunt_3",
+        "item_id": "Item_Icon_Material_ExSkill_Wildhunt_3",
+        "display_name": "Wildhunt BD T4",
+        "category": "tactical_bd",
+        "profile_id": "tactical_bd",
+        "order_index": 43,
+        "zero_fill_allowed": true,
+        "school": "Wildhunt",
+        "family": "tactical_bd",
+        "tier": 4
+      },
+      "display_name_kr": "와일드헌트 전술 교육 BD (최상급)"
+    }
+  ]
+}

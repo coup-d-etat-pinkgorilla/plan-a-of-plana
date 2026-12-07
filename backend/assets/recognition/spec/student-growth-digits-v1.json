@@ -1,0 +1,39 @@
+{
+  "font_sha256": "f490194d9bf161f70076d01c9fb0a24d0019a324102de46c5fef579188ee96e6",
+  "geometry_sha256": "7626f5b03b4e99c29b90ba4cf106904b353cdc71ba25cf36c18d307f6b484496",
+  "families": {
+    "level_menu": {
+      "node": "/UICharacterDetail/Inventory_ListControl/RightInfo/Target/Active/2_LevelUp/Status/PotentialStat_Lv/OriginalStat",
+      "prefix": "Lv.",
+      "model_bounds": [
+        0.5996621621621622,
+        0.324024024024024,
+        0.6341216216216217,
+        0.35285285285285284
+      ],
+      "cells": [
+        [
+          0.6219,
+          0.3254,
+          0.6308,
+          0.3484
+        ],
+        [
+          0.6312,
+          0.3254,
+          0.6406,
+          0.3484
+        ]
+      ],
+      "font_size": 50,
+      "height": 48,
+      "spacing": -2,
+      "color": [
+        55,
+        57,
+        60,
+        255
+      ]
+    }
+  }
+}

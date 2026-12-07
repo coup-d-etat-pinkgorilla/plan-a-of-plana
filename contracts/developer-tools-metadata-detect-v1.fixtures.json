@@ -1,0 +1,4691 @@
+{
+  "kind": "synthetic_contract_examples_only",
+  "contract_revision": 1,
+  "basis": "CM 2026-11-23 02:30 accepted the MMC D0 design (Q1 ~ Q6); XB answered R-MMC-D1-FIELDS 1 ~ 3 (2026-11-23: CharacterExcel.collection_visible, LocalizeEtcExcel.name_jp, ItemExcel.icon); Lead registered the JP 1.73.0 ItemExcel as kind exceldb-json.r26.r1 (R-26-REGISTER, 2026-11-23 15:31); CF accepted the contract with conditions (R-MMC-D1-CONTRACT, 2026-11-23 22:28); CM 2026-11-23 23:12 replaced Q1 (no proposed student id); MMC D1b implementation; CM 2026-11-24 17:30 (R-MMC-EQUIP-KEY plan 1: one equipment candidate per inventory key from EquipmentExcel.icon, XB 2026-11-23 23:12) and the MMC self-rehearsal fixes T1 · T2 (MMC G5H); CM 2026-11-25 17:35 R-39 ① (가) and ④: the pinned version's students the catalog never took, with a Japanese name, are candidates (MMC R-39 draft); CM 2026-11-28 22:20 R-50: update.detect full names where a JP update stopped (stage, five states; MMC R-50 design debug/mm_complete_20261117/r50/design.md)",
+  "semantics": "Synthetic examples only (runtime outputs on synthetic sandboxes, ids and cursors normalized).",
+  "cases": [
+    {
+      "id": "detect_quick_unconfirmed",
+      "method": "metadata.manager.update.detect",
+      "request": {
+        "version": 1,
+        "method": "metadata.manager.update.detect",
+        "params": {
+          "mode": "quick"
+        }
+      },
+      "response": {
+        "version": 1,
+        "ok": true,
+        "result": {
+          "schema_version": 1,
+          "availability": "available",
+          "snapshot_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "state_revision": null,
+          "data": {
+            "server": "jp",
+            "mode": "quick",
+            "verdict": "unconfirmed",
+            "root_source": "store_manifest",
+            "pinned": {
+              "version_id": "jp-1.73.0-f41a2a65",
+              "client_version": "1.73.0"
+            },
+            "installed": {
+              "client_version": "1.73.0",
+              "version_id": null,
+              "registered": null
+            },
+            "files": [
+              {
+                "name": "GameAssembly.dll",
+                "state": "not_hashed",
+                "size": 32,
+                "pinned_size": 32
+              },
+              {
+                "name": "global-metadata.dat",
+                "state": "not_hashed",
+                "size": 28,
+                "pinned_size": 28
+              },
+              {
+                "name": "ExcelDB.db",
+                "state": "not_hashed",
+                "size": 30,
+                "pinned_size": 30
+              },
+              {
+                "name": "Excel.zip",
+                "state": "not_hashed",
+                "size": 25,
+                "pinned_size": 25
+              },
+              {
+                "name": "LevelSkillDataDBSchema.db",
+                "state": "not_hashed",
+                "size": 27,
+                "pinned_size": 27
+              },
+              {
+                "name": "LogicEffectDataDBSchema.db",
+                "state": "not_hashed",
+                "size": 28,
+                "pinned_size": 28
+              }
+            ],
+            "stage": null,
+            "checked_at": "2026-12-06T01:02:03Z",
+            "duration_ms": 12
+          },
+          "unavailable_reasons": []
+        }
+      }
+    },
+    {
+      "id": "detect_full_same",
+      "method": "metadata.manager.update.detect",
+      "request": {
+        "version": 1,
+        "method": "metadata.manager.update.detect",
+        "params": {
+          "mode": "full"
+        }
+      },
+      "response": {
+        "version": 1,
+        "ok": true,
+        "result": {
+          "schema_version": 1,
+          "availability": "available",
+          "snapshot_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "state_revision": null,
+          "data": {
+            "server": "jp",
+            "mode": "full",
+            "verdict": "same",
+            "root_source": "store_manifest",
+            "pinned": {
+              "version_id": "jp-1.73.0-f41a2a65",
+              "client_version": "1.73.0"
+            },
+            "installed": {
+              "client_version": "1.73.0",
+              "version_id": "jp-1.73.0-f41a2a65",
+              "registered": true
+            },
+            "files": [
+              {
+                "name": "GameAssembly.dll",
+                "state": "same",
+                "size": 32,
+                "pinned_size": 32
+              },
+              {
+                "name": "global-metadata.dat",
+                "state": "same",
+                "size": 28,
+                "pinned_size": 28
+              },
+              {
+                "name": "ExcelDB.db",
+                "state": "same",
+                "size": 30,
+                "pinned_size": 30
+              },
+              {
+                "name": "Excel.zip",
+                "state": "same",
+                "size": 25,
+                "pinned_size": 25
+              },
+              {
+                "name": "LevelSkillDataDBSchema.db",
+                "state": "same",
+                "size": 27,
+                "pinned_size": 27
+              },
+              {
+                "name": "LogicEffectDataDBSchema.db",
+                "state": "same",
+                "size": 28,
+                "pinned_size": 28
+              }
+            ],
+            "stage": {
+              "id": "done",
+              "tables_of": null,
+              "tables_loaded": null,
+              "key_file": null,
+              "key_unverified": null,
+              "key_checked_at": null,
+              "tables_written_at": null
+            },
+            "checked_at": "2026-12-06T01:02:03Z",
+            "duration_ms": 2410
+          },
+          "unavailable_reasons": []
+        }
+      }
+    },
+    {
+      "id": "detect_hash_time_limit",
+      "method": "metadata.manager.update.detect",
+      "request": {
+        "version": 1,
+        "method": "metadata.manager.update.detect",
+        "params": {
+          "mode": "full"
+        }
+      },
+      "response": {
+        "version": 1,
+        "ok": true,
+        "result": {
+          "schema_version": 1,
+          "availability": "partial",
+          "snapshot_id": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "state_revision": null,
+          "data": {
+            "server": "jp",
+            "mode": "full",
+            "verdict": "unconfirmed",
+            "root_source": "store_manifest",
+            "pinned": {
+              "version_id": "jp-1.73.0-f41a2a65",
+              "client_version": "1.73.0"
+            },
+            "installed": {
+              "client_version": "1.73.0",
+              "version_id": "jp-1.73.0-f41a2a65",
+              "registered": true
+            },
+            "files": [
+              {
+                "name": "GameAssembly.dll",
+                "state": "same",
+                "size": 32,
+                "pinned_size": 32
+              },
+              {
+                "name": "global-metadata.dat",
+                "state": "not_hashed",
+                "size": 28,
+                "pinned_size": 28
+              },
+              {
+                "name": "ExcelDB.db",
+                "state": "not_hashed",
+                "size": 30,
+                "pinned_size": 30
+              },
+              {
+                "name": "Excel.zip",
+                "state": "not_hashed",
+                "size": 25,
+                "pinned_size": 25
+              },
+              {
+                "name": "LevelSkillDataDBSchema.db",
+                "state": "not_hashed",
+                "size": 27,
+                "pinned_size": 27
+              },
+              {
+                "name": "LogicEffectDataDBSchema.db",
+                "state": "not_hashed",
+                "size": 28,
+                "pinned_size": 28
+              }
+            ],
+            "stage": null,
+            "checked_at": "2026-12-06T01:02:03Z",
+            "duration_ms": 2410
+          },
+          "unavailable_reasons": [
+            "hash_time_limit"
+          ]
+        }
+      }
+    },
+    {
+      "id": "detect_store_disconnected",
+      "method": "metadata.manager.update.detect",
+      "request": {
+        "version": 1,
+        "method": "metadata.manager.update.detect",
+        "params": {
+          "mode": "quick"
+        }
+      },
+      "response": {
+        "version": 1,
+        "ok": true,
+        "result": {
+          "schema_version": 1,
+          "availability": "partial",
+          "snapshot_id": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+          "state_revision": null,
+          "data": {
+            "server": "jp",
+            "mode": "quick",
+            "verdict": "unconfirmed",
+            "root_source": "env",
+            "pinned": {
+              "version_id": "jp-1.73.0-f41a2a65",
+              "client_version": "1.73.0"
+            },
+            "installed": {
+              "client_version": "1.73.0",
+              "version_id": null,
+              "registered": null
+            },
+            "files": [
+              {
+                "name": "GameAssembly.dll",
+                "state": "not_hashed",
+                "size": 32,
+                "pinned_size": null
+              },
+              {
+                "name": "global-metadata.dat",
+                "state": "not_hashed",
+                "size": 28,
+                "pinned_size": null
+              },
+              {
+                "name": "ExcelDB.db",
+                "state": "not_hashed",
+                "size": 30,
+                "pinned_size": null
+              },
+              {
+                "name": "Excel.zip",
+                "state": "not_hashed",
+                "size": 25,
+                "pinned_size": null
+              },
+              {
+                "name": "LevelSkillDataDBSchema.db",
+                "state": "not_hashed",
+                "size": 27,
+                "pinned_size": null
+              },
+              {
+                "name": "LogicEffectDataDBSchema.db",
+                "state": "not_hashed",
+                "size": 28,
+                "pinned_size": null
+              }
+            ],
+            "stage": null,
+            "checked_at": "2026-12-06T01:02:03Z",
+            "duration_ms": 12
+          },
+          "unavailable_reasons": [
+            "store_disconnected"
+          ]
+        }
+      }
+    },
+    {
+      "id": "detect_lock_unavailable",
+      "method": "metadata.manager.update.detect",
+      "request": {
+        "version": 1,
+        "method": "metadata.manager.update.detect",
+        "params": {
+          "mode": "quick"
+        }
+      },
+      "response": {
+        "version": 1,
+        "ok": true,
+        "result": {
+          "schema_version": 1,
+          "availability": "unavailable",
+          "snapshot_id": null,
+          "state_revision": null,
+          "data": null,
+          "unavailable_reasons": [
+            "lock_unavailable"
+          ]
+        }
+      }
+    },
+    {
+      "id": "detect_no_install",
+      "method": "metadata.manager.update.detect",
+      "request": {
+        "version": 1,
+        "method": "metadata.manager.update.detect",
+        "params": {
+          "mode": "quick"
+        }
+      },
+      "response": {
+        "version": 1,
+        "ok": true,
+        "result": {
+          "schema_version": 1,
+          "availability": "available",
+          "snapshot_id": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+          "state_revision": null,
+          "data": {
+            "server": "jp",
+            "mode": "quick",
+            "verdict": "no_install",
+            "root_source": "env",
+            "pinned": {
+              "version_id": "jp-1.73.0-f41a2a65",
+              "client_version": "1.73.0"
+            },
+            "installed": {
+              "client_version": null,
+              "version_id": null,
+              "registered": null
+            },
+            "files": [],
+            "stage": null,
+            "checked_at": "2026-12-06T01:02:03Z",
+            "duration_ms": 12
+          },
+          "unavailable_reasons": []
+        }
+      }
+    },
+    {
+      "id": "candidates_no_new_version",
+      "method": "metadata.manager.update.candidates.get",
+      "request": {
+        "version": 1,
+        "method": "metadata.manager.update.candidates.get",
+        "params": {
+          "to_version_id": null,
+          "kind_ids": [],
+          "query": "",
+          "cursor": null,
+          "limit": 50,
+          "snapshot_id": null
+        }
+      },
+      "response": {
+        "version": 1,
+        "ok": true,
+        "result": {
+          "schema_version": 1,
+          "availability": "partial",
+          "snapshot_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "state_revision": null,
+          "data": {
+            "server": "jp",
+            "from": {
+              "version_id": "jp-1.73.0-f41a2a65",
+              "verification": "lock"
+            },
+            "versions": [],
+            "to": null,
+            "counts": null,
+            "rule": null,
+            "excluded": null,
+            "removed": null,
+            "item_source": null,
+            "item_excluded": null,
+            "candidates": [],
+            "next_cursor": null,
+            "total": 0,
+            "categories": [
+              {
+                "id": "student",
+                "label": "학생",
+                "count": 0
+              },
+              {
+                "id": "item",
+                "label": "아이템",
+                "count": 0
+              }
+            ],
+            "checked_at": "2026-12-06T01:02:03Z",
+            "duration_ms": 1530
+          },
+          "unavailable_reasons": [
+            "no_new_version"
+          ]
+        }
+      }
+    },
+    {
+      "id": "detect_quick_updated_version",
+      "method": "metadata.manager.update.detect",
+      "request": {
+        "version": 1,
+        "method": "metadata.manager.update.detect",
+        "params": {
+          "mode": "quick"
+        }
+      },
+      "response": {
+        "version": 1,
+        "ok": true,
+        "result": {
+          "schema_version": 1,
+          "availability": "available",
+          "snapshot_id": "0000000000000000000000000000000000000000000000000000000000000000",
+          "state_revision": null,
+          "data": {
+            "server": "jp",
+            "mode": "quick",
+            "verdict": "updated",
+            "root_source": "store_manifest",
+            "pinned": {
+              "version_id": "jp-1.73.0-f41a2a65",
+              "client_version": "1.73.0"
+            },
+            "installed": {
+              "client_version": "1.74.0",
+              "version_id": null,
+              "registered": null
+            },
+            "files": [
+              {
+                "name": "GameAssembly.dll",
+                "state": "not_hashed",
+                "size": 32,
+                "pinned_size": 32
+              },
+              {
+                "name": "global-metadata.dat",
+                "state": "not_hashed",
+                "size": 28,
+                "pinned_size": 28
+              },
+              {
+                "name": "ExcelDB.db",
+                "state": "not_hashed",
+                "size": 30,
+                "pinned_size": 30
+              },
+              {
+                "name": "Excel.zip",
+                "state": "not_hashed",
+                "size": 25,
+                "pinned_size": 25
+              },
+              {
+                "name": "LevelSkillDataDBSchema.db",
+                "state": "not_hashed",
+                "size": 27,
+                "pinned_size": 27
+              },
+              {
+                "name": "LogicEffectDataDBSchema.db",
+                "state": "not_hashed",
+                "size": 28,
+                "pinned_size": 28
+              }
+            ],
+            "stage": null,
+            "checked_at": "2026-12-06T01:02:03Z",
+            "duration_ms": 12
+          },
+          "unavailable_reasons": []
+        }
+      }
+    },
+    {
+      "id": "detect_full_updated_content",
+      "method": "metadata.manager.update.detect",
+      "request": {
+        "version": 1,
+        "method": "metadata.manager.update.detect",
+        "params": {
+          "mode": "full"
+        }
+      },
+      "response": {
+        "version": 1,
+        "ok": true,
+        "result": {
+          "schema_version": 1,
+          "availability": "available",
+          "snapshot_id": "1111111111111111111111111111111111111111111111111111111111111111",
+          "state_revision": null,
+          "data": {
+            "server": "jp",
+            "mode": "full",
+            "verdict": "updated",
+            "root_source": "store_manifest",
+            "pinned": {
+              "version_id": "jp-1.73.0-f41a2a65",
+              "client_version": "1.73.0"
+            },
+            "installed": {
+              "client_version": "1.74.0",
+              "version_id": "jp-1.74.0-f41a2a65",
+              "registered": false
+            },
+            "files": [
+              {
+                "name": "GameAssembly.dll",
+                "state": "same",
+                "size": 32,
+                "pinned_size": 32
+              },
+              {
+                "name": "global-metadata.dat",
+                "state": "same",
+                "size": 28,
+                "pinned_size": 28
+              },
+              {
+                "name": "ExcelDB.db",
+                "state": "changed",
+                "size": 30,
+                "pinned_size": 30
+              },
+              {
+                "name": "Excel.zip",
+                "state": "same",
+                "size": 25,
+                "pinned_size": 25
+              },
+              {
+                "name": "LevelSkillDataDBSchema.db",
+                "state": "same",
+                "size": 27,
+                "pinned_size": 27
+              },
+              {
+                "name": "LogicEffectDataDBSchema.db",
+                "state": "same",
+                "size": 28,
+                "pinned_size": 28
+              }
+            ],
+            "stage": {
+              "id": "key_check_needed",
+              "tables_of": null,
+              "tables_loaded": null,
+              "key_file": "absent",
+              "key_unverified": false,
+              "key_checked_at": null,
+              "tables_written_at": "2026-12-05T23:02:03Z"
+            },
+            "checked_at": "2026-12-06T01:02:03Z",
+            "duration_ms": 2410
+          },
+          "unavailable_reasons": []
+        }
+      }
+    },
+    {
+      "id": "detect_install_root_unknown",
+      "method": "metadata.manager.update.detect",
+      "request": {
+        "version": 1,
+        "method": "metadata.manager.update.detect",
+        "params": {
+          "mode": "quick"
+        }
+      },
+      "response": {
+        "version": 1,
+        "ok": true,
+        "result": {
+          "schema_version": 1,
+          "availability": "partial",
+          "snapshot_id": "2222222222222222222222222222222222222222222222222222222222222222",
+          "state_revision": null,
+          "data": {
+            "server": "jp",
+            "mode": "quick",
+            "verdict": "no_install",
+            "root_source": "none",
+            "pinned": {
+              "version_id": "jp-1.73.0-f41a2a65",
+              "client_version": "1.73.0"
+            },
+            "installed": {
+              "client_version": null,
+              "version_id": null,
+              "registered": null
+            },
+            "files": [],
+            "stage": null,
+            "checked_at": "2026-12-06T01:02:03Z",
+            "duration_ms": 12
+          },
+          "unavailable_reasons": [
+            "install_root_unknown"
+          ]
+        }
+      }
+    },
+    {
+      "id": "detect_stage_data_not_downloaded",
+      "method": "metadata.manager.update.detect",
+      "request": {
+        "version": 1,
+        "method": "metadata.manager.update.detect",
+        "params": {
+          "mode": "full"
+        }
+      },
+      "response": {
+        "version": 1,
+        "ok": true,
+        "result": {
+          "schema_version": 1,
+          "availability": "available",
+          "snapshot_id": "abababababababababababababababababababababababababababababababab",
+          "state_revision": null,
+          "data": {
+            "server": "jp",
+            "mode": "full",
+            "verdict": "updated",
+            "root_source": "store_manifest",
+            "pinned": {
+              "version_id": "jp-1.73.0-f41a2a65",
+              "client_version": "1.73.0"
+            },
+            "installed": {
+              "client_version": "1.74.0",
+              "version_id": "jp-1.74.0-85b158f4",
+              "registered": false
+            },
+            "files": [
+              {
+                "name": "GameAssembly.dll",
+                "state": "changed",
+                "size": 32,
+                "pinned_size": 32
+              },
+              {
+                "name": "global-metadata.dat",
+                "state": "same",
+                "size": 28,
+                "pinned_size": 28
+              },
+              {
+                "name": "ExcelDB.db",
+                "state": "same",
+                "size": 30,
+                "pinned_size": 30
+              },
+              {
+                "name": "Excel.zip",
+                "state": "same",
+                "size": 25,
+                "pinned_size": 25
+              },
+              {
+                "name": "LevelSkillDataDBSchema.db",
+                "state": "same",
+                "size": 27,
+                "pinned_size": 27
+              },
+              {
+                "name": "LogicEffectDataDBSchema.db",
+                "state": "same",
+                "size": 28,
+                "pinned_size": 28
+              }
+            ],
+            "stage": {
+              "id": "data_not_downloaded",
+              "tables_of": "jp-1.73.0-f41a2a65",
+              "tables_loaded": null,
+              "key_file": null,
+              "key_unverified": null,
+              "key_checked_at": null,
+              "tables_written_at": null
+            },
+            "checked_at": "2026-12-06T01:02:03Z",
+            "duration_ms": 2410
+          },
+          "unavailable_reasons": []
+        }
+      }
+    },
+    {
+      "id": "detect_stage_key_check_needed",
+      "method": "metadata.manager.update.detect",
+      "request": {
+        "version": 1,
+        "method": "metadata.manager.update.detect",
+        "params": {
+          "mode": "full"
+        }
+      },
+      "response": {
+        "version": 1,
+        "ok": true,
+        "result": {
+          "schema_version": 1,
+          "availability": "available",
+          "snapshot_id": "acacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacac",
+          "state_revision": null,
+          "data": {
+            "server": "jp",
+            "mode": "full",
+            "verdict": "updated",
+            "root_source": "store_manifest",
+            "pinned": {
+              "version_id": "jp-1.73.0-f41a2a65",
+              "client_version": "1.73.0"
+            },
+            "installed": {
+              "client_version": "1.74.0",
+              "version_id": "jp-1.74.0-85b158f4",
+              "registered": false
+            },
+            "files": [
+              {
+                "name": "GameAssembly.dll",
+                "state": "changed",
+                "size": 32,
+                "pinned_size": 32
+              },
+              {
+                "name": "global-metadata.dat",
+                "state": "same",
+                "size": 28,
+                "pinned_size": 28
+              },
+              {
+                "name": "ExcelDB.db",
+                "state": "changed",
+                "size": 30,
+                "pinned_size": 30
+              },
+              {
+                "name": "Excel.zip",
+                "state": "same",
+                "size": 25,
+                "pinned_size": 25
+              },
+              {
+                "name": "LevelSkillDataDBSchema.db",
+                "state": "same",
+                "size": 27,
+                "pinned_size": 27
+              },
+              {
+                "name": "LogicEffectDataDBSchema.db",
+                "state": "same",
+                "size": 28,
+                "pinned_size": 28
+              }
+            ],
+            "stage": {
+              "id": "key_check_needed",
+              "tables_of": null,
+              "tables_loaded": null,
+              "key_file": "older",
+              "key_unverified": true,
+              "key_checked_at": "2026-12-03T01:02:03Z",
+              "tables_written_at": "2026-12-05T23:02:03Z"
+            },
+            "checked_at": "2026-12-06T01:02:03Z",
+            "duration_ms": 2410
+          },
+          "unavailable_reasons": []
+        }
+      }
+    },
+    {
+      "id": "detect_stage_tables_not_registered",
+      "method": "metadata.manager.update.detect",
+      "request": {
+        "version": 1,
+        "method": "metadata.manager.update.detect",
+        "params": {
+          "mode": "full"
+        }
+      },
+      "response": {
+        "version": 1,
+        "ok": true,
+        "result": {
+          "schema_version": 1,
+          "availability": "available",
+          "snapshot_id": "adadadadadadadadadadadadadadadadadadadadadadadadadadadadadadadad",
+          "state_revision": null,
+          "data": {
+            "server": "jp",
+            "mode": "full",
+            "verdict": "updated",
+            "root_source": "store_manifest",
+            "pinned": {
+              "version_id": "jp-1.73.0-f41a2a65",
+              "client_version": "1.73.0"
+            },
+            "installed": {
+              "client_version": "1.74.0",
+              "version_id": "jp-1.74.0-85b158f4",
+              "registered": true
+            },
+            "files": [
+              {
+                "name": "GameAssembly.dll",
+                "state": "changed",
+                "size": 32,
+                "pinned_size": 32
+              },
+              {
+                "name": "global-metadata.dat",
+                "state": "same",
+                "size": 28,
+                "pinned_size": 28
+              },
+              {
+                "name": "ExcelDB.db",
+                "state": "changed",
+                "size": 30,
+                "pinned_size": 30
+              },
+              {
+                "name": "Excel.zip",
+                "state": "same",
+                "size": 25,
+                "pinned_size": 25
+              },
+              {
+                "name": "LevelSkillDataDBSchema.db",
+                "state": "same",
+                "size": 27,
+                "pinned_size": 27
+              },
+              {
+                "name": "LogicEffectDataDBSchema.db",
+                "state": "same",
+                "size": 28,
+                "pinned_size": 28
+              }
+            ],
+            "stage": {
+              "id": "tables_not_registered",
+              "tables_of": null,
+              "tables_loaded": false,
+              "key_file": "newer",
+              "key_unverified": false,
+              "key_checked_at": "2026-12-06T00:02:03Z",
+              "tables_written_at": "2026-12-05T23:02:03Z"
+            },
+            "checked_at": "2026-12-06T01:02:03Z",
+            "duration_ms": 2410
+          },
+          "unavailable_reasons": []
+        }
+      }
+    },
+    {
+      "id": "detect_stage_detectable",
+      "method": "metadata.manager.update.detect",
+      "request": {
+        "version": 1,
+        "method": "metadata.manager.update.detect",
+        "params": {
+          "mode": "full"
+        }
+      },
+      "response": {
+        "version": 1,
+        "ok": true,
+        "result": {
+          "schema_version": 1,
+          "availability": "available",
+          "snapshot_id": "aeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeae",
+          "state_revision": null,
+          "data": {
+            "server": "jp",
+            "mode": "full",
+            "verdict": "updated",
+            "root_source": "store_manifest",
+            "pinned": {
+              "version_id": "jp-1.73.0-f41a2a65",
+              "client_version": "1.73.0"
+            },
+            "installed": {
+              "client_version": "1.74.0",
+              "version_id": "jp-1.74.0-85b158f4",
+              "registered": true
+            },
+            "files": [
+              {
+                "name": "GameAssembly.dll",
+                "state": "changed",
+                "size": 32,
+                "pinned_size": 32
+              },
+              {
+                "name": "global-metadata.dat",
+                "state": "same",
+                "size": 28,
+                "pinned_size": 28
+              },
+              {
+                "name": "ExcelDB.db",
+                "state": "changed",
+                "size": 30,
+                "pinned_size": 30
+              },
+              {
+                "name": "Excel.zip",
+                "state": "same",
+                "size": 25,
+                "pinned_size": 25
+              },
+              {
+                "name": "LevelSkillDataDBSchema.db",
+                "state": "same",
+                "size": 27,
+                "pinned_size": 27
+              },
+              {
+                "name": "LogicEffectDataDBSchema.db",
+                "state": "same",
+                "size": 28,
+                "pinned_size": 28
+              }
+            ],
+            "stage": {
+              "id": "detectable",
+              "tables_of": null,
+              "tables_loaded": true,
+              "key_file": null,
+              "key_unverified": null,
+              "key_checked_at": null,
+              "tables_written_at": null
+            },
+            "checked_at": "2026-12-06T01:02:03Z",
+            "duration_ms": 2410
+          },
+          "unavailable_reasons": []
+        }
+      }
+    },
+    {
+      "id": "detect_full_stage_unknown",
+      "method": "metadata.manager.update.detect",
+      "request": {
+        "version": 1,
+        "method": "metadata.manager.update.detect",
+        "params": {
+          "mode": "full"
+        }
+      },
+      "response": {
+        "version": 1,
+        "ok": true,
+        "result": {
+          "schema_version": 1,
+          "availability": "available",
+          "snapshot_id": "afafafafafafafafafafafafafafafafafafafafafafafafafafafafafafafaf",
+          "state_revision": null,
+          "data": {
+            "server": "jp",
+            "mode": "full",
+            "verdict": "updated",
+            "root_source": "store_manifest",
+            "pinned": {
+              "version_id": "jp-1.73.0-f41a2a65",
+              "client_version": "1.73.0"
+            },
+            "installed": {
+              "client_version": "1.74.0",
+              "version_id": "jp-1.74.0-85b158f4",
+              "registered": true
+            },
+            "files": [
+              {
+                "name": "GameAssembly.dll",
+                "state": "changed",
+                "size": 32,
+                "pinned_size": 32
+              },
+              {
+                "name": "global-metadata.dat",
+                "state": "same",
+                "size": 28,
+                "pinned_size": 28
+              },
+              {
+                "name": "ExcelDB.db",
+                "state": "changed",
+                "size": 30,
+                "pinned_size": 30
+              },
+              {
+                "name": "Excel.zip",
+                "state": "same",
+                "size": 25,
+                "pinned_size": 25
+              },
+              {
+                "name": "LevelSkillDataDBSchema.db",
+                "state": "same",
+                "size": 27,
+                "pinned_size": 27
+              },
+              {
+                "name": "LogicEffectDataDBSchema.db",
+                "state": "same",
+                "size": 28,
+                "pinned_size": 28
+              }
+            ],
+            "stage": null,
+            "checked_at": "2026-12-06T01:02:03Z",
+            "duration_ms": 2410
+          },
+          "unavailable_reasons": []
+        }
+      }
+    },
+    {
+      "id": "candidates_new",
+      "method": "metadata.manager.update.candidates.get",
+      "request": {
+        "version": 1,
+        "method": "metadata.manager.update.candidates.get",
+        "params": {
+          "to_version_id": null,
+          "kind_ids": [],
+          "query": "",
+          "cursor": null,
+          "limit": 2,
+          "snapshot_id": null
+        }
+      },
+      "response": {
+        "version": 1,
+        "ok": true,
+        "result": {
+          "schema_version": 1,
+          "availability": "available",
+          "snapshot_id": "3333333333333333333333333333333333333333333333333333333333333333",
+          "state_revision": null,
+          "data": {
+            "server": "jp",
+            "from": {
+              "version_id": "jp-1.73.0-f41a2a65",
+              "verification": "lock"
+            },
+            "versions": [
+              {
+                "version_id": "jp-1.74.0-85b158f4",
+                "client_version": "1.74.0"
+              }
+            ],
+            "to": {
+              "version_id": "jp-1.74.0-85b158f4",
+              "verification": "store_internal"
+            },
+            "counts": {
+              "students": 2,
+              "items": 3,
+              "excluded": 6,
+              "item_excluded": 10,
+              "removed": 1
+            },
+            "rule": {
+              "filters": [
+                "S1",
+                "S2",
+                "S3"
+              ],
+              "s3_fallback": false,
+              "parity": {
+                "catalog_students": 3,
+                "covered": 3,
+                "missing": [],
+                "catalog_gap": 0
+              }
+            },
+            "excluded": {
+              "counts": [
+                {
+                  "reason": "form_or_variant_row",
+                  "count": 1
+                },
+                {
+                  "reason": "not_playable",
+                  "count": 1
+                },
+                {
+                  "reason": "npc",
+                  "count": 1
+                },
+                {
+                  "reason": "not_released",
+                  "count": 1
+                },
+                {
+                  "reason": "not_in_collection",
+                  "count": 1
+                },
+                {
+                  "reason": "dummy",
+                  "count": 1
+                }
+              ],
+              "sample": [
+                {
+                  "character_id": 20064,
+                  "dev_name": "NPC_New",
+                  "reason": "npc"
+                },
+                {
+                  "character_id": 20065,
+                  "dev_name": "CH0351",
+                  "reason": "not_released"
+                },
+                {
+                  "character_id": 20066,
+                  "dev_name": "CH0350_Form",
+                  "reason": "form_or_variant_row"
+                },
+                {
+                  "character_id": 20067,
+                  "dev_name": "CH0350_FixedEchelon",
+                  "reason": "not_in_collection"
+                },
+                {
+                  "character_id": 600001,
+                  "dev_name": "Enemy_B",
+                  "reason": "not_playable"
+                },
+                {
+                  "character_id": 8540199,
+                  "dev_name": "CH0350_854Event",
+                  "reason": "dummy"
+                }
+              ]
+            },
+            "removed": [
+              10002
+            ],
+            "item_source": {
+              "from": {
+                "kind": "exceldb-json.r26.r1",
+                "verification": "store_internal"
+              },
+              "to": {
+                "kind": "exceldb-json",
+                "verification": "store_internal"
+              }
+            },
+            "item_excluded": {
+              "counts": [
+                {
+                  "reason": "not_released",
+                  "count": 1
+                },
+                {
+                  "reason": "icon_shape_unknown",
+                  "count": 1
+                },
+                {
+                  "reason": "event",
+                  "count": 1
+                },
+                {
+                  "reason": "collectible",
+                  "count": 1
+                },
+                {
+                  "reason": "equipment_icon",
+                  "count": 1
+                },
+                {
+                  "reason": "material_icon",
+                  "count": 1
+                },
+                {
+                  "reason": "other_prefix",
+                  "count": 1
+                },
+                {
+                  "reason": "eleph",
+                  "count": 1
+                },
+                {
+                  "reason": "untracked_item",
+                  "count": 1
+                },
+                {
+                  "reason": "in_catalog",
+                  "count": 1
+                }
+              ],
+              "sample": [
+                {
+                  "item_id": 6002,
+                  "key": "Item_Icon_ExpItem_0",
+                  "reason": "in_catalog"
+                },
+                {
+                  "item_id": 6003,
+                  "key": "Event_Synthetic_Chocolate",
+                  "reason": "event"
+                },
+                {
+                  "item_id": 6004,
+                  "key": "Collectible_Icon_Synthetic",
+                  "reason": "collectible"
+                },
+                {
+                  "item_id": 6005,
+                  "key": "Equipment_Icon_Selection_Tier11_Piece",
+                  "reason": "equipment_icon"
+                },
+                {
+                  "item_id": 6006,
+                  "key": "Material_Synthetic_0",
+                  "reason": "material_icon"
+                },
+                {
+                  "item_id": 6007,
+                  "key": "Sticker_Synthetic_0",
+                  "reason": "other_prefix"
+                },
+                {
+                  "item_id": 6008,
+                  "key": "Item_Icon_SecretStone_Synthetic",
+                  "reason": "eleph"
+                },
+                {
+                  "item_id": 6009,
+                  "key": "Item_Icon_Event_Point_Synthetic",
+                  "reason": "untracked_item"
+                },
+                {
+                  "item_id": 6010,
+                  "key": null,
+                  "reason": "icon_shape_unknown"
+                },
+                {
+                  "item_id": 6011,
+                  "key": "Item_Icon_Material_Synthetic_0",
+                  "reason": "not_released"
+                }
+              ]
+            },
+            "candidates": [
+              {
+                "candidate_id": "cand.student.10003",
+                "kind": "student",
+                "level": "L1",
+                "label": "Later_default",
+                "character_id": 10003,
+                "dev_name": "Later_default",
+                "proposed_student_id": null,
+                "server_state": "jp_only",
+                "item_key": null,
+                "category": null,
+                "source_row_id": 10003,
+                "filled": [],
+                "empty": [
+                  {
+                    "id": "name_jp",
+                    "label": "일본어 이름",
+                    "owner": "source_missing"
+                  },
+                  {
+                    "id": "school",
+                    "label": "학교",
+                    "owner": "source_missing"
+                  },
+                  {
+                    "id": "default_star_grade",
+                    "label": "성급",
+                    "owner": "source_missing"
+                  },
+                  {
+                    "id": "bullet_type",
+                    "label": "공격 유형",
+                    "owner": "source_missing"
+                  },
+                  {
+                    "id": "armor_type",
+                    "label": "방어 유형",
+                    "owner": "source_missing"
+                  },
+                  {
+                    "id": "tactic_role",
+                    "label": "역할",
+                    "owner": "source_missing"
+                  },
+                  {
+                    "id": "weapon_type",
+                    "label": "무기",
+                    "owner": "source_missing"
+                  },
+                  {
+                    "id": "squad_type",
+                    "label": "편성",
+                    "owner": "source_missing"
+                  },
+                  {
+                    "id": "tactic_range",
+                    "label": "사거리",
+                    "owner": "source_missing"
+                  },
+                  {
+                    "id": "equipment_slot",
+                    "label": "장비 칸",
+                    "owner": "source_missing"
+                  },
+                  {
+                    "id": "release_date",
+                    "label": "출시일",
+                    "owner": "source_missing"
+                  },
+                  {
+                    "id": "display_name_kr",
+                    "label": "한국어 이름",
+                    "owner": "human"
+                  },
+                  {
+                    "id": "aliases",
+                    "label": "별명",
+                    "owner": "human"
+                  },
+                  {
+                    "id": "search_tags",
+                    "label": "검색 태그",
+                    "owner": "human"
+                  },
+                  {
+                    "id": "form_group",
+                    "label": "형태 묶음",
+                    "owner": "human"
+                  },
+                  {
+                    "id": "growth_materials",
+                    "label": "성장 재료",
+                    "owner": "human"
+                  },
+                  {
+                    "id": "gift_preferences",
+                    "label": "선물 취향",
+                    "owner": "after_approval"
+                  },
+                  {
+                    "id": "recruit_type",
+                    "label": "모집 유형",
+                    "owner": "human"
+                  },
+                  {
+                    "id": "kr_release",
+                    "label": "KR 출시",
+                    "owner": "human"
+                  },
+                  {
+                    "id": "portrait",
+                    "label": "초상",
+                    "owner": "after_approval"
+                  }
+                ],
+                "source": {
+                  "state": "store",
+                  "kind": "exceldb-json",
+                  "version_id": "jp-1.74.0-85b158f4",
+                  "sha256": "6f05b2ee937313c4a97254dc698f90bede898d49380fc994c57dc509b1c467bb",
+                  "relative_ref": "CharacterExcel.json"
+                }
+              },
+              {
+                "candidate_id": "cand.student.20063",
+                "kind": "student",
+                "level": "L1",
+                "label": "合成テスト生徒",
+                "character_id": 20063,
+                "dev_name": "CH0350",
+                "proposed_student_id": null,
+                "server_state": "jp_only",
+                "item_key": null,
+                "category": null,
+                "source_row_id": 20063,
+                "filled": [
+                  {
+                    "id": "name_jp",
+                    "label": "일본어 이름",
+                    "value": "合成テスト生徒",
+                    "table": "LocalizeEtcExcel.json"
+                  },
+                  {
+                    "id": "school",
+                    "label": "학교",
+                    "value": "Trinity",
+                    "table": "CharacterExcel.json"
+                  },
+                  {
+                    "id": "default_star_grade",
+                    "label": "성급",
+                    "value": "3",
+                    "table": "CharacterExcel.json"
+                  },
+                  {
+                    "id": "bullet_type",
+                    "label": "공격 유형",
+                    "value": "Explosion",
+                    "table": "CharacterExcel.json"
+                  },
+                  {
+                    "id": "armor_type",
+                    "label": "방어 유형",
+                    "value": "LightArmor",
+                    "table": "CharacterExcel.json"
+                  },
+                  {
+                    "id": "tactic_role",
+                    "label": "역할",
+                    "value": "DamageDealer",
+                    "table": "CharacterExcel.json"
+                  },
+                  {
+                    "id": "weapon_type",
+                    "label": "무기",
+                    "value": "SR",
+                    "table": "CharacterExcel.json"
+                  },
+                  {
+                    "id": "squad_type",
+                    "label": "편성",
+                    "value": "Main",
+                    "table": "CharacterExcel.json"
+                  },
+                  {
+                    "id": "tactic_range",
+                    "label": "사거리",
+                    "value": "Back",
+                    "table": "CharacterExcel.json"
+                  },
+                  {
+                    "id": "equipment_slot",
+                    "label": "장비 칸",
+                    "value": "Hat · Hairpin · Watch",
+                    "table": "CharacterExcel.json"
+                  },
+                  {
+                    "id": "release_date",
+                    "label": "출시일",
+                    "value": "2026-12-09",
+                    "table": "CharacterExcel.json"
+                  }
+                ],
+                "empty": [
+                  {
+                    "id": "display_name_kr",
+                    "label": "한국어 이름",
+                    "owner": "human"
+                  },
+                  {
+                    "id": "aliases",
+                    "label": "별명",
+                    "owner": "human"
+                  },
+                  {
+                    "id": "search_tags",
+                    "label": "검색 태그",
+                    "owner": "human"
+                  },
+                  {
+                    "id": "form_group",
+                    "label": "형태 묶음",
+                    "owner": "human"
+                  },
+                  {
+                    "id": "growth_materials",
+                    "label": "성장 재료",
+                    "owner": "human"
+                  },
+                  {
+                    "id": "gift_preferences",
+                    "label": "선물 취향",
+                    "owner": "after_approval"
+                  },
+                  {
+                    "id": "recruit_type",
+                    "label": "모집 유형",
+                    "owner": "human"
+                  },
+                  {
+                    "id": "kr_release",
+                    "label": "KR 출시",
+                    "owner": "human"
+                  },
+                  {
+                    "id": "portrait",
+                    "label": "초상",
+                    "owner": "after_approval"
+                  }
+                ],
+                "source": {
+                  "state": "store",
+                  "kind": "exceldb-json",
+                  "version_id": "jp-1.74.0-85b158f4",
+                  "sha256": "6f05b2ee937313c4a97254dc698f90bede898d49380fc994c57dc509b1c467bb",
+                  "relative_ref": "CharacterExcel.json"
+                }
+              }
+            ],
+            "next_cursor": "c3ludGhldGljLWN1cnNvci01",
+            "total": 5,
+            "categories": [
+              {
+                "id": "student",
+                "label": "학생",
+                "count": 2
+              },
+              {
+                "id": "item",
+                "label": "아이템",
+                "count": 3
+              }
+            ],
+            "checked_at": "2026-12-06T01:02:03Z",
+            "duration_ms": 1530
+          },
+          "unavailable_reasons": []
+        }
+      }
+    },
+    {
+      "id": "candidates_next_page",
+      "method": "metadata.manager.update.candidates.get",
+      "request": {
+        "version": 1,
+        "method": "metadata.manager.update.candidates.get",
+        "params": {
+          "to_version_id": null,
+          "kind_ids": [],
+          "query": "",
+          "cursor": "c3ludGhldGljLWN1cnNvci01",
+          "limit": 2,
+          "snapshot_id": "3333333333333333333333333333333333333333333333333333333333333333"
+        }
+      },
+      "response": {
+        "version": 1,
+        "ok": true,
+        "result": {
+          "schema_version": 1,
+          "availability": "available",
+          "snapshot_id": "3333333333333333333333333333333333333333333333333333333333333333",
+          "state_revision": null,
+          "data": {
+            "server": "jp",
+            "from": {
+              "version_id": "jp-1.73.0-f41a2a65",
+              "verification": "lock"
+            },
+            "versions": [
+              {
+                "version_id": "jp-1.74.0-85b158f4",
+                "client_version": "1.74.0"
+              }
+            ],
+            "to": {
+              "version_id": "jp-1.74.0-85b158f4",
+              "verification": "store_internal"
+            },
+            "counts": {
+              "students": 2,
+              "items": 3,
+              "excluded": 6,
+              "item_excluded": 10,
+              "removed": 1
+            },
+            "rule": {
+              "filters": [
+                "S1",
+                "S2",
+                "S3"
+              ],
+              "s3_fallback": false,
+              "parity": {
+                "catalog_students": 3,
+                "covered": 3,
+                "missing": [],
+                "catalog_gap": 0
+              }
+            },
+            "excluded": {
+              "counts": [
+                {
+                  "reason": "form_or_variant_row",
+                  "count": 1
+                },
+                {
+                  "reason": "not_playable",
+                  "count": 1
+                },
+                {
+                  "reason": "npc",
+                  "count": 1
+                },
+                {
+                  "reason": "not_released",
+                  "count": 1
+                },
+                {
+                  "reason": "not_in_collection",
+                  "count": 1
+                },
+                {
+                  "reason": "dummy",
+                  "count": 1
+                }
+              ],
+              "sample": [
+                {
+                  "character_id": 20064,
+                  "dev_name": "NPC_New",
+                  "reason": "npc"
+                },
+                {
+                  "character_id": 20065,
+                  "dev_name": "CH0351",
+                  "reason": "not_released"
+                },
+                {
+                  "character_id": 20066,
+                  "dev_name": "CH0350_Form",
+                  "reason": "form_or_variant_row"
+                },
+                {
+                  "character_id": 20067,
+                  "dev_name": "CH0350_FixedEchelon",
+                  "reason": "not_in_collection"
+                },
+                {
+                  "character_id": 600001,
+                  "dev_name": "Enemy_B",
+                  "reason": "not_playable"
+                },
+                {
+                  "character_id": 8540199,
+                  "dev_name": "CH0350_854Event",
+                  "reason": "dummy"
+                }
+              ]
+            },
+            "removed": [
+              10002
+            ],
+            "item_source": {
+              "from": {
+                "kind": "exceldb-json.r26.r1",
+                "verification": "store_internal"
+              },
+              "to": {
+                "kind": "exceldb-json",
+                "verification": "store_internal"
+              }
+            },
+            "item_excluded": {
+              "counts": [
+                {
+                  "reason": "not_released",
+                  "count": 1
+                },
+                {
+                  "reason": "icon_shape_unknown",
+                  "count": 1
+                },
+                {
+                  "reason": "event",
+                  "count": 1
+                },
+                {
+                  "reason": "collectible",
+                  "count": 1
+                },
+                {
+                  "reason": "equipment_icon",
+                  "count": 1
+                },
+                {
+                  "reason": "material_icon",
+                  "count": 1
+                },
+                {
+                  "reason": "other_prefix",
+                  "count": 1
+                },
+                {
+                  "reason": "eleph",
+                  "count": 1
+                },
+                {
+                  "reason": "untracked_item",
+                  "count": 1
+                },
+                {
+                  "reason": "in_catalog",
+                  "count": 1
+                }
+              ],
+              "sample": [
+                {
+                  "item_id": 6002,
+                  "key": "Item_Icon_ExpItem_0",
+                  "reason": "in_catalog"
+                },
+                {
+                  "item_id": 6003,
+                  "key": "Event_Synthetic_Chocolate",
+                  "reason": "event"
+                },
+                {
+                  "item_id": 6004,
+                  "key": "Collectible_Icon_Synthetic",
+                  "reason": "collectible"
+                },
+                {
+                  "item_id": 6005,
+                  "key": "Equipment_Icon_Selection_Tier11_Piece",
+                  "reason": "equipment_icon"
+                },
+                {
+                  "item_id": 6006,
+                  "key": "Material_Synthetic_0",
+                  "reason": "material_icon"
+                },
+                {
+                  "item_id": 6007,
+                  "key": "Sticker_Synthetic_0",
+                  "reason": "other_prefix"
+                },
+                {
+                  "item_id": 6008,
+                  "key": "Item_Icon_SecretStone_Synthetic",
+                  "reason": "eleph"
+                },
+                {
+                  "item_id": 6009,
+                  "key": "Item_Icon_Event_Point_Synthetic",
+                  "reason": "untracked_item"
+                },
+                {
+                  "item_id": 6010,
+                  "key": null,
+                  "reason": "icon_shape_unknown"
+                },
+                {
+                  "item_id": 6011,
+                  "key": "Item_Icon_Material_Synthetic_0",
+                  "reason": "not_released"
+                }
+              ]
+            },
+            "candidates": [
+              {
+                "candidate_id": "cand.item.equipment.3",
+                "kind": "item",
+                "level": "L2",
+                "label": "Equipment_Icon_Hat_Tier11",
+                "character_id": null,
+                "dev_name": null,
+                "proposed_student_id": null,
+                "server_state": null,
+                "item_key": "Equipment_Icon_Hat_Tier11",
+                "category": "equipment",
+                "source_row_id": 3,
+                "filled": [
+                  {
+                    "id": "equipment_category",
+                    "label": "장비 분류(원본 값)",
+                    "value": "2",
+                    "table": "EquipmentExcel.json"
+                  },
+                  {
+                    "id": "tier_init",
+                    "label": "티어(원본 값)",
+                    "value": "11",
+                    "table": "EquipmentExcel.json"
+                  },
+                  {
+                    "id": "max_level",
+                    "label": "최대 레벨",
+                    "value": "70",
+                    "table": "EquipmentExcel.json"
+                  },
+                  {
+                    "id": "piece_row",
+                    "label": "같은 키의 조각 행",
+                    "value": "#4 · Equipment_Icon_Hat_Tier11_Piece",
+                    "table": "EquipmentExcel.json"
+                  }
+                ],
+                "empty": [
+                  {
+                    "id": "display_name_kr",
+                    "label": "한국어 이름",
+                    "owner": "human"
+                  },
+                  {
+                    "id": "icon",
+                    "label": "아이콘",
+                    "owner": "human"
+                  },
+                  {
+                    "id": "scan_template",
+                    "label": "스캔 템플릿",
+                    "owner": "human"
+                  }
+                ],
+                "source": {
+                  "state": "store",
+                  "kind": "exceldb-json",
+                  "version_id": "jp-1.74.0-85b158f4",
+                  "sha256": "de447533833a4341fd42e0e57045f50646687c2046f0dab2369ca0b3d7164cef",
+                  "relative_ref": "EquipmentExcel.json"
+                }
+              },
+              {
+                "candidate_id": "cand.item.present.5002",
+                "kind": "item",
+                "level": "L1",
+                "label": "合成ギフト",
+                "character_id": null,
+                "dev_name": null,
+                "proposed_student_id": null,
+                "server_state": null,
+                "item_key": "Item_Icon_Favor_Synthetic_2",
+                "category": "present",
+                "source_row_id": 5002,
+                "filled": [
+                  {
+                    "id": "name_jp",
+                    "label": "일본어 이름",
+                    "value": "合成ギフト",
+                    "table": "LocalizeEtcExcel.json"
+                  },
+                  {
+                    "id": "rarity",
+                    "label": "희귀도(원본 값)",
+                    "value": "2",
+                    "table": "ItemExcel.json"
+                  },
+                  {
+                    "id": "item_category",
+                    "label": "아이템 분류(원본 값)",
+                    "value": "4",
+                    "table": "ItemExcel.json"
+                  },
+                  {
+                    "id": "tags",
+                    "label": "선물 태그",
+                    "value": "BoxGift",
+                    "table": "gift-affinity"
+                  }
+                ],
+                "empty": [
+                  {
+                    "id": "display_name_kr",
+                    "label": "한국어 이름",
+                    "owner": "human"
+                  },
+                  {
+                    "id": "icon",
+                    "label": "아이콘",
+                    "owner": "human"
+                  },
+                  {
+                    "id": "scan_template",
+                    "label": "스캔 템플릿",
+                    "owner": "human"
+                  },
+                  {
+                    "id": "exp_value",
+                    "label": "선물 경험치",
+                    "owner": "human"
+                  }
+                ],
+                "source": {
+                  "state": "store",
+                  "kind": "exceldb-json",
+                  "version_id": "jp-1.74.0-85b158f4",
+                  "sha256": "4e6889904f56e9871197f536bdb7def240053f9f343b07b361ffa703ae3ae1ef",
+                  "relative_ref": "ItemExcel.json"
+                }
+              }
+            ],
+            "next_cursor": "c3ludGhldGljLWN1cnNvci02",
+            "total": 5,
+            "categories": [
+              {
+                "id": "student",
+                "label": "학생",
+                "count": 2
+              },
+              {
+                "id": "item",
+                "label": "아이템",
+                "count": 3
+              }
+            ],
+            "checked_at": "2026-12-06T01:02:03Z",
+            "duration_ms": 1530
+          },
+          "unavailable_reasons": []
+        }
+      }
+    },
+    {
+      "id": "candidates_items_only",
+      "method": "metadata.manager.update.candidates.get",
+      "request": {
+        "version": 1,
+        "method": "metadata.manager.update.candidates.get",
+        "params": {
+          "to_version_id": null,
+          "kind_ids": [
+            "item"
+          ],
+          "query": "",
+          "cursor": null,
+          "limit": 50,
+          "snapshot_id": null
+        }
+      },
+      "response": {
+        "version": 1,
+        "ok": true,
+        "result": {
+          "schema_version": 1,
+          "availability": "available",
+          "snapshot_id": "3333333333333333333333333333333333333333333333333333333333333333",
+          "state_revision": null,
+          "data": {
+            "server": "jp",
+            "from": {
+              "version_id": "jp-1.73.0-f41a2a65",
+              "verification": "lock"
+            },
+            "versions": [
+              {
+                "version_id": "jp-1.74.0-85b158f4",
+                "client_version": "1.74.0"
+              }
+            ],
+            "to": {
+              "version_id": "jp-1.74.0-85b158f4",
+              "verification": "store_internal"
+            },
+            "counts": {
+              "students": 2,
+              "items": 3,
+              "excluded": 6,
+              "item_excluded": 10,
+              "removed": 1
+            },
+            "rule": {
+              "filters": [
+                "S1",
+                "S2",
+                "S3"
+              ],
+              "s3_fallback": false,
+              "parity": {
+                "catalog_students": 3,
+                "covered": 3,
+                "missing": [],
+                "catalog_gap": 0
+              }
+            },
+            "excluded": {
+              "counts": [
+                {
+                  "reason": "form_or_variant_row",
+                  "count": 1
+                },
+                {
+                  "reason": "not_playable",
+                  "count": 1
+                },
+                {
+                  "reason": "npc",
+                  "count": 1
+                },
+                {
+                  "reason": "not_released",
+                  "count": 1
+                },
+                {
+                  "reason": "not_in_collection",
+                  "count": 1
+                },
+                {
+                  "reason": "dummy",
+                  "count": 1
+                }
+              ],
+              "sample": [
+                {
+                  "character_id": 20064,
+                  "dev_name": "NPC_New",
+                  "reason": "npc"
+                },
+                {
+                  "character_id": 20065,
+                  "dev_name": "CH0351",
+                  "reason": "not_released"
+                },
+                {
+                  "character_id": 20066,
+                  "dev_name": "CH0350_Form",
+                  "reason": "form_or_variant_row"
+                },
+                {
+                  "character_id": 20067,
+                  "dev_name": "CH0350_FixedEchelon",
+                  "reason": "not_in_collection"
+                },
+                {
+                  "character_id": 600001,
+                  "dev_name": "Enemy_B",
+                  "reason": "not_playable"
+                },
+                {
+                  "character_id": 8540199,
+                  "dev_name": "CH0350_854Event",
+                  "reason": "dummy"
+                }
+              ]
+            },
+            "removed": [
+              10002
+            ],
+            "item_source": {
+              "from": {
+                "kind": "exceldb-json.r26.r1",
+                "verification": "store_internal"
+              },
+              "to": {
+                "kind": "exceldb-json",
+                "verification": "store_internal"
+              }
+            },
+            "item_excluded": {
+              "counts": [
+                {
+                  "reason": "not_released",
+                  "count": 1
+                },
+                {
+                  "reason": "icon_shape_unknown",
+                  "count": 1
+                },
+                {
+                  "reason": "event",
+                  "count": 1
+                },
+                {
+                  "reason": "collectible",
+                  "count": 1
+                },
+                {
+                  "reason": "equipment_icon",
+                  "count": 1
+                },
+                {
+                  "reason": "material_icon",
+                  "count": 1
+                },
+                {
+                  "reason": "other_prefix",
+                  "count": 1
+                },
+                {
+                  "reason": "eleph",
+                  "count": 1
+                },
+                {
+                  "reason": "untracked_item",
+                  "count": 1
+                },
+                {
+                  "reason": "in_catalog",
+                  "count": 1
+                }
+              ],
+              "sample": [
+                {
+                  "item_id": 6002,
+                  "key": "Item_Icon_ExpItem_0",
+                  "reason": "in_catalog"
+                },
+                {
+                  "item_id": 6003,
+                  "key": "Event_Synthetic_Chocolate",
+                  "reason": "event"
+                },
+                {
+                  "item_id": 6004,
+                  "key": "Collectible_Icon_Synthetic",
+                  "reason": "collectible"
+                },
+                {
+                  "item_id": 6005,
+                  "key": "Equipment_Icon_Selection_Tier11_Piece",
+                  "reason": "equipment_icon"
+                },
+                {
+                  "item_id": 6006,
+                  "key": "Material_Synthetic_0",
+                  "reason": "material_icon"
+                },
+                {
+                  "item_id": 6007,
+                  "key": "Sticker_Synthetic_0",
+                  "reason": "other_prefix"
+                },
+                {
+                  "item_id": 6008,
+                  "key": "Item_Icon_SecretStone_Synthetic",
+                  "reason": "eleph"
+                },
+                {
+                  "item_id": 6009,
+                  "key": "Item_Icon_Event_Point_Synthetic",
+                  "reason": "untracked_item"
+                },
+                {
+                  "item_id": 6010,
+                  "key": null,
+                  "reason": "icon_shape_unknown"
+                },
+                {
+                  "item_id": 6011,
+                  "key": "Item_Icon_Material_Synthetic_0",
+                  "reason": "not_released"
+                }
+              ]
+            },
+            "candidates": [
+              {
+                "candidate_id": "cand.item.equipment.3",
+                "kind": "item",
+                "level": "L2",
+                "label": "Equipment_Icon_Hat_Tier11",
+                "character_id": null,
+                "dev_name": null,
+                "proposed_student_id": null,
+                "server_state": null,
+                "item_key": "Equipment_Icon_Hat_Tier11",
+                "category": "equipment",
+                "source_row_id": 3,
+                "filled": [
+                  {
+                    "id": "equipment_category",
+                    "label": "장비 분류(원본 값)",
+                    "value": "2",
+                    "table": "EquipmentExcel.json"
+                  },
+                  {
+                    "id": "tier_init",
+                    "label": "티어(원본 값)",
+                    "value": "11",
+                    "table": "EquipmentExcel.json"
+                  },
+                  {
+                    "id": "max_level",
+                    "label": "최대 레벨",
+                    "value": "70",
+                    "table": "EquipmentExcel.json"
+                  },
+                  {
+                    "id": "piece_row",
+                    "label": "같은 키의 조각 행",
+                    "value": "#4 · Equipment_Icon_Hat_Tier11_Piece",
+                    "table": "EquipmentExcel.json"
+                  }
+                ],
+                "empty": [
+                  {
+                    "id": "display_name_kr",
+                    "label": "한국어 이름",
+                    "owner": "human"
+                  },
+                  {
+                    "id": "icon",
+                    "label": "아이콘",
+                    "owner": "human"
+                  },
+                  {
+                    "id": "scan_template",
+                    "label": "스캔 템플릿",
+                    "owner": "human"
+                  }
+                ],
+                "source": {
+                  "state": "store",
+                  "kind": "exceldb-json",
+                  "version_id": "jp-1.74.0-85b158f4",
+                  "sha256": "de447533833a4341fd42e0e57045f50646687c2046f0dab2369ca0b3d7164cef",
+                  "relative_ref": "EquipmentExcel.json"
+                }
+              },
+              {
+                "candidate_id": "cand.item.present.5002",
+                "kind": "item",
+                "level": "L1",
+                "label": "合成ギフト",
+                "character_id": null,
+                "dev_name": null,
+                "proposed_student_id": null,
+                "server_state": null,
+                "item_key": "Item_Icon_Favor_Synthetic_2",
+                "category": "present",
+                "source_row_id": 5002,
+                "filled": [
+                  {
+                    "id": "name_jp",
+                    "label": "일본어 이름",
+                    "value": "合成ギフト",
+                    "table": "LocalizeEtcExcel.json"
+                  },
+                  {
+                    "id": "rarity",
+                    "label": "희귀도(원본 값)",
+                    "value": "2",
+                    "table": "ItemExcel.json"
+                  },
+                  {
+                    "id": "item_category",
+                    "label": "아이템 분류(원본 값)",
+                    "value": "4",
+                    "table": "ItemExcel.json"
+                  },
+                  {
+                    "id": "tags",
+                    "label": "선물 태그",
+                    "value": "BoxGift",
+                    "table": "gift-affinity"
+                  }
+                ],
+                "empty": [
+                  {
+                    "id": "display_name_kr",
+                    "label": "한국어 이름",
+                    "owner": "human"
+                  },
+                  {
+                    "id": "icon",
+                    "label": "아이콘",
+                    "owner": "human"
+                  },
+                  {
+                    "id": "scan_template",
+                    "label": "스캔 템플릿",
+                    "owner": "human"
+                  },
+                  {
+                    "id": "exp_value",
+                    "label": "선물 경험치",
+                    "owner": "human"
+                  }
+                ],
+                "source": {
+                  "state": "store",
+                  "kind": "exceldb-json",
+                  "version_id": "jp-1.74.0-85b158f4",
+                  "sha256": "4e6889904f56e9871197f536bdb7def240053f9f343b07b361ffa703ae3ae1ef",
+                  "relative_ref": "ItemExcel.json"
+                }
+              },
+              {
+                "candidate_id": "cand.item.tech_notes.6001",
+                "kind": "item",
+                "level": "L1",
+                "label": "Item_Icon_SkillBook_Synthetic_0",
+                "character_id": null,
+                "dev_name": null,
+                "proposed_student_id": null,
+                "server_state": null,
+                "item_key": "Item_Icon_SkillBook_Synthetic_0",
+                "category": "tech_notes",
+                "source_row_id": 6001,
+                "filled": [
+                  {
+                    "id": "rarity",
+                    "label": "희귀도(원본 값)",
+                    "value": "1",
+                    "table": "ItemExcel.json"
+                  },
+                  {
+                    "id": "item_category",
+                    "label": "아이템 분류(원본 값)",
+                    "value": "3",
+                    "table": "ItemExcel.json"
+                  }
+                ],
+                "empty": [
+                  {
+                    "id": "name_jp",
+                    "label": "일본어 이름",
+                    "owner": "source_missing"
+                  },
+                  {
+                    "id": "display_name_kr",
+                    "label": "한국어 이름",
+                    "owner": "human"
+                  },
+                  {
+                    "id": "icon",
+                    "label": "아이콘",
+                    "owner": "human"
+                  },
+                  {
+                    "id": "scan_template",
+                    "label": "스캔 템플릿",
+                    "owner": "human"
+                  }
+                ],
+                "source": {
+                  "state": "store",
+                  "kind": "exceldb-json",
+                  "version_id": "jp-1.74.0-85b158f4",
+                  "sha256": "4e6889904f56e9871197f536bdb7def240053f9f343b07b361ffa703ae3ae1ef",
+                  "relative_ref": "ItemExcel.json"
+                }
+              }
+            ],
+            "next_cursor": null,
+            "total": 3,
+            "categories": [
+              {
+                "id": "student",
+                "label": "학생",
+                "count": 2
+              },
+              {
+                "id": "item",
+                "label": "아이템",
+                "count": 3
+              }
+            ],
+            "checked_at": "2026-12-06T01:02:03Z",
+            "duration_ms": 1530
+          },
+          "unavailable_reasons": []
+        }
+      }
+    },
+    {
+      "id": "candidates_item_query",
+      "method": "metadata.manager.update.candidates.get",
+      "request": {
+        "version": 1,
+        "method": "metadata.manager.update.candidates.get",
+        "params": {
+          "to_version_id": null,
+          "kind_ids": [],
+          "query": "favor_synthetic",
+          "cursor": null,
+          "limit": 50,
+          "snapshot_id": null
+        }
+      },
+      "response": {
+        "version": 1,
+        "ok": true,
+        "result": {
+          "schema_version": 1,
+          "availability": "available",
+          "snapshot_id": "3333333333333333333333333333333333333333333333333333333333333333",
+          "state_revision": null,
+          "data": {
+            "server": "jp",
+            "from": {
+              "version_id": "jp-1.73.0-f41a2a65",
+              "verification": "lock"
+            },
+            "versions": [
+              {
+                "version_id": "jp-1.74.0-85b158f4",
+                "client_version": "1.74.0"
+              }
+            ],
+            "to": {
+              "version_id": "jp-1.74.0-85b158f4",
+              "verification": "store_internal"
+            },
+            "counts": {
+              "students": 2,
+              "items": 3,
+              "excluded": 6,
+              "item_excluded": 10,
+              "removed": 1
+            },
+            "rule": {
+              "filters": [
+                "S1",
+                "S2",
+                "S3"
+              ],
+              "s3_fallback": false,
+              "parity": {
+                "catalog_students": 3,
+                "covered": 3,
+                "missing": [],
+                "catalog_gap": 0
+              }
+            },
+            "excluded": {
+              "counts": [
+                {
+                  "reason": "form_or_variant_row",
+                  "count": 1
+                },
+                {
+                  "reason": "not_playable",
+                  "count": 1
+                },
+                {
+                  "reason": "npc",
+                  "count": 1
+                },
+                {
+                  "reason": "not_released",
+                  "count": 1
+                },
+                {
+                  "reason": "not_in_collection",
+                  "count": 1
+                },
+                {
+                  "reason": "dummy",
+                  "count": 1
+                }
+              ],
+              "sample": [
+                {
+                  "character_id": 20064,
+                  "dev_name": "NPC_New",
+                  "reason": "npc"
+                },
+                {
+                  "character_id": 20065,
+                  "dev_name": "CH0351",
+                  "reason": "not_released"
+                },
+                {
+                  "character_id": 20066,
+                  "dev_name": "CH0350_Form",
+                  "reason": "form_or_variant_row"
+                },
+                {
+                  "character_id": 20067,
+                  "dev_name": "CH0350_FixedEchelon",
+                  "reason": "not_in_collection"
+                },
+                {
+                  "character_id": 600001,
+                  "dev_name": "Enemy_B",
+                  "reason": "not_playable"
+                },
+                {
+                  "character_id": 8540199,
+                  "dev_name": "CH0350_854Event",
+                  "reason": "dummy"
+                }
+              ]
+            },
+            "removed": [
+              10002
+            ],
+            "item_source": {
+              "from": {
+                "kind": "exceldb-json.r26.r1",
+                "verification": "store_internal"
+              },
+              "to": {
+                "kind": "exceldb-json",
+                "verification": "store_internal"
+              }
+            },
+            "item_excluded": {
+              "counts": [
+                {
+                  "reason": "not_released",
+                  "count": 1
+                },
+                {
+                  "reason": "icon_shape_unknown",
+                  "count": 1
+                },
+                {
+                  "reason": "event",
+                  "count": 1
+                },
+                {
+                  "reason": "collectible",
+                  "count": 1
+                },
+                {
+                  "reason": "equipment_icon",
+                  "count": 1
+                },
+                {
+                  "reason": "material_icon",
+                  "count": 1
+                },
+                {
+                  "reason": "other_prefix",
+                  "count": 1
+                },
+                {
+                  "reason": "eleph",
+                  "count": 1
+                },
+                {
+                  "reason": "untracked_item",
+                  "count": 1
+                },
+                {
+                  "reason": "in_catalog",
+                  "count": 1
+                }
+              ],
+              "sample": [
+                {
+                  "item_id": 6002,
+                  "key": "Item_Icon_ExpItem_0",
+                  "reason": "in_catalog"
+                },
+                {
+                  "item_id": 6003,
+                  "key": "Event_Synthetic_Chocolate",
+                  "reason": "event"
+                },
+                {
+                  "item_id": 6004,
+                  "key": "Collectible_Icon_Synthetic",
+                  "reason": "collectible"
+                },
+                {
+                  "item_id": 6005,
+                  "key": "Equipment_Icon_Selection_Tier11_Piece",
+                  "reason": "equipment_icon"
+                },
+                {
+                  "item_id": 6006,
+                  "key": "Material_Synthetic_0",
+                  "reason": "material_icon"
+                },
+                {
+                  "item_id": 6007,
+                  "key": "Sticker_Synthetic_0",
+                  "reason": "other_prefix"
+                },
+                {
+                  "item_id": 6008,
+                  "key": "Item_Icon_SecretStone_Synthetic",
+                  "reason": "eleph"
+                },
+                {
+                  "item_id": 6009,
+                  "key": "Item_Icon_Event_Point_Synthetic",
+                  "reason": "untracked_item"
+                },
+                {
+                  "item_id": 6010,
+                  "key": null,
+                  "reason": "icon_shape_unknown"
+                },
+                {
+                  "item_id": 6011,
+                  "key": "Item_Icon_Material_Synthetic_0",
+                  "reason": "not_released"
+                }
+              ]
+            },
+            "candidates": [
+              {
+                "candidate_id": "cand.item.present.5002",
+                "kind": "item",
+                "level": "L1",
+                "label": "合成ギフト",
+                "character_id": null,
+                "dev_name": null,
+                "proposed_student_id": null,
+                "server_state": null,
+                "item_key": "Item_Icon_Favor_Synthetic_2",
+                "category": "present",
+                "source_row_id": 5002,
+                "filled": [
+                  {
+                    "id": "name_jp",
+                    "label": "일본어 이름",
+                    "value": "合成ギフト",
+                    "table": "LocalizeEtcExcel.json"
+                  },
+                  {
+                    "id": "rarity",
+                    "label": "희귀도(원본 값)",
+                    "value": "2",
+                    "table": "ItemExcel.json"
+                  },
+                  {
+                    "id": "item_category",
+                    "label": "아이템 분류(원본 값)",
+                    "value": "4",
+                    "table": "ItemExcel.json"
+                  },
+                  {
+                    "id": "tags",
+                    "label": "선물 태그",
+                    "value": "BoxGift",
+                    "table": "gift-affinity"
+                  }
+                ],
+                "empty": [
+                  {
+                    "id": "display_name_kr",
+                    "label": "한국어 이름",
+                    "owner": "human"
+                  },
+                  {
+                    "id": "icon",
+                    "label": "아이콘",
+                    "owner": "human"
+                  },
+                  {
+                    "id": "scan_template",
+                    "label": "스캔 템플릿",
+                    "owner": "human"
+                  },
+                  {
+                    "id": "exp_value",
+                    "label": "선물 경험치",
+                    "owner": "human"
+                  }
+                ],
+                "source": {
+                  "state": "store",
+                  "kind": "exceldb-json",
+                  "version_id": "jp-1.74.0-85b158f4",
+                  "sha256": "4e6889904f56e9871197f536bdb7def240053f9f343b07b361ffa703ae3ae1ef",
+                  "relative_ref": "ItemExcel.json"
+                }
+              }
+            ],
+            "next_cursor": null,
+            "total": 1,
+            "categories": [
+              {
+                "id": "student",
+                "label": "학생",
+                "count": 0
+              },
+              {
+                "id": "item",
+                "label": "아이템",
+                "count": 1
+              }
+            ],
+            "checked_at": "2026-12-06T01:02:03Z",
+            "duration_ms": 1530
+          },
+          "unavailable_reasons": []
+        }
+      }
+    },
+    {
+      "id": "candidates_ambiguous",
+      "method": "metadata.manager.update.candidates.get",
+      "request": {
+        "version": 1,
+        "method": "metadata.manager.update.candidates.get",
+        "params": {
+          "to_version_id": null,
+          "kind_ids": [],
+          "query": "",
+          "cursor": null,
+          "limit": 50,
+          "snapshot_id": null
+        }
+      },
+      "response": {
+        "version": 1,
+        "ok": true,
+        "result": {
+          "schema_version": 1,
+          "availability": "partial",
+          "snapshot_id": "4444444444444444444444444444444444444444444444444444444444444444",
+          "state_revision": null,
+          "data": {
+            "server": "jp",
+            "from": {
+              "version_id": "jp-1.73.0-f41a2a65",
+              "verification": "lock"
+            },
+            "versions": [
+              {
+                "version_id": "jp-1.74.0-85b158f4",
+                "client_version": "1.74.0"
+              },
+              {
+                "version_id": "jp-1.75.0-a3092057",
+                "client_version": "1.75.0"
+              }
+            ],
+            "to": null,
+            "counts": null,
+            "rule": null,
+            "excluded": null,
+            "removed": null,
+            "item_source": null,
+            "item_excluded": null,
+            "candidates": [],
+            "next_cursor": null,
+            "total": 0,
+            "categories": [
+              {
+                "id": "student",
+                "label": "학생",
+                "count": 0
+              },
+              {
+                "id": "item",
+                "label": "아이템",
+                "count": 0
+              }
+            ],
+            "checked_at": "2026-12-06T01:02:03Z",
+            "duration_ms": 1530
+          },
+          "unavailable_reasons": [
+            "candidate_versions_ambiguous"
+          ]
+        }
+      }
+    },
+    {
+      "id": "candidates_s3_fallback",
+      "method": "metadata.manager.update.candidates.get",
+      "request": {
+        "version": 1,
+        "method": "metadata.manager.update.candidates.get",
+        "params": {
+          "to_version_id": null,
+          "kind_ids": [],
+          "query": "",
+          "cursor": null,
+          "limit": 3,
+          "snapshot_id": null
+        }
+      },
+      "response": {
+        "version": 1,
+        "ok": true,
+        "result": {
+          "schema_version": 1,
+          "availability": "partial",
+          "snapshot_id": "5555555555555555555555555555555555555555555555555555555555555555",
+          "state_revision": null,
+          "data": {
+            "server": "jp",
+            "from": {
+              "version_id": "jp-1.73.0-f41a2a65",
+              "verification": "lock"
+            },
+            "versions": [
+              {
+                "version_id": "jp-1.74.0-85b158f4",
+                "client_version": "1.74.0"
+              }
+            ],
+            "to": {
+              "version_id": "jp-1.74.0-85b158f4",
+              "verification": "store_internal"
+            },
+            "counts": {
+              "students": 4,
+              "items": 3,
+              "excluded": 4,
+              "item_excluded": 10,
+              "removed": 1
+            },
+            "rule": {
+              "filters": [
+                "S1",
+                "S2"
+              ],
+              "s3_fallback": true,
+              "parity": {
+                "catalog_students": 3,
+                "covered": 3,
+                "missing": [],
+                "catalog_gap": 1
+              }
+            },
+            "excluded": {
+              "counts": [
+                {
+                  "reason": "form_or_variant_row",
+                  "count": 1
+                },
+                {
+                  "reason": "not_playable",
+                  "count": 1
+                },
+                {
+                  "reason": "npc",
+                  "count": 1
+                },
+                {
+                  "reason": "not_released",
+                  "count": 1
+                }
+              ],
+              "sample": [
+                {
+                  "character_id": 20064,
+                  "dev_name": "NPC_New",
+                  "reason": "npc"
+                },
+                {
+                  "character_id": 20065,
+                  "dev_name": "CH0351",
+                  "reason": "not_released"
+                },
+                {
+                  "character_id": 20066,
+                  "dev_name": "CH0350_Form",
+                  "reason": "form_or_variant_row"
+                },
+                {
+                  "character_id": 600001,
+                  "dev_name": "Enemy_B",
+                  "reason": "not_playable"
+                }
+              ]
+            },
+            "removed": [
+              10002
+            ],
+            "item_source": {
+              "from": {
+                "kind": "exceldb-json.r26.r1",
+                "verification": "store_internal"
+              },
+              "to": {
+                "kind": "exceldb-json",
+                "verification": "store_internal"
+              }
+            },
+            "item_excluded": {
+              "counts": [
+                {
+                  "reason": "not_released",
+                  "count": 1
+                },
+                {
+                  "reason": "icon_shape_unknown",
+                  "count": 1
+                },
+                {
+                  "reason": "event",
+                  "count": 1
+                },
+                {
+                  "reason": "collectible",
+                  "count": 1
+                },
+                {
+                  "reason": "equipment_icon",
+                  "count": 1
+                },
+                {
+                  "reason": "material_icon",
+                  "count": 1
+                },
+                {
+                  "reason": "other_prefix",
+                  "count": 1
+                },
+                {
+                  "reason": "eleph",
+                  "count": 1
+                },
+                {
+                  "reason": "untracked_item",
+                  "count": 1
+                },
+                {
+                  "reason": "in_catalog",
+                  "count": 1
+                }
+              ],
+              "sample": [
+                {
+                  "item_id": 6002,
+                  "key": "Item_Icon_ExpItem_0",
+                  "reason": "in_catalog"
+                },
+                {
+                  "item_id": 6003,
+                  "key": "Event_Synthetic_Chocolate",
+                  "reason": "event"
+                },
+                {
+                  "item_id": 6004,
+                  "key": "Collectible_Icon_Synthetic",
+                  "reason": "collectible"
+                },
+                {
+                  "item_id": 6005,
+                  "key": "Equipment_Icon_Selection_Tier11_Piece",
+                  "reason": "equipment_icon"
+                },
+                {
+                  "item_id": 6006,
+                  "key": "Material_Synthetic_0",
+                  "reason": "material_icon"
+                },
+                {
+                  "item_id": 6007,
+                  "key": "Sticker_Synthetic_0",
+                  "reason": "other_prefix"
+                },
+                {
+                  "item_id": 6008,
+                  "key": "Item_Icon_SecretStone_Synthetic",
+                  "reason": "eleph"
+                },
+                {
+                  "item_id": 6009,
+                  "key": "Item_Icon_Event_Point_Synthetic",
+                  "reason": "untracked_item"
+                },
+                {
+                  "item_id": 6010,
+                  "key": null,
+                  "reason": "icon_shape_unknown"
+                },
+                {
+                  "item_id": 6011,
+                  "key": "Item_Icon_Material_Synthetic_0",
+                  "reason": "not_released"
+                }
+              ]
+            },
+            "candidates": [
+              {
+                "candidate_id": "cand.student.10003",
+                "kind": "student",
+                "level": "L1",
+                "label": "Later_default",
+                "character_id": 10003,
+                "dev_name": "Later_default",
+                "proposed_student_id": null,
+                "server_state": "jp_only",
+                "item_key": null,
+                "category": null,
+                "source_row_id": 10003,
+                "filled": [],
+                "empty": [
+                  {
+                    "id": "name_jp",
+                    "label": "일본어 이름",
+                    "owner": "source_missing"
+                  },
+                  {
+                    "id": "school",
+                    "label": "학교",
+                    "owner": "source_missing"
+                  },
+                  {
+                    "id": "default_star_grade",
+                    "label": "성급",
+                    "owner": "source_missing"
+                  },
+                  {
+                    "id": "bullet_type",
+                    "label": "공격 유형",
+                    "owner": "source_missing"
+                  },
+                  {
+                    "id": "armor_type",
+                    "label": "방어 유형",
+                    "owner": "source_missing"
+                  },
+                  {
+                    "id": "tactic_role",
+                    "label": "역할",
+                    "owner": "source_missing"
+                  },
+                  {
+                    "id": "weapon_type",
+                    "label": "무기",
+                    "owner": "source_missing"
+                  },
+                  {
+                    "id": "squad_type",
+                    "label": "편성",
+                    "owner": "source_missing"
+                  },
+                  {
+                    "id": "tactic_range",
+                    "label": "사거리",
+                    "owner": "source_missing"
+                  },
+                  {
+                    "id": "equipment_slot",
+                    "label": "장비 칸",
+                    "owner": "source_missing"
+                  },
+                  {
+                    "id": "release_date",
+                    "label": "출시일",
+                    "owner": "source_missing"
+                  },
+                  {
+                    "id": "display_name_kr",
+                    "label": "한국어 이름",
+                    "owner": "human"
+                  },
+                  {
+                    "id": "aliases",
+                    "label": "별명",
+                    "owner": "human"
+                  },
+                  {
+                    "id": "search_tags",
+                    "label": "검색 태그",
+                    "owner": "human"
+                  },
+                  {
+                    "id": "form_group",
+                    "label": "형태 묶음",
+                    "owner": "human"
+                  },
+                  {
+                    "id": "growth_materials",
+                    "label": "성장 재료",
+                    "owner": "human"
+                  },
+                  {
+                    "id": "gift_preferences",
+                    "label": "선물 취향",
+                    "owner": "after_approval"
+                  },
+                  {
+                    "id": "recruit_type",
+                    "label": "모집 유형",
+                    "owner": "human"
+                  },
+                  {
+                    "id": "kr_release",
+                    "label": "KR 출시",
+                    "owner": "human"
+                  },
+                  {
+                    "id": "portrait",
+                    "label": "초상",
+                    "owner": "after_approval"
+                  }
+                ],
+                "source": {
+                  "state": "store",
+                  "kind": "exceldb-json",
+                  "version_id": "jp-1.74.0-85b158f4",
+                  "sha256": "6f05b2ee937313c4a97254dc698f90bede898d49380fc994c57dc509b1c467bb",
+                  "relative_ref": "CharacterExcel.json"
+                }
+              },
+              {
+                "candidate_id": "cand.student.20063",
+                "kind": "student",
+                "level": "L1",
+                "label": "合成テスト生徒",
+                "character_id": 20063,
+                "dev_name": "CH0350",
+                "proposed_student_id": null,
+                "server_state": "jp_only",
+                "item_key": null,
+                "category": null,
+                "source_row_id": 20063,
+                "filled": [
+                  {
+                    "id": "name_jp",
+                    "label": "일본어 이름",
+                    "value": "合成テスト生徒",
+                    "table": "LocalizeEtcExcel.json"
+                  },
+                  {
+                    "id": "school",
+                    "label": "학교",
+                    "value": "Trinity",
+                    "table": "CharacterExcel.json"
+                  },
+                  {
+                    "id": "default_star_grade",
+                    "label": "성급",
+                    "value": "3",
+                    "table": "CharacterExcel.json"
+                  },
+                  {
+                    "id": "bullet_type",
+                    "label": "공격 유형",
+                    "value": "Explosion",
+                    "table": "CharacterExcel.json"
+                  },
+                  {
+                    "id": "armor_type",
+                    "label": "방어 유형",
+                    "value": "LightArmor",
+                    "table": "CharacterExcel.json"
+                  },
+                  {
+                    "id": "tactic_role",
+                    "label": "역할",
+                    "value": "DamageDealer",
+                    "table": "CharacterExcel.json"
+                  },
+                  {
+                    "id": "weapon_type",
+                    "label": "무기",
+                    "value": "SR",
+                    "table": "CharacterExcel.json"
+                  },
+                  {
+                    "id": "squad_type",
+                    "label": "편성",
+                    "value": "Main",
+                    "table": "CharacterExcel.json"
+                  },
+                  {
+                    "id": "tactic_range",
+                    "label": "사거리",
+                    "value": "Back",
+                    "table": "CharacterExcel.json"
+                  },
+                  {
+                    "id": "equipment_slot",
+                    "label": "장비 칸",
+                    "value": "Hat · Hairpin · Watch",
+                    "table": "CharacterExcel.json"
+                  },
+                  {
+                    "id": "release_date",
+                    "label": "출시일",
+                    "value": "2026-12-09",
+                    "table": "CharacterExcel.json"
+                  }
+                ],
+                "empty": [
+                  {
+                    "id": "display_name_kr",
+                    "label": "한국어 이름",
+                    "owner": "human"
+                  },
+                  {
+                    "id": "aliases",
+                    "label": "별명",
+                    "owner": "human"
+                  },
+                  {
+                    "id": "search_tags",
+                    "label": "검색 태그",
+                    "owner": "human"
+                  },
+                  {
+                    "id": "form_group",
+                    "label": "형태 묶음",
+                    "owner": "human"
+                  },
+                  {
+                    "id": "growth_materials",
+                    "label": "성장 재료",
+                    "owner": "human"
+                  },
+                  {
+                    "id": "gift_preferences",
+                    "label": "선물 취향",
+                    "owner": "after_approval"
+                  },
+                  {
+                    "id": "recruit_type",
+                    "label": "모집 유형",
+                    "owner": "human"
+                  },
+                  {
+                    "id": "kr_release",
+                    "label": "KR 출시",
+                    "owner": "human"
+                  },
+                  {
+                    "id": "portrait",
+                    "label": "초상",
+                    "owner": "after_approval"
+                  }
+                ],
+                "source": {
+                  "state": "store",
+                  "kind": "exceldb-json",
+                  "version_id": "jp-1.74.0-85b158f4",
+                  "sha256": "6f05b2ee937313c4a97254dc698f90bede898d49380fc994c57dc509b1c467bb",
+                  "relative_ref": "CharacterExcel.json"
+                }
+              },
+              {
+                "candidate_id": "cand.student.20067",
+                "kind": "student",
+                "level": "L1",
+                "label": "CH0350_FixedEchelon",
+                "character_id": 20067,
+                "dev_name": "CH0350_FixedEchelon",
+                "proposed_student_id": null,
+                "server_state": "jp_only",
+                "item_key": null,
+                "category": null,
+                "source_row_id": 20067,
+                "filled": [],
+                "empty": [
+                  {
+                    "id": "name_jp",
+                    "label": "일본어 이름",
+                    "owner": "source_missing"
+                  },
+                  {
+                    "id": "school",
+                    "label": "학교",
+                    "owner": "source_missing"
+                  },
+                  {
+                    "id": "default_star_grade",
+                    "label": "성급",
+                    "owner": "source_missing"
+                  },
+                  {
+                    "id": "bullet_type",
+                    "label": "공격 유형",
+                    "owner": "source_missing"
+                  },
+                  {
+                    "id": "armor_type",
+                    "label": "방어 유형",
+                    "owner": "source_missing"
+                  },
+                  {
+                    "id": "tactic_role",
+                    "label": "역할",
+                    "owner": "source_missing"
+                  },
+                  {
+                    "id": "weapon_type",
+                    "label": "무기",
+                    "owner": "source_missing"
+                  },
+                  {
+                    "id": "squad_type",
+                    "label": "편성",
+                    "owner": "source_missing"
+                  },
+                  {
+                    "id": "tactic_range",
+                    "label": "사거리",
+                    "owner": "source_missing"
+                  },
+                  {
+                    "id": "equipment_slot",
+                    "label": "장비 칸",
+                    "owner": "source_missing"
+                  },
+                  {
+                    "id": "release_date",
+                    "label": "출시일",
+                    "owner": "source_missing"
+                  },
+                  {
+                    "id": "display_name_kr",
+                    "label": "한국어 이름",
+                    "owner": "human"
+                  },
+                  {
+                    "id": "aliases",
+                    "label": "별명",
+                    "owner": "human"
+                  },
+                  {
+                    "id": "search_tags",
+                    "label": "검색 태그",
+                    "owner": "human"
+                  },
+                  {
+                    "id": "form_group",
+                    "label": "형태 묶음",
+                    "owner": "human"
+                  },
+                  {
+                    "id": "growth_materials",
+                    "label": "성장 재료",
+                    "owner": "human"
+                  },
+                  {
+                    "id": "gift_preferences",
+                    "label": "선물 취향",
+                    "owner": "after_approval"
+                  },
+                  {
+                    "id": "recruit_type",
+                    "label": "모집 유형",
+                    "owner": "human"
+                  },
+                  {
+                    "id": "kr_release",
+                    "label": "KR 출시",
+                    "owner": "human"
+                  },
+                  {
+                    "id": "portrait",
+                    "label": "초상",
+                    "owner": "after_approval"
+                  }
+                ],
+                "source": {
+                  "state": "store",
+                  "kind": "exceldb-json",
+                  "version_id": "jp-1.74.0-85b158f4",
+                  "sha256": "6f05b2ee937313c4a97254dc698f90bede898d49380fc994c57dc509b1c467bb",
+                  "relative_ref": "CharacterExcel.json"
+                }
+              }
+            ],
+            "next_cursor": "c3ludGhldGljLWN1cnNvci03",
+            "total": 7,
+            "categories": [
+              {
+                "id": "student",
+                "label": "학생",
+                "count": 4
+              },
+              {
+                "id": "item",
+                "label": "아이템",
+                "count": 3
+              }
+            ],
+            "checked_at": "2026-12-06T01:02:03Z",
+            "duration_ms": 1530
+          },
+          "unavailable_reasons": [
+            "gift_source_not_extracted"
+          ]
+        }
+      }
+    },
+    {
+      "id": "candidates_source_unverified",
+      "method": "metadata.manager.update.candidates.get",
+      "request": {
+        "version": 1,
+        "method": "metadata.manager.update.candidates.get",
+        "params": {
+          "to_version_id": null,
+          "kind_ids": [],
+          "query": "",
+          "cursor": null,
+          "limit": 50,
+          "snapshot_id": null
+        }
+      },
+      "response": {
+        "version": 1,
+        "ok": true,
+        "result": {
+          "schema_version": 1,
+          "availability": "unavailable",
+          "snapshot_id": null,
+          "state_revision": null,
+          "data": null,
+          "unavailable_reasons": [
+            "source_verification_unavailable"
+          ]
+        }
+      }
+    },
+    {
+      "id": "candidates_item_table_missing",
+      "method": "metadata.manager.update.candidates.get",
+      "request": {
+        "version": 1,
+        "method": "metadata.manager.update.candidates.get",
+        "params": {
+          "to_version_id": null,
+          "kind_ids": [
+            "item"
+          ],
+          "query": "",
+          "cursor": null,
+          "limit": 50,
+          "snapshot_id": null
+        }
+      },
+      "response": {
+        "version": 1,
+        "ok": true,
+        "result": {
+          "schema_version": 1,
+          "availability": "partial",
+          "snapshot_id": "6666666666666666666666666666666666666666666666666666666666666666",
+          "state_revision": null,
+          "data": {
+            "server": "jp",
+            "from": {
+              "version_id": "jp-1.73.0-f41a2a65",
+              "verification": "lock"
+            },
+            "versions": [
+              {
+                "version_id": "jp-1.74.0-85b158f4",
+                "client_version": "1.74.0"
+              }
+            ],
+            "to": {
+              "version_id": "jp-1.74.0-85b158f4",
+              "verification": "store_internal"
+            },
+            "counts": {
+              "students": 2,
+              "items": 2,
+              "excluded": 6,
+              "item_excluded": 0,
+              "removed": 1
+            },
+            "rule": {
+              "filters": [
+                "S1",
+                "S2",
+                "S3"
+              ],
+              "s3_fallback": false,
+              "parity": {
+                "catalog_students": 3,
+                "covered": 3,
+                "missing": [],
+                "catalog_gap": 0
+              }
+            },
+            "excluded": {
+              "counts": [
+                {
+                  "reason": "form_or_variant_row",
+                  "count": 1
+                },
+                {
+                  "reason": "not_playable",
+                  "count": 1
+                },
+                {
+                  "reason": "npc",
+                  "count": 1
+                },
+                {
+                  "reason": "not_released",
+                  "count": 1
+                },
+                {
+                  "reason": "not_in_collection",
+                  "count": 1
+                },
+                {
+                  "reason": "dummy",
+                  "count": 1
+                }
+              ],
+              "sample": [
+                {
+                  "character_id": 20064,
+                  "dev_name": "NPC_New",
+                  "reason": "npc"
+                },
+                {
+                  "character_id": 20065,
+                  "dev_name": "CH0351",
+                  "reason": "not_released"
+                },
+                {
+                  "character_id": 20066,
+                  "dev_name": "CH0350_Form",
+                  "reason": "form_or_variant_row"
+                },
+                {
+                  "character_id": 20067,
+                  "dev_name": "CH0350_FixedEchelon",
+                  "reason": "not_in_collection"
+                },
+                {
+                  "character_id": 600001,
+                  "dev_name": "Enemy_B",
+                  "reason": "not_playable"
+                },
+                {
+                  "character_id": 8540199,
+                  "dev_name": "CH0350_854Event",
+                  "reason": "dummy"
+                }
+              ]
+            },
+            "removed": [
+              10002
+            ],
+            "item_source": {
+              "from": null,
+              "to": {
+                "kind": "exceldb-json",
+                "verification": "store_internal"
+              }
+            },
+            "item_excluded": null,
+            "candidates": [
+              {
+                "candidate_id": "cand.item.equipment.3",
+                "kind": "item",
+                "level": "L2",
+                "label": "Equipment_Icon_Hat_Tier11",
+                "character_id": null,
+                "dev_name": null,
+                "proposed_student_id": null,
+                "server_state": null,
+                "item_key": "Equipment_Icon_Hat_Tier11",
+                "category": "equipment",
+                "source_row_id": 3,
+                "filled": [
+                  {
+                    "id": "equipment_category",
+                    "label": "장비 분류(원본 값)",
+                    "value": "2",
+                    "table": "EquipmentExcel.json"
+                  },
+                  {
+                    "id": "tier_init",
+                    "label": "티어(원본 값)",
+                    "value": "11",
+                    "table": "EquipmentExcel.json"
+                  },
+                  {
+                    "id": "max_level",
+                    "label": "최대 레벨",
+                    "value": "70",
+                    "table": "EquipmentExcel.json"
+                  },
+                  {
+                    "id": "piece_row",
+                    "label": "같은 키의 조각 행",
+                    "value": "#4 · Equipment_Icon_Hat_Tier11_Piece",
+                    "table": "EquipmentExcel.json"
+                  }
+                ],
+                "empty": [
+                  {
+                    "id": "display_name_kr",
+                    "label": "한국어 이름",
+                    "owner": "human"
+                  },
+                  {
+                    "id": "icon",
+                    "label": "아이콘",
+                    "owner": "human"
+                  },
+                  {
+                    "id": "scan_template",
+                    "label": "스캔 템플릿",
+                    "owner": "human"
+                  }
+                ],
+                "source": {
+                  "state": "store",
+                  "kind": "exceldb-json",
+                  "version_id": "jp-1.74.0-85b158f4",
+                  "sha256": "de447533833a4341fd42e0e57045f50646687c2046f0dab2369ca0b3d7164cef",
+                  "relative_ref": "EquipmentExcel.json"
+                }
+              },
+              {
+                "candidate_id": "cand.item.present.5002",
+                "kind": "item",
+                "level": "L2",
+                "label": "선물 원본 행 #5002",
+                "character_id": null,
+                "dev_name": null,
+                "proposed_student_id": null,
+                "server_state": null,
+                "item_key": null,
+                "category": "present",
+                "source_row_id": 5002,
+                "filled": [
+                  {
+                    "id": "tags",
+                    "label": "선물 태그",
+                    "value": "BoxGift",
+                    "table": "gift-affinity"
+                  }
+                ],
+                "empty": [
+                  {
+                    "id": "item_key",
+                    "label": "아이템 키",
+                    "owner": "source_missing"
+                  },
+                  {
+                    "id": "display_name_kr",
+                    "label": "한국어 이름",
+                    "owner": "human"
+                  },
+                  {
+                    "id": "icon",
+                    "label": "아이콘",
+                    "owner": "human"
+                  },
+                  {
+                    "id": "scan_template",
+                    "label": "스캔 템플릿",
+                    "owner": "human"
+                  },
+                  {
+                    "id": "exp_value",
+                    "label": "선물 경험치",
+                    "owner": "human"
+                  }
+                ],
+                "source": {
+                  "state": "store",
+                  "kind": "gift-affinity",
+                  "version_id": "jp-1.74.0-85b158f4",
+                  "sha256": "aced5ef4bee80c04a6e96b242fe57e78067a260551aed32682247b53e5907c98",
+                  "relative_ref": "gift-affinity-jp-1.74.0.json"
+                }
+              }
+            ],
+            "next_cursor": null,
+            "total": 2,
+            "categories": [
+              {
+                "id": "student",
+                "label": "학생",
+                "count": 2
+              },
+              {
+                "id": "item",
+                "label": "아이템",
+                "count": 2
+              }
+            ],
+            "checked_at": "2026-12-06T01:02:03Z",
+            "duration_ms": 1530
+          },
+          "unavailable_reasons": [
+            "item_table_not_extracted"
+          ]
+        }
+      }
+    },
+    {
+      "id": "candidates_item_table_locked",
+      "method": "metadata.manager.update.candidates.get",
+      "request": {
+        "version": 1,
+        "method": "metadata.manager.update.candidates.get",
+        "params": {
+          "to_version_id": null,
+          "kind_ids": [
+            "item"
+          ],
+          "query": "",
+          "cursor": null,
+          "limit": 2,
+          "snapshot_id": null
+        }
+      },
+      "response": {
+        "version": 1,
+        "ok": true,
+        "result": {
+          "schema_version": 1,
+          "availability": "available",
+          "snapshot_id": "7777777777777777777777777777777777777777777777777777777777777777",
+          "state_revision": null,
+          "data": {
+            "server": "jp",
+            "from": {
+              "version_id": "jp-1.73.0-f41a2a65",
+              "verification": "lock"
+            },
+            "versions": [
+              {
+                "version_id": "jp-1.74.0-85b158f4",
+                "client_version": "1.74.0"
+              }
+            ],
+            "to": {
+              "version_id": "jp-1.74.0-85b158f4",
+              "verification": "store_internal"
+            },
+            "counts": {
+              "students": 2,
+              "items": 3,
+              "excluded": 6,
+              "item_excluded": 10,
+              "removed": 1
+            },
+            "rule": {
+              "filters": [
+                "S1",
+                "S2",
+                "S3"
+              ],
+              "s3_fallback": false,
+              "parity": {
+                "catalog_students": 3,
+                "covered": 3,
+                "missing": [],
+                "catalog_gap": 0
+              }
+            },
+            "excluded": {
+              "counts": [
+                {
+                  "reason": "form_or_variant_row",
+                  "count": 1
+                },
+                {
+                  "reason": "not_playable",
+                  "count": 1
+                },
+                {
+                  "reason": "npc",
+                  "count": 1
+                },
+                {
+                  "reason": "not_released",
+                  "count": 1
+                },
+                {
+                  "reason": "not_in_collection",
+                  "count": 1
+                },
+                {
+                  "reason": "dummy",
+                  "count": 1
+                }
+              ],
+              "sample": [
+                {
+                  "character_id": 20064,
+                  "dev_name": "NPC_New",
+                  "reason": "npc"
+                },
+                {
+                  "character_id": 20065,
+                  "dev_name": "CH0351",
+                  "reason": "not_released"
+                },
+                {
+                  "character_id": 20066,
+                  "dev_name": "CH0350_Form",
+                  "reason": "form_or_variant_row"
+                },
+                {
+                  "character_id": 20067,
+                  "dev_name": "CH0350_FixedEchelon",
+                  "reason": "not_in_collection"
+                },
+                {
+                  "character_id": 600001,
+                  "dev_name": "Enemy_B",
+                  "reason": "not_playable"
+                },
+                {
+                  "character_id": 8540199,
+                  "dev_name": "CH0350_854Event",
+                  "reason": "dummy"
+                }
+              ]
+            },
+            "removed": [
+              10002
+            ],
+            "item_source": {
+              "from": {
+                "kind": "exceldb-json.r26.r1",
+                "verification": "lock"
+              },
+              "to": {
+                "kind": "exceldb-json.r27.r1",
+                "verification": "store_internal"
+              }
+            },
+            "item_excluded": {
+              "counts": [
+                {
+                  "reason": "not_released",
+                  "count": 1
+                },
+                {
+                  "reason": "icon_shape_unknown",
+                  "count": 1
+                },
+                {
+                  "reason": "event",
+                  "count": 1
+                },
+                {
+                  "reason": "collectible",
+                  "count": 1
+                },
+                {
+                  "reason": "equipment_icon",
+                  "count": 1
+                },
+                {
+                  "reason": "material_icon",
+                  "count": 1
+                },
+                {
+                  "reason": "other_prefix",
+                  "count": 1
+                },
+                {
+                  "reason": "eleph",
+                  "count": 1
+                },
+                {
+                  "reason": "untracked_item",
+                  "count": 1
+                },
+                {
+                  "reason": "in_catalog",
+                  "count": 1
+                }
+              ],
+              "sample": [
+                {
+                  "item_id": 6002,
+                  "key": "Item_Icon_ExpItem_0",
+                  "reason": "in_catalog"
+                },
+                {
+                  "item_id": 6003,
+                  "key": "Event_Synthetic_Chocolate",
+                  "reason": "event"
+                },
+                {
+                  "item_id": 6004,
+                  "key": "Collectible_Icon_Synthetic",
+                  "reason": "collectible"
+                },
+                {
+                  "item_id": 6005,
+                  "key": "Equipment_Icon_Selection_Tier11_Piece",
+                  "reason": "equipment_icon"
+                },
+                {
+                  "item_id": 6006,
+                  "key": "Material_Synthetic_0",
+                  "reason": "material_icon"
+                },
+                {
+                  "item_id": 6007,
+                  "key": "Sticker_Synthetic_0",
+                  "reason": "other_prefix"
+                },
+                {
+                  "item_id": 6008,
+                  "key": "Item_Icon_SecretStone_Synthetic",
+                  "reason": "eleph"
+                },
+                {
+                  "item_id": 6009,
+                  "key": "Item_Icon_Event_Point_Synthetic",
+                  "reason": "untracked_item"
+                },
+                {
+                  "item_id": 6010,
+                  "key": null,
+                  "reason": "icon_shape_unknown"
+                },
+                {
+                  "item_id": 6011,
+                  "key": "Item_Icon_Material_Synthetic_0",
+                  "reason": "not_released"
+                }
+              ]
+            },
+            "candidates": [
+              {
+                "candidate_id": "cand.item.equipment.3",
+                "kind": "item",
+                "level": "L2",
+                "label": "Equipment_Icon_Hat_Tier11",
+                "character_id": null,
+                "dev_name": null,
+                "proposed_student_id": null,
+                "server_state": null,
+                "item_key": "Equipment_Icon_Hat_Tier11",
+                "category": "equipment",
+                "source_row_id": 3,
+                "filled": [
+                  {
+                    "id": "equipment_category",
+                    "label": "장비 분류(원본 값)",
+                    "value": "2",
+                    "table": "EquipmentExcel.json"
+                  },
+                  {
+                    "id": "tier_init",
+                    "label": "티어(원본 값)",
+                    "value": "11",
+                    "table": "EquipmentExcel.json"
+                  },
+                  {
+                    "id": "max_level",
+                    "label": "최대 레벨",
+                    "value": "70",
+                    "table": "EquipmentExcel.json"
+                  },
+                  {
+                    "id": "piece_row",
+                    "label": "같은 키의 조각 행",
+                    "value": "#4 · Equipment_Icon_Hat_Tier11_Piece",
+                    "table": "EquipmentExcel.json"
+                  }
+                ],
+                "empty": [
+                  {
+                    "id": "display_name_kr",
+                    "label": "한국어 이름",
+                    "owner": "human"
+                  },
+                  {
+                    "id": "icon",
+                    "label": "아이콘",
+                    "owner": "human"
+                  },
+                  {
+                    "id": "scan_template",
+                    "label": "스캔 템플릿",
+                    "owner": "human"
+                  }
+                ],
+                "source": {
+                  "state": "store",
+                  "kind": "exceldb-json",
+                  "version_id": "jp-1.74.0-85b158f4",
+                  "sha256": "de447533833a4341fd42e0e57045f50646687c2046f0dab2369ca0b3d7164cef",
+                  "relative_ref": "EquipmentExcel.json"
+                }
+              },
+              {
+                "candidate_id": "cand.item.present.5002",
+                "kind": "item",
+                "level": "L1",
+                "label": "合成ギフト",
+                "character_id": null,
+                "dev_name": null,
+                "proposed_student_id": null,
+                "server_state": null,
+                "item_key": "Item_Icon_Favor_Synthetic_2",
+                "category": "present",
+                "source_row_id": 5002,
+                "filled": [
+                  {
+                    "id": "name_jp",
+                    "label": "일본어 이름",
+                    "value": "合成ギフト",
+                    "table": "LocalizeEtcExcel.json"
+                  },
+                  {
+                    "id": "rarity",
+                    "label": "희귀도(원본 값)",
+                    "value": "2",
+                    "table": "ItemExcel.json"
+                  },
+                  {
+                    "id": "item_category",
+                    "label": "아이템 분류(원본 값)",
+                    "value": "4",
+                    "table": "ItemExcel.json"
+                  },
+                  {
+                    "id": "tags",
+                    "label": "선물 태그",
+                    "value": "BoxGift",
+                    "table": "gift-affinity"
+                  }
+                ],
+                "empty": [
+                  {
+                    "id": "display_name_kr",
+                    "label": "한국어 이름",
+                    "owner": "human"
+                  },
+                  {
+                    "id": "icon",
+                    "label": "아이콘",
+                    "owner": "human"
+                  },
+                  {
+                    "id": "scan_template",
+                    "label": "스캔 템플릿",
+                    "owner": "human"
+                  },
+                  {
+                    "id": "exp_value",
+                    "label": "선물 경험치",
+                    "owner": "human"
+                  }
+                ],
+                "source": {
+                  "state": "store",
+                  "kind": "exceldb-json.r27.r1",
+                  "version_id": "jp-1.74.0-85b158f4",
+                  "sha256": "4e6889904f56e9871197f536bdb7def240053f9f343b07b361ffa703ae3ae1ef",
+                  "relative_ref": "ItemExcel.json"
+                }
+              }
+            ],
+            "next_cursor": "c3ludGhldGljLWN1cnNvci04",
+            "total": 3,
+            "categories": [
+              {
+                "id": "student",
+                "label": "학생",
+                "count": 2
+              },
+              {
+                "id": "item",
+                "label": "아이템",
+                "count": 3
+              }
+            ],
+            "checked_at": "2026-12-06T01:02:03Z",
+            "duration_ms": 1530
+          },
+          "unavailable_reasons": []
+        }
+      }
+    },
+    {
+      "id": "candidates_items_nothing_excluded",
+      "method": "metadata.manager.update.candidates.get",
+      "request": {
+        "version": 1,
+        "method": "metadata.manager.update.candidates.get",
+        "params": {
+          "to_version_id": null,
+          "kind_ids": [
+            "item"
+          ],
+          "query": "",
+          "cursor": null,
+          "limit": 50,
+          "snapshot_id": null
+        }
+      },
+      "response": {
+        "version": 1,
+        "ok": true,
+        "result": {
+          "schema_version": 1,
+          "availability": "available",
+          "snapshot_id": "8888888888888888888888888888888888888888888888888888888888888888",
+          "state_revision": null,
+          "data": {
+            "server": "jp",
+            "from": {
+              "version_id": "jp-1.73.0-f41a2a65",
+              "verification": "lock"
+            },
+            "versions": [
+              {
+                "version_id": "jp-1.74.0-85b158f4",
+                "client_version": "1.74.0"
+              }
+            ],
+            "to": {
+              "version_id": "jp-1.74.0-85b158f4",
+              "verification": "store_internal"
+            },
+            "counts": {
+              "students": 2,
+              "items": 3,
+              "excluded": 6,
+              "item_excluded": 0,
+              "removed": 1
+            },
+            "rule": {
+              "filters": [
+                "S1",
+                "S2",
+                "S3"
+              ],
+              "s3_fallback": false,
+              "parity": {
+                "catalog_students": 3,
+                "covered": 3,
+                "missing": [],
+                "catalog_gap": 0
+              }
+            },
+            "excluded": {
+              "counts": [
+                {
+                  "reason": "form_or_variant_row",
+                  "count": 1
+                },
+                {
+                  "reason": "not_playable",
+                  "count": 1
+                },
+                {
+                  "reason": "npc",
+                  "count": 1
+                },
+                {
+                  "reason": "not_released",
+                  "count": 1
+                },
+                {
+                  "reason": "not_in_collection",
+                  "count": 1
+                },
+                {
+                  "reason": "dummy",
+                  "count": 1
+                }
+              ],
+              "sample": [
+                {
+                  "character_id": 20064,
+                  "dev_name": "NPC_New",
+                  "reason": "npc"
+                },
+                {
+                  "character_id": 20065,
+                  "dev_name": "CH0351",
+                  "reason": "not_released"
+                },
+                {
+                  "character_id": 20066,
+                  "dev_name": "CH0350_Form",
+                  "reason": "form_or_variant_row"
+                },
+                {
+                  "character_id": 20067,
+                  "dev_name": "CH0350_FixedEchelon",
+                  "reason": "not_in_collection"
+                },
+                {
+                  "character_id": 600001,
+                  "dev_name": "Enemy_B",
+                  "reason": "not_playable"
+                },
+                {
+                  "character_id": 8540199,
+                  "dev_name": "CH0350_854Event",
+                  "reason": "dummy"
+                }
+              ]
+            },
+            "removed": [
+              10002
+            ],
+            "item_source": {
+              "from": {
+                "kind": "exceldb-json.r26.r1",
+                "verification": "store_internal"
+              },
+              "to": {
+                "kind": "exceldb-json",
+                "verification": "store_internal"
+              }
+            },
+            "item_excluded": {
+              "counts": [],
+              "sample": []
+            },
+            "candidates": [
+              {
+                "candidate_id": "cand.item.equipment.3",
+                "kind": "item",
+                "level": "L2",
+                "label": "Equipment_Icon_Hat_Tier11",
+                "character_id": null,
+                "dev_name": null,
+                "proposed_student_id": null,
+                "server_state": null,
+                "item_key": "Equipment_Icon_Hat_Tier11",
+                "category": "equipment",
+                "source_row_id": 3,
+                "filled": [
+                  {
+                    "id": "equipment_category",
+                    "label": "장비 분류(원본 값)",
+                    "value": "2",
+                    "table": "EquipmentExcel.json"
+                  },
+                  {
+                    "id": "tier_init",
+                    "label": "티어(원본 값)",
+                    "value": "11",
+                    "table": "EquipmentExcel.json"
+                  },
+                  {
+                    "id": "max_level",
+                    "label": "최대 레벨",
+                    "value": "70",
+                    "table": "EquipmentExcel.json"
+                  },
+                  {
+                    "id": "piece_row",
+                    "label": "같은 키의 조각 행",
+                    "value": "#4 · Equipment_Icon_Hat_Tier11_Piece",
+                    "table": "EquipmentExcel.json"
+                  }
+                ],
+                "empty": [
+                  {
+                    "id": "display_name_kr",
+                    "label": "한국어 이름",
+                    "owner": "human"
+                  },
+                  {
+                    "id": "icon",
+                    "label": "아이콘",
+                    "owner": "human"
+                  },
+                  {
+                    "id": "scan_template",
+                    "label": "스캔 템플릿",
+                    "owner": "human"
+                  }
+                ],
+                "source": {
+                  "state": "store",
+                  "kind": "exceldb-json",
+                  "version_id": "jp-1.74.0-85b158f4",
+                  "sha256": "de447533833a4341fd42e0e57045f50646687c2046f0dab2369ca0b3d7164cef",
+                  "relative_ref": "EquipmentExcel.json"
+                }
+              },
+              {
+                "candidate_id": "cand.item.present.5002",
+                "kind": "item",
+                "level": "L1",
+                "label": "合成ギフト",
+                "character_id": null,
+                "dev_name": null,
+                "proposed_student_id": null,
+                "server_state": null,
+                "item_key": "Item_Icon_Favor_Synthetic_2",
+                "category": "present",
+                "source_row_id": 5002,
+                "filled": [
+                  {
+                    "id": "name_jp",
+                    "label": "일본어 이름",
+                    "value": "合成ギフト",
+                    "table": "LocalizeEtcExcel.json"
+                  },
+                  {
+                    "id": "rarity",
+                    "label": "희귀도(원본 값)",
+                    "value": "2",
+                    "table": "ItemExcel.json"
+                  },
+                  {
+                    "id": "item_category",
+                    "label": "아이템 분류(원본 값)",
+                    "value": "4",
+                    "table": "ItemExcel.json"
+                  },
+                  {
+                    "id": "tags",
+                    "label": "선물 태그",
+                    "value": "BoxGift",
+                    "table": "gift-affinity"
+                  }
+                ],
+                "empty": [
+                  {
+                    "id": "display_name_kr",
+                    "label": "한국어 이름",
+                    "owner": "human"
+                  },
+                  {
+                    "id": "icon",
+                    "label": "아이콘",
+                    "owner": "human"
+                  },
+                  {
+                    "id": "scan_template",
+                    "label": "스캔 템플릿",
+                    "owner": "human"
+                  },
+                  {
+                    "id": "exp_value",
+                    "label": "선물 경험치",
+                    "owner": "human"
+                  }
+                ],
+                "source": {
+                  "state": "store",
+                  "kind": "exceldb-json",
+                  "version_id": "jp-1.74.0-85b158f4",
+                  "sha256": "ba33cf1776ce55dbd3f93f4b4a6ee9b3a4d4775c4554dc0c39337870f03ef6e3",
+                  "relative_ref": "ItemExcel.json"
+                }
+              },
+              {
+                "candidate_id": "cand.item.tech_notes.6001",
+                "kind": "item",
+                "level": "L1",
+                "label": "Item_Icon_SkillBook_Synthetic_0",
+                "character_id": null,
+                "dev_name": null,
+                "proposed_student_id": null,
+                "server_state": null,
+                "item_key": "Item_Icon_SkillBook_Synthetic_0",
+                "category": "tech_notes",
+                "source_row_id": 6001,
+                "filled": [
+                  {
+                    "id": "rarity",
+                    "label": "희귀도(원본 값)",
+                    "value": "1",
+                    "table": "ItemExcel.json"
+                  },
+                  {
+                    "id": "item_category",
+                    "label": "아이템 분류(원본 값)",
+                    "value": "3",
+                    "table": "ItemExcel.json"
+                  }
+                ],
+                "empty": [
+                  {
+                    "id": "name_jp",
+                    "label": "일본어 이름",
+                    "owner": "source_missing"
+                  },
+                  {
+                    "id": "display_name_kr",
+                    "label": "한국어 이름",
+                    "owner": "human"
+                  },
+                  {
+                    "id": "icon",
+                    "label": "아이콘",
+                    "owner": "human"
+                  },
+                  {
+                    "id": "scan_template",
+                    "label": "스캔 템플릿",
+                    "owner": "human"
+                  }
+                ],
+                "source": {
+                  "state": "store",
+                  "kind": "exceldb-json",
+                  "version_id": "jp-1.74.0-85b158f4",
+                  "sha256": "ba33cf1776ce55dbd3f93f4b4a6ee9b3a4d4775c4554dc0c39337870f03ef6e3",
+                  "relative_ref": "ItemExcel.json"
+                }
+              }
+            ],
+            "next_cursor": null,
+            "total": 3,
+            "categories": [
+              {
+                "id": "student",
+                "label": "학생",
+                "count": 2
+              },
+              {
+                "id": "item",
+                "label": "아이템",
+                "count": 3
+              }
+            ],
+            "checked_at": "2026-12-06T01:02:03Z",
+            "duration_ms": 1530
+          },
+          "unavailable_reasons": []
+        }
+      }
+    },
+    {
+      "id": "candidates_old_students",
+      "method": "metadata.manager.update.candidates.get",
+      "request": {
+        "version": 1,
+        "method": "metadata.manager.update.candidates.get",
+        "params": {
+          "to_version_id": null,
+          "kind_ids": [],
+          "query": "",
+          "cursor": null,
+          "limit": 50,
+          "snapshot_id": null
+        }
+      },
+      "response": {
+        "version": 1,
+        "ok": true,
+        "result": {
+          "schema_version": 1,
+          "availability": "partial",
+          "snapshot_id": "9999999999999999999999999999999999999999999999999999999999999999",
+          "state_revision": null,
+          "data": {
+            "server": "jp",
+            "from": {
+              "version_id": "jp-1.73.0-f41a2a65",
+              "verification": "lock"
+            },
+            "versions": [],
+            "to": null,
+            "counts": null,
+            "rule": null,
+            "excluded": null,
+            "removed": null,
+            "item_source": null,
+            "item_excluded": null,
+            "candidates": [
+              {
+                "candidate_id": "cand.student.10150",
+                "kind": "student",
+                "level": "L1",
+                "label": "合成旧JP生徒",
+                "character_id": 10150,
+                "dev_name": "OldJp_default",
+                "proposed_student_id": null,
+                "server_state": "jp_only",
+                "item_key": null,
+                "category": null,
+                "source_row_id": 10150,
+                "filled": [
+                  {
+                    "id": "name_jp",
+                    "label": "일본어 이름",
+                    "value": "合成旧JP生徒",
+                    "table": "LocalizeEtcExcel.json"
+                  },
+                  {
+                    "id": "school",
+                    "label": "학교",
+                    "value": "Gehenna",
+                    "table": "CharacterExcel.json"
+                  }
+                ],
+                "empty": [
+                  {
+                    "id": "default_star_grade",
+                    "label": "성급",
+                    "owner": "source_missing"
+                  },
+                  {
+                    "id": "bullet_type",
+                    "label": "공격 유형",
+                    "owner": "source_missing"
+                  },
+                  {
+                    "id": "armor_type",
+                    "label": "방어 유형",
+                    "owner": "source_missing"
+                  },
+                  {
+                    "id": "tactic_role",
+                    "label": "역할",
+                    "owner": "source_missing"
+                  },
+                  {
+                    "id": "weapon_type",
+                    "label": "무기",
+                    "owner": "source_missing"
+                  },
+                  {
+                    "id": "squad_type",
+                    "label": "편성",
+                    "owner": "source_missing"
+                  },
+                  {
+                    "id": "tactic_range",
+                    "label": "사거리",
+                    "owner": "source_missing"
+                  },
+                  {
+                    "id": "equipment_slot",
+                    "label": "장비 칸",
+                    "owner": "source_missing"
+                  },
+                  {
+                    "id": "release_date",
+                    "label": "출시일",
+                    "owner": "source_missing"
+                  },
+                  {
+                    "id": "display_name_kr",
+                    "label": "한국어 이름",
+                    "owner": "human"
+                  },
+                  {
+                    "id": "aliases",
+                    "label": "별명",
+                    "owner": "human"
+                  },
+                  {
+                    "id": "search_tags",
+                    "label": "검색 태그",
+                    "owner": "human"
+                  },
+                  {
+                    "id": "form_group",
+                    "label": "형태 묶음",
+                    "owner": "human"
+                  },
+                  {
+                    "id": "growth_materials",
+                    "label": "성장 재료",
+                    "owner": "human"
+                  },
+                  {
+                    "id": "gift_preferences",
+                    "label": "선물 취향",
+                    "owner": "after_approval"
+                  },
+                  {
+                    "id": "recruit_type",
+                    "label": "모집 유형",
+                    "owner": "human"
+                  },
+                  {
+                    "id": "kr_release",
+                    "label": "KR 출시",
+                    "owner": "human"
+                  },
+                  {
+                    "id": "portrait",
+                    "label": "초상",
+                    "owner": "after_approval"
+                  }
+                ],
+                "source": {
+                  "state": "store",
+                  "kind": "exceldb-json",
+                  "version_id": "jp-1.73.0-f41a2a65",
+                  "sha256": "b03eaf3324835fe2e57e4f8cb9ec021bbb6689b3454533d8f68c5eede535f3fa",
+                  "relative_ref": "CharacterExcel.json"
+                }
+              }
+            ],
+            "next_cursor": null,
+            "total": 1,
+            "categories": [
+              {
+                "id": "student",
+                "label": "학생",
+                "count": 1
+              },
+              {
+                "id": "item",
+                "label": "아이템",
+                "count": 0
+              }
+            ],
+            "checked_at": "2026-12-06T01:02:03Z",
+            "duration_ms": 1530
+          },
+          "unavailable_reasons": [
+            "catalog_gap_only",
+            "no_new_version"
+          ]
+        }
+      }
+    }
+  ],
+  "errors": [
+    {
+      "version": 1,
+      "ok": false,
+      "error": {
+        "type": "Busy",
+        "message": "다른 지문 확인이 진행 중입니다. 끝난 뒤 다시 불러 주세요."
+      }
+    },
+    {
+      "version": 1,
+      "ok": false,
+      "error": {
+        "type": "Validation",
+        "message": "요청 형식이 올바르지 않습니다."
+      }
+    },
+    {
+      "version": 1,
+      "ok": false,
+      "error": {
+        "type": "StaleSnapshot",
+        "message": "자료가 바뀌었습니다. 처음부터 다시 읽어 주세요."
+      }
+    },
+    {
+      "version": 1,
+      "ok": false,
+      "error": {
+        "type": "NotFound",
+        "message": "저장소에 그 JP 버전이 없거나 이미 고정된 버전입니다."
+      }
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "request": {
+    "protocol": 1,
+    "id": "q",
+    "type": "request",
+    "method": "scanner.review.quantity_crop",
+    "payload": {
+      "session_id": "s",
+      "generation": 3,
+      "candidate_id": "c",
+      "candidate_revision": 1,
+      "observed_slot": 2
+    }
+  },
+  "response": {
+    "protocol": 1,
+    "id": "q",
+    "type": "response",
+    "method": "scanner.review.quantity_crop",
+    "payload": {
+      "candidate_id": "c",
+      "candidate_revision": 1,
+      "observed_slot": 2,
+      "resolution": {
+        "width": 95,
+        "height": 33
+      },
+      "crop_png_base64": "iVBORw0KGgoAAAANSUhEUgAAAF8AAAAhCAIAAAAwBuATAAAAXElEQVR4nO3SsREAIAwDscDkjM4E+Qmk1t2fz7xhc9cFdZrvFHWKOkWdok5Rp6hT1CnqFHWKOkWdok5Rp6hT1CnqFHWKOkWdok5Rp6hT1CnqFHWKOkWdok5RZ8IHVNUAwptr9sMAAAAASUVORK5CYII="
+    }
+  }
+}

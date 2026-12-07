@@ -1,0 +1,25 @@
+{
+  "basis": {
+    "core.student_numeric_renderer": "현재 실행 숫자 생성기와 동일한 생성 경로",
+    "registered_bitset_decode_not_new_font_synthesis": "등록된 비트 마스크 복원 · 새 글꼴 합성 아님",
+    "draft_medium28_centered_not_game_geometry": "중앙 정렬 28px 글꼴 초안 · 게임 배치 미검증",
+    "extracted_star_art_draft32px_spacing36px": "추출한 별 원본 · 32px 크기와 36px 간격 초안",
+    "extracted_sprite_draft96x80_not_runtime_roi": "추출 스프라이트 · 96×80 크기 초안 · 실행 ROI 아님",
+    "tools.export_tactical_rank_assets": "전술 순위 배포 생성기 · 등록된 그림과 픽셀 대조"
+  },
+  "coverage_reasons": {
+    "generation_recipes_available": "검수용 생성 정의가 있습니다. 실기 통과를 뜻하지 않습니다.",
+    "existing_inventory_generator": "기존 ⑤ 템플릿 목록의 인벤토리 생성기를 사용합니다.",
+    "portrait_source_and_layout_missing": "학생 초상 원본과 합성 배치 연결이 필요합니다.",
+    "tactical_portrait_source_and_layout_missing": "전술대항전 초상 원본과 합성 배치 연결이 필요합니다.",
+    "attribute_source_and_layout_missing": "속성 아이콘 원본과 합성 배치 연결이 필요합니다."
+  },
+  "page_reasons": {
+    "draft_layout_unverified": "합성 초안의 게임 배치와 ROI를 검증하지 않았습니다.",
+    "generation_source_missing": "일부 비교 위치에 필요한 원본 자료가 없습니다.",
+    "generation_inputs_unavailable": "생성 검수 입력 자료를 읽을 수 없습니다."
+  },
+  "preview_reasons": {
+    "template_preview_unavailable": "검수 이미지를 만들지 못했습니다."
+  }
+}

@@ -1,0 +1,1323 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ba-planner.local/contracts/plana-assets-v1.schema.json",
+  "title": "NP0035 display assets v1",
+  "$defs": {
+    "source": {
+      "type": "object",
+      "required": [
+        "skel_sha256",
+        "atlas_text_sha256",
+        "texture_raw_sha256",
+        "texture_width",
+        "texture_height",
+        "texture_format",
+        "texture_raw_bytes",
+        "mip_count"
+      ],
+      "properties": {
+        "skel_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "atlas_text_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "texture_raw_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "texture_width": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16384
+        },
+        "texture_height": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16384
+        },
+        "texture_format": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 256
+        },
+        "texture_raw_bytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 268435456
+        },
+        "mip_count": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 32
+        }
+      },
+      "additionalProperties": false
+    },
+    "status": {
+      "type": "object",
+      "required": [
+        "format_version",
+        "state",
+        "reason",
+        "source_pin_id",
+        "expected_source",
+        "actual_source",
+        "required",
+        "available",
+        "failed",
+        "bundle",
+        "texture",
+        "atlas"
+      ],
+      "properties": {
+        "format_version": {
+          "type": "integer",
+          "const": 1
+        },
+        "state": {
+          "enum": [
+            "ready",
+            "missing",
+            "pin_mismatch"
+          ]
+        },
+        "reason": {
+          "enum": [
+            "ready",
+            "bundle_missing",
+            "bundle_invalid",
+            "installation_missing",
+            "assets_not_prepared",
+            "installation_changed",
+            "cache_invalid",
+            "cache_unowned",
+            "installed_source_mismatch",
+            "preparation_failed",
+            "cancelled"
+          ]
+        },
+        "source_pin_id": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          ]
+        },
+        "expected_source": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "required": [
+                "skel_sha256",
+                "atlas_text_sha256",
+                "texture_raw_sha256",
+                "texture_width",
+                "texture_height",
+                "texture_format",
+                "texture_raw_bytes",
+                "mip_count"
+              ],
+              "properties": {
+                "skel_sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "atlas_text_sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "texture_raw_sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "texture_width": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 16384
+                },
+                "texture_height": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 16384
+                },
+                "texture_format": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 256
+                },
+                "texture_raw_bytes": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 268435456
+                },
+                "mip_count": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 32
+                }
+              },
+              "additionalProperties": false
+            }
+          ]
+        },
+        "actual_source": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "required": [
+                "skel_sha256",
+                "atlas_text_sha256",
+                "texture_raw_sha256",
+                "texture_width",
+                "texture_height",
+                "texture_format",
+                "texture_raw_bytes",
+                "mip_count"
+              ],
+              "properties": {
+                "skel_sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "atlas_text_sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "texture_raw_sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "texture_width": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 16384
+                },
+                "texture_height": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 16384
+                },
+                "texture_format": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 256
+                },
+                "texture_raw_bytes": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 268435456
+                },
+                "mip_count": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 32
+                }
+              },
+              "additionalProperties": false
+            }
+          ]
+        },
+        "required": {
+          "const": 2
+        },
+        "available": {
+          "enum": [
+            0,
+            2
+          ]
+        },
+        "failed": {
+          "enum": [
+            null,
+            0,
+            2
+          ]
+        },
+        "bundle": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "required": [
+                "manifest_path",
+                "geometry_path",
+                "clips_path"
+              ],
+              "properties": {
+                "manifest_path": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 32767,
+                  "pattern": "^[^\u0000-\u001f]+$"
+                },
+                "geometry_path": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 32767,
+                  "pattern": "^[^\u0000-\u001f]+$"
+                },
+                "clips_path": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 32767,
+                  "pattern": "^[^\u0000-\u001f]+$"
+                }
+              },
+              "additionalProperties": false
+            }
+          ]
+        },
+        "texture": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "required": [
+                "path",
+                "bytes",
+                "sha256",
+                "width",
+                "height"
+              ],
+              "properties": {
+                "path": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 32767,
+                  "pattern": "^[^\u0000-\u001f]+$"
+                },
+                "bytes": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 32000000
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "width": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 16384
+                },
+                "height": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 16384
+                }
+              },
+              "additionalProperties": false
+            }
+          ]
+        },
+        "atlas": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "required": [
+                "path",
+                "bytes",
+                "sha256"
+              ],
+              "properties": {
+                "path": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 32767,
+                  "pattern": "^[^\u0000-\u001f]+$"
+                },
+                "bytes": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 32000000
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                }
+              },
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "const": "ready"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "reason": {
+                "const": "ready"
+              },
+              "available": {
+                "const": 2
+              },
+              "failed": {
+                "const": 0
+              },
+              "source_pin_id": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "expected_source": {
+                "type": "object",
+                "required": [
+                  "skel_sha256",
+                  "atlas_text_sha256",
+                  "texture_raw_sha256",
+                  "texture_width",
+                  "texture_height",
+                  "texture_format",
+                  "texture_raw_bytes",
+                  "mip_count"
+                ],
+                "properties": {
+                  "skel_sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  },
+                  "atlas_text_sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  },
+                  "texture_raw_sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  },
+                  "texture_width": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 16384
+                  },
+                  "texture_height": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 16384
+                  },
+                  "texture_format": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 256
+                  },
+                  "texture_raw_bytes": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 268435456
+                  },
+                  "mip_count": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 32
+                  }
+                },
+                "additionalProperties": false
+              },
+              "actual_source": {
+                "type": "object",
+                "required": [
+                  "skel_sha256",
+                  "atlas_text_sha256",
+                  "texture_raw_sha256",
+                  "texture_width",
+                  "texture_height",
+                  "texture_format",
+                  "texture_raw_bytes",
+                  "mip_count"
+                ],
+                "properties": {
+                  "skel_sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  },
+                  "atlas_text_sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  },
+                  "texture_raw_sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  },
+                  "texture_width": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 16384
+                  },
+                  "texture_height": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 16384
+                  },
+                  "texture_format": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 256
+                  },
+                  "texture_raw_bytes": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 268435456
+                  },
+                  "mip_count": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 32
+                  }
+                },
+                "additionalProperties": false
+              },
+              "bundle": {
+                "type": "object",
+                "required": [
+                  "manifest_path",
+                  "geometry_path",
+                  "clips_path"
+                ],
+                "properties": {
+                  "manifest_path": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 32767,
+                    "pattern": "^[^\u0000-\u001f]+$"
+                  },
+                  "geometry_path": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 32767,
+                    "pattern": "^[^\u0000-\u001f]+$"
+                  },
+                  "clips_path": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 32767,
+                    "pattern": "^[^\u0000-\u001f]+$"
+                  }
+                },
+                "additionalProperties": false
+              },
+              "texture": {
+                "type": "object",
+                "required": [
+                  "path",
+                  "bytes",
+                  "sha256",
+                  "width",
+                  "height"
+                ],
+                "properties": {
+                  "path": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 32767,
+                    "pattern": "^[^\u0000-\u001f]+$"
+                  },
+                  "bytes": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 32000000
+                  },
+                  "sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  },
+                  "width": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 16384
+                  },
+                  "height": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 16384
+                  }
+                },
+                "additionalProperties": false
+              },
+              "atlas": {
+                "type": "object",
+                "required": [
+                  "path",
+                  "bytes",
+                  "sha256"
+                ],
+                "properties": {
+                  "path": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 32767,
+                    "pattern": "^[^\u0000-\u001f]+$"
+                  },
+                  "bytes": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 32000000
+                  },
+                  "sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "enum": [
+                  "missing",
+                  "pin_mismatch"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "available": {
+                "const": 0
+              },
+              "texture": {
+                "const": null
+              },
+              "atlas": {
+                "const": null
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "const": "pin_mismatch"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "reason": {
+                "enum": [
+                  "bundle_invalid",
+                  "installed_source_mismatch"
+                ]
+              },
+              "failed": {
+                "const": 2
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "oneOf": [
+    {
+      "type": "object",
+      "required": [
+        "protocol",
+        "type",
+        "id",
+        "method",
+        "payload"
+      ],
+      "properties": {
+        "protocol": {
+          "const": 1
+        },
+        "type": {
+          "const": "request"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "method": {
+          "const": "plana.assets.status"
+        },
+        "payload": {
+          "type": "object",
+          "required": [],
+          "properties": {},
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "required": [
+        "protocol",
+        "type",
+        "id",
+        "method",
+        "payload"
+      ],
+      "properties": {
+        "protocol": {
+          "const": 1
+        },
+        "type": {
+          "const": "response"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "method": {
+          "const": "plana.assets.status"
+        },
+        "payload": {
+          "oneOf": [
+            {
+              "type": "object",
+              "required": [
+                "format_version",
+                "state",
+                "reason",
+                "source_pin_id",
+                "expected_source",
+                "actual_source",
+                "required",
+                "available",
+                "failed",
+                "bundle",
+                "texture",
+                "atlas"
+              ],
+              "properties": {
+                "format_version": {
+                  "type": "integer",
+                  "const": 1
+                },
+                "state": {
+                  "enum": [
+                    "ready",
+                    "missing",
+                    "pin_mismatch"
+                  ]
+                },
+                "reason": {
+                  "enum": [
+                    "ready",
+                    "bundle_missing",
+                    "bundle_invalid",
+                    "installation_missing",
+                    "assets_not_prepared",
+                    "installation_changed",
+                    "cache_invalid",
+                    "cache_unowned",
+                    "installed_source_mismatch",
+                    "preparation_failed",
+                    "cancelled"
+                  ]
+                },
+                "source_pin_id": {
+                  "oneOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$"
+                    }
+                  ]
+                },
+                "expected_source": {
+                  "oneOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "type": "object",
+                      "required": [
+                        "skel_sha256",
+                        "atlas_text_sha256",
+                        "texture_raw_sha256",
+                        "texture_width",
+                        "texture_height",
+                        "texture_format",
+                        "texture_raw_bytes",
+                        "mip_count"
+                      ],
+                      "properties": {
+                        "skel_sha256": {
+                          "type": "string",
+                          "pattern": "^[0-9a-f]{64}$"
+                        },
+                        "atlas_text_sha256": {
+                          "type": "string",
+                          "pattern": "^[0-9a-f]{64}$"
+                        },
+                        "texture_raw_sha256": {
+                          "type": "string",
+                          "pattern": "^[0-9a-f]{64}$"
+                        },
+                        "texture_width": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 16384
+                        },
+                        "texture_height": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 16384
+                        },
+                        "texture_format": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 256
+                        },
+                        "texture_raw_bytes": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 268435456
+                        },
+                        "mip_count": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 32
+                        }
+                      },
+                      "additionalProperties": false
+                    }
+                  ]
+                },
+                "actual_source": {
+                  "oneOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "type": "object",
+                      "required": [
+                        "skel_sha256",
+                        "atlas_text_sha256",
+                        "texture_raw_sha256",
+                        "texture_width",
+                        "texture_height",
+                        "texture_format",
+                        "texture_raw_bytes",
+                        "mip_count"
+                      ],
+                      "properties": {
+                        "skel_sha256": {
+                          "type": "string",
+                          "pattern": "^[0-9a-f]{64}$"
+                        },
+                        "atlas_text_sha256": {
+                          "type": "string",
+                          "pattern": "^[0-9a-f]{64}$"
+                        },
+                        "texture_raw_sha256": {
+                          "type": "string",
+                          "pattern": "^[0-9a-f]{64}$"
+                        },
+                        "texture_width": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 16384
+                        },
+                        "texture_height": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 16384
+                        },
+                        "texture_format": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 256
+                        },
+                        "texture_raw_bytes": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 268435456
+                        },
+                        "mip_count": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 32
+                        }
+                      },
+                      "additionalProperties": false
+                    }
+                  ]
+                },
+                "required": {
+                  "const": 2
+                },
+                "available": {
+                  "enum": [
+                    0,
+                    2
+                  ]
+                },
+                "failed": {
+                  "enum": [
+                    null,
+                    0,
+                    2
+                  ]
+                },
+                "bundle": {
+                  "oneOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "type": "object",
+                      "required": [
+                        "manifest_path",
+                        "geometry_path",
+                        "clips_path"
+                      ],
+                      "properties": {
+                        "manifest_path": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 32767,
+                          "pattern": "^[^\u0000-\u001f]+$"
+                        },
+                        "geometry_path": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 32767,
+                          "pattern": "^[^\u0000-\u001f]+$"
+                        },
+                        "clips_path": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 32767,
+                          "pattern": "^[^\u0000-\u001f]+$"
+                        }
+                      },
+                      "additionalProperties": false
+                    }
+                  ]
+                },
+                "texture": {
+                  "oneOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "type": "object",
+                      "required": [
+                        "path",
+                        "bytes",
+                        "sha256",
+                        "width",
+                        "height"
+                      ],
+                      "properties": {
+                        "path": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 32767,
+                          "pattern": "^[^\u0000-\u001f]+$"
+                        },
+                        "bytes": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 32000000
+                        },
+                        "sha256": {
+                          "type": "string",
+                          "pattern": "^[0-9a-f]{64}$"
+                        },
+                        "width": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 16384
+                        },
+                        "height": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 16384
+                        }
+                      },
+                      "additionalProperties": false
+                    }
+                  ]
+                },
+                "atlas": {
+                  "oneOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "type": "object",
+                      "required": [
+                        "path",
+                        "bytes",
+                        "sha256"
+                      ],
+                      "properties": {
+                        "path": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 32767,
+                          "pattern": "^[^\u0000-\u001f]+$"
+                        },
+                        "bytes": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 32000000
+                        },
+                        "sha256": {
+                          "type": "string",
+                          "pattern": "^[0-9a-f]{64}$"
+                        }
+                      },
+                      "additionalProperties": false
+                    }
+                  ]
+                }
+              },
+              "additionalProperties": false,
+              "allOf": [
+                {
+                  "if": {
+                    "properties": {
+                      "state": {
+                        "const": "ready"
+                      }
+                    }
+                  },
+                  "then": {
+                    "properties": {
+                      "reason": {
+                        "const": "ready"
+                      },
+                      "available": {
+                        "const": 2
+                      },
+                      "failed": {
+                        "const": 0
+                      },
+                      "source_pin_id": {
+                        "type": "string",
+                        "pattern": "^[0-9a-f]{64}$"
+                      },
+                      "expected_source": {
+                        "type": "object",
+                        "required": [
+                          "skel_sha256",
+                          "atlas_text_sha256",
+                          "texture_raw_sha256",
+                          "texture_width",
+                          "texture_height",
+                          "texture_format",
+                          "texture_raw_bytes",
+                          "mip_count"
+                        ],
+                        "properties": {
+                          "skel_sha256": {
+                            "type": "string",
+                            "pattern": "^[0-9a-f]{64}$"
+                          },
+                          "atlas_text_sha256": {
+                            "type": "string",
+                            "pattern": "^[0-9a-f]{64}$"
+                          },
+                          "texture_raw_sha256": {
+                            "type": "string",
+                            "pattern": "^[0-9a-f]{64}$"
+                          },
+                          "texture_width": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 16384
+                          },
+                          "texture_height": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 16384
+                          },
+                          "texture_format": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 256
+                          },
+                          "texture_raw_bytes": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 268435456
+                          },
+                          "mip_count": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 32
+                          }
+                        },
+                        "additionalProperties": false
+                      },
+                      "actual_source": {
+                        "type": "object",
+                        "required": [
+                          "skel_sha256",
+                          "atlas_text_sha256",
+                          "texture_raw_sha256",
+                          "texture_width",
+                          "texture_height",
+                          "texture_format",
+                          "texture_raw_bytes",
+                          "mip_count"
+                        ],
+                        "properties": {
+                          "skel_sha256": {
+                            "type": "string",
+                            "pattern": "^[0-9a-f]{64}$"
+                          },
+                          "atlas_text_sha256": {
+                            "type": "string",
+                            "pattern": "^[0-9a-f]{64}$"
+                          },
+                          "texture_raw_sha256": {
+                            "type": "string",
+                            "pattern": "^[0-9a-f]{64}$"
+                          },
+                          "texture_width": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 16384
+                          },
+                          "texture_height": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 16384
+                          },
+                          "texture_format": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 256
+                          },
+                          "texture_raw_bytes": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 268435456
+                          },
+                          "mip_count": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 32
+                          }
+                        },
+                        "additionalProperties": false
+                      },
+                      "bundle": {
+                        "type": "object",
+                        "required": [
+                          "manifest_path",
+                          "geometry_path",
+                          "clips_path"
+                        ],
+                        "properties": {
+                          "manifest_path": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 32767,
+                            "pattern": "^[^\u0000-\u001f]+$"
+                          },
+                          "geometry_path": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 32767,
+                            "pattern": "^[^\u0000-\u001f]+$"
+                          },
+                          "clips_path": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 32767,
+                            "pattern": "^[^\u0000-\u001f]+$"
+                          }
+                        },
+                        "additionalProperties": false
+                      },
+                      "texture": {
+                        "type": "object",
+                        "required": [
+                          "path",
+                          "bytes",
+                          "sha256",
+                          "width",
+                          "height"
+                        ],
+                        "properties": {
+                          "path": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 32767,
+                            "pattern": "^[^\u0000-\u001f]+$"
+                          },
+                          "bytes": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 32000000
+                          },
+                          "sha256": {
+                            "type": "string",
+                            "pattern": "^[0-9a-f]{64}$"
+                          },
+                          "width": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 16384
+                          },
+                          "height": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 16384
+                          }
+                        },
+                        "additionalProperties": false
+                      },
+                      "atlas": {
+                        "type": "object",
+                        "required": [
+                          "path",
+                          "bytes",
+                          "sha256"
+                        ],
+                        "properties": {
+                          "path": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 32767,
+                            "pattern": "^[^\u0000-\u001f]+$"
+                          },
+                          "bytes": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 32000000
+                          },
+                          "sha256": {
+                            "type": "string",
+                            "pattern": "^[0-9a-f]{64}$"
+                          }
+                        },
+                        "additionalProperties": false
+                      }
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "state": {
+                        "enum": [
+                          "missing",
+                          "pin_mismatch"
+                        ]
+                      }
+                    }
+                  },
+                  "then": {
+                    "properties": {
+                      "available": {
+                        "const": 0
+                      },
+                      "texture": {
+                        "const": null
+                      },
+                      "atlas": {
+                        "const": null
+                      }
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "state": {
+                        "const": "pin_mismatch"
+                      }
+                    }
+                  },
+                  "then": {
+                    "properties": {
+                      "reason": {
+                        "enum": [
+                          "bundle_invalid",
+                          "installed_source_mismatch"
+                        ]
+                      },
+                      "failed": {
+                        "const": 2
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "object",
+              "required": [
+                "error"
+              ],
+              "properties": {
+                "error": {
+                  "type": "object",
+                  "required": [
+                    "code",
+                    "message",
+                    "details"
+                  ],
+                  "properties": {
+                    "code": {
+                      "enum": [
+                        "invalid_payload",
+                        "plana_unavailable"
+                      ]
+                    },
+                    "message": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 256
+                    },
+                    "details": {
+                      "type": "object",
+                      "required": [],
+                      "properties": {},
+                      "additionalProperties": false
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "additionalProperties": false
+    }
+  ]
+}

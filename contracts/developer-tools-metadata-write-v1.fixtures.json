@@ -1,0 +1,1685 @@
+{
+  "kind": "synthetic_contract_examples_only",
+  "contract_revision": 1,
+  "basis": "CF 2026-11-17 18:38 accepted the MMC B0 draft (conditions C1-C4); MMC B1 implementation",
+  "semantics": "Synthetic examples only; not runtime outputs or proof of implementation.",
+  "cases": [
+    {
+      "id": "write_capabilities_proposed",
+      "method": "metadata.manager.write.capabilities",
+      "request": {
+        "version": 1,
+        "method": "metadata.manager.write.capabilities",
+        "params": {}
+      },
+      "response": {
+        "version": 1,
+        "ok": true,
+        "result": {
+          "schema_version": 1,
+          "availability": "available",
+          "snapshot_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "state_revision": null,
+          "data": {
+            "aliases_edit": {
+              "enabled": false,
+              "disabled_reason": "별명 단독 금지 목록 검토(CM) 완료 전에는 별명을 쓰지 않습니다.",
+              "storage": {
+                "kind": "repository",
+                "display": "backend/data/metadata/v1/overrides/student-aliases.json"
+              }
+            },
+            "item_names_edit": {
+              "enabled": false,
+              "disabled_reason": "항목 이름을 수동으로 저장할 경로가 아직 없습니다.",
+              "storage": {
+                "kind": "none",
+                "display": null
+              }
+            },
+            "installations_edit": {
+              "enabled": false,
+              "disabled_reason": "이번 쓰기 범위에 없습니다.",
+              "storage": {
+                "kind": "none",
+                "display": null
+              }
+            },
+            "assets_check": {
+              "enabled": false,
+              "disabled_reason": "이번 쓰기 범위에 없습니다.",
+              "storage": {
+                "kind": "none",
+                "display": null
+              }
+            },
+            "checks_start": {
+              "enabled": false,
+              "disabled_reason": "이번 쓰기 범위에 없습니다.",
+              "storage": {
+                "kind": "none",
+                "display": null
+              }
+            },
+            "changes_review": {
+              "enabled": true,
+              "disabled_reason": null,
+              "storage": {
+                "kind": "user_folder",
+                "display": "developer-tools/metadata-manager/review-records.json"
+              }
+            },
+            "update_execute": {
+              "enabled": false,
+              "disabled_reason": "사용자 PC 실행 전용 · 별도 승인",
+              "storage": {
+                "kind": "none",
+                "display": null
+              }
+            },
+            "release_build": {
+              "enabled": false,
+              "disabled_reason": "사용자 PC 실행 전용 · 별도 승인",
+              "storage": {
+                "kind": "none",
+                "display": null
+              }
+            },
+            "forms_edit": {
+              "enabled": false,
+              "disabled_reason": "이번 쓰기 범위에 없습니다.",
+              "storage": {
+                "kind": "none",
+                "display": null
+              }
+            },
+            "checks_acknowledge": {
+              "enabled": true,
+              "disabled_reason": null,
+              "storage": {
+                "kind": "user_folder",
+                "display": "developer-tools/metadata-manager/review-records.json"
+              }
+            },
+            "release_bundle_check": {
+              "enabled": true,
+              "disabled_reason": null,
+              "storage": {
+                "kind": "user_folder",
+                "display": "developer-tools/metadata-manager/review-records.json"
+              }
+            },
+            "update_dry_run": {
+              "enabled": true,
+              "disabled_reason": null,
+              "storage": {
+                "kind": "none",
+                "display": null
+              }
+            },
+            "release_dry_run": {
+              "enabled": true,
+              "disabled_reason": null,
+              "storage": {
+                "kind": "none",
+                "display": null
+              }
+            }
+          },
+          "unavailable_reasons": []
+        }
+      }
+    },
+    {
+      "id": "write_capabilities_after_decisions",
+      "method": "metadata.manager.write.capabilities",
+      "request": {
+        "version": 1,
+        "method": "metadata.manager.write.capabilities",
+        "params": {}
+      },
+      "response": {
+        "version": 1,
+        "ok": true,
+        "result": {
+          "schema_version": 1,
+          "availability": "available",
+          "snapshot_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "state_revision": null,
+          "data": {
+            "aliases_edit": {
+              "enabled": true,
+              "disabled_reason": null,
+              "storage": {
+                "kind": "repository",
+                "display": "backend/data/metadata/v1/overrides/student-aliases.json"
+              }
+            },
+            "item_names_edit": {
+              "enabled": true,
+              "disabled_reason": null,
+              "storage": {
+                "kind": "repository",
+                "display": "backend/data/metadata/v1/overrides/item-names.json"
+              }
+            },
+            "installations_edit": {
+              "enabled": false,
+              "disabled_reason": "이번 쓰기 범위에 없습니다.",
+              "storage": {
+                "kind": "none",
+                "display": null
+              }
+            },
+            "assets_check": {
+              "enabled": false,
+              "disabled_reason": "이번 쓰기 범위에 없습니다.",
+              "storage": {
+                "kind": "none",
+                "display": null
+              }
+            },
+            "checks_start": {
+              "enabled": false,
+              "disabled_reason": "이번 쓰기 범위에 없습니다.",
+              "storage": {
+                "kind": "none",
+                "display": null
+              }
+            },
+            "changes_review": {
+              "enabled": true,
+              "disabled_reason": null,
+              "storage": {
+                "kind": "user_folder",
+                "display": "developer-tools/metadata-manager/review-records.json"
+              }
+            },
+            "update_execute": {
+              "enabled": false,
+              "disabled_reason": "사용자 PC 실행 전용 · 별도 승인",
+              "storage": {
+                "kind": "none",
+                "display": null
+              }
+            },
+            "release_build": {
+              "enabled": false,
+              "disabled_reason": "사용자 PC 실행 전용 · 별도 승인",
+              "storage": {
+                "kind": "none",
+                "display": null
+              }
+            },
+            "forms_edit": {
+              "enabled": false,
+              "disabled_reason": "이번 쓰기 범위에 없습니다.",
+              "storage": {
+                "kind": "none",
+                "display": null
+              }
+            },
+            "checks_acknowledge": {
+              "enabled": true,
+              "disabled_reason": null,
+              "storage": {
+                "kind": "user_folder",
+                "display": "developer-tools/metadata-manager/review-records.json"
+              }
+            },
+            "release_bundle_check": {
+              "enabled": true,
+              "disabled_reason": null,
+              "storage": {
+                "kind": "user_folder",
+                "display": "developer-tools/metadata-manager/review-records.json"
+              }
+            },
+            "update_dry_run": {
+              "enabled": true,
+              "disabled_reason": null,
+              "storage": {
+                "kind": "none",
+                "display": null
+              }
+            },
+            "release_dry_run": {
+              "enabled": true,
+              "disabled_reason": null,
+              "storage": {
+                "kind": "none",
+                "display": null
+              }
+            }
+          },
+          "unavailable_reasons": []
+        }
+      }
+    },
+    {
+      "id": "write_capabilities_no_user_folder",
+      "method": "metadata.manager.write.capabilities",
+      "request": {
+        "version": 1,
+        "method": "metadata.manager.write.capabilities",
+        "params": {}
+      },
+      "response": {
+        "version": 1,
+        "ok": true,
+        "result": {
+          "schema_version": 1,
+          "availability": "available",
+          "snapshot_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "state_revision": null,
+          "data": {
+            "aliases_edit": {
+              "enabled": false,
+              "disabled_reason": "별명 단독 금지 목록 검토(CM) 완료 전에는 별명을 쓰지 않습니다.",
+              "storage": {
+                "kind": "repository",
+                "display": "backend/data/metadata/v1/overrides/student-aliases.json"
+              }
+            },
+            "item_names_edit": {
+              "enabled": false,
+              "disabled_reason": "항목 이름을 수동으로 저장할 경로가 아직 없습니다.",
+              "storage": {
+                "kind": "none",
+                "display": null
+              }
+            },
+            "installations_edit": {
+              "enabled": false,
+              "disabled_reason": "이번 쓰기 범위에 없습니다.",
+              "storage": {
+                "kind": "none",
+                "display": null
+              }
+            },
+            "assets_check": {
+              "enabled": false,
+              "disabled_reason": "이번 쓰기 범위에 없습니다.",
+              "storage": {
+                "kind": "none",
+                "display": null
+              }
+            },
+            "checks_start": {
+              "enabled": false,
+              "disabled_reason": "이번 쓰기 범위에 없습니다.",
+              "storage": {
+                "kind": "none",
+                "display": null
+              }
+            },
+            "changes_review": {
+              "enabled": false,
+              "disabled_reason": "앱을 한 번 실행해 사용자 폴더를 만든 뒤 쓸 수 있습니다.",
+              "storage": {
+                "kind": "user_folder",
+                "display": "developer-tools/metadata-manager/review-records.json"
+              }
+            },
+            "update_execute": {
+              "enabled": false,
+              "disabled_reason": "사용자 PC 실행 전용 · 별도 승인",
+              "storage": {
+                "kind": "none",
+                "display": null
+              }
+            },
+            "release_build": {
+              "enabled": false,
+              "disabled_reason": "사용자 PC 실행 전용 · 별도 승인",
+              "storage": {
+                "kind": "none",
+                "display": null
+              }
+            },
+            "forms_edit": {
+              "enabled": false,
+              "disabled_reason": "이번 쓰기 범위에 없습니다.",
+              "storage": {
+                "kind": "none",
+                "display": null
+              }
+            },
+            "checks_acknowledge": {
+              "enabled": false,
+              "disabled_reason": "앱을 한 번 실행해 사용자 폴더를 만든 뒤 쓸 수 있습니다.",
+              "storage": {
+                "kind": "user_folder",
+                "display": "developer-tools/metadata-manager/review-records.json"
+              }
+            },
+            "release_bundle_check": {
+              "enabled": false,
+              "disabled_reason": "앱을 한 번 실행해 사용자 폴더를 만든 뒤 쓸 수 있습니다.",
+              "storage": {
+                "kind": "user_folder",
+                "display": "developer-tools/metadata-manager/review-records.json"
+              }
+            },
+            "update_dry_run": {
+              "enabled": true,
+              "disabled_reason": null,
+              "storage": {
+                "kind": "none",
+                "display": null
+              }
+            },
+            "release_dry_run": {
+              "enabled": true,
+              "disabled_reason": null,
+              "storage": {
+                "kind": "none",
+                "display": null
+              }
+            }
+          },
+          "unavailable_reasons": []
+        }
+      }
+    },
+    {
+      "id": "checks_acknowledge",
+      "method": "metadata.manager.checks.acknowledge",
+      "request": {
+        "version": 1,
+        "method": "metadata.manager.checks.acknowledge",
+        "params": {
+          "check_id": "synthetic_warn",
+          "reason": "합성 예시 · 경고 확인",
+          "expected_snapshot_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      },
+      "response": {
+        "version": 1,
+        "ok": true,
+        "result": {
+          "schema_version": 1,
+          "availability": "available",
+          "snapshot_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "previous_snapshot_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "state_revision": null,
+          "data": {
+            "receipt": {
+              "capability": "checks_acknowledge",
+              "storage": {
+                "kind": "user_folder",
+                "display": "developer-tools/metadata-manager/review-records.json"
+              },
+              "revision": 1,
+              "recorded_at": "2026-11-17T08:00:00Z"
+            },
+            "view": {
+              "groups": [
+                {
+                  "id": "synthetic_a",
+                  "title": "합성 예시",
+                  "target_tab_id": 1,
+                  "items": [
+                    {
+                      "id": "synthetic_warn",
+                      "name": "합성 경고 예시",
+                      "note": null,
+                      "value": null,
+                      "value_note": null,
+                      "diff_from": null,
+                      "diff_to": null,
+                      "mono": false,
+                      "source": null,
+                      "status": {
+                        "kind": "warn",
+                        "code": "synthetic_warn",
+                        "text": "합성 예시 · 경고"
+                      }
+                    },
+                    {
+                      "id": "synthetic_ok",
+                      "name": "합성 통과 예시",
+                      "note": null,
+                      "value": null,
+                      "value_note": null,
+                      "diff_from": null,
+                      "diff_to": null,
+                      "mono": false,
+                      "source": null,
+                      "status": {
+                        "kind": "ok",
+                        "code": "synthetic_ok",
+                        "text": "합성 예시 · 통과"
+                      }
+                    }
+                  ],
+                  "top_issue": {
+                    "kind": "warn",
+                    "code": "synthetic_warn",
+                    "text": "합성 예시 · 경고 1"
+                  },
+                  "foot_note": null,
+                  "kpis": [],
+                  "coverage": []
+                }
+              ],
+              "runs": [],
+              "base_release": null,
+              "checked_at": null,
+              "duration_ms": null,
+              "acknowledged": [
+                {
+                  "check_id": "synthetic_warn",
+                  "reason": "합성 예시 · 경고 확인"
+                }
+              ]
+            }
+          },
+          "unavailable_reasons": []
+        }
+      }
+    },
+    {
+      "id": "checks_acknowledge_partial",
+      "method": "metadata.manager.checks.acknowledge",
+      "request": {
+        "version": 1,
+        "method": "metadata.manager.checks.acknowledge",
+        "params": {
+          "check_id": "synthetic_warn",
+          "reason": "합성 예시 · 경고 확인",
+          "expected_snapshot_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      },
+      "response": {
+        "version": 1,
+        "ok": true,
+        "result": {
+          "schema_version": 1,
+          "availability": "partial",
+          "snapshot_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "previous_snapshot_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "state_revision": null,
+          "data": {
+            "receipt": {
+              "capability": "checks_acknowledge",
+              "storage": {
+                "kind": "user_folder",
+                "display": "developer-tools/metadata-manager/review-records.json"
+              },
+              "revision": 2,
+              "recorded_at": "2026-11-17T08:00:00Z"
+            },
+            "view": {
+              "groups": [
+                {
+                  "id": "synthetic_a",
+                  "title": "합성 예시",
+                  "target_tab_id": 1,
+                  "items": [
+                    {
+                      "id": "synthetic_warn",
+                      "name": "합성 경고 예시",
+                      "note": null,
+                      "value": null,
+                      "value_note": null,
+                      "diff_from": null,
+                      "diff_to": null,
+                      "mono": false,
+                      "source": null,
+                      "status": {
+                        "kind": "warn",
+                        "code": "synthetic_warn",
+                        "text": "합성 예시 · 경고"
+                      }
+                    },
+                    {
+                      "id": "synthetic_ok",
+                      "name": "합성 통과 예시",
+                      "note": null,
+                      "value": null,
+                      "value_note": null,
+                      "diff_from": null,
+                      "diff_to": null,
+                      "mono": false,
+                      "source": null,
+                      "status": {
+                        "kind": "ok",
+                        "code": "synthetic_ok",
+                        "text": "합성 예시 · 통과"
+                      }
+                    }
+                  ],
+                  "top_issue": {
+                    "kind": "warn",
+                    "code": "synthetic_warn",
+                    "text": "합성 예시 · 경고 1"
+                  },
+                  "foot_note": null,
+                  "kpis": [],
+                  "coverage": []
+                }
+              ],
+              "runs": [],
+              "base_release": null,
+              "checked_at": null,
+              "duration_ms": null,
+              "acknowledged": [
+                {
+                  "check_id": "synthetic_warn",
+                  "reason": "합성 예시 · 경고 확인"
+                }
+              ]
+            }
+          },
+          "unavailable_reasons": [
+            "check_history_unavailable"
+          ]
+        }
+      }
+    },
+    {
+      "id": "students_aliases_set",
+      "method": "metadata.manager.students.aliases.set",
+      "request": {
+        "version": 1,
+        "method": "metadata.manager.students.aliases.set",
+        "params": {
+          "student_id": "test_a",
+          "aliases": [
+            "Same NAME",
+            "가",
+            "나"
+          ],
+          "expected_snapshot_id": "8e0037d2c2a898ef1fed6ba8eeddbc38cedfddcb594882061bddf282350b060d"
+        }
+      },
+      "response": {
+        "version": 1,
+        "ok": true,
+        "result": {
+          "schema_version": 1,
+          "availability": "available",
+          "snapshot_id": "9999999999999999999999999999999999999999999999999999999999999999",
+          "previous_snapshot_id": "8e0037d2c2a898ef1fed6ba8eeddbc38cedfddcb594882061bddf282350b060d",
+          "state_revision": null,
+          "data": {
+            "receipt": {
+              "capability": "aliases_edit",
+              "storage": {
+                "kind": "repository",
+                "display": "backend/data/metadata/v1/overrides/student-aliases.json"
+              },
+              "revision": 8,
+              "recorded_at": "2026-11-17T08:00:00Z"
+            },
+            "view": {
+              "student_id": "test_a",
+              "aliases": [
+                "Same NAME",
+                "가",
+                "나"
+              ],
+              "revision": 8,
+              "schema_version": 1,
+              "storage_ref": "backend/data/metadata/v1/overrides/student-aliases.json",
+              "shared_with": [
+                {
+                  "alias": "Same NAME",
+                  "student_ids": [
+                    "test_a",
+                    "test_b"
+                  ]
+                }
+              ],
+              "source": {
+                "state": "manual",
+                "kind": "alias_override",
+                "version_id": null,
+                "sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+                "relative_ref": "backend/data/metadata/v1/overrides/student-aliases.json"
+              }
+            }
+          },
+          "unavailable_reasons": []
+        }
+      }
+    },
+    {
+      "id": "students_aliases_set_normalized",
+      "method": "metadata.manager.students.aliases.set",
+      "request": {
+        "version": 1,
+        "method": "metadata.manager.students.aliases.set",
+        "params": {
+          "student_id": "test_a",
+          "aliases": [
+            "  나  나 ",
+            "NA",
+            "na"
+          ],
+          "expected_snapshot_id": "8e0037d2c2a898ef1fed6ba8eeddbc38cedfddcb594882061bddf282350b060d"
+        }
+      },
+      "response": {
+        "version": 1,
+        "ok": true,
+        "result": {
+          "schema_version": 1,
+          "availability": "available",
+          "snapshot_id": "9999999999999999999999999999999999999999999999999999999999999999",
+          "previous_snapshot_id": "8e0037d2c2a898ef1fed6ba8eeddbc38cedfddcb594882061bddf282350b060d",
+          "state_revision": null,
+          "data": {
+            "receipt": {
+              "capability": "aliases_edit",
+              "storage": {
+                "kind": "repository",
+                "display": "backend/data/metadata/v1/overrides/student-aliases.json"
+              },
+              "revision": 8,
+              "recorded_at": "2026-11-17T08:00:00Z"
+            },
+            "view": {
+              "student_id": "test_a",
+              "aliases": [
+                "나 나",
+                "NA"
+              ],
+              "revision": 8,
+              "schema_version": 1,
+              "storage_ref": "backend/data/metadata/v1/overrides/student-aliases.json",
+              "shared_with": [],
+              "source": {
+                "state": "manual",
+                "kind": "alias_override",
+                "version_id": null,
+                "sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+                "relative_ref": "backend/data/metadata/v1/overrides/student-aliases.json"
+              }
+            }
+          },
+          "unavailable_reasons": []
+        }
+      }
+    },
+    {
+      "id": "students_aliases_set_clear",
+      "method": "metadata.manager.students.aliases.set",
+      "request": {
+        "version": 1,
+        "method": "metadata.manager.students.aliases.set",
+        "params": {
+          "student_id": "test_a",
+          "aliases": [],
+          "expected_snapshot_id": "8e0037d2c2a898ef1fed6ba8eeddbc38cedfddcb594882061bddf282350b060d"
+        }
+      },
+      "response": {
+        "version": 1,
+        "ok": true,
+        "result": {
+          "schema_version": 1,
+          "availability": "available",
+          "snapshot_id": "9999999999999999999999999999999999999999999999999999999999999999",
+          "previous_snapshot_id": "8e0037d2c2a898ef1fed6ba8eeddbc38cedfddcb594882061bddf282350b060d",
+          "state_revision": null,
+          "data": {
+            "receipt": {
+              "capability": "aliases_edit",
+              "storage": {
+                "kind": "repository",
+                "display": "backend/data/metadata/v1/overrides/student-aliases.json"
+              },
+              "revision": 8,
+              "recorded_at": "2026-11-17T08:00:00Z"
+            },
+            "view": {
+              "student_id": "test_a",
+              "aliases": [],
+              "revision": 8,
+              "schema_version": 1,
+              "storage_ref": "backend/data/metadata/v1/overrides/student-aliases.json",
+              "shared_with": [],
+              "source": {
+                "state": "manual",
+                "kind": "alias_override",
+                "version_id": null,
+                "sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+                "relative_ref": "backend/data/metadata/v1/overrides/student-aliases.json"
+              }
+            }
+          },
+          "unavailable_reasons": []
+        }
+      }
+    },
+    {
+      "id": "items_name_set",
+      "method": "metadata.manager.items.name.set",
+      "request": {
+        "version": 1,
+        "method": "metadata.manager.items.name.set",
+        "params": {
+          "item_id": "gift_b",
+          "name": "선물 나",
+          "expected_snapshot_id": "8e0037d2c2a898ef1fed6ba8eeddbc38cedfddcb594882061bddf282350b060d"
+        }
+      },
+      "response": {
+        "version": 1,
+        "ok": true,
+        "result": {
+          "schema_version": 1,
+          "availability": "partial",
+          "snapshot_id": "9999999999999999999999999999999999999999999999999999999999999999",
+          "previous_snapshot_id": "8e0037d2c2a898ef1fed6ba8eeddbc38cedfddcb594882061bddf282350b060d",
+          "state_revision": null,
+          "data": {
+            "receipt": {
+              "capability": "item_names_edit",
+              "storage": {
+                "kind": "repository",
+                "display": "backend/data/metadata/v1/overrides/item-names.json"
+              },
+              "revision": 1,
+              "recorded_at": "2026-11-17T08:00:00Z"
+            },
+            "item": {
+              "item_id": "gift_b",
+              "category": "gift",
+              "name": "선물 나",
+              "name_state": "korean",
+              "icon_state": "missing",
+              "scan_state": "unknown",
+              "source": {
+                "state": "manual",
+                "kind": "item_name_override",
+                "version_id": null,
+                "sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+                "relative_ref": "backend/data/metadata/v1/overrides/item-names.json"
+              },
+              "used_by": null,
+              "is_new": null,
+              "manual": true,
+              "category_note": null,
+              "usage": null,
+              "address_key": null,
+              "jp_name": null,
+              "kr_note": null,
+              "line_label": null,
+              "line": [],
+              "previews": [],
+              "icon": null
+            }
+          },
+          "unavailable_reasons": [
+            "verification_incomplete"
+          ]
+        }
+      }
+    },
+    {
+      "id": "changes_approve_single",
+      "method": "metadata.manager.changes.approve",
+      "request": {
+        "version": 1,
+        "method": "metadata.manager.changes.approve",
+        "params": {
+          "change_ids": [
+            "synthetic_l1_a"
+          ],
+          "reason": null,
+          "expected_snapshot_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      },
+      "response": {
+        "version": 1,
+        "ok": true,
+        "result": {
+          "schema_version": 1,
+          "availability": "available",
+          "snapshot_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "previous_snapshot_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "state_revision": null,
+          "data": {
+            "receipt": {
+              "capability": "changes_review",
+              "storage": {
+                "kind": "user_folder",
+                "display": "developer-tools/metadata-manager/review-records.json"
+              },
+              "revision": 3,
+              "recorded_at": "2026-11-17T08:00:00Z"
+            },
+            "changes": [
+              {
+                "id": "synthetic_l1_a",
+                "level": "L1",
+                "state": "approved",
+                "kind": "student",
+                "target": "합성 예시 · synthetic_l1_a",
+                "field": "합성 예시",
+                "source": {
+                  "state": "unverified",
+                  "kind": null,
+                  "version_id": null,
+                  "sha256": null,
+                  "relative_ref": null
+                },
+                "status": {
+                  "kind": "unknown",
+                  "code": "synthetic_unverified",
+                  "text": "합성 예시 · 미검증"
+                },
+                "before": null,
+                "after": null,
+                "deleted": false,
+                "target_mono": false,
+                "subject": null,
+                "reason": null,
+                "note_line": null,
+                "portrait": null,
+                "facts": [],
+                "related": []
+              }
+            ]
+          },
+          "unavailable_reasons": []
+        }
+      }
+    },
+    {
+      "id": "changes_approve_batch",
+      "method": "metadata.manager.changes.approve",
+      "request": {
+        "version": 1,
+        "method": "metadata.manager.changes.approve",
+        "params": {
+          "change_ids": [
+            "synthetic_l1_a",
+            "synthetic_l1_b"
+          ],
+          "reason": null,
+          "expected_snapshot_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      },
+      "response": {
+        "version": 1,
+        "ok": true,
+        "result": {
+          "schema_version": 1,
+          "availability": "available",
+          "snapshot_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "previous_snapshot_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "state_revision": null,
+          "data": {
+            "receipt": {
+              "capability": "changes_review",
+              "storage": {
+                "kind": "user_folder",
+                "display": "developer-tools/metadata-manager/review-records.json"
+              },
+              "revision": 3,
+              "recorded_at": "2026-11-17T08:00:00Z"
+            },
+            "changes": [
+              {
+                "id": "synthetic_l1_a",
+                "level": "L1",
+                "state": "approved",
+                "kind": "student",
+                "target": "합성 예시 · synthetic_l1_a",
+                "field": "합성 예시",
+                "source": {
+                  "state": "unverified",
+                  "kind": null,
+                  "version_id": null,
+                  "sha256": null,
+                  "relative_ref": null
+                },
+                "status": {
+                  "kind": "unknown",
+                  "code": "synthetic_unverified",
+                  "text": "합성 예시 · 미검증"
+                },
+                "before": null,
+                "after": null,
+                "deleted": false,
+                "target_mono": false,
+                "subject": null,
+                "reason": "일괄",
+                "note_line": null,
+                "portrait": null,
+                "facts": [],
+                "related": []
+              },
+              {
+                "id": "synthetic_l1_b",
+                "level": "L1",
+                "state": "approved",
+                "kind": "student",
+                "target": "합성 예시 · synthetic_l1_b",
+                "field": "합성 예시",
+                "source": {
+                  "state": "unverified",
+                  "kind": null,
+                  "version_id": null,
+                  "sha256": null,
+                  "relative_ref": null
+                },
+                "status": {
+                  "kind": "unknown",
+                  "code": "synthetic_unverified",
+                  "text": "합성 예시 · 미검증"
+                },
+                "before": null,
+                "after": null,
+                "deleted": false,
+                "target_mono": false,
+                "subject": null,
+                "reason": "일괄",
+                "note_line": null,
+                "portrait": null,
+                "facts": [],
+                "related": []
+              }
+            ]
+          },
+          "unavailable_reasons": []
+        }
+      }
+    },
+    {
+      "id": "changes_approve_l3_reason",
+      "method": "metadata.manager.changes.approve",
+      "request": {
+        "version": 1,
+        "method": "metadata.manager.changes.approve",
+        "params": {
+          "change_ids": [
+            "synthetic_l3"
+          ],
+          "reason": "합성 예시 · 원천 확인",
+          "expected_snapshot_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      },
+      "response": {
+        "version": 1,
+        "ok": true,
+        "result": {
+          "schema_version": 1,
+          "availability": "available",
+          "snapshot_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "previous_snapshot_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "state_revision": null,
+          "data": {
+            "receipt": {
+              "capability": "changes_review",
+              "storage": {
+                "kind": "user_folder",
+                "display": "developer-tools/metadata-manager/review-records.json"
+              },
+              "revision": 4,
+              "recorded_at": "2026-11-17T08:00:00Z"
+            },
+            "changes": [
+              {
+                "id": "synthetic_l3",
+                "level": "L3",
+                "state": "approved",
+                "kind": "student",
+                "target": "합성 예시 · synthetic_l3",
+                "field": "합성 예시",
+                "source": {
+                  "state": "unverified",
+                  "kind": null,
+                  "version_id": null,
+                  "sha256": null,
+                  "relative_ref": null
+                },
+                "status": {
+                  "kind": "unknown",
+                  "code": "synthetic_unverified",
+                  "text": "합성 예시 · 미검증"
+                },
+                "before": null,
+                "after": null,
+                "deleted": false,
+                "target_mono": false,
+                "subject": null,
+                "reason": "합성 예시 · 원천 확인",
+                "note_line": null,
+                "portrait": null,
+                "facts": [],
+                "related": []
+              }
+            ]
+          },
+          "unavailable_reasons": []
+        }
+      }
+    },
+    {
+      "id": "changes_hold",
+      "method": "metadata.manager.changes.hold",
+      "request": {
+        "version": 1,
+        "method": "metadata.manager.changes.hold",
+        "params": {
+          "change_id": "synthetic_l3",
+          "reason": "합성 예시 · 보류",
+          "expected_snapshot_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      },
+      "response": {
+        "version": 1,
+        "ok": true,
+        "result": {
+          "schema_version": 1,
+          "availability": "available",
+          "snapshot_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "previous_snapshot_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "state_revision": null,
+          "data": {
+            "receipt": {
+              "capability": "changes_review",
+              "storage": {
+                "kind": "user_folder",
+                "display": "developer-tools/metadata-manager/review-records.json"
+              },
+              "revision": 5,
+              "recorded_at": "2026-11-17T08:00:00Z"
+            },
+            "change": {
+              "id": "synthetic_l3",
+              "level": "L3",
+              "state": "held",
+              "kind": "student",
+              "target": "합성 예시 · synthetic_l3",
+              "field": "합성 예시",
+              "source": {
+                "state": "unverified",
+                "kind": null,
+                "version_id": null,
+                "sha256": null,
+                "relative_ref": null
+              },
+              "status": {
+                "kind": "unknown",
+                "code": "synthetic_unverified",
+                "text": "합성 예시 · 미검증"
+              },
+              "before": null,
+              "after": null,
+              "deleted": false,
+              "target_mono": false,
+              "subject": null,
+              "reason": "합성 예시 · 보류",
+              "note_line": null,
+              "portrait": null,
+              "facts": [],
+              "related": []
+            }
+          },
+          "unavailable_reasons": []
+        }
+      }
+    },
+    {
+      "id": "changes_hold_no_reason",
+      "method": "metadata.manager.changes.hold",
+      "request": {
+        "version": 1,
+        "method": "metadata.manager.changes.hold",
+        "params": {
+          "change_id": "synthetic_l1_a",
+          "reason": null,
+          "expected_snapshot_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      },
+      "response": {
+        "version": 1,
+        "ok": true,
+        "result": {
+          "schema_version": 1,
+          "availability": "available",
+          "snapshot_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "previous_snapshot_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "state_revision": null,
+          "data": {
+            "receipt": {
+              "capability": "changes_review",
+              "storage": {
+                "kind": "user_folder",
+                "display": "developer-tools/metadata-manager/review-records.json"
+              },
+              "revision": 5,
+              "recorded_at": "2026-11-17T08:00:00Z"
+            },
+            "change": {
+              "id": "synthetic_l1_a",
+              "level": "L1",
+              "state": "held",
+              "kind": "student",
+              "target": "합성 예시 · synthetic_l1_a",
+              "field": "합성 예시",
+              "source": {
+                "state": "unverified",
+                "kind": null,
+                "version_id": null,
+                "sha256": null,
+                "relative_ref": null
+              },
+              "status": {
+                "kind": "unknown",
+                "code": "synthetic_unverified",
+                "text": "합성 예시 · 미검증"
+              },
+              "before": null,
+              "after": null,
+              "deleted": false,
+              "target_mono": false,
+              "subject": null,
+              "reason": null,
+              "note_line": null,
+              "portrait": null,
+              "facts": [],
+              "related": []
+            }
+          },
+          "unavailable_reasons": []
+        }
+      }
+    },
+    {
+      "id": "release_bundle_set_checked",
+      "method": "metadata.manager.release.bundle.set",
+      "request": {
+        "version": 1,
+        "method": "metadata.manager.release.bundle.set",
+        "params": {
+          "bundle_id": "synthetic_a",
+          "checked": true,
+          "expected_snapshot_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      },
+      "response": {
+        "version": 1,
+        "ok": true,
+        "result": {
+          "schema_version": 1,
+          "availability": "available",
+          "snapshot_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "previous_snapshot_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "state_revision": null,
+          "data": {
+            "receipt": {
+              "capability": "release_bundle_check",
+              "storage": {
+                "kind": "user_folder",
+                "display": "developer-tools/metadata-manager/review-records.json"
+              },
+              "revision": 6,
+              "recorded_at": "2026-11-17T08:00:00Z"
+            },
+            "view": {
+              "version": null,
+              "data_version": null,
+              "snapshot": [],
+              "first_run": [],
+              "history": [],
+              "bundles": [
+                {
+                  "id": "synthetic_a",
+                  "label": "합성 예시",
+                  "status": {
+                    "kind": "unknown",
+                    "code": "synthetic_unverified",
+                    "text": "합성 예시 · 미검증"
+                  },
+                  "checked": true
+                },
+                {
+                  "id": "synthetic_b",
+                  "label": "합성 예시 둘",
+                  "status": {
+                    "kind": "unknown",
+                    "code": "synthetic_unverified",
+                    "text": "합성 예시 · 미검증"
+                  },
+                  "checked": null
+                }
+              ],
+              "note_title": null,
+              "note_lines": [],
+              "note_acknowledged": [],
+              "planned": [
+                {
+                  "label": "합성 예시",
+                  "name": null,
+                  "size_bytes": null,
+                  "sha256": null,
+                  "status": {
+                    "kind": "unknown",
+                    "code": "synthetic_unverified",
+                    "text": "합성 예시 · 미검증"
+                  }
+                }
+              ],
+              "artifacts": null,
+              "built_at": null
+            }
+          },
+          "unavailable_reasons": []
+        }
+      }
+    },
+    {
+      "id": "release_bundle_set_unchecked",
+      "method": "metadata.manager.release.bundle.set",
+      "request": {
+        "version": 1,
+        "method": "metadata.manager.release.bundle.set",
+        "params": {
+          "bundle_id": "synthetic_a",
+          "checked": false,
+          "expected_snapshot_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      },
+      "response": {
+        "version": 1,
+        "ok": true,
+        "result": {
+          "schema_version": 1,
+          "availability": "available",
+          "snapshot_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "previous_snapshot_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "state_revision": null,
+          "data": {
+            "receipt": {
+              "capability": "release_bundle_check",
+              "storage": {
+                "kind": "user_folder",
+                "display": "developer-tools/metadata-manager/review-records.json"
+              },
+              "revision": 7,
+              "recorded_at": "2026-11-17T08:00:00Z"
+            },
+            "view": {
+              "version": null,
+              "data_version": null,
+              "snapshot": [],
+              "first_run": [],
+              "history": [],
+              "bundles": [
+                {
+                  "id": "synthetic_a",
+                  "label": "합성 예시",
+                  "status": {
+                    "kind": "unknown",
+                    "code": "synthetic_unverified",
+                    "text": "합성 예시 · 미검증"
+                  },
+                  "checked": false
+                },
+                {
+                  "id": "synthetic_b",
+                  "label": "합성 예시 둘",
+                  "status": {
+                    "kind": "unknown",
+                    "code": "synthetic_unverified",
+                    "text": "합성 예시 · 미검증"
+                  },
+                  "checked": null
+                }
+              ],
+              "note_title": null,
+              "note_lines": [],
+              "note_acknowledged": [],
+              "planned": [
+                {
+                  "label": "합성 예시",
+                  "name": null,
+                  "size_bytes": null,
+                  "sha256": null,
+                  "status": {
+                    "kind": "unknown",
+                    "code": "synthetic_unverified",
+                    "text": "합성 예시 · 미검증"
+                  }
+                }
+              ],
+              "artifacts": null,
+              "built_at": null
+            }
+          },
+          "unavailable_reasons": []
+        }
+      }
+    },
+    {
+      "id": "update_step_dry_run_ready",
+      "method": "metadata.manager.update.step.dry_run",
+      "request": {
+        "version": 1,
+        "method": "metadata.manager.update.step.dry_run",
+        "params": {
+          "step_number": 1,
+          "expected_snapshot_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      },
+      "response": {
+        "version": 1,
+        "ok": true,
+        "result": {
+          "schema_version": 1,
+          "availability": "available",
+          "snapshot_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "previous_snapshot_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "state_revision": null,
+          "data": {
+            "plan": {
+              "step_number": 1,
+              "title": "합성 예시 · 단계 1",
+              "ready": true,
+              "blocked_by": [],
+              "would_run": [
+                {
+                  "tool": "synthetic/update_step",
+                  "arguments": [
+                    "--step=1",
+                    "--check"
+                  ]
+                }
+              ],
+              "expected_changes": [
+                {
+                  "kind": "store",
+                  "target": "synthetic/objects/new-version",
+                  "change": "add",
+                  "note": "합성 예시 · 실제 실행 때만 생기는 변경"
+                },
+                {
+                  "kind": "lock",
+                  "target": "ba-data.lock",
+                  "change": "modify",
+                  "note": "합성 예시 · 실제 실행 때만 바뀌는 판"
+                }
+              ],
+              "requires_user_pc": true,
+              "written": false
+            }
+          },
+          "unavailable_reasons": []
+        }
+      }
+    },
+    {
+      "id": "update_step_dry_run_blocked",
+      "method": "metadata.manager.update.step.dry_run",
+      "request": {
+        "version": 1,
+        "method": "metadata.manager.update.step.dry_run",
+        "params": {
+          "step_number": 3,
+          "expected_snapshot_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      },
+      "response": {
+        "version": 1,
+        "ok": true,
+        "result": {
+          "schema_version": 1,
+          "availability": "partial",
+          "snapshot_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "previous_snapshot_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "state_revision": null,
+          "data": {
+            "plan": {
+              "step_number": 3,
+              "title": "합성 예시 · 단계 3",
+              "ready": false,
+              "blocked_by": [
+                "앞 단계 ②가 아직 끝나지 않았습니다."
+              ],
+              "would_run": [
+                {
+                  "tool": "synthetic/update_step",
+                  "arguments": [
+                    "--step=3",
+                    "--check"
+                  ]
+                }
+              ],
+              "expected_changes": [
+                {
+                  "kind": "store",
+                  "target": "synthetic/objects/new-version",
+                  "change": "add",
+                  "note": "합성 예시 · 실제 실행 때만 생기는 변경"
+                },
+                {
+                  "kind": "lock",
+                  "target": "ba-data.lock",
+                  "change": "modify",
+                  "note": "합성 예시 · 실제 실행 때만 바뀌는 판"
+                }
+              ],
+              "requires_user_pc": true,
+              "written": false
+            }
+          },
+          "unavailable_reasons": [
+            "update_execution_unavailable"
+          ]
+        }
+      }
+    },
+    {
+      "id": "release_build_dry_run_blocked",
+      "method": "metadata.manager.release.build.dry_run",
+      "request": {
+        "version": 1,
+        "method": "metadata.manager.release.build.dry_run",
+        "params": {
+          "expected_snapshot_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      },
+      "response": {
+        "version": 1,
+        "ok": true,
+        "result": {
+          "schema_version": 1,
+          "availability": "partial",
+          "snapshot_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "previous_snapshot_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "state_revision": null,
+          "data": {
+            "plan": {
+              "ready": false,
+              "blocked_by": [
+                "① 배포 점검: 확인하지 않은 경고가 1개 있습니다.",
+                "동봉물 2개 중 1개를 아직 확인하지 않았습니다."
+              ],
+              "would_run": [
+                {
+                  "tool": "synthetic/release_build",
+                  "arguments": [
+                    "--version=v0.0.0-synthetic"
+                  ]
+                }
+              ],
+              "expected_artifacts": [
+                {
+                  "name": "synthetic-release.zip",
+                  "kind": "zip",
+                  "note": "합성 예시"
+                },
+                {
+                  "name": "synthetic-release.sha256",
+                  "kind": "checksum",
+                  "note": "합성 예시"
+                }
+              ],
+              "expected_changes": [
+                {
+                  "kind": "release_output",
+                  "target": "synthetic-release.zip",
+                  "change": "add",
+                  "note": "합성 예시 · 실제 실행 때만 생기는 파일"
+                }
+              ],
+              "requires_user_pc": true,
+              "written": false
+            }
+          },
+          "unavailable_reasons": [
+            "release_evidence_unavailable"
+          ]
+        }
+      }
+    },
+    {
+      "id": "release_build_dry_run_ready",
+      "method": "metadata.manager.release.build.dry_run",
+      "request": {
+        "version": 1,
+        "method": "metadata.manager.release.build.dry_run",
+        "params": {
+          "expected_snapshot_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      },
+      "response": {
+        "version": 1,
+        "ok": true,
+        "result": {
+          "schema_version": 1,
+          "availability": "available",
+          "snapshot_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "previous_snapshot_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "state_revision": null,
+          "data": {
+            "plan": {
+              "ready": true,
+              "blocked_by": [],
+              "would_run": [
+                {
+                  "tool": "synthetic/release_build",
+                  "arguments": [
+                    "--version=v0.0.0-synthetic"
+                  ]
+                }
+              ],
+              "expected_artifacts": [
+                {
+                  "name": "synthetic-release.zip",
+                  "kind": "zip",
+                  "note": "합성 예시"
+                },
+                {
+                  "name": "synthetic-release.sha256",
+                  "kind": "checksum",
+                  "note": "합성 예시"
+                }
+              ],
+              "expected_changes": [
+                {
+                  "kind": "release_output",
+                  "target": "synthetic-release.zip",
+                  "change": "add",
+                  "note": "합성 예시 · 실제 실행 때만 생기는 파일"
+                }
+              ],
+              "requires_user_pc": true,
+              "written": false
+            }
+          },
+          "unavailable_reasons": []
+        }
+      }
+    }
+  ],
+  "errors": [
+    {
+      "version": 1,
+      "ok": false,
+      "error": {
+        "type": "Busy",
+        "message": "다른 쓰기가 진행 중입니다. 잠시 뒤 다시 시도하세요."
+      }
+    },
+    {
+      "version": 1,
+      "ok": false,
+      "error": {
+        "type": "Cancelled",
+        "message": "취소되었습니다."
+      }
+    },
+    {
+      "version": 1,
+      "ok": false,
+      "error": {
+        "type": "IdempotencyConflict",
+        "message": "같은 요청 키로 다른 내용이 왔습니다."
+      }
+    },
+    {
+      "version": 1,
+      "ok": false,
+      "error": {
+        "type": "Internal",
+        "message": "저장하지 못했습니다. 원래 파일은 그대로입니다."
+      }
+    },
+    {
+      "version": 1,
+      "ok": false,
+      "error": {
+        "type": "NotFound",
+        "message": "대상을 찾을 수 없습니다."
+      }
+    },
+    {
+      "version": 1,
+      "ok": false,
+      "error": {
+        "type": "PreviewExpired",
+        "message": "미리보기가 만료되었습니다."
+      }
+    },
+    {
+      "version": 1,
+      "ok": false,
+      "error": {
+        "type": "RevisionConflict",
+        "message": "기록 판이 맞지 않습니다."
+      }
+    },
+    {
+      "version": 1,
+      "ok": false,
+      "error": {
+        "type": "StaleSnapshot",
+        "message": "다른 곳에서 자료가 바뀌었습니다. 다시 읽은 뒤 시도하세요."
+      }
+    },
+    {
+      "version": 1,
+      "ok": false,
+      "error": {
+        "type": "Unavailable",
+        "message": "이 쓰기는 지금 쓸 수 없습니다."
+      }
+    },
+    {
+      "version": 1,
+      "ok": false,
+      "error": {
+        "type": "Validation",
+        "message": "요청 형식이 올바르지 않습니다."
+      }
+    }
+  ]
+}

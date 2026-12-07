@@ -1,0 +1,301 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "IPD1 inventory_preparation v1",
+  "type": "object",
+  "properties": {
+    "version": {
+      "type": "integer",
+      "const": 1
+    },
+    "generation": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "source": {
+      "enum": [
+        "item",
+        "equipment"
+      ]
+    },
+    "profile": {
+      "enum": [
+        "student_elephs",
+        "tech_notes",
+        "tactical_bd",
+        "ooparts",
+        "activity_reports",
+        "presents",
+        "equipment"
+      ]
+    },
+    "stage": {
+      "const": "open_menu"
+    },
+    "status": {
+      "enum": [
+        "in_progress",
+        "ready",
+        "unconfirmed",
+        "interrupted"
+      ]
+    },
+    "error_code": {
+      "enum": [
+        null,
+        "inventory_filter_unconfirmed",
+        "cancelled",
+        "input_failed",
+        "input_partial",
+        "input_busy",
+        "input_focus_changed",
+        "input_geometry_changed",
+        "other"
+      ]
+    },
+    "attempts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "attempt": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2
+          },
+          "button": {
+            "enum": [
+              "filtermenu_button",
+              "eq_filtermenu_button"
+            ]
+          },
+          "methods_attempted": {
+            "enum": [
+              [],
+              [
+                "send_input"
+              ],
+              [
+                "post_message"
+              ],
+              [
+                "send_input",
+                "post_message"
+              ]
+            ]
+          },
+          "foreground_acquired": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "foreground": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "same_process": {
+                    "anyOf": [
+                      {
+                        "type": "boolean"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "same_root": {
+                    "anyOf": [
+                      {
+                        "type": "boolean"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "window_class": {
+                    "enum": [
+                      "unity",
+                      "dialog",
+                      "chromium",
+                      "app_frame",
+                      "shell",
+                      "other",
+                      "unknown",
+                      "planner"
+                    ]
+                  }
+                },
+                "required": [
+                  "same_process",
+                  "same_root",
+                  "window_class"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "input_completed": {
+            "type": "boolean"
+          },
+          "input_error_code": {
+            "enum": [
+              null,
+              "cancelled",
+              "input_failed",
+              "input_partial",
+              "input_busy",
+              "input_focus_changed",
+              "input_geometry_changed",
+              "other"
+            ]
+          },
+          "observations": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "observation": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 3
+                },
+                "scores": {
+                  "type": "object",
+                  "properties": {
+                    "filter_title": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 1
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "sort_rule_check": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 1
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "sort_name_rule_check": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 1
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "eq_sort_rule_check": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 1
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "filter_title",
+                    "sort_rule_check",
+                    "sort_name_rule_check",
+                    "eq_sort_rule_check"
+                  ],
+                  "additionalProperties": false
+                },
+                "thresholds": {
+                  "type": "object",
+                  "properties": {
+                    "filter_title": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    "sort_check_visible": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 1
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "filter_title",
+                    "sort_check_visible"
+                  ],
+                  "additionalProperties": false
+                },
+                "menu_ready": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "observation",
+                "scores",
+                "thresholds",
+                "menu_ready"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 3
+          }
+        },
+        "required": [
+          "attempt",
+          "button",
+          "methods_attempted",
+          "foreground_acquired",
+          "foreground",
+          "input_completed",
+          "input_error_code",
+          "observations"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 2
+    }
+  },
+  "required": [
+    "version",
+    "generation",
+    "source",
+    "profile",
+    "stage",
+    "status",
+    "error_code",
+    "attempts"
+  ],
+  "additionalProperties": false,
+  "$comment": "Consumers check shape and the structural invariants in scanner-inventory-preparation-v1.md. Consumers must not recompute menu_ready from scores/thresholds or enforce short-circuit null patterns. Those are producer-only tests. The same definition is linked into scanner-protocol-v1.schema.json; paired gate is required before release.",
+  "$id": "https://ba-planner.local/contracts/scanner-inventory-preparation-v1.schema.json"
+}

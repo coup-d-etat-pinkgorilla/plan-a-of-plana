@@ -1,0 +1,1479 @@
+{
+  "dataset_version": "tutorial-v1",
+  "content_revision": 4,
+  "synthetic": true,
+  "virtual_target_id": "tutorial:1280x720",
+  "planning_students": [
+    "kanna_swimsuit",
+    "akane",
+    "maki",
+    "mika",
+    "himari_battle",
+    "shiroko_swimsuit",
+    "neru_school_uniform"
+  ],
+  "previous_students": [
+    {
+      "version": 1,
+      "student_id": "kanna_swimsuit",
+      "values": {
+        "level": 60,
+        "student_star": 3,
+        "bond_rank": 10,
+        "ex_skill": 3,
+        "skill1": 4,
+        "skill2": 4,
+        "skill3": 4
+      },
+      "provenance": {
+        "source": "tutorial-synthetic-v1"
+      }
+    },
+    {
+      "version": 1,
+      "student_id": "akane",
+      "values": {
+        "level": 61,
+        "student_star": 3,
+        "bond_rank": 10,
+        "ex_skill": 3,
+        "skill1": 4,
+        "skill2": 4,
+        "skill3": 4
+      },
+      "provenance": {
+        "source": "tutorial-synthetic-v1"
+      }
+    },
+    {
+      "version": 1,
+      "student_id": "maki",
+      "values": {
+        "level": 62,
+        "student_star": 3,
+        "bond_rank": 10,
+        "ex_skill": 3,
+        "skill1": 4,
+        "skill2": 1,
+        "skill3": 1
+      },
+      "provenance": {
+        "source": "tutorial-synthetic-v1"
+      }
+    },
+    {
+      "version": 1,
+      "student_id": "mika",
+      "values": {
+        "level": 63,
+        "student_star": 3,
+        "bond_rank": 10,
+        "ex_skill": 3,
+        "skill1": 4,
+        "skill2": 4,
+        "skill3": 4
+      },
+      "provenance": {
+        "source": "tutorial-synthetic-v1"
+      }
+    },
+    {
+      "version": 1,
+      "student_id": "himari_battle",
+      "values": {
+        "level": 64,
+        "student_star": 3,
+        "bond_rank": 10,
+        "ex_skill": 3,
+        "skill1": 4,
+        "skill2": 4,
+        "skill3": 4
+      },
+      "provenance": {
+        "source": "tutorial-synthetic-v1"
+      }
+    },
+    {
+      "version": 1,
+      "student_id": "shiroko_swimsuit",
+      "values": {
+        "level": 65,
+        "student_star": 3,
+        "bond_rank": 10,
+        "ex_skill": 3,
+        "skill1": 4,
+        "skill2": 4,
+        "skill3": 4
+      },
+      "provenance": {
+        "source": "tutorial-synthetic-v1"
+      }
+    }
+  ],
+  "previous_inventory": [
+    {
+      "key": "Item_Icon_SkillBook_Hyakkiyako_0",
+      "item_id": "Item_Icon_SkillBook_Hyakkiyako_0",
+      "name": "백귀야행 기술 노트 (초급)",
+      "profile_id": "tech_notes",
+      "index": 0,
+      "quantity": "20"
+    },
+    {
+      "key": "Item_Icon_SkillBook_Hyakkiyako_1",
+      "item_id": "Item_Icon_SkillBook_Hyakkiyako_1",
+      "name": "백귀야행 기술 노트 (일반)",
+      "profile_id": "tech_notes",
+      "index": 1,
+      "quantity": "21"
+    },
+    {
+      "key": "Item_Icon_SkillBook_Hyakkiyako_2",
+      "item_id": "Item_Icon_SkillBook_Hyakkiyako_2",
+      "name": "백귀야행 기술 노트 (상급)",
+      "profile_id": "tech_notes",
+      "index": 2,
+      "quantity": "22"
+    },
+    {
+      "key": "Item_Icon_SkillBook_Hyakkiyako_3",
+      "item_id": "Item_Icon_SkillBook_Hyakkiyako_3",
+      "name": "백귀야행 기술 노트 (최상급)",
+      "profile_id": "tech_notes",
+      "index": 3,
+      "quantity": "23"
+    },
+    {
+      "key": "Item_Icon_SkillBook_RedWinter_0",
+      "item_id": "Item_Icon_SkillBook_RedWinter_0",
+      "name": "붉은겨울 기술 노트 (초급)",
+      "profile_id": "tech_notes",
+      "index": 4,
+      "quantity": "24"
+    },
+    {
+      "key": "Item_Icon_SkillBook_RedWinter_1",
+      "item_id": "Item_Icon_SkillBook_RedWinter_1",
+      "name": "붉은겨울 기술 노트 (일반)",
+      "profile_id": "tech_notes",
+      "index": 5,
+      "quantity": "20"
+    },
+    {
+      "key": "Item_Icon_SkillBook_RedWinter_2",
+      "item_id": "Item_Icon_SkillBook_RedWinter_2",
+      "name": "붉은겨울 기술 노트 (상급)",
+      "profile_id": "tech_notes",
+      "index": 6,
+      "quantity": "21"
+    },
+    {
+      "key": "Item_Icon_SkillBook_RedWinter_3",
+      "item_id": "Item_Icon_SkillBook_RedWinter_3",
+      "name": "붉은겨울 기술 노트 (최상급)",
+      "profile_id": "tech_notes",
+      "index": 7,
+      "quantity": "22"
+    },
+    {
+      "key": "Item_Icon_SkillBook_Trinity_0",
+      "item_id": "Item_Icon_SkillBook_Trinity_0",
+      "name": "트리니티 기술 노트 (초급)",
+      "profile_id": "tech_notes",
+      "index": 8,
+      "quantity": "23"
+    },
+    {
+      "key": "Item_Icon_SkillBook_Trinity_1",
+      "item_id": "Item_Icon_SkillBook_Trinity_1",
+      "name": "트리니티 기술 노트 (일반)",
+      "profile_id": "tech_notes",
+      "index": 9,
+      "quantity": "24"
+    }
+  ],
+  "student_examples": [
+    {
+      "classification": "changed",
+      "student": {
+        "version": 1,
+        "student_id": "kanna_swimsuit",
+        "values": {
+          "level": 70,
+          "student_star": 3,
+          "bond_rank": 10,
+          "ex_skill": 3,
+          "skill1": 4,
+          "skill2": 4,
+          "skill3": 4
+        },
+        "provenance": {
+          "source": "tutorial-synthetic-v1"
+        }
+      },
+      "review_required": false,
+      "fallback_capture_required": false
+    },
+    {
+      "classification": "changed",
+      "student": {
+        "version": 1,
+        "student_id": "akane",
+        "values": {
+          "level": 71,
+          "student_star": 3,
+          "bond_rank": 10,
+          "ex_skill": 3,
+          "skill1": 4,
+          "skill2": 4,
+          "skill3": 4
+        },
+        "provenance": {
+          "source": "tutorial-synthetic-v1"
+        }
+      },
+      "review_required": false,
+      "fallback_capture_required": false
+    },
+    {
+      "classification": "changed",
+      "student": {
+        "version": 1,
+        "student_id": "maki",
+        "values": {
+          "level": 72,
+          "student_star": 3,
+          "bond_rank": 10,
+          "ex_skill": 3,
+          "skill1": 4,
+          "skill2": 1,
+          "skill3": 1
+        },
+        "provenance": {
+          "source": "tutorial-synthetic-v1"
+        }
+      },
+      "review_required": false,
+      "fallback_capture_required": false
+    },
+    {
+      "classification": "changed",
+      "student": {
+        "version": 1,
+        "student_id": "mika",
+        "values": {
+          "level": 73,
+          "student_star": 3,
+          "bond_rank": 10,
+          "ex_skill": 3,
+          "skill1": 4,
+          "skill2": 4,
+          "skill3": 4
+        },
+        "provenance": {
+          "source": "tutorial-synthetic-v1"
+        }
+      },
+      "review_required": false,
+      "fallback_capture_required": false
+    },
+    {
+      "classification": "changed",
+      "student": {
+        "version": 1,
+        "student_id": "himari_battle",
+        "values": {
+          "level": 74,
+          "student_star": 3,
+          "bond_rank": 10,
+          "ex_skill": 3,
+          "skill1": 4,
+          "skill2": 4,
+          "skill3": 4
+        },
+        "provenance": {
+          "source": "tutorial-synthetic-v1"
+        }
+      },
+      "review_required": false,
+      "fallback_capture_required": false
+    },
+    {
+      "classification": "changed",
+      "student": {
+        "version": 1,
+        "student_id": "shiroko_swimsuit",
+        "values": {
+          "level": 75,
+          "student_star": 3,
+          "bond_rank": 10,
+          "ex_skill": 3,
+          "skill1": 4,
+          "skill2": 4,
+          "skill3": 4
+        },
+        "provenance": {
+          "source": "tutorial-synthetic-v1"
+        }
+      },
+      "review_required": false,
+      "fallback_capture_required": false
+    },
+    {
+      "classification": "new",
+      "student": {
+        "version": 1,
+        "student_id": "neru_school_uniform",
+        "values": {
+          "level": 60,
+          "student_star": 3,
+          "bond_rank": 10,
+          "ex_skill": 3,
+          "skill1": 4,
+          "skill2": 4,
+          "skill3": 4
+        },
+        "provenance": {
+          "source": "tutorial-synthetic-v1"
+        }
+      },
+      "review_required": false,
+      "fallback_capture_required": false
+    },
+    {
+      "classification": "review",
+      "student": {
+        "version": 1,
+        "student_id": "yuuka",
+        "values": {
+          "level": 70,
+          "student_star": 3,
+          "bond_rank": 10,
+          "ex_skill": 3,
+          "skill1": 4,
+          "skill2": 4,
+          "skill3": 4
+        },
+        "provenance": {
+          "source": "tutorial-synthetic-v1"
+        }
+      },
+      "review_required": true,
+      "fallback_capture_required": true
+    },
+    {
+      "classification": "review",
+      "student": {
+        "version": 1,
+        "student_id": "hina",
+        "values": {
+          "level": 70,
+          "student_star": 3,
+          "bond_rank": 10,
+          "ex_skill": 3,
+          "skill1": 4,
+          "skill2": 4,
+          "skill3": 4
+        },
+        "provenance": {
+          "source": "tutorial-synthetic-v1"
+        }
+      },
+      "review_required": true,
+      "fallback_capture_required": false
+    }
+  ],
+  "inventory_examples": {
+    "tech_notes": [
+      {
+        "entry": {
+          "key": "Item_Icon_SkillBook_Hyakkiyako_0",
+          "item_id": "Item_Icon_SkillBook_Hyakkiyako_0",
+          "name": "백귀야행 기술 노트 (초급)",
+          "profile_id": "tech_notes",
+          "index": 0,
+          "observed_slot": 0,
+          "quantity": "20"
+        },
+        "review_required": false,
+        "synthetic": true,
+        "suggested_approval": true
+      },
+      {
+        "entry": {
+          "key": "Item_Icon_SkillBook_Hyakkiyako_1",
+          "item_id": "Item_Icon_SkillBook_Hyakkiyako_1",
+          "name": "백귀야행 기술 노트 (일반)",
+          "profile_id": "tech_notes",
+          "index": 1,
+          "observed_slot": 1,
+          "quantity": "21"
+        },
+        "review_required": false,
+        "synthetic": true,
+        "suggested_approval": true
+      },
+      {
+        "entry": {
+          "key": "Item_Icon_SkillBook_Hyakkiyako_2",
+          "item_id": "Item_Icon_SkillBook_Hyakkiyako_2",
+          "name": "백귀야행 기술 노트 (상급)",
+          "profile_id": "tech_notes",
+          "index": 2,
+          "observed_slot": 2,
+          "quantity": "22"
+        },
+        "review_required": false,
+        "synthetic": true,
+        "suggested_approval": true
+      },
+      {
+        "entry": {
+          "key": "Item_Icon_SkillBook_Hyakkiyako_3",
+          "item_id": "Item_Icon_SkillBook_Hyakkiyako_3",
+          "name": "백귀야행 기술 노트 (최상급)",
+          "profile_id": "tech_notes",
+          "index": 3,
+          "observed_slot": 3,
+          "quantity": "23"
+        },
+        "review_required": false,
+        "synthetic": true,
+        "suggested_approval": true
+      },
+      {
+        "entry": {
+          "key": "Item_Icon_SkillBook_RedWinter_0",
+          "item_id": "Item_Icon_SkillBook_RedWinter_0",
+          "name": "붉은겨울 기술 노트 (초급)",
+          "profile_id": "tech_notes",
+          "index": 4,
+          "observed_slot": 4,
+          "quantity": "24"
+        },
+        "review_required": false,
+        "synthetic": true,
+        "suggested_approval": true
+      },
+      {
+        "entry": {
+          "key": "Item_Icon_SkillBook_RedWinter_1",
+          "item_id": "Item_Icon_SkillBook_RedWinter_1",
+          "name": "붉은겨울 기술 노트 (일반)",
+          "profile_id": "tech_notes",
+          "index": 5,
+          "observed_slot": 5,
+          "quantity": "25"
+        },
+        "review_required": false,
+        "synthetic": true,
+        "suggested_approval": true
+      },
+      {
+        "entry": {
+          "key": "Item_Icon_SkillBook_RedWinter_2",
+          "item_id": "Item_Icon_SkillBook_RedWinter_2",
+          "name": "붉은겨울 기술 노트 (상급)",
+          "profile_id": "tech_notes",
+          "index": 6,
+          "observed_slot": 6,
+          "quantity": "26"
+        },
+        "review_required": false,
+        "synthetic": true,
+        "suggested_approval": true
+      },
+      {
+        "entry": {
+          "key": "Item_Icon_SkillBook_RedWinter_3",
+          "item_id": "Item_Icon_SkillBook_RedWinter_3",
+          "name": "붉은겨울 기술 노트 (최상급)",
+          "profile_id": "tech_notes",
+          "index": 7,
+          "observed_slot": 7,
+          "quantity": "27"
+        },
+        "review_required": false,
+        "synthetic": true,
+        "suggested_approval": true
+      },
+      {
+        "entry": {
+          "key": "Item_Icon_SkillBook_Trinity_0",
+          "item_id": "Item_Icon_SkillBook_Trinity_0",
+          "name": "트리니티 기술 노트 (초급)",
+          "profile_id": "tech_notes",
+          "index": 8,
+          "observed_slot": 8,
+          "quantity": "28"
+        },
+        "review_required": false,
+        "synthetic": true,
+        "suggested_approval": true
+      },
+      {
+        "entry": {
+          "key": "Item_Icon_SkillBook_Trinity_1",
+          "item_id": "Item_Icon_SkillBook_Trinity_1",
+          "name": "트리니티 기술 노트 (일반)",
+          "profile_id": "tech_notes",
+          "index": 9,
+          "observed_slot": 9,
+          "quantity": "29"
+        },
+        "review_required": false,
+        "synthetic": true,
+        "suggested_approval": true
+      },
+      {
+        "entry": {
+          "key": "Item_Icon_SkillBook_Trinity_2",
+          "item_id": "Item_Icon_SkillBook_Trinity_2",
+          "name": "트리니티 기술 노트 (상급)",
+          "profile_id": "tech_notes",
+          "index": 10,
+          "observed_slot": 10,
+          "quantity": "30"
+        },
+        "review_required": false,
+        "synthetic": true,
+        "suggested_approval": true
+      },
+      {
+        "entry": {
+          "key": "Item_Icon_SkillBook_Trinity_3",
+          "item_id": "Item_Icon_SkillBook_Trinity_3",
+          "name": "트리니티 기술 노트 (최상급)",
+          "profile_id": "tech_notes",
+          "index": 11,
+          "observed_slot": 11,
+          "quantity": "31"
+        },
+        "review_required": false,
+        "synthetic": true,
+        "suggested_approval": true
+      },
+      {
+        "entry": {
+          "key": "Item_Icon_SkillBook_Gehenna_0",
+          "item_id": "Item_Icon_SkillBook_Gehenna_0",
+          "name": "게헨나 기술 노트 (초급)",
+          "profile_id": "tech_notes",
+          "index": 12,
+          "observed_slot": 12,
+          "quantity": "32"
+        },
+        "review_required": false,
+        "synthetic": true,
+        "suggested_approval": true
+      },
+      {
+        "entry": {
+          "key": "Item_Icon_SkillBook_Gehenna_1",
+          "item_id": "Item_Icon_SkillBook_Gehenna_1",
+          "name": "게헨나 기술 노트 (일반)",
+          "profile_id": "tech_notes",
+          "index": 13,
+          "observed_slot": 13,
+          "quantity": "33"
+        },
+        "review_required": false,
+        "synthetic": true,
+        "suggested_approval": true
+      },
+      {
+        "entry": {
+          "key": "Item_Icon_SkillBook_Gehenna_2",
+          "item_id": "Item_Icon_SkillBook_Gehenna_2",
+          "name": "게헨나 기술 노트 (상급)",
+          "profile_id": "tech_notes",
+          "index": 14,
+          "observed_slot": 14,
+          "quantity": "34"
+        },
+        "review_required": false,
+        "synthetic": true,
+        "suggested_approval": true
+      },
+      {
+        "entry": {
+          "key": "Item_Icon_SkillBook_Gehenna_3",
+          "item_id": "Item_Icon_SkillBook_Gehenna_3",
+          "name": "게헨나 기술 노트 (최상급)",
+          "profile_id": "tech_notes",
+          "index": 15,
+          "observed_slot": 15,
+          "quantity": "35"
+        },
+        "review_required": false,
+        "synthetic": true,
+        "suggested_approval": true
+      },
+      {
+        "entry": {
+          "key": "Item_Icon_SkillBook_Abydos_0",
+          "item_id": "Item_Icon_SkillBook_Abydos_0",
+          "name": "아비도스 기술 노트 (초급)",
+          "profile_id": "tech_notes",
+          "index": 16,
+          "observed_slot": 16,
+          "quantity": "36"
+        },
+        "review_required": false,
+        "synthetic": true,
+        "suggested_approval": true
+      },
+      {
+        "entry": {
+          "key": "Item_Icon_SkillBook_Abydos_1",
+          "item_id": "Item_Icon_SkillBook_Abydos_1",
+          "name": "아비도스 기술 노트 (일반)",
+          "profile_id": "tech_notes",
+          "index": 17,
+          "observed_slot": 17,
+          "quantity": "37"
+        },
+        "review_required": false,
+        "synthetic": true,
+        "suggested_approval": true
+      },
+      {
+        "entry": {
+          "key": "Item_Icon_SkillBook_Abydos_2",
+          "item_id": "Item_Icon_SkillBook_Abydos_2",
+          "name": "아비도스 기술 노트 (상급)",
+          "profile_id": "tech_notes",
+          "index": 18,
+          "observed_slot": 18,
+          "quantity": "38"
+        },
+        "review_required": false,
+        "synthetic": true,
+        "suggested_approval": true
+      },
+      {
+        "entry": {
+          "key": "Item_Icon_SkillBook_Abydos_3",
+          "item_id": "Item_Icon_SkillBook_Abydos_3",
+          "name": "아비도스 기술 노트 (최상급)",
+          "profile_id": "tech_notes",
+          "index": 19,
+          "observed_slot": 19,
+          "quantity": "39"
+        },
+        "review_required": false,
+        "synthetic": true,
+        "suggested_approval": true
+      },
+      {
+        "entry": {
+          "key": "Item_Icon_SkillBook_Millennium_0",
+          "item_id": "Item_Icon_SkillBook_Millennium_0",
+          "name": "밀레니엄 기술 노트 (초급)",
+          "profile_id": "tech_notes",
+          "index": 20,
+          "observed_slot": 20,
+          "quantity": "40"
+        },
+        "review_required": false,
+        "synthetic": true,
+        "suggested_approval": true
+      },
+      {
+        "entry": {
+          "key": "Item_Icon_SkillBook_Millennium_1",
+          "item_id": "Item_Icon_SkillBook_Millennium_1",
+          "name": "밀레니엄 기술 노트 (일반)",
+          "profile_id": "tech_notes",
+          "index": 21,
+          "observed_slot": 21,
+          "quantity": "41"
+        },
+        "review_required": false,
+        "synthetic": true,
+        "suggested_approval": true
+      },
+      {
+        "entry": {
+          "key": "Item_Icon_SkillBook_Millennium_2",
+          "item_id": "Item_Icon_SkillBook_Millennium_2",
+          "name": "밀레니엄 기술 노트 (상급)",
+          "profile_id": "tech_notes",
+          "index": 22,
+          "observed_slot": 22,
+          "quantity": "42"
+        },
+        "review_required": false,
+        "synthetic": true,
+        "suggested_approval": true
+      },
+      {
+        "entry": {
+          "key": "Item_Icon_SkillBook_Millennium_3",
+          "item_id": "Item_Icon_SkillBook_Millennium_3",
+          "name": "밀레니엄 기술 노트 (최상급)",
+          "profile_id": "tech_notes",
+          "index": 23,
+          "observed_slot": 23,
+          "quantity": "43"
+        },
+        "review_required": false,
+        "synthetic": true,
+        "suggested_approval": true
+      },
+      {
+        "entry": {
+          "key": "Item_Icon_SkillBook_Arius_0",
+          "item_id": "Item_Icon_SkillBook_Arius_0",
+          "name": "아리우스 기술 노트 (초급)",
+          "profile_id": "tech_notes",
+          "index": 24,
+          "observed_slot": 24,
+          "quantity": "44"
+        },
+        "review_required": false,
+        "synthetic": true,
+        "suggested_approval": true
+      },
+      {
+        "entry": {
+          "key": "Item_Icon_SkillBook_Arius_1",
+          "item_id": "Item_Icon_SkillBook_Arius_1",
+          "name": "아리우스 기술 노트 (일반)",
+          "profile_id": "tech_notes",
+          "index": 25,
+          "observed_slot": 25,
+          "quantity": "45"
+        },
+        "review_required": false,
+        "synthetic": true,
+        "suggested_approval": true
+      },
+      {
+        "entry": {
+          "key": "Item_Icon_SkillBook_Arius_2",
+          "item_id": "Item_Icon_SkillBook_Arius_2",
+          "name": "아리우스 기술 노트 (상급)",
+          "profile_id": "tech_notes",
+          "index": 26,
+          "observed_slot": 26,
+          "quantity": "46"
+        },
+        "review_required": true,
+        "synthetic": true,
+        "suggested_approval": false
+      },
+      {
+        "entry": {
+          "key": "Item_Icon_SkillBook_Arius_3",
+          "item_id": "Item_Icon_SkillBook_Arius_3",
+          "name": "아리우스 기술 노트 (최상급)",
+          "profile_id": "tech_notes",
+          "index": 27,
+          "observed_slot": 27,
+          "quantity": "47"
+        },
+        "review_required": true,
+        "synthetic": true,
+        "suggested_approval": false
+      },
+      {
+        "entry": {
+          "key": "Item_Icon_SkillBook_Shanhaijing_0",
+          "item_id": "Item_Icon_SkillBook_Shanhaijing_0",
+          "name": "산해경 기술 노트 (초급)",
+          "profile_id": "tech_notes",
+          "index": 28,
+          "observed_slot": 28,
+          "quantity": null
+        },
+        "review_required": true,
+        "synthetic": true,
+        "suggested_approval": false
+      },
+      {
+        "entry": {
+          "key": "Item_Icon_SkillBook_Shanhaijing_1",
+          "item_id": "Item_Icon_SkillBook_Shanhaijing_1",
+          "name": "산해경 기술 노트 (일반)",
+          "profile_id": "tech_notes",
+          "index": 29,
+          "observed_slot": 29,
+          "quantity": null
+        },
+        "review_required": true,
+        "synthetic": true,
+        "suggested_approval": false
+      }
+    ],
+    "tactical_bd": [
+      {
+        "entry": {
+          "key": "Item_Icon_Material_ExSkill_Hyakkiyako_0",
+          "item_id": "Item_Icon_Material_ExSkill_Hyakkiyako_0",
+          "name": "백귀야행 전술 교육 BD (초급)",
+          "profile_id": "tactical_bd",
+          "index": 0,
+          "observed_slot": 0,
+          "quantity": "20"
+        },
+        "review_required": false,
+        "synthetic": true,
+        "suggested_approval": true
+      },
+      {
+        "entry": {
+          "key": "Item_Icon_Material_ExSkill_Hyakkiyako_1",
+          "item_id": "Item_Icon_Material_ExSkill_Hyakkiyako_1",
+          "name": "백귀야행 전술 교육 BD (일반)",
+          "profile_id": "tactical_bd",
+          "index": 1,
+          "observed_slot": 1,
+          "quantity": "21"
+        },
+        "review_required": false,
+        "synthetic": true,
+        "suggested_approval": true
+      },
+      {
+        "entry": {
+          "key": "Item_Icon_Material_ExSkill_Hyakkiyako_2",
+          "item_id": "Item_Icon_Material_ExSkill_Hyakkiyako_2",
+          "name": "백귀야행 전술 교육 BD (상급)",
+          "profile_id": "tactical_bd",
+          "index": 2,
+          "observed_slot": 2,
+          "quantity": "22"
+        },
+        "review_required": false,
+        "synthetic": true,
+        "suggested_approval": true
+      },
+      {
+        "entry": {
+          "key": "Item_Icon_Material_ExSkill_Hyakkiyako_3",
+          "item_id": "Item_Icon_Material_ExSkill_Hyakkiyako_3",
+          "name": "백귀야행 전술 교육 BD (최상급)",
+          "profile_id": "tactical_bd",
+          "index": 3,
+          "observed_slot": 3,
+          "quantity": "23"
+        },
+        "review_required": false,
+        "synthetic": true,
+        "suggested_approval": true
+      },
+      {
+        "entry": {
+          "key": "Item_Icon_Material_ExSkill_RedWinter_0",
+          "item_id": "Item_Icon_Material_ExSkill_RedWinter_0",
+          "name": "붉은겨울 전술 교육 BD (초급)",
+          "profile_id": "tactical_bd",
+          "index": 4,
+          "observed_slot": 4,
+          "quantity": "24"
+        },
+        "review_required": false,
+        "synthetic": true,
+        "suggested_approval": true
+      },
+      {
+        "entry": {
+          "key": "Item_Icon_Material_ExSkill_RedWinter_1",
+          "item_id": "Item_Icon_Material_ExSkill_RedWinter_1",
+          "name": "붉은겨울 전술 교육 BD (일반)",
+          "profile_id": "tactical_bd",
+          "index": 5,
+          "observed_slot": 5,
+          "quantity": "25"
+        },
+        "review_required": false,
+        "synthetic": true,
+        "suggested_approval": true
+      },
+      {
+        "entry": {
+          "key": "Item_Icon_Material_ExSkill_RedWinter_2",
+          "item_id": "Item_Icon_Material_ExSkill_RedWinter_2",
+          "name": "붉은겨울 전술 교육 BD (상급)",
+          "profile_id": "tactical_bd",
+          "index": 6,
+          "observed_slot": 6,
+          "quantity": "26"
+        },
+        "review_required": false,
+        "synthetic": true,
+        "suggested_approval": true
+      },
+      {
+        "entry": {
+          "key": "Item_Icon_Material_ExSkill_RedWinter_3",
+          "item_id": "Item_Icon_Material_ExSkill_RedWinter_3",
+          "name": "붉은겨울 전술 교육 BD (최상급)",
+          "profile_id": "tactical_bd",
+          "index": 7,
+          "observed_slot": 7,
+          "quantity": "27"
+        },
+        "review_required": false,
+        "synthetic": true,
+        "suggested_approval": true
+      },
+      {
+        "entry": {
+          "key": "Item_Icon_Material_ExSkill_Trinity_0",
+          "item_id": "Item_Icon_Material_ExSkill_Trinity_0",
+          "name": "트리니티 전술 교육 BD (초급)",
+          "profile_id": "tactical_bd",
+          "index": 8,
+          "observed_slot": 8,
+          "quantity": "28"
+        },
+        "review_required": false,
+        "synthetic": true,
+        "suggested_approval": true
+      },
+      {
+        "entry": {
+          "key": "Item_Icon_Material_ExSkill_Trinity_1",
+          "item_id": "Item_Icon_Material_ExSkill_Trinity_1",
+          "name": "트리니티 전술 교육 BD (일반)",
+          "profile_id": "tactical_bd",
+          "index": 9,
+          "observed_slot": 9,
+          "quantity": "29"
+        },
+        "review_required": false,
+        "synthetic": true,
+        "suggested_approval": true
+      },
+      {
+        "entry": {
+          "key": "Item_Icon_Material_ExSkill_Trinity_2",
+          "item_id": "Item_Icon_Material_ExSkill_Trinity_2",
+          "name": "트리니티 전술 교육 BD (상급)",
+          "profile_id": "tactical_bd",
+          "index": 10,
+          "observed_slot": 10,
+          "quantity": "30"
+        },
+        "review_required": false,
+        "synthetic": true,
+        "suggested_approval": true
+      },
+      {
+        "entry": {
+          "key": "Item_Icon_Material_ExSkill_Trinity_3",
+          "item_id": "Item_Icon_Material_ExSkill_Trinity_3",
+          "name": "트리니티 전술 교육 BD (최상급)",
+          "profile_id": "tactical_bd",
+          "index": 11,
+          "observed_slot": 11,
+          "quantity": "31"
+        },
+        "review_required": false,
+        "synthetic": true,
+        "suggested_approval": true
+      },
+      {
+        "entry": {
+          "key": "Item_Icon_Material_ExSkill_Gehenna_0",
+          "item_id": "Item_Icon_Material_ExSkill_Gehenna_0",
+          "name": "게헨나 전술 교육 BD (초급)",
+          "profile_id": "tactical_bd",
+          "index": 12,
+          "observed_slot": 12,
+          "quantity": "32"
+        },
+        "review_required": false,
+        "synthetic": true,
+        "suggested_approval": true
+      },
+      {
+        "entry": {
+          "key": "Item_Icon_Material_ExSkill_Gehenna_1",
+          "item_id": "Item_Icon_Material_ExSkill_Gehenna_1",
+          "name": "게헨나 전술 교육 BD (일반)",
+          "profile_id": "tactical_bd",
+          "index": 13,
+          "observed_slot": 13,
+          "quantity": "33"
+        },
+        "review_required": false,
+        "synthetic": true,
+        "suggested_approval": true
+      },
+      {
+        "entry": {
+          "key": "Item_Icon_Material_ExSkill_Gehenna_2",
+          "item_id": "Item_Icon_Material_ExSkill_Gehenna_2",
+          "name": "게헨나 전술 교육 BD (상급)",
+          "profile_id": "tactical_bd",
+          "index": 14,
+          "observed_slot": 14,
+          "quantity": "34"
+        },
+        "review_required": false,
+        "synthetic": true,
+        "suggested_approval": true
+      },
+      {
+        "entry": {
+          "key": "Item_Icon_Material_ExSkill_Gehenna_3",
+          "item_id": "Item_Icon_Material_ExSkill_Gehenna_3",
+          "name": "게헨나 전술 교육 BD (최상급)",
+          "profile_id": "tactical_bd",
+          "index": 15,
+          "observed_slot": 15,
+          "quantity": "35"
+        },
+        "review_required": false,
+        "synthetic": true,
+        "suggested_approval": true
+      },
+      {
+        "entry": {
+          "key": "Item_Icon_Material_ExSkill_Abydos_0",
+          "item_id": "Item_Icon_Material_ExSkill_Abydos_0",
+          "name": "아비도스 전술 교육 BD (초급)",
+          "profile_id": "tactical_bd",
+          "index": 16,
+          "observed_slot": 16,
+          "quantity": "36"
+        },
+        "review_required": false,
+        "synthetic": true,
+        "suggested_approval": true
+      },
+      {
+        "entry": {
+          "key": "Item_Icon_Material_ExSkill_Abydos_1",
+          "item_id": "Item_Icon_Material_ExSkill_Abydos_1",
+          "name": "아비도스 전술 교육 BD (일반)",
+          "profile_id": "tactical_bd",
+          "index": 17,
+          "observed_slot": 17,
+          "quantity": "37"
+        },
+        "review_required": false,
+        "synthetic": true,
+        "suggested_approval": true
+      },
+      {
+        "entry": {
+          "key": "Item_Icon_Material_ExSkill_Abydos_2",
+          "item_id": "Item_Icon_Material_ExSkill_Abydos_2",
+          "name": "아비도스 전술 교육 BD (상급)",
+          "profile_id": "tactical_bd",
+          "index": 18,
+          "observed_slot": 18,
+          "quantity": "38"
+        },
+        "review_required": false,
+        "synthetic": true,
+        "suggested_approval": true
+      },
+      {
+        "entry": {
+          "key": "Item_Icon_Material_ExSkill_Abydos_3",
+          "item_id": "Item_Icon_Material_ExSkill_Abydos_3",
+          "name": "아비도스 전술 교육 BD (최상급)",
+          "profile_id": "tactical_bd",
+          "index": 19,
+          "observed_slot": 19,
+          "quantity": "39"
+        },
+        "review_required": false,
+        "synthetic": true,
+        "suggested_approval": true
+      },
+      {
+        "entry": {
+          "key": "Item_Icon_Material_ExSkill_Millennium_0",
+          "item_id": "Item_Icon_Material_ExSkill_Millennium_0",
+          "name": "밀레니엄 전술 교육 BD (초급)",
+          "profile_id": "tactical_bd",
+          "index": 20,
+          "observed_slot": 20,
+          "quantity": "40"
+        },
+        "review_required": false,
+        "synthetic": true,
+        "suggested_approval": true
+      },
+      {
+        "entry": {
+          "key": "Item_Icon_Material_ExSkill_Millennium_1",
+          "item_id": "Item_Icon_Material_ExSkill_Millennium_1",
+          "name": "밀레니엄 전술 교육 BD (일반)",
+          "profile_id": "tactical_bd",
+          "index": 21,
+          "observed_slot": 21,
+          "quantity": "41"
+        },
+        "review_required": false,
+        "synthetic": true,
+        "suggested_approval": true
+      },
+      {
+        "entry": {
+          "key": "Item_Icon_Material_ExSkill_Millennium_2",
+          "item_id": "Item_Icon_Material_ExSkill_Millennium_2",
+          "name": "밀레니엄 전술 교육 BD (상급)",
+          "profile_id": "tactical_bd",
+          "index": 22,
+          "observed_slot": 22,
+          "quantity": "42"
+        },
+        "review_required": false,
+        "synthetic": true,
+        "suggested_approval": true
+      },
+      {
+        "entry": {
+          "key": "Item_Icon_Material_ExSkill_Millennium_3",
+          "item_id": "Item_Icon_Material_ExSkill_Millennium_3",
+          "name": "밀레니엄 전술 교육 BD (최상급)",
+          "profile_id": "tactical_bd",
+          "index": 23,
+          "observed_slot": 23,
+          "quantity": "43"
+        },
+        "review_required": false,
+        "synthetic": true,
+        "suggested_approval": true
+      },
+      {
+        "entry": {
+          "key": "Item_Icon_Material_ExSkill_Arius_0",
+          "item_id": "Item_Icon_Material_ExSkill_Arius_0",
+          "name": "아리우스 전술 교육 BD (초급)",
+          "profile_id": "tactical_bd",
+          "index": 24,
+          "observed_slot": 24,
+          "quantity": "44"
+        },
+        "review_required": false,
+        "synthetic": true,
+        "suggested_approval": true
+      },
+      {
+        "entry": {
+          "key": "Item_Icon_Material_ExSkill_Arius_1",
+          "item_id": "Item_Icon_Material_ExSkill_Arius_1",
+          "name": "아리우스 전술 교육 BD (일반)",
+          "profile_id": "tactical_bd",
+          "index": 25,
+          "observed_slot": 25,
+          "quantity": "45"
+        },
+        "review_required": false,
+        "synthetic": true,
+        "suggested_approval": true
+      },
+      {
+        "entry": {
+          "key": "Item_Icon_Material_ExSkill_Arius_2",
+          "item_id": "Item_Icon_Material_ExSkill_Arius_2",
+          "name": "아리우스 전술 교육 BD (상급)",
+          "profile_id": "tactical_bd",
+          "index": 26,
+          "observed_slot": 26,
+          "quantity": "46"
+        },
+        "review_required": false,
+        "synthetic": true,
+        "suggested_approval": true
+      },
+      {
+        "entry": {
+          "key": "Item_Icon_Material_ExSkill_Arius_3",
+          "item_id": "Item_Icon_Material_ExSkill_Arius_3",
+          "name": "아리우스 전술 교육 BD (최상급)",
+          "profile_id": "tactical_bd",
+          "index": 27,
+          "observed_slot": 27,
+          "quantity": "47"
+        },
+        "review_required": false,
+        "synthetic": true,
+        "suggested_approval": true
+      },
+      {
+        "entry": {
+          "key": "Item_Icon_Material_ExSkill_Shanhaijing_0",
+          "item_id": "Item_Icon_Material_ExSkill_Shanhaijing_0",
+          "name": "산해경 전술 교육 BD (초급)",
+          "profile_id": "tactical_bd",
+          "index": 28,
+          "observed_slot": 28,
+          "quantity": null
+        },
+        "review_required": true,
+        "synthetic": true,
+        "suggested_approval": false
+      },
+      {
+        "entry": {
+          "key": "Item_Icon_Material_ExSkill_Shanhaijing_1",
+          "item_id": "Item_Icon_Material_ExSkill_Shanhaijing_1",
+          "name": "산해경 전술 교육 BD (일반)",
+          "profile_id": "tactical_bd",
+          "index": 29,
+          "observed_slot": 29,
+          "quantity": null
+        },
+        "review_required": true,
+        "synthetic": true,
+        "suggested_approval": false
+      }
+    ]
+  },
+  "example_scenario": {
+    "version": 1,
+    "document_id": "tutorial-binah-max",
+    "kind": "scenario",
+    "name": "비나 대비 · 한 번에 MAX",
+    "phases": [
+      {
+        "phase_id": "tutorial-phase-1",
+        "name": "1순위",
+        "stages": [
+          {
+            "stage_id": "tutorial-max-kanna_swimsuit",
+            "student_id": "kanna_swimsuit",
+            "name": "한 번에 MAX",
+            "targets": {
+              "level": 90,
+              "bond_rank": 100,
+              "student_star": 5,
+              "weapon_level": 60,
+              "weapon_star": 4,
+              "ex_skill": 5,
+              "skill1": 10,
+              "skill2": 10,
+              "skill3": 10,
+              "equip1_tier": 10,
+              "equip2_tier": 10,
+              "equip3_tier": 10,
+              "equip1_level": 70,
+              "equip2_level": 70,
+              "equip3_level": 70,
+              "equip4_tier": 0,
+              "stat_hp": 25,
+              "stat_atk": 25,
+              "stat_heal": 25
+            }
+          },
+          {
+            "stage_id": "tutorial-max-maki",
+            "student_id": "maki",
+            "name": "한 번에 MAX",
+            "targets": {
+              "level": 90,
+              "bond_rank": 100,
+              "student_star": 5,
+              "weapon_level": 60,
+              "weapon_star": 4,
+              "ex_skill": 5,
+              "skill1": 10,
+              "skill2": 10,
+              "skill3": 10,
+              "equip1_tier": 10,
+              "equip2_tier": 10,
+              "equip3_tier": 10,
+              "equip1_level": 70,
+              "equip2_level": 70,
+              "equip3_level": 70,
+              "equip4_tier": 0,
+              "stat_hp": 25,
+              "stat_atk": 25,
+              "stat_heal": 25
+            }
+          },
+          {
+            "stage_id": "tutorial-max-mika",
+            "student_id": "mika",
+            "name": "한 번에 MAX",
+            "targets": {
+              "level": 90,
+              "bond_rank": 100,
+              "student_star": 5,
+              "weapon_level": 60,
+              "weapon_star": 4,
+              "ex_skill": 5,
+              "skill1": 10,
+              "skill2": 10,
+              "skill3": 10,
+              "equip1_tier": 10,
+              "equip2_tier": 10,
+              "equip3_tier": 10,
+              "equip1_level": 70,
+              "equip2_level": 70,
+              "equip3_level": 70,
+              "equip4_tier": 0,
+              "stat_hp": 25,
+              "stat_atk": 25,
+              "stat_heal": 25
+            }
+          }
+        ]
+      },
+      {
+        "phase_id": "tutorial-phase-2",
+        "name": "2순위",
+        "stages": [
+          {
+            "stage_id": "tutorial-max-shiroko_swimsuit",
+            "student_id": "shiroko_swimsuit",
+            "name": "한 번에 MAX",
+            "targets": {
+              "level": 90,
+              "bond_rank": 100,
+              "student_star": 5,
+              "weapon_level": 60,
+              "weapon_star": 4,
+              "ex_skill": 5,
+              "skill1": 10,
+              "skill2": 10,
+              "skill3": 10,
+              "equip1_tier": 10,
+              "equip2_tier": 10,
+              "equip3_tier": 10,
+              "equip1_level": 70,
+              "equip2_level": 70,
+              "equip3_level": 70,
+              "equip4_tier": 0,
+              "stat_hp": 25,
+              "stat_atk": 25,
+              "stat_heal": 25
+            }
+          },
+          {
+            "stage_id": "tutorial-max-himari_battle",
+            "student_id": "himari_battle",
+            "name": "한 번에 MAX",
+            "targets": {
+              "level": 90,
+              "bond_rank": 100,
+              "student_star": 5,
+              "weapon_level": 60,
+              "weapon_star": 4,
+              "ex_skill": 5,
+              "skill1": 10,
+              "skill2": 10,
+              "skill3": 10,
+              "equip1_tier": 10,
+              "equip2_tier": 10,
+              "equip3_tier": 10,
+              "equip1_level": 70,
+              "equip2_level": 70,
+              "equip3_level": 70,
+              "equip4_tier": 0,
+              "stat_hp": 25,
+              "stat_atk": 25,
+              "stat_heal": 25
+            }
+          },
+          {
+            "stage_id": "tutorial-max-neru_school_uniform",
+            "student_id": "neru_school_uniform",
+            "name": "한 번에 MAX",
+            "targets": {
+              "level": 90,
+              "bond_rank": 100,
+              "student_star": 5,
+              "weapon_level": 60,
+              "weapon_star": 4,
+              "ex_skill": 5,
+              "skill1": 10,
+              "skill2": 10,
+              "skill3": 10,
+              "equip1_tier": 10,
+              "equip2_tier": 10,
+              "equip3_tier": 10,
+              "equip1_level": 70,
+              "equip2_level": 70,
+              "equip3_level": 70,
+              "equip4_tier": 0,
+              "stat_hp": 25,
+              "stat_atk": 25,
+              "stat_heal": 25
+            }
+          }
+        ]
+      },
+      {
+        "phase_id": "tutorial-phase-3",
+        "name": "3순위",
+        "stages": [
+          {
+            "stage_id": "tutorial-max-akane",
+            "student_id": "akane",
+            "name": "한 번에 MAX",
+            "targets": {
+              "level": 90,
+              "bond_rank": 100,
+              "student_star": 5,
+              "weapon_level": 60,
+              "weapon_star": 4,
+              "ex_skill": 5,
+              "skill1": 10,
+              "skill2": 10,
+              "skill3": 10,
+              "equip1_tier": 10,
+              "equip2_tier": 10,
+              "equip3_tier": 10,
+              "equip1_level": 70,
+              "equip2_level": 70,
+              "equip3_level": 70,
+              "equip4_tier": 0,
+              "stat_hp": 25,
+              "stat_atk": 25,
+              "stat_heal": 25
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "previous_scan": {
+    "session_id": "tutorial-previous-scan-v1",
+    "provenance": "synthetic previous scan; persist through the normal history writer"
+  },
+  "plan_instructions": {
+    "first_priority": [
+      "kanna_swimsuit",
+      "maki",
+      "mika"
+    ],
+    "second_priority": [
+      "shiroko_swimsuit",
+      "himari_battle"
+    ],
+    "third_priority": [
+      "akane"
+    ],
+    "later": [
+      "neru_school_uniform",
+      "maki#stage2"
+    ],
+    "maki_stage1": {
+      "ex_skill": 5,
+      "skill1": 10,
+      "skill2": 1,
+      "skill3": 1
+    },
+    "maki_stage2": {
+      "ex_skill": 5,
+      "skill1": 10,
+      "skill2": 7,
+      "skill3": 7
+    }
+  },
+  "limits": [
+    "Data helper only: practice ownership, crash recovery, virtual session replay and RPC are not implemented here.",
+    "54 initially approved slots; review two known tech-note quantities to reach 56; four unknowns stay null.",
+    "No fake comparison costs or native accuracy claims; use the real plan/history calculation."
+  ]
+}

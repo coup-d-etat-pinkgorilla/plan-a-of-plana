@@ -1,0 +1,306 @@
+{
+  "format": "ba-planner-section-studio",
+  "version": 5,
+  "gridSize": 96,
+  "detailGridSize": 96,
+  "diagonal": {
+    "direction": "up-right",
+    "angleDegrees": 80
+  },
+  "workspace": {
+    "headerRows": 0,
+    "viewport": "standard",
+    "showGrid": true,
+    "showSafeArea": true,
+    "selectedElementId": "element-3",
+    "activeLayer": "feature",
+    "selectedContainerId": "container-6",
+    "selectedFeatureId": "feature-5",
+    "placementMode": "parent-relative-spacing",
+    "placementGap": 0.1
+  },
+  "elements": [
+    {
+      "id": "element-1",
+      "label": "섹션 1",
+      "rect": {
+        "x": 19,
+        "y": 32,
+        "width": 57,
+        "height": 18
+      },
+      "shape": {
+        "mode": "parallelogram",
+        "face": "bottom",
+        "faceStart": 0,
+        "faceSpan": 96,
+        "height": 96
+      }
+    },
+    {
+      "id": "element-2",
+      "label": "섹션 2",
+      "rect": {
+        "x": 40,
+        "y": 56,
+        "width": 15,
+        "height": 9
+      },
+      "shape": {
+        "mode": "parallelogram",
+        "face": "bottom",
+        "faceStart": 0,
+        "faceSpan": 96,
+        "height": 96
+      }
+    },
+    {
+      "id": "element-3",
+      "label": "섹션 3",
+      "rect": {
+        "x": 0,
+        "y": 1,
+        "width": 26,
+        "height": 17
+      },
+      "shape": {
+        "mode": "trapezoid",
+        "face": "left",
+        "faceStart": 0,
+        "faceSpan": 96,
+        "height": 96
+      }
+    }
+  ],
+  "containers": [
+    {
+      "id": "container-1",
+      "label": "컨테이너 1",
+      "parentSectionId": "element-1",
+      "rect": {
+        "left": 0.008772,
+        "top": 0.022989,
+        "width": 0.970999,
+        "height": 0.957854
+      },
+      "shape": {
+        "mode": "parallelogram",
+        "face": "bottom",
+        "faceStart": 0,
+        "faceSpan": 96,
+        "height": 96
+      },
+      "triangleTexture": false
+    },
+    {
+      "id": "container-2",
+      "label": "컨테이너 2",
+      "parentSectionId": "element-2",
+      "rect": {
+        "left": 0.058333,
+        "top": 0.061303,
+        "width": 0.898865,
+        "height": 0.888889
+      },
+      "shape": {
+        "mode": "parallelogram",
+        "face": "bottom",
+        "faceStart": 0,
+        "faceSpan": 96,
+        "height": 96
+      },
+      "triangleTexture": false
+    },
+    {
+      "id": "container-4",
+      "label": "컨테이너 4",
+      "parentSectionId": "element-1",
+      "rect": {
+        "left": 0.024561,
+        "top": 0.697318,
+        "width": 0.054262,
+        "height": 0.206897
+      },
+      "shape": {
+        "mode": "parallelogram",
+        "face": "bottom",
+        "faceStart": 0,
+        "faceSpan": 96,
+        "height": 96
+      },
+      "triangleTexture": false
+    },
+    {
+      "id": "container-5",
+      "label": "컨테이너 5",
+      "parentSectionId": "element-1",
+      "rect": {
+        "left": 0.900219,
+        "top": 0.697318,
+        "width": 0.066104,
+        "height": 0.206897
+      },
+      "shape": {
+        "mode": "parallelogram",
+        "face": "bottom",
+        "faceStart": 0,
+        "faceSpan": 96,
+        "height": 96
+      },
+      "triangleTexture": false
+    },
+    {
+      "id": "container-6",
+      "label": "컨테이너 6",
+      "parentSectionId": "element-3",
+      "rect": {
+        "left": 0.0,
+        "top": 0.030426,
+        "width": 0.951923,
+        "height": 0.916836
+      },
+      "shape": {
+        "mode": "trapezoid",
+        "face": "left",
+        "faceStart": 0,
+        "faceSpan": 96,
+        "height": 96
+      },
+      "triangleTexture": false
+    }
+  ],
+  "features": [
+    {
+      "id": "feature-1",
+      "label": "이미지 1",
+      "parentContainerId": "container-1",
+      "kind": "image",
+      "rect": {
+        "left": 0.31167,
+        "top": 0.108,
+        "width": 0.406527,
+        "height": 0.72
+      },
+      "shape": {
+        "mode": "trapezoid",
+        "face": "left",
+        "faceStart": 0,
+        "faceSpan": 96,
+        "height": 48
+      },
+      "imageAsset": "assets/studio_features/plan_a_title.png",
+      "aspectRatio": 3.452,
+      "text": null
+    },
+    {
+      "id": "feature-2",
+      "label": "텍스트 2",
+      "parentContainerId": "container-2",
+      "kind": "text",
+      "rect": {
+        "left": 0.2359986914502191,
+        "top": 0.17467288269503423,
+        "width": 0.6208869987614276,
+        "height": 0.6348480964007063
+      },
+      "shape": {
+        "mode": "trapezoid",
+        "face": "left",
+        "faceStart": 0,
+        "faceSpan": 96,
+        "height": 48
+      },
+      "imageAsset": null,
+      "aspectRatio": null,
+      "text": "시작"
+    },
+    {
+      "id": "feature-3",
+      "label": "이미지 3",
+      "parentContainerId": "container-6",
+      "kind": "image",
+      "rect": {
+        "left": 0.078788,
+        "top": 0.159734,
+        "width": 0.287879,
+        "height": 0.680575
+      },
+      "shape": {
+        "mode": "trapezoid",
+        "face": "left",
+        "faceStart": 0,
+        "faceSpan": 96,
+        "height": 48
+      },
+      "imageAsset": "assets/studio_features/square.png",
+      "aspectRatio": 1.2352941176470589,
+      "text": null
+    },
+    {
+      "id": "feature-4",
+      "label": "텍스트 4",
+      "parentContainerId": "container-6",
+      "kind": "text",
+      "rect": {
+        "left": 0.424242,
+        "top": 0.185841,
+        "width": 0.484849,
+        "height": 0.132743
+      },
+      "shape": {
+        "mode": "trapezoid",
+        "face": "left",
+        "faceStart": 0,
+        "faceSpan": 96,
+        "height": 48
+      },
+      "imageAsset": null,
+      "aspectRatio": null,
+      "text": "Account Name"
+    },
+    {
+      "id": "feature-5",
+      "label": "텍스트 5",
+      "parentContainerId": "container-6",
+      "kind": "text",
+      "rect": {
+        "left": 0.424242,
+        "top": 0.449115,
+        "width": 0.484849,
+        "height": 0.106195
+      },
+      "shape": {
+        "mode": "trapezoid",
+        "face": "left",
+        "faceStart": 0,
+        "faceSpan": 96,
+        "height": 48
+      },
+      "imageAsset": null,
+      "aspectRatio": null,
+      "text": "보유 217 / 265"
+    },
+    {
+      "id": "feature-6",
+      "label": "선 6",
+      "parentContainerId": "container-6",
+      "kind": "line",
+      "rect": {
+        "left": 0.424242,
+        "top": 0.360619,
+        "width": 0.454545,
+        "height": 0.039823
+      },
+      "shape": {
+        "mode": "trapezoid",
+        "face": "left",
+        "faceStart": 0,
+        "faceSpan": 96,
+        "height": 48
+      },
+      "imageAsset": null,
+      "aspectRatio": null,
+      "text": null
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "protocol": 1,
+  "cases": [
+    {
+      "request": {
+        "protocol": 1,
+        "id": "startup-planning.student.get",
+        "type": "request",
+        "method": "planning.student.get",
+        "payload": {}
+      },
+      "response": {
+        "protocol": 1,
+        "id": "startup-planning.student.get",
+        "type": "response",
+        "method": "planning.student.get",
+        "payload": {
+          "error": {
+            "code": "user_data_migration_failed",
+            "message": "사용자 자료 이관을 완료하지 못했습니다. 기존 자료는 보존되어 있습니다. 오류 원인을 해결한 뒤 앱을 다시 실행해 주세요.",
+            "details": {
+              "reason": "user_data_busy",
+              "source_kept": true,
+              "restart_required": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "protocol": 1,
+        "id": "startup-repository.profile.list",
+        "type": "request",
+        "method": "repository.profile.list",
+        "payload": {}
+      },
+      "response": {
+        "protocol": 1,
+        "id": "startup-repository.profile.list",
+        "type": "response",
+        "method": "repository.profile.list",
+        "payload": {
+          "error": {
+            "code": "user_data_migration_failed",
+            "message": "사용자 자료 이관을 완료하지 못했습니다. 기존 자료는 보존되어 있습니다. 오류 원인을 해결한 뒤 앱을 다시 실행해 주세요.",
+            "details": {
+              "reason": "user_data_busy",
+              "source_kept": true,
+              "restart_required": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "protocol": 1,
+        "id": "startup-scanner.target.list",
+        "type": "request",
+        "method": "scanner.target.list",
+        "payload": {}
+      },
+      "response": {
+        "protocol": 1,
+        "id": "startup-scanner.target.list",
+        "type": "response",
+        "method": "scanner.target.list",
+        "payload": {
+          "error": {
+            "code": "user_data_migration_failed",
+            "message": "사용자 자료 이관을 완료하지 못했습니다. 기존 자료는 보존되어 있습니다. 오류 원인을 해결한 뒤 앱을 다시 실행해 주세요.",
+            "details": {
+              "reason": "user_data_busy",
+              "source_kept": true,
+              "restart_required": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "protocol": 1,
+        "id": "startup-assets.prepare.status",
+        "type": "request",
+        "method": "assets.prepare.status",
+        "payload": {}
+      },
+      "response": {
+        "protocol": 1,
+        "id": "startup-assets.prepare.status",
+        "type": "response",
+        "method": "assets.prepare.status",
+        "payload": {
+          "error": {
+            "code": "user_data_migration_failed",
+            "message": "사용자 자료 이관을 완료하지 못했습니다. 기존 자료는 보존되어 있습니다. 오류 원인을 해결한 뒤 앱을 다시 실행해 주세요.",
+            "details": {
+              "reason": "user_data_busy",
+              "source_kept": true,
+              "restart_required": true
+            }
+          }
+        }
+      }
+    }
+  ]
+}

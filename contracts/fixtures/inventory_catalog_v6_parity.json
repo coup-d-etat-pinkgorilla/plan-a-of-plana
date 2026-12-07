@@ -1,0 +1,202 @@
+{
+  "version": 1,
+  "catalog_revision": "610d6cdbd36a2863d852283701ed5a4c120c8b8c7461be41ac2ef2cb29b6a6b5",
+  "representative_rows": [
+    {
+      "resource_key": "Equipment_Icon_Exp_0",
+      "item_id": "Equipment_Icon_Exp_0",
+      "display_name": "하급 강화석",
+      "category": "equipment",
+      "profile_id": "equipment",
+      "order_index": 3,
+      "zero_fill_allowed": true,
+      "school": null,
+      "family": "equipment_exp",
+      "tier": 1
+    },
+    {
+      "resource_key": "Item_Icon_ExpItem_0",
+      "item_id": "Item_Icon_ExpItem_0",
+      "display_name": "초급 활동 보고서",
+      "category": "activity_report",
+      "profile_id": "activity_reports",
+      "order_index": 0,
+      "zero_fill_allowed": true,
+      "school": null,
+      "family": "activity_report",
+      "tier": 1
+    },
+    {
+      "resource_key": "Item_Icon_SkillBook_Hyakkiyako_0",
+      "item_id": "Item_Icon_SkillBook_Hyakkiyako_0",
+      "display_name": "백귀야행 기술 노트 (초급)",
+      "category": "tech_notes",
+      "profile_id": "tech_notes",
+      "order_index": 0,
+      "zero_fill_allowed": true,
+      "school": "Hyakkiyako",
+      "family": "tech_notes",
+      "tier": 1
+    },
+    {
+      "resource_key": "Item_Icon_Material_ExSkill_Hyakkiyako_0",
+      "item_id": "Item_Icon_Material_ExSkill_Hyakkiyako_0",
+      "display_name": "백귀야행 전술 교육 BD (초급)",
+      "category": "tactical_bd",
+      "profile_id": "tactical_bd",
+      "order_index": 0,
+      "zero_fill_allowed": true,
+      "school": "Hyakkiyako",
+      "family": "tactical_bd",
+      "tier": 1
+    },
+    {
+      "resource_key": "Item_Icon_Material_Nebra_0",
+      "item_id": "Item_Icon_Material_Nebra_0",
+      "display_name": "네브라 디스크 조각",
+      "category": "oopart",
+      "profile_id": "ooparts",
+      "order_index": 0,
+      "zero_fill_allowed": true,
+      "school": null,
+      "family": "oopart:Nebra",
+      "tier": 1
+    },
+    {
+      "resource_key": "Item_Icon_Favor_0",
+      "item_id": "Item_Icon_Favor_0",
+      "display_name": "웨이브캣 배게",
+      "category": "present",
+      "profile_id": "presents",
+      "order_index": 0,
+      "zero_fill_allowed": true,
+      "school": null,
+      "family": null,
+      "tier": null
+    },
+    {
+      "resource_key": "Item_Icon_SecretStone_ayane",
+      "item_id": "Item_Icon_SecretStone_ayane",
+      "display_name": "아야네의 엘레프",
+      "category": "student_eleph",
+      "profile_id": "student_elephs",
+      "zero_fill_allowed": true,
+      "school": null,
+      "family": null,
+      "tier": null
+    },
+    {
+      "resource_key": "credits",
+      "item_id": null,
+      "display_name": "크레딧",
+      "category": "credits",
+      "profile_id": "currencies",
+      "order_index": 0,
+      "zero_fill_allowed": false,
+      "school": null,
+      "family": null,
+      "tier": null
+    },
+    {
+      "resource_key": "Item_Icon_SecretStone",
+      "item_id": "Item_Icon_SecretStone",
+      "display_name": "엘리그마",
+      "category": "eligma",
+      "profile_id": "currencies",
+      "order_index": 1,
+      "zero_fill_allowed": false,
+      "school": null,
+      "family": null,
+      "tier": null
+    },
+    {
+      "resource_key": "Item_Icon_SecretStone_makoto_swimsuit",
+      "item_id": "Item_Icon_SecretStone_makoto_swimsuit",
+      "display_name": "마코토(수영복)의 엘레프",
+      "category": "student_eleph",
+      "profile_id": "student_elephs",
+      "order_index": 37,
+      "zero_fill_allowed": true,
+      "school": null,
+      "family": null,
+      "tier": null
+    },
+    {
+      "resource_key": "Item_Icon_SecretStone_satsuki_swimsuit",
+      "item_id": "Item_Icon_SecretStone_satsuki_swimsuit",
+      "display_name": "사츠키(수영복)의 엘레프",
+      "category": "student_eleph",
+      "profile_id": "student_elephs",
+      "order_index": 76,
+      "zero_fill_allowed": true,
+      "school": null,
+      "family": null,
+      "tier": null
+    },
+    {
+      "resource_key": "Item_Icon_SecretStone_iroha_swimsuit",
+      "item_id": "Item_Icon_SecretStone_iroha_swimsuit",
+      "display_name": "이로하(수영복)의 엘레프",
+      "category": "student_eleph",
+      "profile_id": "student_elephs",
+      "order_index": 159,
+      "zero_fill_allowed": true,
+      "school": null,
+      "family": null,
+      "tier": null
+    },
+    {
+      "resource_key": "Item_Icon_SecretStone_ibuki_swimsuit",
+      "item_id": "Item_Icon_SecretStone_ibuki_swimsuit",
+      "display_name": "이부키(수영복)의 엘레프",
+      "category": "student_eleph",
+      "profile_id": "student_elephs",
+      "order_index": 161,
+      "zero_fill_allowed": true,
+      "school": null,
+      "family": null,
+      "tier": null
+    },
+    {
+      "resource_key": "Item_Icon_SecretStone_chiaki_swimsuit",
+      "item_id": "Item_Icon_SecretStone_chiaki_swimsuit",
+      "display_name": "치아키(수영복)의 엘레프",
+      "category": "student_eleph",
+      "profile_id": "student_elephs",
+      "order_index": 188,
+      "zero_fill_allowed": true,
+      "school": null,
+      "family": null,
+      "tier": null
+    }
+  ],
+  "student_eleph_relative_order": [
+    "Item_Icon_SecretStone_makoto_swimsuit",
+    "Item_Icon_SecretStone_satsuki_swimsuit",
+    "Item_Icon_SecretStone_asuna_school_uniform",
+    "Item_Icon_SecretStone_asuna_bunny_girl",
+    "Item_Icon_SecretStone_asuna",
+    "Item_Icon_SecretStone_ayane_swimsuit",
+    "Item_Icon_SecretStone_ayane",
+    "Item_Icon_SecretStone_iroha_swimsuit",
+    "Item_Icon_SecretStone_ibuki_swimsuit",
+    "Item_Icon_SecretStone_chiaki_swimsuit"
+  ],
+  "semantics": {
+    "explicit_zero": {
+      "quantity": "0",
+      "owned": 0
+    },
+    "unknown": {
+      "quantity": null,
+      "owned": null
+    },
+    "missing": {
+      "owned": null
+    },
+    "name_only_does_not_bind": true,
+    "duplicate_canonical_identity_rejected": true,
+    "resource_key_is_stable_identity": true,
+    "order_index_is_catalog_revision_scoped": true
+  }
+}

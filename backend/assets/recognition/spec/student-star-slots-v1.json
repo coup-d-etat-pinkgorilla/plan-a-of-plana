@@ -1,0 +1,428 @@
+{
+  "1280": {
+    "window": [
+      1280,
+      720
+    ],
+    "size": [
+      146,
+      31
+    ],
+    "layers": [
+      {
+        "slot": 0,
+        "disabled": true,
+        "sprite": "Common_Icon_Formation_Star_Disable",
+        "transform": [
+          2.8058550700209066,
+          0.0,
+          -11.68993728627629,
+          0.0,
+          2.7896627045693467,
+          -9.211604504821139
+        ]
+      },
+      {
+        "slot": 3,
+        "disabled": true,
+        "sprite": "Common_Icon_Formation_Star_Disable",
+        "transform": [
+          2.8058550700209066,
+          0.0,
+          -247.19976569233995,
+          0.0,
+          2.7896627045693467,
+          -9.211587247979992
+        ]
+      },
+      {
+        "slot": 4,
+        "disabled": true,
+        "sprite": "Common_Icon_Formation_Star_Disable",
+        "transform": [
+          2.8058550700209066,
+          0.0,
+          -326.0670248220299,
+          0.0,
+          2.7896627045693467,
+          -9.211587823208106
+        ]
+      },
+      {
+        "slot": 2,
+        "disabled": true,
+        "sprite": "Common_Icon_Formation_Star_Disable",
+        "transform": [
+          2.8058550700209066,
+          0.0,
+          -170.39516699175056,
+          0.0,
+          2.7896627045693467,
+          -9.211587247979992
+        ]
+      },
+      {
+        "slot": 1,
+        "disabled": true,
+        "sprite": "Common_Icon_Formation_Star_Disable",
+        "transform": [
+          2.8058550700209066,
+          0.0,
+          -90.55721145870575,
+          0.0,
+          2.7896627045693467,
+          -9.211587247979992
+        ]
+      },
+      {
+        "slot": 2,
+        "disabled": false,
+        "sprite": "Common_Icon_Formation_Star",
+        "transform": [
+          2.8058550700209066,
+          0.0,
+          -170.39516699175056,
+          0.0,
+          2.7896627045693467,
+          -9.211587823208106
+        ]
+      },
+      {
+        "slot": 1,
+        "disabled": false,
+        "sprite": "Common_Icon_Formation_Star",
+        "transform": [
+          2.8058550700209066,
+          0.0,
+          -90.55721145870575,
+          0.0,
+          2.7896627045693467,
+          -9.211587823208106
+        ]
+      },
+      {
+        "slot": 4,
+        "disabled": false,
+        "sprite": "Common_Icon_Formation_Star",
+        "transform": [
+          2.8058550700209066,
+          0.0,
+          -326.0670248220299,
+          0.0,
+          2.7896627045693467,
+          -9.211587247979992
+        ]
+      },
+      {
+        "slot": 3,
+        "disabled": false,
+        "sprite": "Common_Icon_Formation_Star",
+        "transform": [
+          2.8058550700209066,
+          0.0,
+          -247.19976569233995,
+          0.0,
+          2.7896627045693467,
+          -9.211587823208106
+        ]
+      },
+      {
+        "slot": 0,
+        "disabled": false,
+        "sprite": "Common_Icon_Formation_Star",
+        "transform": [
+          2.8086613906926403,
+          0.0,
+          -11.735642382334845,
+          0.0,
+          2.792452830188679,
+          -9.25282294795204
+        ]
+      }
+    ]
+  },
+  "1920": {
+    "window": [
+      1920,
+      1080
+    ],
+    "size": [
+      218,
+      46
+    ],
+    "layers": [
+      {
+        "slot": 0,
+        "disabled": true,
+        "sprite": "Common_Icon_Formation_Star_Disable",
+        "transform": [
+          1.8705700466806041,
+          0.0,
+          -10.75465226293636,
+          0.0,
+          1.8597751363795645,
+          -8.281716936631256
+        ]
+      },
+      {
+        "slot": 3,
+        "disabled": true,
+        "sprite": "Common_Icon_Formation_Star_Disable",
+        "transform": [
+          1.8705700466806041,
+          0.0,
+          -246.26448066899957,
+          0.0,
+          1.8597751363795645,
+          -8.281699679790108
+        ]
+      },
+      {
+        "slot": 4,
+        "disabled": true,
+        "sprite": "Common_Icon_Formation_Star_Disable",
+        "transform": [
+          1.8705700466806041,
+          0.0,
+          -325.13173979869,
+          0.0,
+          1.8597751363795645,
+          -8.281700255018222
+        ]
+      },
+      {
+        "slot": 2,
+        "disabled": true,
+        "sprite": "Common_Icon_Formation_Star_Disable",
+        "transform": [
+          1.8705700466806041,
+          0.0,
+          -169.45988196841017,
+          0.0,
+          1.8597751363795645,
+          -8.281699679790108
+        ]
+      },
+      {
+        "slot": 1,
+        "disabled": true,
+        "sprite": "Common_Icon_Formation_Star_Disable",
+        "transform": [
+          1.8705700466806041,
+          0.0,
+          -89.62192643536582,
+          0.0,
+          1.8597751363795645,
+          -8.281699679790108
+        ]
+      },
+      {
+        "slot": 2,
+        "disabled": false,
+        "sprite": "Common_Icon_Formation_Star",
+        "transform": [
+          1.8705700466806041,
+          0.0,
+          -169.45988196841017,
+          0.0,
+          1.8597751363795645,
+          -8.281700255018222
+        ]
+      },
+      {
+        "slot": 1,
+        "disabled": false,
+        "sprite": "Common_Icon_Formation_Star",
+        "transform": [
+          1.8705700466806041,
+          0.0,
+          -89.62192643536582,
+          0.0,
+          1.8597751363795645,
+          -8.281700255018222
+        ]
+      },
+      {
+        "slot": 4,
+        "disabled": false,
+        "sprite": "Common_Icon_Formation_Star",
+        "transform": [
+          1.8705700466806041,
+          0.0,
+          -325.13173979869,
+          0.0,
+          1.8597751363795645,
+          -8.281699679790108
+        ]
+      },
+      {
+        "slot": 3,
+        "disabled": false,
+        "sprite": "Common_Icon_Formation_Star",
+        "transform": [
+          1.8705700466806041,
+          0.0,
+          -246.26448066899957,
+          0.0,
+          1.8597751363795645,
+          -8.281700255018222
+        ]
+      },
+      {
+        "slot": 0,
+        "disabled": false,
+        "sprite": "Common_Icon_Formation_Star",
+        "transform": [
+          1.8724409271284268,
+          0.0,
+          -10.799421918770804,
+          0.0,
+          1.8616352201257862,
+          -8.322005337889095
+        ]
+      }
+    ]
+  },
+  "2560": {
+    "window": [
+      2560,
+      1440
+    ],
+    "size": [
+      290,
+      60
+    ],
+    "layers": [
+      {
+        "slot": 0,
+        "disabled": true,
+        "sprite": "Common_Icon_Formation_Star_Disable",
+        "transform": [
+          1.4029275350104533,
+          0.0,
+          -10.287009751265941,
+          0.0,
+          1.3948313522846734,
+          -7.816773152536371
+        ]
+      },
+      {
+        "slot": 3,
+        "disabled": true,
+        "sprite": "Common_Icon_Formation_Star_Disable",
+        "transform": [
+          1.4029275350104533,
+          0.0,
+          -245.7968381573296,
+          0.0,
+          1.3948313522846734,
+          -7.816755895695223
+        ]
+      },
+      {
+        "slot": 4,
+        "disabled": true,
+        "sprite": "Common_Icon_Formation_Star_Disable",
+        "transform": [
+          1.4029275350104533,
+          0.0,
+          -324.66409728701956,
+          0.0,
+          1.3948313522846734,
+          -7.8167564709233375
+        ]
+      },
+      {
+        "slot": 2,
+        "disabled": true,
+        "sprite": "Common_Icon_Formation_Star_Disable",
+        "transform": [
+          1.4029275350104533,
+          0.0,
+          -168.9922394567402,
+          0.0,
+          1.3948313522846734,
+          -7.816755895695223
+        ]
+      },
+      {
+        "slot": 1,
+        "disabled": true,
+        "sprite": "Common_Icon_Formation_Star_Disable",
+        "transform": [
+          1.4029275350104533,
+          0.0,
+          -89.1542839236954,
+          0.0,
+          1.3948313522846734,
+          -7.816755895695223
+        ]
+      },
+      {
+        "slot": 2,
+        "disabled": false,
+        "sprite": "Common_Icon_Formation_Star",
+        "transform": [
+          1.4029275350104533,
+          0.0,
+          -168.9922394567402,
+          0.0,
+          1.3948313522846734,
+          -7.8167564709233375
+        ]
+      },
+      {
+        "slot": 1,
+        "disabled": false,
+        "sprite": "Common_Icon_Formation_Star",
+        "transform": [
+          1.4029275350104533,
+          0.0,
+          -89.1542839236954,
+          0.0,
+          1.3948313522846734,
+          -7.8167564709233375
+        ]
+      },
+      {
+        "slot": 4,
+        "disabled": false,
+        "sprite": "Common_Icon_Formation_Star",
+        "transform": [
+          1.4029275350104533,
+          0.0,
+          -324.66409728701956,
+          0.0,
+          1.3948313522846734,
+          -7.816755895695223
+        ]
+      },
+      {
+        "slot": 3,
+        "disabled": false,
+        "sprite": "Common_Icon_Formation_Star",
+        "transform": [
+          1.4029275350104533,
+          0.0,
+          -245.7968381573296,
+          0.0,
+          1.3948313522846734,
+          -7.8167564709233375
+        ]
+      },
+      {
+        "slot": 0,
+        "disabled": false,
+        "sprite": "Common_Icon_Formation_Star",
+        "transform": [
+          1.4043306953463202,
+          0.0,
+          -10.331311686988556,
+          0.0,
+          1.3962264150943395,
+          -7.8565965328576794
+        ]
+      }
+    ]
+  }
+}

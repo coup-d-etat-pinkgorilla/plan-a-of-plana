@@ -1,0 +1,2429 @@
+{
+ "inputs": [
+  {
+   "cleanup": false,
+   "input": "click",
+   "x": 0.841015,
+   "y": 0.159027
+  },
+  {
+   "cleanup": false,
+   "input": "click",
+   "x": 0.113281,
+   "y": 0.21493
+  },
+  {
+   "cleanup": false,
+   "input": "click",
+   "x": 0.867773,
+   "y": 0.226042
+  },
+  {
+   "cleanup": false,
+   "input": "click",
+   "x": 0.227149,
+   "y": 0.488889
+  },
+  {
+   "cleanup": false,
+   "input": "click",
+   "x": 0.117383,
+   "y": 0.289583
+  },
+  {
+   "cleanup": false,
+   "input": "click",
+   "x": 0.595898,
+   "y": 0.827778
+  },
+  {
+   "cleanup": false,
+   "input": "click",
+   "x": 0.6695,
+   "y": 0.284111
+  },
+  {
+   "cleanup": false,
+   "input": "click",
+   "x": 0.7547,
+   "y": 0.284111
+  },
+  {
+   "cleanup": false,
+   "input": "click",
+   "x": 0.8398,
+   "y": 0.284111
+  },
+  {
+   "cleanup": false,
+   "input": "click",
+   "x": 0.925,
+   "y": 0.284111
+  },
+  {
+   "cleanup": false,
+   "input": "click",
+   "x": 0.5844,
+   "y": 0.420777
+  },
+  {
+   "cleanup": false,
+   "input": "click",
+   "x": 0.6695,
+   "y": 0.420777
+  },
+  {
+   "cleanup": false,
+   "input": "click",
+   "x": 0.7547,
+   "y": 0.420777
+  },
+  {
+   "cleanup": false,
+   "input": "click",
+   "x": 0.8398,
+   "y": 0.420777
+  },
+  {
+   "cleanup": false,
+   "input": "click",
+   "x": 0.925,
+   "y": 0.420777
+  },
+  {
+   "cleanup": false,
+   "input": "click",
+   "x": 0.5844,
+   "y": 0.557444
+  },
+  {
+   "cleanup": false,
+   "input": "click",
+   "x": 0.6695,
+   "y": 0.557444
+  },
+  {
+   "cleanup": false,
+   "input": "click",
+   "x": 0.7547,
+   "y": 0.557444
+  },
+  {
+   "cleanup": false,
+   "input": "click",
+   "x": 0.8398,
+   "y": 0.557444
+  },
+  {
+   "cleanup": false,
+   "input": "click",
+   "x": 0.925,
+   "y": 0.557444
+  },
+  {
+   "cleanup": false,
+   "input": "click",
+   "x": 0.5844,
+   "y": 0.694111
+  },
+  {
+   "cleanup": false,
+   "input": "click",
+   "x": 0.6695,
+   "y": 0.694111
+  },
+  {
+   "cleanup": false,
+   "input": "click",
+   "x": 0.7547,
+   "y": 0.694111
+  },
+  {
+   "cleanup": false,
+   "input": "click",
+   "x": 0.8398,
+   "y": 0.694111
+  },
+  {
+   "cleanup": false,
+   "input": "click",
+   "x": 0.925,
+   "y": 0.694111
+  },
+  {
+   "delta": -30,
+   "input": "scroll"
+  },
+  {
+   "cleanup": false,
+   "input": "click",
+   "x": 0.5844,
+   "y": 0.516472
+  },
+  {
+   "cleanup": false,
+   "input": "click",
+   "x": 0.6695,
+   "y": 0.516472
+  },
+  {
+   "cleanup": false,
+   "input": "click",
+   "x": 0.7547,
+   "y": 0.516472
+  },
+  {
+   "cleanup": false,
+   "input": "click",
+   "x": 0.8398,
+   "y": 0.516472
+  },
+  {
+   "cleanup": false,
+   "input": "click",
+   "x": 0.925,
+   "y": 0.516472
+  },
+  {
+   "cleanup": false,
+   "input": "click",
+   "x": 0.5844,
+   "y": 0.653138
+  },
+  {
+   "cleanup": false,
+   "input": "click",
+   "x": 0.6695,
+   "y": 0.653138
+  },
+  {
+   "cleanup": false,
+   "input": "click",
+   "x": 0.7547,
+   "y": 0.653138
+  },
+  {
+   "cleanup": false,
+   "input": "click",
+   "x": 0.8398,
+   "y": 0.653138
+  },
+  {
+   "cleanup": false,
+   "input": "click",
+   "x": 0.925,
+   "y": 0.653138
+  },
+  {
+   "delta": -30,
+   "input": "scroll"
+  },
+  {
+   "cleanup": false,
+   "input": "click",
+   "x": 0.5844,
+   "y": 0.496611
+  },
+  {
+   "cleanup": false,
+   "input": "click",
+   "x": 0.6695,
+   "y": 0.496611
+  },
+  {
+   "cleanup": false,
+   "input": "click",
+   "x": 0.7547,
+   "y": 0.496611
+  },
+  {
+   "cleanup": false,
+   "input": "click",
+   "x": 0.8398,
+   "y": 0.496611
+  },
+  {
+   "cleanup": false,
+   "input": "click",
+   "x": 0.925,
+   "y": 0.496611
+  },
+  {
+   "cleanup": false,
+   "input": "click",
+   "x": 0.5844,
+   "y": 0.633277
+  },
+  {
+   "cleanup": false,
+   "input": "click",
+   "x": 0.6695,
+   "y": 0.633277
+  },
+  {
+   "cleanup": false,
+   "input": "click",
+   "x": 0.7547,
+   "y": 0.633277
+  },
+  {
+   "cleanup": false,
+   "input": "click",
+   "x": 0.8398,
+   "y": 0.633277
+  },
+  {
+   "cleanup": false,
+   "input": "click",
+   "x": 0.925,
+   "y": 0.633277
+  },
+  {
+   "cleanup": false,
+   "input": "click",
+   "x": 0.5844,
+   "y": 0.769944
+  },
+  {
+   "cleanup": false,
+   "input": "click",
+   "x": 0.6695,
+   "y": 0.769944
+  },
+  {
+   "cleanup": false,
+   "input": "click",
+   "x": 0.7547,
+   "y": 0.769944
+  },
+  {
+   "cleanup": false,
+   "input": "click",
+   "x": 0.8398,
+   "y": 0.769944
+  },
+  {
+   "cleanup": false,
+   "input": "click",
+   "x": 0.925,
+   "y": 0.769944
+  },
+  {
+   "delta": -30,
+   "input": "scroll"
+  },
+  {
+   "delta": -30,
+   "input": "scroll"
+  },
+  {
+   "cleanup": false,
+   "input": "click",
+   "x": 0.841015,
+   "y": 0.159027
+  },
+  {
+   "cleanup": false,
+   "input": "click",
+   "x": 0.113281,
+   "y": 0.21493
+  },
+  {
+   "cleanup": false,
+   "input": "click",
+   "x": 0.867773,
+   "y": 0.226042
+  },
+  {
+   "cleanup": false,
+   "input": "click",
+   "x": 0.227149,
+   "y": 0.488889
+  },
+  {
+   "cleanup": false,
+   "input": "click",
+   "x": 0.117383,
+   "y": 0.289583
+  },
+  {
+   "cleanup": false,
+   "input": "click",
+   "x": 0.595898,
+   "y": 0.827778
+  }
+ ],
+ "progress": [
+  [
+   1,
+   null,
+   "scanner.inventory.grid",
+   null
+  ],
+  [
+   2,
+   null,
+   "scanner.inventory.grid",
+   null
+  ],
+  [
+   3,
+   null,
+   "scanner.inventory.grid",
+   null
+  ],
+  [
+   4,
+   null,
+   "scanner.inventory.grid",
+   null
+  ],
+  [
+   5,
+   null,
+   "scanner.inventory.grid",
+   null
+  ],
+  [
+   6,
+   null,
+   "scanner.inventory.grid",
+   null
+  ],
+  [
+   7,
+   null,
+   "scanner.inventory.grid",
+   null
+  ],
+  [
+   8,
+   null,
+   "scanner.inventory.grid",
+   null
+  ],
+  [
+   9,
+   null,
+   "scanner.inventory.grid",
+   null
+  ],
+  [
+   10,
+   null,
+   "scanner.inventory.grid",
+   null
+  ],
+  [
+   11,
+   null,
+   "scanner.inventory.grid",
+   null
+  ],
+  [
+   12,
+   null,
+   "scanner.inventory.grid",
+   null
+  ],
+  [
+   13,
+   null,
+   "scanner.inventory.grid",
+   null
+  ],
+  [
+   14,
+   null,
+   "scanner.inventory.grid",
+   null
+  ],
+  [
+   15,
+   null,
+   "scanner.inventory.grid",
+   null
+  ],
+  [
+   16,
+   null,
+   "scanner.inventory.grid",
+   null
+  ],
+  [
+   17,
+   null,
+   "scanner.inventory.grid",
+   null
+  ],
+  [
+   18,
+   null,
+   "scanner.inventory.grid",
+   null
+  ],
+  [
+   19,
+   null,
+   "scanner.inventory.grid",
+   null
+  ],
+  [
+   20,
+   null,
+   "scanner.inventory.grid",
+   null
+  ],
+  [
+   21,
+   null,
+   "scanner.inventory.grid",
+   null
+  ],
+  [
+   22,
+   null,
+   "scanner.inventory.grid",
+   null
+  ],
+  [
+   23,
+   null,
+   "scanner.inventory.grid",
+   null
+  ],
+  [
+   24,
+   null,
+   "scanner.inventory.grid",
+   null
+  ],
+  [
+   25,
+   null,
+   "scanner.inventory.grid",
+   null
+  ],
+  [
+   26,
+   null,
+   "scanner.inventory.grid",
+   null
+  ],
+  [
+   27,
+   null,
+   "scanner.inventory.grid",
+   null
+  ],
+  [
+   28,
+   null,
+   "scanner.inventory.grid",
+   null
+  ],
+  [
+   29,
+   null,
+   "scanner.inventory.grid",
+   null
+  ],
+  [
+   30,
+   null,
+   "scanner.inventory.grid",
+   null
+  ],
+  [
+   31,
+   null,
+   "scanner.inventory.grid",
+   null
+  ],
+  [
+   32,
+   null,
+   "scanner.inventory.grid",
+   null
+  ],
+  [
+   33,
+   null,
+   "scanner.inventory.grid",
+   null
+  ],
+  [
+   34,
+   null,
+   "scanner.inventory.grid",
+   null
+  ],
+  [
+   35,
+   null,
+   "scanner.inventory.grid",
+   null
+  ],
+  [
+   36,
+   null,
+   "scanner.inventory.grid",
+   null
+  ],
+  [
+   37,
+   null,
+   "scanner.inventory.grid",
+   null
+  ],
+  [
+   38,
+   null,
+   "scanner.inventory.grid",
+   null
+  ],
+  [
+   39,
+   null,
+   "scanner.inventory.grid",
+   null
+  ],
+  [
+   40,
+   null,
+   "scanner.inventory.grid",
+   null
+  ],
+  [
+   41,
+   null,
+   "scanner.inventory.grid",
+   null
+  ],
+  [
+   42,
+   null,
+   "scanner.inventory.grid",
+   null
+  ],
+  [
+   43,
+   null,
+   "scanner.inventory.grid",
+   null
+  ],
+  [
+   44,
+   null,
+   "scanner.inventory.grid",
+   null
+  ],
+  [
+   45,
+   null,
+   "scanner.inventory.grid",
+   null
+  ]
+ ],
+ "result": [
+  {
+   "_answer_specimen": {
+    "absence_profile": "tech_notes",
+    "slot_crops": {
+     "0": {
+      "image": {
+       "mode": "RGB",
+       "sha256": "8a0a1a29129ff8e4a14ee1759704a2798bcceccc7850dc7dbdfbdb18698b048d",
+       "size": [
+        117,
+        93
+       ]
+      }
+     },
+     "1": {
+      "image": {
+       "mode": "RGB",
+       "sha256": "c78bc0c9edb11c2b8bc8e1904d100f33bb1d4a59d4e07a433fc6da5c9ef27489",
+       "size": [
+        117,
+        93
+       ]
+      }
+     },
+     "10": {
+      "image": {
+       "mode": "RGB",
+       "sha256": "db3ce5ab6c63b8dd65852d34749854fa4045c176f1f2782cb7e06b0799f0c337",
+       "size": [
+        117,
+        92
+       ]
+      }
+     },
+     "11": {
+      "image": {
+       "mode": "RGB",
+       "sha256": "a99d9b587e695991dbe8c91a60a95c75ce6130128247bfb1226a16d5974a8e94",
+       "size": [
+        117,
+        92
+       ]
+      }
+     },
+     "12": {
+      "image": {
+       "mode": "RGB",
+       "sha256": "ff325d8993d229cdd49c3a4134382460d27f014c0ee567fda871e44d003e9f0e",
+       "size": [
+        117,
+        92
+       ]
+      }
+     },
+     "13": {
+      "image": {
+       "mode": "RGB",
+       "sha256": "98524df37a60111a49820f525284b7cbbd65a403dfde724bbe3129faa5c19cb7",
+       "size": [
+        117,
+        92
+       ]
+      }
+     },
+     "14": {
+      "image": {
+       "mode": "RGB",
+       "sha256": "09b02bc80a4ca25b20cbb5c5e7312c8da42be180d20eb9000d1fc3a3144fda81",
+       "size": [
+        116,
+        92
+       ]
+      }
+     },
+     "15": {
+      "image": {
+       "mode": "RGB",
+       "sha256": "a9126445f2cc324cea09bbf3102f7f97226da0c9a40a9728751100edb6a77f18",
+       "size": [
+        117,
+        92
+       ]
+      }
+     },
+     "16": {
+      "image": {
+       "mode": "RGB",
+       "sha256": "ef7044bb3eee893eef85bd41ffa33b40f44f7adc94c9e36a29ee0b6119da3234",
+       "size": [
+        117,
+        92
+       ]
+      }
+     },
+     "17": {
+      "image": {
+       "mode": "RGB",
+       "sha256": "a92b01111154b6f04e51713e6582a640e269eebc9af9b4e85517862882d13c10",
+       "size": [
+        117,
+        92
+       ]
+      }
+     },
+     "18": {
+      "image": {
+       "mode": "RGB",
+       "sha256": "4561ba125525fe086153c1edaf5192560da4cbfdcface7900a501b8fa231ae5a",
+       "size": [
+        117,
+        92
+       ]
+      }
+     },
+     "19": {
+      "image": {
+       "mode": "RGB",
+       "sha256": "964a0dd1125f2b397a992d9ea4b49e83de6df544332d0cc94340db1c1f37c7a1",
+       "size": [
+        116,
+        92
+       ]
+      }
+     },
+     "2": {
+      "image": {
+       "mode": "RGB",
+       "sha256": "7cbffb1b2324fb4b4c9eee5d4548f3ed4a4639dfbf0efec3f6e964c394a7a0b8",
+       "size": [
+        117,
+        93
+       ]
+      }
+     },
+     "20": {
+      "image": {
+       "mode": "RGB",
+       "sha256": "bac256a5608c85352e383b110fea3eff6aed83c3de83170c6de72116ae5c3e81",
+       "size": [
+        117,
+        92
+       ]
+      }
+     },
+     "21": {
+      "image": {
+       "mode": "RGB",
+       "sha256": "372ea936bf5cc8b4106c860aed268539d08c114dca6641b314ea27907472b758",
+       "size": [
+        117,
+        92
+       ]
+      }
+     },
+     "22": {
+      "image": {
+       "mode": "RGB",
+       "sha256": "eb79f1cd95a93f8f630fb67fc21ef799bd8e2b9c7cf4738cc05eba2e74dcefcb",
+       "size": [
+        117,
+        92
+       ]
+      }
+     },
+     "23": {
+      "image": {
+       "mode": "RGB",
+       "sha256": "b43e258eab14e9855e46d493687447eed4f9b5f36ecfd107c99c5fffd7018fad",
+       "size": [
+        117,
+        92
+       ]
+      }
+     },
+     "24": {
+      "image": {
+       "mode": "RGB",
+       "sha256": "9d8a380fe02e3d8aa01c78fc7403524a77e6019926c065a03de5808241e37dfb",
+       "size": [
+        116,
+        92
+       ]
+      }
+     },
+     "25": {
+      "image": {
+       "mode": "RGB",
+       "sha256": "b69fd63e450aca708f90b90b4da37c8706f3a94f4fd164b9e9223e539708d7d4",
+       "size": [
+        117,
+        92
+       ]
+      }
+     },
+     "26": {
+      "image": {
+       "mode": "RGB",
+       "sha256": "29ba76614bd61364edcc4dceb68911b35c8196420d243bbad0f32829e1958211",
+       "size": [
+        117,
+        92
+       ]
+      }
+     },
+     "27": {
+      "image": {
+       "mode": "RGB",
+       "sha256": "7557c91a8a0b8dca2575b05b0e49e5ad4a738b10711a54e7cae7607a79687ec5",
+       "size": [
+        117,
+        92
+       ]
+      }
+     },
+     "28": {
+      "image": {
+       "mode": "RGB",
+       "sha256": "9244cd6cc4564e9a03361736b90ab1546256516ccf6dc4e13f0da07771a5233a",
+       "size": [
+        117,
+        92
+       ]
+      }
+     },
+     "29": {
+      "image": {
+       "mode": "RGB",
+       "sha256": "0efc5373d89721d93e7bc88464f62d7ef4b30ce3fd1f31ee1caa6b7bf859bc62",
+       "size": [
+        116,
+        92
+       ]
+      }
+     },
+     "3": {
+      "image": {
+       "mode": "RGB",
+       "sha256": "17512a15e61de6e9398296828deb7d5cb38f5c81cd5bcbd2702d44cda838ed66",
+       "size": [
+        117,
+        93
+       ]
+      }
+     },
+     "30": {
+      "image": {
+       "mode": "RGB",
+       "sha256": "579d43837d1ceaa63fdc3879362a0d6b6ed28416d22fec9d8f851c2f47902827",
+       "size": [
+        117,
+        92
+       ]
+      }
+     },
+     "31": {
+      "image": {
+       "mode": "RGB",
+       "sha256": "e3a07fa7f72e794dbde5ffc2d0422193fb3c8194e2798e40a095b36d7e61eeaf",
+       "size": [
+        117,
+        92
+       ]
+      }
+     },
+     "32": {
+      "image": {
+       "mode": "RGB",
+       "sha256": "860d6be1a4113eb6a8a2c049581033f68079b743b166f30fece275cfa6bbf5f0",
+       "size": [
+        117,
+        92
+       ]
+      }
+     },
+     "33": {
+      "image": {
+       "mode": "RGB",
+       "sha256": "1ff442f6192e9ee1687f6e68b8f2107cc94c14bdb2d291ace963860f611458e4",
+       "size": [
+        117,
+        92
+       ]
+      }
+     },
+     "34": {
+      "image": {
+       "mode": "RGB",
+       "sha256": "5c722bab53defc145b93035b254a5c154ac5b8cf527a21e559dfa914dc473fe9",
+       "size": [
+        116,
+        92
+       ]
+      }
+     },
+     "35": {
+      "image": {
+       "mode": "RGB",
+       "sha256": "2a1ea50d1fc48b50e8dbeae6b6beb9e34d9222dbf55e3ee687b020f19e02fa58",
+       "size": [
+        117,
+        92
+       ]
+      }
+     },
+     "36": {
+      "image": {
+       "mode": "RGB",
+       "sha256": "e50a25ac9dc93425712f1c2c19080b3c392e8410c545c433d0cbf6c9803aebc6",
+       "size": [
+        117,
+        92
+       ]
+      }
+     },
+     "37": {
+      "image": {
+       "mode": "RGB",
+       "sha256": "bf4271cde3ba11497790113c733f548afa2799fb115ffb88ecee78b197387053",
+       "size": [
+        117,
+        92
+       ]
+      }
+     },
+     "38": {
+      "image": {
+       "mode": "RGB",
+       "sha256": "47c8be74f780bbbde712b747a50d827904bff1f73c93bfcf9fe4f58c9a8f31f9",
+       "size": [
+        117,
+        92
+       ]
+      }
+     },
+     "39": {
+      "image": {
+       "mode": "RGB",
+       "sha256": "d7167aa4a9e8a40583ba7c0d6051b5d9698b56e3ee9581462645d4a3bc0689b8",
+       "size": [
+        116,
+        92
+       ]
+      }
+     },
+     "4": {
+      "image": {
+       "mode": "RGB",
+       "sha256": "217061d99a9ade4abfc0eedbbb6677fe506face95d02cac9a2e1d5eb7cb7d68d",
+       "size": [
+        116,
+        93
+       ]
+      }
+     },
+     "40": {
+      "image": {
+       "mode": "RGB",
+       "sha256": "de0e41e02809ace804978093428f09d931972a80361bee7ad47cd74469f5de56",
+       "size": [
+        117,
+        92
+       ]
+      }
+     },
+     "41": {
+      "image": {
+       "mode": "RGB",
+       "sha256": "e46959f94faf84ae4f9387180e643c44adaf0744748bebd570dc17545b69a794",
+       "size": [
+        117,
+        92
+       ]
+      }
+     },
+     "42": {
+      "image": {
+       "mode": "RGB",
+       "sha256": "e04c5e65762c2abea6d6b8859feb7225dd22360866eb200f5c3de561aefe82ff",
+       "size": [
+        117,
+        92
+       ]
+      }
+     },
+     "43": {
+      "image": {
+       "mode": "RGB",
+       "sha256": "4d6b95c832c1fd797133a65ebc30865db5c12ce5e77d2161e16e0f07428be446",
+       "size": [
+        117,
+        92
+       ]
+      }
+     },
+     "44": {
+      "image": {
+       "mode": "RGB",
+       "sha256": "22051b617d003f84fa561f49a70a74d88254e4eae0d1842dcee361ff92d98f73",
+       "size": [
+        116,
+        92
+       ]
+      }
+     },
+     "5": {
+      "image": {
+       "mode": "RGB",
+       "sha256": "48da16bb9f28017fadafa0958ff9588fecd3a797f1a94c44a42a6945a6a1f1eb",
+       "size": [
+        117,
+        92
+       ]
+      }
+     },
+     "6": {
+      "image": {
+       "mode": "RGB",
+       "sha256": "0c111e26d9948e5dbfab3163e1c5b451ad2ce07d9443fc028d3b5572749b14c5",
+       "size": [
+        117,
+        92
+       ]
+      }
+     },
+     "7": {
+      "image": {
+       "mode": "RGB",
+       "sha256": "d7b5c45b223e3c73af9cf0cae41fcd736be3bb93e43acae549acddbe2c70693c",
+       "size": [
+        117,
+        92
+       ]
+      }
+     },
+     "8": {
+      "image": {
+       "mode": "RGB",
+       "sha256": "6a1c592b7c6cbe4bc39c63cb0fc7544e910c479e61647c64f2fffe47f0d7f80e",
+       "size": [
+        117,
+        92
+       ]
+      }
+     },
+     "9": {
+      "image": {
+       "mode": "RGB",
+       "sha256": "ac4e65ba3f57090d410df239fc113d1454ead0f3939bc4fc24ecdacc7f9ff412",
+       "size": [
+        116,
+        92
+       ]
+      }
+     }
+    },
+    "source_size": [
+     1280,
+     720
+    ]
+   },
+   "evidence": [
+    {
+     "confidence": 0.9889641073992296,
+     "field": "entries[0].item_id",
+     "note": "margin=0.038151",
+     "source": "inventory_detail_template",
+     "status": "ok"
+    },
+    {
+     "confidence": 0.8589902416970423,
+     "field": "entries[0].quantity",
+     "note": "quantity_reader_unavailable",
+     "source": "inventory_detail_count",
+     "status": "uncertain"
+    },
+    {
+     "confidence": 0.989038975438681,
+     "field": "entries[1].item_id",
+     "note": "margin=0.022759",
+     "source": "inventory_detail_template",
+     "status": "ok"
+    },
+    {
+     "confidence": 0.8340887197257645,
+     "field": "entries[1].quantity",
+     "note": "quantity_reader_unavailable",
+     "source": "inventory_detail_count",
+     "status": "uncertain"
+    },
+    {
+     "confidence": 0.9895013066327023,
+     "field": "entries[2].item_id",
+     "note": "margin=0.024177",
+     "source": "inventory_detail_template",
+     "status": "ok"
+    },
+    {
+     "confidence": 0.8636483342812862,
+     "field": "entries[2].quantity",
+     "note": "quantity_reader_unavailable",
+     "source": "inventory_detail_count",
+     "status": "uncertain"
+    },
+    {
+     "confidence": 0.9849702249450227,
+     "field": "entries[3].item_id",
+     "note": "margin=0.082604",
+     "source": "inventory_detail_template",
+     "status": "ok"
+    },
+    {
+     "confidence": 0.8538616862789589,
+     "field": "entries[3].quantity",
+     "note": "quantity_reader_unavailable",
+     "source": "inventory_detail_count",
+     "status": "uncertain"
+    },
+    {
+     "confidence": 0.9872800097422062,
+     "field": "entries[4].item_id",
+     "note": "margin=0.036253",
+     "source": "inventory_detail_template",
+     "status": "ok"
+    },
+    {
+     "confidence": 0.8497582455745742,
+     "field": "entries[4].quantity",
+     "note": "quantity_reader_unavailable",
+     "source": "inventory_detail_count",
+     "status": "uncertain"
+    },
+    {
+     "confidence": 0.9876579651515277,
+     "field": "entries[5].item_id",
+     "note": "margin=0.023877",
+     "source": "inventory_detail_template",
+     "status": "ok"
+    },
+    {
+     "confidence": 0.846605368373429,
+     "field": "entries[5].quantity",
+     "note": "quantity_reader_unavailable",
+     "source": "inventory_detail_count",
+     "status": "uncertain"
+    },
+    {
+     "confidence": 0.9870239990604947,
+     "field": "entries[6].item_id",
+     "note": "margin=0.023896",
+     "source": "inventory_detail_template",
+     "status": "ok"
+    },
+    {
+     "confidence": 0.8719188777409903,
+     "field": "entries[6].quantity",
+     "note": "quantity_reader_unavailable",
+     "source": "inventory_detail_count",
+     "status": "uncertain"
+    },
+    {
+     "confidence": 0.9841129719188597,
+     "field": "entries[7].item_id",
+     "note": "margin=0.082939",
+     "source": "inventory_detail_template",
+     "status": "ok"
+    },
+    {
+     "confidence": 0.837984066602335,
+     "field": "entries[7].quantity",
+     "note": "quantity_reader_unavailable",
+     "source": "inventory_detail_count",
+     "status": "uncertain"
+    },
+    {
+     "confidence": 0.9901236707081851,
+     "field": "entries[8].item_id",
+     "note": "margin=0.039540",
+     "source": "inventory_detail_template",
+     "status": "ok"
+    },
+    {
+     "confidence": 0.8577734043966383,
+     "field": "entries[8].quantity",
+     "note": "quantity_reader_unavailable",
+     "source": "inventory_detail_count",
+     "status": "uncertain"
+    },
+    {
+     "confidence": 0.9897547462532028,
+     "field": "entries[9].item_id",
+     "note": "margin=0.023851",
+     "source": "inventory_detail_template",
+     "status": "ok"
+    },
+    {
+     "confidence": 0.8340887197257645,
+     "field": "entries[9].quantity",
+     "note": "quantity_reader_unavailable",
+     "source": "inventory_detail_count",
+     "status": "uncertain"
+    },
+    {
+     "confidence": 0.9901780634144792,
+     "field": "entries[10].item_id",
+     "note": "margin=0.025161",
+     "source": "inventory_detail_template",
+     "status": "ok"
+    },
+    {
+     "confidence": 0.8679479472924738,
+     "field": "entries[10].quantity",
+     "note": "quantity_reader_unavailable",
+     "source": "inventory_detail_count",
+     "status": "uncertain"
+    },
+    {
+     "confidence": 0.9853824262716487,
+     "field": "entries[11].item_id",
+     "note": "margin=0.085277",
+     "source": "inventory_detail_template",
+     "status": "ok"
+    },
+    {
+     "confidence": 0.8569289683579776,
+     "field": "entries[11].quantity",
+     "note": "quantity_reader_unavailable",
+     "source": "inventory_detail_count",
+     "status": "uncertain"
+    },
+    {
+     "confidence": 0.9911156126438867,
+     "field": "entries[12].item_id",
+     "note": "margin=0.041417",
+     "source": "inventory_detail_template",
+     "status": "ok"
+    },
+    {
+     "confidence": 0.8605964459774731,
+     "field": "entries[12].quantity",
+     "note": "quantity_reader_unavailable",
+     "source": "inventory_detail_count",
+     "status": "uncertain"
+    },
+    {
+     "confidence": 0.990447268232677,
+     "field": "entries[13].item_id",
+     "note": "margin=0.025177",
+     "source": "inventory_detail_template",
+     "status": "ok"
+    },
+    {
+     "confidence": 0.8719188777409903,
+     "field": "entries[13].quantity",
+     "note": "quantity_reader_unavailable",
+     "source": "inventory_detail_count",
+     "status": "uncertain"
+    },
+    {
+     "confidence": 0.9911153793197047,
+     "field": "entries[14].item_id",
+     "note": "margin=0.027098",
+     "source": "inventory_detail_template",
+     "status": "ok"
+    },
+    {
+     "confidence": 0.8685977049691356,
+     "field": "entries[14].quantity",
+     "note": "quantity_reader_unavailable",
+     "source": "inventory_detail_count",
+     "status": "uncertain"
+    },
+    {
+     "confidence": 0.985579799194705,
+     "field": "entries[15].item_id",
+     "note": "margin=0.088873",
+     "source": "inventory_detail_template",
+     "status": "ok"
+    },
+    {
+     "confidence": 0.8636483342812862,
+     "field": "entries[15].quantity",
+     "note": "quantity_reader_unavailable",
+     "source": "inventory_detail_count",
+     "status": "uncertain"
+    },
+    {
+     "confidence": 0.9902781748203202,
+     "field": "entries[16].item_id",
+     "note": "margin=0.039792",
+     "source": "inventory_detail_template",
+     "status": "ok"
+    },
+    {
+     "confidence": 0.8530439306244033,
+     "field": "entries[16].quantity",
+     "note": "quantity_reader_unavailable",
+     "source": "inventory_detail_count",
+     "status": "uncertain"
+    },
+    {
+     "confidence": 0.9902626950946942,
+     "field": "entries[17].item_id",
+     "note": "margin=0.023981",
+     "source": "inventory_detail_template",
+     "status": "ok"
+    },
+    {
+     "confidence": 0.8492560496093965,
+     "field": "entries[17].quantity",
+     "note": "quantity_reader_unavailable",
+     "source": "inventory_detail_count",
+     "status": "uncertain"
+    },
+    {
+     "confidence": 0.9906811337830161,
+     "field": "entries[18].item_id",
+     "note": "margin=0.025213",
+     "source": "inventory_detail_template",
+     "status": "ok"
+    },
+    {
+     "confidence": 0.8497582455745742,
+     "field": "entries[18].quantity",
+     "note": "quantity_reader_unavailable",
+     "source": "inventory_detail_count",
+     "status": "uncertain"
+    },
+    {
+     "confidence": 0.9857755771895846,
+     "field": "entries[19].item_id",
+     "note": "margin=0.074656",
+     "source": "inventory_detail_template",
+     "status": "ok"
+    },
+    {
+     "confidence": 0.8569289683579776,
+     "field": "entries[19].quantity",
+     "note": "quantity_reader_unavailable",
+     "source": "inventory_detail_count",
+     "status": "uncertain"
+    },
+    {
+     "confidence": 1.0,
+     "field": "scroll_overlap",
+     "note": "shift_px=226;reason=verified_pixel_shift",
+     "source": "verified_pixel_shift",
+     "status": "ok"
+    },
+    {
+     "confidence": 1.0,
+     "field": "scroll_alignment",
+     "note": "correction_px=-0.3",
+     "source": "gutter_phase",
+     "status": "ok"
+    },
+    {
+     "confidence": 0.992203,
+     "field": "overlap_identity",
+     "note": "compared=4",
+     "source": "overlap_identity",
+     "status": "ok"
+    },
+    {
+     "confidence": 0.9868549815659704,
+     "field": "entries[20].item_id",
+     "note": "margin=0.040219",
+     "source": "inventory_detail_template",
+     "status": "ok"
+    },
+    {
+     "confidence": 0.8191421731341751,
+     "field": "entries[20].quantity",
+     "note": "quantity_reader_unavailable",
+     "source": "inventory_detail_count",
+     "status": "uncertain"
+    },
+    {
+     "confidence": 0.9862745349469545,
+     "field": "entries[21].item_id",
+     "note": "margin=0.025602",
+     "source": "inventory_detail_template",
+     "status": "ok"
+    },
+    {
+     "confidence": 0.8679479472924738,
+     "field": "entries[21].quantity",
+     "note": "quantity_reader_unavailable",
+     "source": "inventory_detail_count",
+     "status": "uncertain"
+    },
+    {
+     "confidence": 0.987090101219308,
+     "field": "entries[22].item_id",
+     "note": "margin=0.027986",
+     "source": "inventory_detail_template",
+     "status": "ok"
+    },
+    {
+     "confidence": 0.8704486377506693,
+     "field": "entries[22].quantity",
+     "note": "quantity_reader_unavailable",
+     "source": "inventory_detail_count",
+     "status": "uncertain"
+    },
+    {
+     "confidence": 0.20555567963023086,
+     "field": "slots[23].quantity",
+     "note": "value=812;text=x812;margin=0.024240;window=(1280, 720);fastpath_enabled=True;structural_flags=['x_prefix_missing']",
+     "source": "count_bank_session",
+     "status": "shadow"
+    },
+    {
+     "confidence": 0.9823633624714927,
+     "field": "entries[23].item_id",
+     "note": "margin=0.081863",
+     "source": "inventory_detail_template",
+     "status": "ok"
+    },
+    {
+     "confidence": 0.8874477747589686,
+     "field": "entries[23].quantity",
+     "note": "quantity_reader_unavailable",
+     "source": "inventory_detail_count",
+     "status": "uncertain"
+    },
+    {
+     "confidence": 0.9902306613201228,
+     "field": "entries[24].item_id",
+     "note": "margin=0.039882",
+     "source": "inventory_detail_template",
+     "status": "ok"
+    },
+    {
+     "confidence": 0.8538616862789589,
+     "field": "entries[24].quantity",
+     "note": "quantity_reader_unavailable",
+     "source": "inventory_detail_count",
+     "status": "uncertain"
+    },
+    {
+     "confidence": 0.990246397381495,
+     "field": "entries[25].item_id",
+     "note": "margin=0.024168",
+     "source": "inventory_detail_template",
+     "status": "ok"
+    },
+    {
+     "confidence": 0.8483605312892912,
+     "field": "entries[25].quantity",
+     "note": "quantity_reader_unavailable",
+     "source": "inventory_detail_count",
+     "status": "uncertain"
+    },
+    {
+     "confidence": 0.9904588186153124,
+     "field": "entries[26].item_id",
+     "note": "margin=0.025789",
+     "source": "inventory_detail_template",
+     "status": "ok"
+    },
+    {
+     "confidence": 0.8679479472924738,
+     "field": "entries[26].quantity",
+     "note": "quantity_reader_unavailable",
+     "source": "inventory_detail_count",
+     "status": "uncertain"
+    },
+    {
+     "confidence": 0.8545167094843089,
+     "field": "slots[27].quantity",
+     "note": "value=153;text=x153;margin=0.206991;window=(1280, 720);fastpath_enabled=True;structural_flags=['x_prefix_missing']",
+     "source": "count_bank_session",
+     "status": "shadow"
+    },
+    {
+     "confidence": 0.9866543216928049,
+     "field": "entries[27].item_id",
+     "note": "margin=0.075430",
+     "source": "inventory_detail_template",
+     "status": "ok"
+    },
+    {
+     "confidence": 0.861621375487005,
+     "field": "entries[27].quantity",
+     "note": "quantity_reader_unavailable",
+     "source": "inventory_detail_count",
+     "status": "uncertain"
+    },
+    {
+     "confidence": 0.9878506086007246,
+     "field": "entries[28].item_id",
+     "note": "margin=0.040395",
+     "source": "inventory_detail_template",
+     "status": "ok"
+    },
+    {
+     "confidence": 0.8605964459774731,
+     "field": "entries[28].quantity",
+     "note": "quantity_reader_unavailable",
+     "source": "inventory_detail_count",
+     "status": "uncertain"
+    },
+    {
+     "confidence": 0.9880110775212522,
+     "field": "entries[29].item_id",
+     "note": "margin=0.023668",
+     "source": "inventory_detail_template",
+     "status": "ok"
+    },
+    {
+     "confidence": 0.8589902416970423,
+     "field": "entries[29].quantity",
+     "note": "quantity_reader_unavailable",
+     "source": "inventory_detail_count",
+     "status": "uncertain"
+    },
+    {
+     "confidence": 1.0,
+     "field": "scroll_overlap",
+     "note": "shift_px=211;reason=verified_pixel_shift",
+     "source": "verified_pixel_shift",
+     "status": "ok"
+    },
+    {
+     "confidence": 1.0,
+     "field": "scroll_alignment",
+     "note": "correction_px=-0.1",
+     "source": "gutter_phase",
+     "status": "ok"
+    },
+    {
+     "confidence": 0.999904,
+     "field": "overlap_identity",
+     "note": "compared=4",
+     "source": "overlap_identity",
+     "status": "ok"
+    },
+    {
+     "confidence": 0.9884301139005267,
+     "field": "entries[30].item_id",
+     "note": "margin=0.025192",
+     "source": "inventory_detail_template",
+     "status": "ok"
+    },
+    {
+     "confidence": 0.8372998825786866,
+     "field": "entries[30].quantity",
+     "note": "quantity_reader_unavailable",
+     "source": "inventory_detail_count",
+     "status": "uncertain"
+    },
+    {
+     "confidence": 0.984117996217511,
+     "field": "entries[31].item_id",
+     "note": "margin=0.065451",
+     "source": "inventory_detail_template",
+     "status": "ok"
+    },
+    {
+     "confidence": 0.861621375487005,
+     "field": "entries[31].quantity",
+     "note": "quantity_reader_unavailable",
+     "source": "inventory_detail_count",
+     "status": "uncertain"
+    },
+    {
+     "confidence": 0.9886733612435975,
+     "field": "entries[32].item_id",
+     "note": "margin=0.040415",
+     "source": "inventory_detail_template",
+     "status": "ok"
+    },
+    {
+     "confidence": 0.8388571563976529,
+     "field": "entries[32].quantity",
+     "note": "quantity_reader_unavailable",
+     "source": "inventory_detail_count",
+     "status": "uncertain"
+    },
+    {
+     "confidence": 0.9875476974836497,
+     "field": "entries[33].item_id",
+     "note": "margin=0.023240",
+     "source": "inventory_detail_template",
+     "status": "ok"
+    },
+    {
+     "confidence": 0.8492560496093965,
+     "field": "entries[33].quantity",
+     "note": "quantity_reader_unavailable",
+     "source": "inventory_detail_count",
+     "status": "uncertain"
+    },
+    {
+     "confidence": 0.988451961312974,
+     "field": "entries[34].item_id",
+     "note": "margin=0.025606",
+     "source": "inventory_detail_template",
+     "status": "ok"
+    },
+    {
+     "confidence": 0.851518359917308,
+     "field": "entries[34].quantity",
+     "note": "quantity_reader_unavailable",
+     "source": "inventory_detail_count",
+     "status": "uncertain"
+    },
+    {
+     "confidence": 0.9859838538460252,
+     "field": "entries[35].item_id",
+     "note": "margin=0.067694",
+     "source": "inventory_detail_template",
+     "status": "ok"
+    },
+    {
+     "confidence": 0.8543286427634298,
+     "field": "entries[35].quantity",
+     "note": "quantity_reader_unavailable",
+     "source": "inventory_detail_count",
+     "status": "uncertain"
+    },
+    {
+     "confidence": 0.987657188551575,
+     "field": "entries[36].item_id",
+     "note": "margin=0.038110",
+     "source": "inventory_detail_template",
+     "status": "ok"
+    },
+    {
+     "confidence": 0.8388571563976529,
+     "field": "entries[36].quantity",
+     "note": "quantity_reader_unavailable",
+     "source": "inventory_detail_count",
+     "status": "uncertain"
+    },
+    {
+     "confidence": 0.9878686689733993,
+     "field": "entries[37].item_id",
+     "note": "margin=0.023044",
+     "source": "inventory_detail_template",
+     "status": "ok"
+    },
+    {
+     "confidence": 0.8490000022258637,
+     "field": "entries[37].quantity",
+     "note": "quantity_reader_unavailable",
+     "source": "inventory_detail_count",
+     "status": "uncertain"
+    },
+    {
+     "confidence": 0.9880499057015815,
+     "field": "entries[38].item_id",
+     "note": "margin=0.024721",
+     "source": "inventory_detail_template",
+     "status": "ok"
+    },
+    {
+     "confidence": 0.851518359917308,
+     "field": "entries[38].quantity",
+     "note": "quantity_reader_unavailable",
+     "source": "inventory_detail_count",
+     "status": "uncertain"
+    },
+    {
+     "confidence": 0.9835880187004641,
+     "field": "entries[39].item_id",
+     "note": "margin=0.082946",
+     "source": "inventory_detail_template",
+     "status": "ok"
+    },
+    {
+     "confidence": 0.861621375487005,
+     "field": "entries[39].quantity",
+     "note": "quantity_reader_unavailable",
+     "source": "inventory_detail_count",
+     "status": "uncertain"
+    },
+    {
+     "confidence": 0.989828843188646,
+     "field": "entries[40].item_id",
+     "note": "margin=0.035952",
+     "source": "inventory_detail_template",
+     "status": "ok"
+    },
+    {
+     "confidence": 0.8388571563976529,
+     "field": "entries[40].quantity",
+     "note": "quantity_reader_unavailable",
+     "source": "inventory_detail_count",
+     "status": "uncertain"
+    },
+    {
+     "confidence": 0.9895427846912025,
+     "field": "entries[41].item_id",
+     "note": "margin=0.021231",
+     "source": "inventory_detail_template",
+     "status": "ok"
+    },
+    {
+     "confidence": 0.851518359917308,
+     "field": "entries[41].quantity",
+     "note": "quantity_reader_unavailable",
+     "source": "inventory_detail_count",
+     "status": "uncertain"
+    },
+    {
+     "confidence": 0.9901165097921913,
+     "field": "entries[42].item_id",
+     "note": "margin=0.022491",
+     "source": "inventory_detail_template",
+     "status": "ok"
+    },
+    {
+     "confidence": 0.8607890853894685,
+     "field": "entries[42].quantity",
+     "note": "quantity_reader_unavailable",
+     "source": "inventory_detail_count",
+     "status": "uncertain"
+    },
+    {
+     "confidence": 0.9857395226874319,
+     "field": "entries[43].item_id",
+     "note": "margin=0.078205",
+     "source": "inventory_detail_template",
+     "status": "ok"
+    },
+    {
+     "confidence": 0.8569289683579776,
+     "field": "entries[43].quantity",
+     "note": "quantity_reader_unavailable",
+     "source": "inventory_detail_count",
+     "status": "uncertain"
+    },
+    {
+     "confidence": 0.9668676460226402,
+     "field": "entries[44].item_id",
+     "note": "margin=0.497312",
+     "source": "inventory_detail_template",
+     "status": "ok"
+    },
+    {
+     "confidence": 0.8490000022258637,
+     "field": "entries[44].quantity",
+     "note": "quantity_reader_unavailable",
+     "source": "inventory_detail_count",
+     "status": "uncertain"
+    },
+    {
+     "confidence": 1.0,
+     "field": "scroll_overlap",
+     "note": "shift_px=0;reason=verified_no_motion",
+     "source": "verified_no_motion",
+     "status": "ok"
+    },
+    {
+     "confidence": 1.0,
+     "field": "tile_bank",
+     "note": "confident=0;order_prior=0;order_conflict=0;unknown_new=0;skipped_detail=0;agree=0;disagree=0;learned=45;count_read=12;count_checked=32;count_agree=12;count_disagree=0;numeric_synth_checked=0;numeric_synth_agree=0;bank=45",
+     "source": "tile_bank",
+     "status": "ok"
+    },
+    {
+     "confidence": 1.0,
+     "field": "scan_coverage",
+     "note": "profile=tech_notes;terminal=True;ordered=True",
+     "source": "inventory_navigation",
+     "status": "ok"
+    }
+   ],
+   "payload": {
+    "catalog_revision": "610d6cdbd36a2863d852283701ed5a4c120c8b8c7461be41ac2ef2cb29b6a6b5",
+    "entries": [
+     {
+      "inventory_scan_profile": "tech_notes",
+      "item_id": "Item_Icon_SkillBook_Hyakkiyako_0",
+      "key": "Item_Icon_SkillBook_Hyakkiyako_0",
+      "name": null,
+      "observed_slot": 0,
+      "profile_id": "tech_notes",
+      "quantity": "2373",
+      "quantity_kind": "numeric_candidate",
+      "recognized_text": "2373",
+      "thousands_quantity": null
+     },
+     {
+      "inventory_scan_profile": "tech_notes",
+      "item_id": "Item_Icon_SkillBook_Hyakkiyako_1",
+      "key": "Item_Icon_SkillBook_Hyakkiyako_1",
+      "name": null,
+      "observed_slot": 1,
+      "profile_id": "tech_notes",
+      "quantity": "798",
+      "quantity_kind": "numeric_candidate",
+      "recognized_text": "798",
+      "thousands_quantity": null
+     },
+     {
+      "inventory_scan_profile": "tech_notes",
+      "item_id": "Item_Icon_SkillBook_Hyakkiyako_2",
+      "key": "Item_Icon_SkillBook_Hyakkiyako_2",
+      "name": null,
+      "observed_slot": 2,
+      "profile_id": "tech_notes",
+      "quantity": "423",
+      "quantity_kind": "numeric_candidate",
+      "recognized_text": "423",
+      "thousands_quantity": null
+     },
+     {
+      "inventory_scan_profile": "tech_notes",
+      "item_id": "Item_Icon_SkillBook_Hyakkiyako_3",
+      "key": "Item_Icon_SkillBook_Hyakkiyako_3",
+      "name": null,
+      "observed_slot": 3,
+      "profile_id": "tech_notes",
+      "quantity": "61",
+      "quantity_kind": "numeric_candidate",
+      "recognized_text": "61",
+      "thousands_quantity": null
+     },
+     {
+      "inventory_scan_profile": "tech_notes",
+      "item_id": "Item_Icon_SkillBook_RedWinter_0",
+      "key": "Item_Icon_SkillBook_RedWinter_0",
+      "name": null,
+      "observed_slot": 4,
+      "profile_id": "tech_notes",
+      "quantity": "4515",
+      "quantity_kind": "numeric_candidate",
+      "recognized_text": "4515",
+      "thousands_quantity": null
+     },
+     {
+      "inventory_scan_profile": "tech_notes",
+      "item_id": "Item_Icon_SkillBook_RedWinter_1",
+      "key": "Item_Icon_SkillBook_RedWinter_1",
+      "name": null,
+      "observed_slot": 5,
+      "profile_id": "tech_notes",
+      "quantity": "2157",
+      "quantity_kind": "numeric_candidate",
+      "recognized_text": "2157",
+      "thousands_quantity": null
+     },
+     {
+      "inventory_scan_profile": "tech_notes",
+      "item_id": "Item_Icon_SkillBook_RedWinter_2",
+      "key": "Item_Icon_SkillBook_RedWinter_2",
+      "name": null,
+      "observed_slot": 6,
+      "profile_id": "tech_notes",
+      "quantity": "1421",
+      "quantity_kind": "numeric_candidate",
+      "recognized_text": "1421",
+      "thousands_quantity": null
+     },
+     {
+      "inventory_scan_profile": "tech_notes",
+      "item_id": "Item_Icon_SkillBook_RedWinter_3",
+      "key": "Item_Icon_SkillBook_RedWinter_3",
+      "name": null,
+      "observed_slot": 7,
+      "profile_id": "tech_notes",
+      "quantity": "396",
+      "quantity_kind": "numeric_candidate",
+      "recognized_text": "396",
+      "thousands_quantity": null
+     },
+     {
+      "inventory_scan_profile": "tech_notes",
+      "item_id": "Item_Icon_SkillBook_Trinity_0",
+      "key": "Item_Icon_SkillBook_Trinity_0",
+      "name": null,
+      "observed_slot": 8,
+      "profile_id": "tech_notes",
+      "quantity": "1821",
+      "quantity_kind": "numeric_candidate",
+      "recognized_text": "1821",
+      "thousands_quantity": null
+     },
+     {
+      "inventory_scan_profile": "tech_notes",
+      "item_id": "Item_Icon_SkillBook_Trinity_1",
+      "key": "Item_Icon_SkillBook_Trinity_1",
+      "name": null,
+      "observed_slot": 9,
+      "profile_id": "tech_notes",
+      "quantity": "398",
+      "quantity_kind": "numeric_candidate",
+      "recognized_text": "398",
+      "thousands_quantity": null
+     },
+     {
+      "inventory_scan_profile": "tech_notes",
+      "item_id": "Item_Icon_SkillBook_Trinity_2",
+      "key": "Item_Icon_SkillBook_Trinity_2",
+      "name": null,
+      "observed_slot": 10,
+      "profile_id": "tech_notes",
+      "quantity": "412",
+      "quantity_kind": "numeric_candidate",
+      "recognized_text": "412",
+      "thousands_quantity": null
+     },
+     {
+      "inventory_scan_profile": "tech_notes",
+      "item_id": "Item_Icon_SkillBook_Trinity_3",
+      "key": "Item_Icon_SkillBook_Trinity_3",
+      "name": null,
+      "observed_slot": 11,
+      "profile_id": "tech_notes",
+      "quantity": "125",
+      "quantity_kind": "numeric_candidate",
+      "recognized_text": "125",
+      "thousands_quantity": null
+     },
+     {
+      "inventory_scan_profile": "tech_notes",
+      "item_id": "Item_Icon_SkillBook_Gehenna_0",
+      "key": "Item_Icon_SkillBook_Gehenna_0",
+      "name": null,
+      "observed_slot": 12,
+      "profile_id": "tech_notes",
+      "quantity": "3240",
+      "quantity_kind": "numeric_candidate",
+      "recognized_text": "3240",
+      "thousands_quantity": null
+     },
+     {
+      "inventory_scan_profile": "tech_notes",
+      "item_id": "Item_Icon_SkillBook_Gehenna_1",
+      "key": "Item_Icon_SkillBook_Gehenna_1",
+      "name": null,
+      "observed_slot": 13,
+      "profile_id": "tech_notes",
+      "quantity": "1221",
+      "quantity_kind": "numeric_candidate",
+      "recognized_text": "1221",
+      "thousands_quantity": null
+     },
+     {
+      "inventory_scan_profile": "tech_notes",
+      "item_id": "Item_Icon_SkillBook_Gehenna_2",
+      "key": "Item_Icon_SkillBook_Gehenna_2",
+      "name": null,
+      "observed_slot": 14,
+      "profile_id": "tech_notes",
+      "quantity": "740",
+      "quantity_kind": "numeric_candidate",
+      "recognized_text": "740",
+      "thousands_quantity": null
+     },
+     {
+      "inventory_scan_profile": "tech_notes",
+      "item_id": "Item_Icon_SkillBook_Gehenna_3",
+      "key": "Item_Icon_SkillBook_Gehenna_3",
+      "name": null,
+      "observed_slot": 15,
+      "profile_id": "tech_notes",
+      "quantity": "123",
+      "quantity_kind": "numeric_candidate",
+      "recognized_text": "123",
+      "thousands_quantity": null
+     },
+     {
+      "inventory_scan_profile": "tech_notes",
+      "item_id": "Item_Icon_SkillBook_Abydos_0",
+      "key": "Item_Icon_SkillBook_Abydos_0",
+      "name": null,
+      "observed_slot": 16,
+      "profile_id": "tech_notes",
+      "quantity": "4039",
+      "quantity_kind": "numeric_candidate",
+      "recognized_text": "4039",
+      "thousands_quantity": null
+     },
+     {
+      "inventory_scan_profile": "tech_notes",
+      "item_id": "Item_Icon_SkillBook_Abydos_1",
+      "key": "Item_Icon_SkillBook_Abydos_1",
+      "name": null,
+      "observed_slot": 17,
+      "profile_id": "tech_notes",
+      "quantity": "1822",
+      "quantity_kind": "numeric_candidate",
+      "recognized_text": "1822",
+      "thousands_quantity": null
+     },
+     {
+      "inventory_scan_profile": "tech_notes",
+      "item_id": "Item_Icon_SkillBook_Abydos_2",
+      "key": "Item_Icon_SkillBook_Abydos_2",
+      "name": null,
+      "observed_slot": 18,
+      "profile_id": "tech_notes",
+      "quantity": "1045",
+      "quantity_kind": "numeric_candidate",
+      "recognized_text": "1045",
+      "thousands_quantity": null
+     },
+     {
+      "inventory_scan_profile": "tech_notes",
+      "item_id": "Item_Icon_SkillBook_Abydos_3",
+      "key": "Item_Icon_SkillBook_Abydos_3",
+      "name": null,
+      "observed_slot": 19,
+      "profile_id": "tech_notes",
+      "quantity": "385",
+      "quantity_kind": "numeric_candidate",
+      "recognized_text": "385",
+      "thousands_quantity": null
+     },
+     {
+      "inventory_scan_profile": "tech_notes",
+      "item_id": "Item_Icon_SkillBook_Millennium_0",
+      "key": "Item_Icon_SkillBook_Millennium_0",
+      "name": null,
+      "observed_slot": 20,
+      "profile_id": "tech_notes",
+      "quantity": "3018",
+      "quantity_kind": "numeric_candidate",
+      "recognized_text": "3018",
+      "thousands_quantity": null
+     },
+     {
+      "inventory_scan_profile": "tech_notes",
+      "item_id": "Item_Icon_SkillBook_Millennium_1",
+      "key": "Item_Icon_SkillBook_Millennium_1",
+      "name": null,
+      "observed_slot": 21,
+      "profile_id": "tech_notes",
+      "quantity": "912",
+      "quantity_kind": "numeric_candidate",
+      "recognized_text": "912",
+      "thousands_quantity": null
+     },
+     {
+      "inventory_scan_profile": "tech_notes",
+      "item_id": "Item_Icon_SkillBook_Millennium_2",
+      "key": "Item_Icon_SkillBook_Millennium_2",
+      "name": null,
+      "observed_slot": 22,
+      "profile_id": "tech_notes",
+      "quantity": "541",
+      "quantity_kind": "numeric_candidate",
+      "recognized_text": "541",
+      "thousands_quantity": null
+     },
+     {
+      "inventory_scan_profile": "tech_notes",
+      "item_id": "Item_Icon_SkillBook_Millennium_3",
+      "key": "Item_Icon_SkillBook_Millennium_3",
+      "name": null,
+      "observed_slot": 23,
+      "profile_id": "tech_notes",
+      "quantity": "2",
+      "quantity_kind": "numeric_candidate",
+      "recognized_text": "2",
+      "thousands_quantity": null
+     },
+     {
+      "inventory_scan_profile": "tech_notes",
+      "item_id": "Item_Icon_SkillBook_Arius_0",
+      "key": "Item_Icon_SkillBook_Arius_0",
+      "name": null,
+      "observed_slot": 24,
+      "profile_id": "tech_notes",
+      "quantity": "2643",
+      "quantity_kind": "numeric_candidate",
+      "recognized_text": "2643",
+      "thousands_quantity": null
+     },
+     {
+      "inventory_scan_profile": "tech_notes",
+      "item_id": "Item_Icon_SkillBook_Arius_1",
+      "key": "Item_Icon_SkillBook_Arius_1",
+      "name": null,
+      "observed_slot": 25,
+      "profile_id": "tech_notes",
+      "quantity": "1089",
+      "quantity_kind": "numeric_candidate",
+      "recognized_text": "1089",
+      "thousands_quantity": null
+     },
+     {
+      "inventory_scan_profile": "tech_notes",
+      "item_id": "Item_Icon_SkillBook_Arius_2",
+      "key": "Item_Icon_SkillBook_Arius_2",
+      "name": null,
+      "observed_slot": 26,
+      "profile_id": "tech_notes",
+      "quantity": "722",
+      "quantity_kind": "numeric_candidate",
+      "recognized_text": "722",
+      "thousands_quantity": null
+     },
+     {
+      "inventory_scan_profile": "tech_notes",
+      "item_id": "Item_Icon_SkillBook_Arius_3",
+      "key": "Item_Icon_SkillBook_Arius_3",
+      "name": null,
+      "observed_slot": 27,
+      "profile_id": "tech_notes",
+      "quantity": "153",
+      "quantity_kind": "numeric_candidate",
+      "recognized_text": "153",
+      "thousands_quantity": null
+     },
+     {
+      "inventory_scan_profile": "tech_notes",
+      "item_id": "Item_Icon_SkillBook_Shanhaijing_0",
+      "key": "Item_Icon_SkillBook_Shanhaijing_0",
+      "name": null,
+      "observed_slot": 28,
+      "profile_id": "tech_notes",
+      "quantity": "4210",
+      "quantity_kind": "numeric_candidate",
+      "recognized_text": "4210",
+      "thousands_quantity": null
+     },
+     {
+      "inventory_scan_profile": "tech_notes",
+      "item_id": "Item_Icon_SkillBook_Shanhaijing_1",
+      "key": "Item_Icon_SkillBook_Shanhaijing_1",
+      "name": null,
+      "observed_slot": 29,
+      "profile_id": "tech_notes",
+      "quantity": "1733",
+      "quantity_kind": "numeric_candidate",
+      "recognized_text": "1733",
+      "thousands_quantity": null
+     },
+     {
+      "inventory_scan_profile": "tech_notes",
+      "item_id": "Item_Icon_SkillBook_Shanhaijing_2",
+      "key": "Item_Icon_SkillBook_Shanhaijing_2",
+      "name": null,
+      "observed_slot": 30,
+      "profile_id": "tech_notes",
+      "quantity": "1206",
+      "quantity_kind": "numeric_candidate",
+      "recognized_text": "1206",
+      "thousands_quantity": null
+     },
+     {
+      "inventory_scan_profile": "tech_notes",
+      "item_id": "Item_Icon_SkillBook_Shanhaijing_3",
+      "key": "Item_Icon_SkillBook_Shanhaijing_3",
+      "name": null,
+      "observed_slot": 31,
+      "profile_id": "tech_notes",
+      "quantity": "351",
+      "quantity_kind": "numeric_candidate",
+      "recognized_text": "351",
+      "thousands_quantity": null
+     },
+     {
+      "inventory_scan_profile": "tech_notes",
+      "item_id": "Item_Icon_SkillBook_Valkyrie_0",
+      "key": "Item_Icon_SkillBook_Valkyrie_0",
+      "name": null,
+      "observed_slot": 32,
+      "profile_id": "tech_notes",
+      "quantity": "3774",
+      "quantity_kind": "numeric_candidate",
+      "recognized_text": "3774",
+      "thousands_quantity": null
+     },
+     {
+      "inventory_scan_profile": "tech_notes",
+      "item_id": "Item_Icon_SkillBook_Valkyrie_1",
+      "key": "Item_Icon_SkillBook_Valkyrie_1",
+      "name": null,
+      "observed_slot": 33,
+      "profile_id": "tech_notes",
+      "quantity": "1432",
+      "quantity_kind": "numeric_candidate",
+      "recognized_text": "1432",
+      "thousands_quantity": null
+     },
+     {
+      "inventory_scan_profile": "tech_notes",
+      "item_id": "Item_Icon_SkillBook_Valkyrie_2",
+      "key": "Item_Icon_SkillBook_Valkyrie_2",
+      "name": null,
+      "observed_slot": 34,
+      "profile_id": "tech_notes",
+      "quantity": "762",
+      "quantity_kind": "numeric_candidate",
+      "recognized_text": "762",
+      "thousands_quantity": null
+     },
+     {
+      "inventory_scan_profile": "tech_notes",
+      "item_id": "Item_Icon_SkillBook_Valkyrie_3",
+      "key": "Item_Icon_SkillBook_Valkyrie_3",
+      "name": null,
+      "observed_slot": 35,
+      "profile_id": "tech_notes",
+      "quantity": "124",
+      "quantity_kind": "numeric_candidate",
+      "recognized_text": "124",
+      "thousands_quantity": null
+     },
+     {
+      "inventory_scan_profile": "tech_notes",
+      "item_id": "Item_Icon_SkillBook_Highlander_0",
+      "key": "Item_Icon_SkillBook_Highlander_0",
+      "name": null,
+      "observed_slot": 36,
+      "profile_id": "tech_notes",
+      "quantity": "2044",
+      "quantity_kind": "numeric_candidate",
+      "recognized_text": "2044",
+      "thousands_quantity": null
+     },
+     {
+      "inventory_scan_profile": "tech_notes",
+      "item_id": "Item_Icon_SkillBook_Highlander_1",
+      "key": "Item_Icon_SkillBook_Highlander_1",
+      "name": null,
+      "observed_slot": 37,
+      "profile_id": "tech_notes",
+      "quantity": "1060",
+      "quantity_kind": "numeric_candidate",
+      "recognized_text": "1060",
+      "thousands_quantity": null
+     },
+     {
+      "inventory_scan_profile": "tech_notes",
+      "item_id": "Item_Icon_SkillBook_Highlander_2",
+      "key": "Item_Icon_SkillBook_Highlander_2",
+      "name": null,
+      "observed_slot": 38,
+      "profile_id": "tech_notes",
+      "quantity": "693",
+      "quantity_kind": "numeric_candidate",
+      "recognized_text": "693",
+      "thousands_quantity": null
+     },
+     {
+      "inventory_scan_profile": "tech_notes",
+      "item_id": "Item_Icon_SkillBook_Highlander_3",
+      "key": "Item_Icon_SkillBook_Highlander_3",
+      "name": null,
+      "observed_slot": 39,
+      "profile_id": "tech_notes",
+      "quantity": "259",
+      "quantity_kind": "numeric_candidate",
+      "recognized_text": "259",
+      "thousands_quantity": null
+     },
+     {
+      "inventory_scan_profile": "tech_notes",
+      "item_id": "Item_Icon_SkillBook_Wildhunt_0",
+      "key": "Item_Icon_SkillBook_Wildhunt_0",
+      "name": null,
+      "observed_slot": 40,
+      "profile_id": "tech_notes",
+      "quantity": "1464",
+      "quantity_kind": "numeric_candidate",
+      "recognized_text": "1464",
+      "thousands_quantity": null
+     },
+     {
+      "inventory_scan_profile": "tech_notes",
+      "item_id": "Item_Icon_SkillBook_Wildhunt_1",
+      "key": "Item_Icon_SkillBook_Wildhunt_1",
+      "name": null,
+      "observed_slot": 41,
+      "profile_id": "tech_notes",
+      "quantity": "643",
+      "quantity_kind": "numeric_candidate",
+      "recognized_text": "643",
+      "thousands_quantity": null
+     },
+     {
+      "inventory_scan_profile": "tech_notes",
+      "item_id": "Item_Icon_SkillBook_Wildhunt_2",
+      "key": "Item_Icon_SkillBook_Wildhunt_2",
+      "name": null,
+      "observed_slot": 42,
+      "profile_id": "tech_notes",
+      "quantity": "427",
+      "quantity_kind": "numeric_candidate",
+      "recognized_text": "427",
+      "thousands_quantity": null
+     },
+     {
+      "inventory_scan_profile": "tech_notes",
+      "item_id": "Item_Icon_SkillBook_Wildhunt_3",
+      "key": "Item_Icon_SkillBook_Wildhunt_3",
+      "name": null,
+      "observed_slot": 43,
+      "profile_id": "tech_notes",
+      "quantity": "145",
+      "quantity_kind": "numeric_candidate",
+      "recognized_text": "145",
+      "thousands_quantity": null
+     },
+     {
+      "inventory_scan_profile": "tech_notes",
+      "item_id": "Item_Icon_SkillBook_Ultimate",
+      "key": "Item_Icon_SkillBook_Ultimate",
+      "name": null,
+      "observed_slot": 44,
+      "profile_id": "tech_notes",
+      "quantity": "66",
+      "quantity_kind": "numeric_candidate",
+      "recognized_text": "66",
+      "thousands_quantity": null
+     }
+    ],
+    "version": 1
+   },
+   "review_required": true
+  }
+ ],
+ "scenario": "inventory_item_tech_notes_detail_locked_1280",
+ "screens_captured": [
+  "frame-00.png",
+  "frame-01.png",
+  "frame-02.png",
+  "frame-03.png",
+  "frame-04.png",
+  "frame-05.png",
+  "frame-06.png",
+  "frame-01.png",
+  "frame-07.png",
+  "frame-08.png",
+  "frame-09.png",
+  "frame-10.png",
+  "frame-11.png",
+  "frame-12.png",
+  "frame-13.png",
+  "frame-14.png",
+  "frame-15.png",
+  "frame-16.png",
+  "frame-17.png",
+  "frame-18.png",
+  "frame-19.png",
+  "frame-20.png",
+  "frame-21.png",
+  "frame-22.png",
+  "frame-23.png",
+  "frame-24.png",
+  "frame-25.png",
+  "frame-26.png",
+  "frame-27.png",
+  "frame-28.png",
+  "frame-29.png",
+  "frame-30.png",
+  "frame-31.png",
+  "frame-32.png",
+  "frame-33.png",
+  "frame-34.png",
+  "frame-35.png",
+  "frame-36.png",
+  "frame-37.png",
+  "frame-38.png",
+  "frame-39.png",
+  "frame-40.png",
+  "frame-41.png",
+  "frame-42.png",
+  "frame-43.png",
+  "frame-44.png",
+  "frame-45.png",
+  "frame-46.png",
+  "frame-47.png",
+  "frame-48.png",
+  "frame-49.png",
+  "frame-50.png",
+  "frame-51.png",
+  "frame-52.png",
+  "frame-53.png",
+  "frame-54.png",
+  "frame-55.png",
+  "frame-56.png",
+  "frame-57.png",
+  "frame-58.png",
+  "frame-59.png",
+  "frame-60.png",
+  "frame-61.png",
+  "frame-62.png",
+  "frame-63.png",
+  "frame-64.png",
+  "frame-65.png",
+  "frame-66.png",
+  "frame-67.png",
+  "frame-68.png",
+  "frame-69.png",
+  "frame-70.png",
+  "frame-71.png",
+  "frame-72.png",
+  "frame-73.png",
+  "frame-68.png",
+  "frame-74.png",
+  "frame-75.png",
+  "frame-76.png"
+ ]
+}

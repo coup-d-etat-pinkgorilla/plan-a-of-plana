@@ -1,0 +1,850 @@
+[
+  {
+    "report": "report-a-mika.zip",
+    "payload": {
+      "student_id": "mika",
+      "values": {
+        "bond_rank": 75,
+        "combat_atk": 6915,
+        "combat_def": 121,
+        "combat_heal": 5948,
+        "combat_hp": 95899,
+        "equip1": "T10",
+        "equip1_level": 70,
+        "equip2": "T10",
+        "equip2_level": 70,
+        "equip3": "T10",
+        "equip3_level": 70,
+        "ex_skill": 5,
+        "level": 90,
+        "skill1": 10,
+        "skill2": 10,
+        "skill3": 10,
+        "stat_atk": 25,
+        "stat_heal": 25,
+        "stat_hp": 25,
+        "student_star": 5,
+        "weapon_level": 60,
+        "weapon_star": 4,
+        "weapon_state": "weapon_equipped"
+      },
+      "version": 1
+    },
+    "alternate_ids": [
+      10122
+    ]
+  },
+  {
+    "report": "report-b-aris.zip",
+    "payload": {
+      "student_id": "hina_dress",
+      "values": {
+        "bond_rank": 52,
+        "combat_atk": 9566,
+        "combat_def": 377,
+        "combat_heal": 5763,
+        "combat_hp": 60012,
+        "equip1": "T10",
+        "equip1_level": 70,
+        "equip2": "T10",
+        "equip2_level": 70,
+        "equip3": "T10",
+        "equip3_level": 70,
+        "ex_skill": 5,
+        "level": 90,
+        "skill1": 10,
+        "skill2": 10,
+        "skill3": 10,
+        "stat_atk": 25,
+        "stat_heal": 0,
+        "stat_hp": 25,
+        "student_star": 5,
+        "weapon_level": 60,
+        "weapon_star": 4,
+        "weapon_state": "weapon_equipped"
+      },
+      "version": 1
+    },
+    "alternate_ids": [
+      10004,
+      10022
+    ]
+  },
+  {
+    "report": "report-b-aris.zip",
+    "payload": {
+      "student_id": "himari",
+      "values": {
+        "bond_rank": 50,
+        "combat_atk": 5487,
+        "combat_def": 599,
+        "combat_heal": 7150,
+        "combat_hp": 65104,
+        "equip1": "T10",
+        "equip1_level": 70,
+        "equip2": "T10",
+        "equip2_level": 70,
+        "equip3": "T10",
+        "equip3_level": 70,
+        "ex_skill": 5,
+        "level": 90,
+        "skill1": 10,
+        "skill2": 10,
+        "skill3": 10,
+        "stat_atk": 25,
+        "stat_heal": 0,
+        "stat_hp": 0,
+        "student_star": 5,
+        "weapon_level": 40,
+        "weapon_star": 2,
+        "weapon_state": "weapon_equipped"
+      },
+      "version": 1
+    },
+    "alternate_ids": [
+      20054
+    ]
+  },
+  {
+    "report": "report-b-aris.zip",
+    "payload": {
+      "student_id": "hibiki",
+      "values": {
+        "bond_rank": 50,
+        "combat_atk": 6785,
+        "combat_def": 437,
+        "combat_heal": 7211,
+        "combat_hp": 42191,
+        "equip1": "T10",
+        "equip1_level": 70,
+        "equip2": "T10",
+        "equip2_level": 70,
+        "equip3": "T10",
+        "equip3_level": 70,
+        "equip4": "T2",
+        "ex_skill": 5,
+        "level": 90,
+        "skill1": 10,
+        "skill2": 10,
+        "skill3": 10,
+        "stat_atk": 25,
+        "stat_heal": 0,
+        "stat_hp": 0,
+        "student_star": 5,
+        "weapon_level": 60,
+        "weapon_star": 4,
+        "weapon_state": "weapon_equipped"
+      },
+      "version": 1
+    },
+    "alternate_ids": [
+      16010
+    ]
+  },
+  {
+    "report": "report-b-aris.zip",
+    "payload": {
+      "student_id": "nagisa",
+      "values": {
+        "bond_rank": 49,
+        "combat_atk": 7472,
+        "combat_def": 2061,
+        "combat_heal": 11270,
+        "combat_hp": 43110,
+        "equip1": "T10",
+        "equip1_level": 70,
+        "equip2": "T10",
+        "equip2_level": 70,
+        "equip3": "T10",
+        "equip3_level": 70,
+        "ex_skill": 5,
+        "level": 90,
+        "skill1": 10,
+        "skill2": 10,
+        "skill3": 10,
+        "stat_atk": 25,
+        "stat_heal": 25,
+        "stat_hp": 25,
+        "student_star": 5,
+        "weapon_level": 50,
+        "weapon_star": 3,
+        "weapon_state": "weapon_equipped"
+      },
+      "version": 1
+    },
+    "alternate_ids": [
+      20048
+    ]
+  },
+  {
+    "report": "report-b-aris.zip",
+    "payload": {
+      "student_id": "mika_swimsuit",
+      "values": {
+        "bond_rank": 44,
+        "combat_atk": 8660,
+        "combat_def": 93,
+        "combat_heal": 5820,
+        "combat_hp": 61965,
+        "equip1": "T10",
+        "equip1_level": 70,
+        "equip2": "T10",
+        "equip2_level": 70,
+        "equip3": "T10",
+        "equip3_level": 70,
+        "ex_skill": 5,
+        "level": 90,
+        "skill1": 10,
+        "skill2": 10,
+        "skill3": 10,
+        "stat_atk": 25,
+        "stat_heal": 0,
+        "stat_hp": 0,
+        "student_star": 5,
+        "weapon_level": 60,
+        "weapon_star": 4,
+        "weapon_state": "weapon_equipped"
+      },
+      "version": 1
+    },
+    "alternate_ids": [
+      10059
+    ]
+  },
+  {
+    "report": "report-b-aris.zip",
+    "payload": {
+      "student_id": "seia",
+      "values": {
+        "bond_rank": 42,
+        "combat_atk": 4604,
+        "combat_def": 91,
+        "combat_heal": 10157,
+        "combat_hp": 50690,
+        "equip1": "T9",
+        "equip1_level": 65,
+        "equip2": "T9",
+        "equip2_level": 65,
+        "equip3": "T9",
+        "equip3_level": 65,
+        "ex_skill": 5,
+        "level": 90,
+        "skill1": 10,
+        "skill2": 10,
+        "skill3": 10,
+        "stat_atk": 0,
+        "stat_heal": 0,
+        "stat_hp": 0,
+        "student_star": 5,
+        "weapon_level": 50,
+        "weapon_star": 3,
+        "weapon_state": "weapon_equipped"
+      },
+      "version": 1
+    },
+    "alternate_ids": [
+      10123
+    ]
+  },
+  {
+    "report": "report-b-aris.zip",
+    "payload": {
+      "student_id": "wakamo",
+      "values": {
+        "bond_rank": 41,
+        "combat_atk": 12456,
+        "combat_def": 108,
+        "combat_heal": 5717,
+        "combat_hp": 48889,
+        "equip1": "T10",
+        "equip1_level": 70,
+        "equip2": "T10",
+        "equip2_level": 70,
+        "equip3": "T10",
+        "equip3_level": 70,
+        "equip4": "T2",
+        "ex_skill": 5,
+        "level": 90,
+        "skill1": 10,
+        "skill2": 10,
+        "skill3": 10,
+        "stat_atk": 25,
+        "stat_heal": 0,
+        "stat_hp": 25,
+        "student_star": 5,
+        "weapon_level": 60,
+        "weapon_star": 4,
+        "weapon_state": "weapon_equipped"
+      },
+      "version": 1
+    },
+    "alternate_ids": [
+      10043
+    ]
+  },
+  {
+    "report": "report-b-aris.zip",
+    "payload": {
+      "student_id": "shiroko_swimsuit",
+      "values": {
+        "bond_rank": 41,
+        "combat_atk": 8025,
+        "combat_def": 2060,
+        "combat_heal": 7490,
+        "combat_hp": 43901,
+        "equip1": "T10",
+        "equip1_level": 70,
+        "equip2": "T10",
+        "equip2_level": 70,
+        "equip3": "T10",
+        "equip3_level": 70,
+        "ex_skill": 5,
+        "level": 90,
+        "skill1": 10,
+        "skill2": 10,
+        "skill3": 10,
+        "stat_atk": 25,
+        "stat_heal": 0,
+        "stat_hp": 25,
+        "student_star": 5,
+        "weapon_level": 40,
+        "weapon_star": 2,
+        "weapon_state": "weapon_equipped"
+      },
+      "version": 1
+    },
+    "alternate_ids": [
+      10010,
+      10024
+    ]
+  },
+  {
+    "report": "report-b-aris.zip",
+    "payload": {
+      "student_id": "hanako_swimsuit",
+      "values": {
+        "bond_rank": 38,
+        "combat_atk": 8034,
+        "combat_def": 109,
+        "combat_heal": 5953,
+        "combat_hp": 54170,
+        "equip1": "T10",
+        "equip1_level": 70,
+        "equip2": "T10",
+        "equip2_level": 70,
+        "equip3": "T10",
+        "equip3_level": 70,
+        "ex_skill": 5,
+        "level": 90,
+        "skill1": 10,
+        "skill2": 10,
+        "skill3": 10,
+        "stat_atk": 25,
+        "stat_heal": 0,
+        "stat_hp": 25,
+        "student_star": 5,
+        "weapon_level": 60,
+        "weapon_star": 4,
+        "weapon_state": "weapon_equipped"
+      },
+      "version": 1
+    },
+    "alternate_ids": [
+      23007
+    ]
+  },
+  {
+    "report": "report-b-aris.zip",
+    "payload": {
+      "student_id": "hoshino_swimsuit",
+      "values": {
+        "bond_rank": 37,
+        "combat_atk": 4770,
+        "combat_def": 2461,
+        "combat_heal": 7132,
+        "combat_hp": 77918,
+        "equip1": "T10",
+        "equip1_level": 70,
+        "equip2": "T10",
+        "equip2_level": 70,
+        "equip3": "T9",
+        "equip3_level": 65,
+        "ex_skill": 5,
+        "level": 90,
+        "skill1": 10,
+        "skill2": 10,
+        "skill3": 10,
+        "stat_atk": 0,
+        "stat_heal": 0,
+        "stat_hp": 0,
+        "student_star": 5,
+        "weapon_level": 50,
+        "weapon_star": 3,
+        "weapon_state": "weapon_equipped"
+      },
+      "version": 1
+    },
+    "alternate_ids": [
+      10005,
+      10098
+    ]
+  },
+  {
+    "report": "report-b-aris.zip",
+    "payload": {
+      "student_id": "ako_dress",
+      "values": {
+        "bond_rank": 36,
+        "combat_atk": 3370,
+        "combat_def": 99,
+        "combat_heal": 6223,
+        "combat_hp": 56902,
+        "equip1": "T9",
+        "equip1_level": 65,
+        "equip2": "T9",
+        "equip2_level": 65,
+        "equip3": "T9",
+        "equip3_level": 65,
+        "ex_skill": 5,
+        "level": 90,
+        "skill1": 10,
+        "skill2": 10,
+        "skill3": 10,
+        "stat_atk": 0,
+        "stat_heal": 0,
+        "stat_hp": 0,
+        "student_star": 5,
+        "weapon_level": 30,
+        "weapon_star": 1,
+        "weapon_state": "weapon_equipped"
+      },
+      "version": 1
+    },
+    "alternate_ids": [
+      20008
+    ]
+  },
+  {
+    "report": "report-b-aris.zip",
+    "payload": {
+      "student_id": "airi",
+      "values": {
+        "bond_rank": 35,
+        "combat_atk": 2925,
+        "combat_def": 110,
+        "combat_heal": 7787,
+        "combat_hp": 25143,
+        "equip1": "T1",
+        "equip1_level": 1,
+        "equip2": "T1",
+        "equip2_level": 1,
+        "equip3": "T1",
+        "equip3_level": 1,
+        "ex_skill": 1,
+        "level": 90,
+        "skill1": 1,
+        "skill2": 1,
+        "skill3": 1,
+        "stat_atk": 0,
+        "stat_heal": 0,
+        "stat_hp": 0,
+        "student_star": 5,
+        "weapon_level": 50,
+        "weapon_star": 4,
+        "weapon_state": "weapon_equipped"
+      },
+      "version": 1
+    },
+    "alternate_ids": [
+      16015
+    ]
+  },
+  {
+    "report": "report-b-aris.zip",
+    "payload": {
+      "student_id": "sena",
+      "values": {
+        "bond_rank": 35,
+        "combat_atk": 2595,
+        "combat_def": 101,
+        "combat_heal": 8819,
+        "combat_hp": 21680,
+        "equip1": "T1",
+        "equip1_level": 1,
+        "equip2": "T1",
+        "equip2_level": 1,
+        "equip3": "T1",
+        "equip3_level": 1,
+        "ex_skill": 1,
+        "level": 90,
+        "skill1": 1,
+        "skill2": 1,
+        "skill3": 1,
+        "stat_atk": 0,
+        "stat_heal": 0,
+        "stat_hp": 0,
+        "student_star": 5,
+        "weapon_level": 50,
+        "weapon_star": 4,
+        "weapon_state": "weapon_equipped"
+      },
+      "version": 1
+    },
+    "alternate_ids": [
+      10113
+    ]
+  },
+  {
+    "report": "report-b-aris.zip",
+    "payload": {
+      "student_id": "neru",
+      "values": {
+        "bond_rank": 35,
+        "combat_atk": 6519,
+        "combat_def": 96,
+        "combat_heal": 5653,
+        "combat_hp": 75074,
+        "equip1": "T9",
+        "equip1_level": 65,
+        "equip2": "T9",
+        "equip2_level": 65,
+        "equip3": "T9",
+        "equip3_level": 65,
+        "equip4": "T2",
+        "ex_skill": 5,
+        "level": 90,
+        "skill1": 10,
+        "skill2": 10,
+        "skill3": 10,
+        "stat_atk": 25,
+        "stat_heal": 0,
+        "stat_hp": 0,
+        "student_star": 5,
+        "weapon_level": 50,
+        "weapon_star": 3,
+        "weapon_state": "weapon_equipped"
+      },
+      "version": 1
+    },
+    "alternate_ids": [
+      10026
+    ]
+  },
+  {
+    "report": "report-b-aris.zip",
+    "payload": {
+      "student_id": "neru_school_uniform",
+      "values": {
+        "bond_rank": 35,
+        "combat_atk": 8613,
+        "combat_def": 1788,
+        "combat_heal": 6111,
+        "combat_hp": 64786,
+        "equip1": "T10",
+        "equip1_level": 70,
+        "equip2": "T10",
+        "equip2_level": 70,
+        "equip3": "T10",
+        "equip3_level": 70,
+        "ex_skill": 5,
+        "level": 90,
+        "skill1": 10,
+        "skill2": 10,
+        "skill3": 10,
+        "stat_atk": 25,
+        "stat_heal": 0,
+        "stat_hp": 25,
+        "student_star": 5,
+        "weapon_level": 60,
+        "weapon_star": 4,
+        "weapon_state": "weapon_equipped"
+      },
+      "version": 1
+    },
+    "alternate_ids": [
+      10026
+    ]
+  },
+  {
+    "report": "report-b-aris.zip",
+    "payload": {
+      "student_id": "marina",
+      "values": {
+        "bond_rank": 34,
+        "combat_atk": 3546,
+        "combat_def": 148,
+        "combat_heal": 6197,
+        "combat_hp": 115691,
+        "equip1": "T10",
+        "equip1_level": 70,
+        "equip2": "T10",
+        "equip2_level": 70,
+        "equip3": "T10",
+        "equip3_level": 70,
+        "ex_skill": 5,
+        "level": 90,
+        "skill1": 10,
+        "skill2": 10,
+        "skill3": 10,
+        "stat_atk": 0,
+        "stat_heal": 0,
+        "stat_hp": 0,
+        "student_star": 5,
+        "weapon_level": 40,
+        "weapon_star": 2,
+        "weapon_state": "weapon_equipped"
+      },
+      "version": 1
+    },
+    "alternate_ids": [
+      10103
+    ]
+  },
+  {
+    "report": "report-b-aris.zip",
+    "payload": {
+      "student_id": "mine",
+      "values": {
+        "bond_rank": 34,
+        "combat_atk": 3946,
+        "combat_def": 2641,
+        "combat_heal": 6993,
+        "combat_hp": 101240,
+        "equip1": "T10",
+        "equip1_level": 70,
+        "equip2": "T10",
+        "equip2_level": 70,
+        "equip3": "T10",
+        "equip3_level": 70,
+        "ex_skill": 5,
+        "level": 90,
+        "skill1": 10,
+        "skill2": 10,
+        "skill3": 10,
+        "stat_atk": 0,
+        "stat_heal": 0,
+        "stat_hp": 25,
+        "student_star": 5,
+        "weapon_level": 40,
+        "weapon_star": 2,
+        "weapon_state": "weapon_equipped"
+      },
+      "version": 1
+    },
+    "alternate_ids": [
+      16016
+    ]
+  },
+  {
+    "report": "report-b-aris.zip",
+    "payload": {
+      "student_id": "iroha",
+      "values": {
+        "bond_rank": 34,
+        "combat_atk": 8424,
+        "combat_def": 110,
+        "combat_heal": 7336,
+        "combat_hp": 55485,
+        "equip1": "T10",
+        "equip1_level": 70,
+        "equip2": "T10",
+        "equip2_level": 70,
+        "equip3": "T10",
+        "equip3_level": 70,
+        "ex_skill": 5,
+        "level": 90,
+        "skill1": 10,
+        "skill2": 10,
+        "skill3": 10,
+        "stat_atk": 0,
+        "stat_heal": 0,
+        "stat_hp": 0,
+        "student_star": 5,
+        "weapon_level": 40,
+        "weapon_star": 2,
+        "weapon_state": "weapon_equipped"
+      },
+      "version": 1
+    },
+    "alternate_ids": [
+      10148
+    ]
+  },
+  {
+    "report": "report-b-aris.zip",
+    "payload": {
+      "student_id": "momoi",
+      "values": {
+        "bond_rank": 34,
+        "combat_atk": 5010,
+        "combat_def": 113,
+        "combat_heal": 5507,
+        "combat_hp": 59622,
+        "equip1": "T9",
+        "equip1_level": 65,
+        "equip2": "T10",
+        "equip2_level": 70,
+        "equip3": "T9",
+        "equip3_level": 65,
+        "equip4": "T2",
+        "ex_skill": 5,
+        "level": 90,
+        "skill1": 10,
+        "skill2": 10,
+        "skill3": 10,
+        "stat_atk": 0,
+        "stat_heal": 0,
+        "stat_hp": 0,
+        "student_star": 5,
+        "weapon_level": 50,
+        "weapon_star": 4,
+        "weapon_state": "weapon_equipped"
+      },
+      "version": 1
+    },
+    "alternate_ids": [
+      10094
+    ]
+  },
+  {
+    "report": "report-b-aris.zip",
+    "payload": {
+      "student_id": "atsuko",
+      "values": {
+        "bond_rank": 34,
+        "combat_atk": 3396,
+        "combat_def": 151,
+        "combat_heal": 10289,
+        "combat_hp": 114251,
+        "equip1": "T9",
+        "equip1_level": 65,
+        "equip2": "T10",
+        "equip2_level": 70,
+        "equip3": "T9",
+        "equip3_level": 65,
+        "ex_skill": 5,
+        "level": 90,
+        "skill1": 10,
+        "skill2": 10,
+        "skill3": 10,
+        "stat_atk": 0,
+        "stat_heal": 0,
+        "stat_hp": 0,
+        "student_star": 5,
+        "weapon_level": 40,
+        "weapon_star": 2,
+        "weapon_state": "weapon_equipped"
+      },
+      "version": 1
+    },
+    "alternate_ids": [
+      26013
+    ]
+  },
+  {
+    "report": "report-b-aris.zip",
+    "payload": {
+      "student_id": "koharu_swimsuit",
+      "values": {
+        "bond_rank": 33,
+        "combat_atk": 7001,
+        "combat_def": 103,
+        "combat_heal": 6205,
+        "combat_hp": 42057,
+        "equip1": "T10",
+        "equip1_level": 70,
+        "equip2": "T9",
+        "equip2_level": 65,
+        "equip3": "T9",
+        "equip3_level": 65,
+        "ex_skill": 5,
+        "level": 90,
+        "skill1": 7,
+        "skill2": 10,
+        "skill3": 10,
+        "stat_atk": 0,
+        "stat_heal": 0,
+        "stat_hp": 0,
+        "student_star": 5,
+        "weapon_level": 50,
+        "weapon_star": 3,
+        "weapon_state": "weapon_equipped"
+      },
+      "version": 1
+    },
+    "alternate_ids": [
+      10020
+    ]
+  },
+  {
+    "report": "report-b-aris.zip",
+    "payload": {
+      "student_id": "haruna_new_year",
+      "values": {
+        "bond_rank": 33,
+        "combat_atk": 8483,
+        "combat_def": 104,
+        "combat_heal": 6200,
+        "combat_hp": 45488,
+        "equip1": "T10",
+        "equip1_level": 70,
+        "equip2": "T10",
+        "equip2_level": 70,
+        "equip3": "T10",
+        "equip3_level": 70,
+        "ex_skill": 5,
+        "level": 90,
+        "skill1": 10,
+        "skill2": 10,
+        "skill3": 10,
+        "stat_atk": 0,
+        "stat_heal": 0,
+        "stat_hp": 0,
+        "student_star": 5,
+        "weapon_level": 40,
+        "weapon_star": 2,
+        "weapon_state": "weapon_equipped"
+      },
+      "version": 1
+    },
+    "alternate_ids": [
+      10002,
+      20030
+    ]
+  },
+  {
+    "report": "report-b-aris.zip",
+    "payload": {
+      "student_id": "fuuka_new_year",
+      "values": {
+        "bond_rank": 33,
+        "combat_atk": 6749,
+        "combat_def": 419,
+        "combat_heal": 12598,
+        "combat_hp": 58625,
+        "equip1": "T10",
+        "equip1_level": 70,
+        "equip2": "T10",
+        "equip2_level": 70,
+        "equip3": "T10",
+        "equip3_level": 40,
+        "ex_skill": 5,
+        "level": 90,
+        "skill1": 10,
+        "skill2": 10,
+        "skill3": 10,
+        "stat_atk": 0,
+        "stat_heal": 25,
+        "stat_hp": 0,
+        "student_star": 5,
+        "weapon_level": 50,
+        "weapon_star": 3,
+        "weapon_state": "weapon_equipped"
+      },
+      "version": 1
+    },
+    "alternate_ids": [
+      23001
+    ]
+  }
+]

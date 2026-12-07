@@ -1,0 +1,1029 @@
+{
+  "version": 1,
+  "input_policy": "cooperative_sections_v1",
+  "cases": [
+    {
+      "name": "approved",
+      "timeline": [
+        {
+          "protocol": 1,
+          "type": "request",
+          "id": "start",
+          "method": "scanner.session.start",
+          "payload": {
+            "scan_kind": "student",
+            "target_id": "synthetic-target",
+            "input_policy": "cooperative_sections_v1"
+          }
+        },
+        {
+          "protocol": 1,
+          "type": "response",
+          "id": "start",
+          "method": "scanner.session.start",
+          "payload": {
+            "session_id": "synthetic-c-1",
+            "generation": 1,
+            "scan_kind": "student",
+            "student_scan_mode": "single",
+            "input_policy": "cooperative_sections_v1"
+          }
+        },
+        {
+          "protocol": 1,
+          "type": "event",
+          "method": "scanner.session.event",
+          "payload": {
+            "session_id": "synthetic-c-1",
+            "generation": 1,
+            "sequence": 1,
+            "scan_kind": "student",
+            "event_kind": "phase",
+            "phase": "capturing"
+          }
+        },
+        {
+          "protocol": 1,
+          "type": "event",
+          "method": "scanner.session.event",
+          "payload": {
+            "session_id": "synthetic-c-1",
+            "generation": 1,
+            "sequence": 2,
+            "scan_kind": "student",
+            "event_kind": "input_section_required",
+            "input_section": {
+              "version": 1,
+              "lease_id": "00000000-0000-4000-8000-000000000001",
+              "state": "requested",
+              "operation": "key_fallback",
+              "reason": "background_unavailable",
+              "request_timeout_ms": 60000,
+              "max_active_ms": 30000,
+              "idle_ms": 500,
+              "arming_timeout_ms": 5000
+            }
+          }
+        },
+        {
+          "protocol": 1,
+          "type": "request",
+          "id": "answer",
+          "method": "scanner.session.input.answer",
+          "payload": {
+            "session_id": "synthetic-c-1",
+            "generation": 1,
+            "lease_id": "00000000-0000-4000-8000-000000000001",
+            "decision": "approve"
+          }
+        },
+        {
+          "protocol": 1,
+          "type": "response",
+          "id": "answer",
+          "method": "scanner.session.input.answer",
+          "payload": {
+            "accepted": true,
+            "state": "arming",
+            "reason": "approved"
+          }
+        },
+        {
+          "protocol": 1,
+          "type": "event",
+          "method": "scanner.session.event",
+          "payload": {
+            "session_id": "synthetic-c-1",
+            "generation": 1,
+            "sequence": 3,
+            "scan_kind": "student",
+            "event_kind": "input_section_active",
+            "input_section": {
+              "version": 1,
+              "lease_id": "00000000-0000-4000-8000-000000000001",
+              "state": "active",
+              "operation": "key_fallback",
+              "reason": "background_unavailable",
+              "max_active_ms": 30000
+            }
+          }
+        },
+        {
+          "protocol": 1,
+          "type": "event",
+          "method": "scanner.session.event",
+          "payload": {
+            "session_id": "synthetic-c-1",
+            "generation": 1,
+            "sequence": 4,
+            "scan_kind": "student",
+            "event_kind": "input_section_ended",
+            "input_section": {
+              "version": 1,
+              "lease_id": "00000000-0000-4000-8000-000000000001",
+              "state": "ended",
+              "operation": "key_fallback",
+              "reason": "background_unavailable",
+              "outcome": "completed"
+            }
+          }
+        },
+        {
+          "protocol": 1,
+          "type": "event",
+          "method": "scanner.session.event",
+          "payload": {
+            "session_id": "synthetic-c-1",
+            "generation": 1,
+            "sequence": 5,
+            "scan_kind": "student",
+            "event_kind": "terminal",
+            "outcome": "completed"
+          }
+        }
+      ],
+      "note": "Synthetic ordered example; no real input, user data or native API call."
+    },
+    {
+      "name": "declined",
+      "timeline": [
+        {
+          "protocol": 1,
+          "type": "request",
+          "id": "start",
+          "method": "scanner.session.start",
+          "payload": {
+            "scan_kind": "student",
+            "target_id": "synthetic-target",
+            "input_policy": "cooperative_sections_v1"
+          }
+        },
+        {
+          "protocol": 1,
+          "type": "response",
+          "id": "start",
+          "method": "scanner.session.start",
+          "payload": {
+            "session_id": "synthetic-c-2",
+            "generation": 1,
+            "scan_kind": "student",
+            "student_scan_mode": "single",
+            "input_policy": "cooperative_sections_v1"
+          }
+        },
+        {
+          "protocol": 1,
+          "type": "event",
+          "method": "scanner.session.event",
+          "payload": {
+            "session_id": "synthetic-c-2",
+            "generation": 1,
+            "sequence": 1,
+            "scan_kind": "student",
+            "event_kind": "phase",
+            "phase": "capturing"
+          }
+        },
+        {
+          "protocol": 1,
+          "type": "event",
+          "method": "scanner.session.event",
+          "payload": {
+            "session_id": "synthetic-c-2",
+            "generation": 1,
+            "sequence": 2,
+            "scan_kind": "student",
+            "event_kind": "input_section_required",
+            "input_section": {
+              "version": 1,
+              "lease_id": "00000000-0000-4000-8000-000000000002",
+              "state": "requested",
+              "operation": "key_fallback",
+              "reason": "background_unavailable",
+              "request_timeout_ms": 60000,
+              "max_active_ms": 30000,
+              "idle_ms": 500,
+              "arming_timeout_ms": 5000
+            }
+          }
+        },
+        {
+          "protocol": 1,
+          "type": "request",
+          "id": "answer",
+          "method": "scanner.session.input.answer",
+          "payload": {
+            "session_id": "synthetic-c-2",
+            "generation": 1,
+            "lease_id": "00000000-0000-4000-8000-000000000002",
+            "decision": "decline"
+          }
+        },
+        {
+          "protocol": 1,
+          "type": "event",
+          "method": "scanner.session.event",
+          "payload": {
+            "session_id": "synthetic-c-2",
+            "generation": 1,
+            "sequence": 3,
+            "scan_kind": "student",
+            "event_kind": "input_section_ended",
+            "input_section": {
+              "version": 1,
+              "lease_id": "00000000-0000-4000-8000-000000000002",
+              "state": "ended",
+              "operation": "key_fallback",
+              "reason": "background_unavailable",
+              "outcome": "declined"
+            }
+          }
+        },
+        {
+          "protocol": 1,
+          "type": "response",
+          "id": "answer",
+          "method": "scanner.session.input.answer",
+          "payload": {
+            "accepted": true,
+            "state": "ended",
+            "reason": "declined"
+          }
+        },
+        {
+          "protocol": 1,
+          "type": "event",
+          "method": "scanner.session.event",
+          "payload": {
+            "session_id": "synthetic-c-2",
+            "generation": 1,
+            "sequence": 4,
+            "scan_kind": "student",
+            "event_kind": "paused",
+            "reason": "input_section_declined"
+          }
+        }
+      ],
+      "note": "Synthetic ordered example; no real input, user data or native API call."
+    },
+    {
+      "name": "expired",
+      "timeline": [
+        {
+          "protocol": 1,
+          "type": "request",
+          "id": "start",
+          "method": "scanner.session.start",
+          "payload": {
+            "scan_kind": "student",
+            "target_id": "synthetic-target",
+            "input_policy": "cooperative_sections_v1"
+          }
+        },
+        {
+          "protocol": 1,
+          "type": "response",
+          "id": "start",
+          "method": "scanner.session.start",
+          "payload": {
+            "session_id": "synthetic-c-3",
+            "generation": 1,
+            "scan_kind": "student",
+            "student_scan_mode": "single",
+            "input_policy": "cooperative_sections_v1"
+          }
+        },
+        {
+          "protocol": 1,
+          "type": "event",
+          "method": "scanner.session.event",
+          "payload": {
+            "session_id": "synthetic-c-3",
+            "generation": 1,
+            "sequence": 1,
+            "scan_kind": "student",
+            "event_kind": "phase",
+            "phase": "capturing"
+          }
+        },
+        {
+          "protocol": 1,
+          "type": "event",
+          "method": "scanner.session.event",
+          "payload": {
+            "session_id": "synthetic-c-3",
+            "generation": 1,
+            "sequence": 2,
+            "scan_kind": "student",
+            "event_kind": "input_section_required",
+            "input_section": {
+              "version": 1,
+              "lease_id": "00000000-0000-4000-8000-000000000003",
+              "state": "requested",
+              "operation": "key_fallback",
+              "reason": "background_unavailable",
+              "request_timeout_ms": 60000,
+              "max_active_ms": 30000,
+              "idle_ms": 500,
+              "arming_timeout_ms": 5000
+            }
+          }
+        },
+        {
+          "protocol": 1,
+          "type": "event",
+          "method": "scanner.session.event",
+          "payload": {
+            "session_id": "synthetic-c-3",
+            "generation": 1,
+            "sequence": 3,
+            "scan_kind": "student",
+            "event_kind": "input_section_ended",
+            "input_section": {
+              "version": 1,
+              "lease_id": "00000000-0000-4000-8000-000000000003",
+              "state": "ended",
+              "operation": "key_fallback",
+              "reason": "background_unavailable",
+              "outcome": "expired"
+            }
+          }
+        },
+        {
+          "protocol": 1,
+          "type": "event",
+          "method": "scanner.session.event",
+          "payload": {
+            "session_id": "synthetic-c-3",
+            "generation": 1,
+            "sequence": 4,
+            "scan_kind": "student",
+            "event_kind": "paused",
+            "reason": "input_section_expired"
+          }
+        },
+        {
+          "protocol": 1,
+          "type": "request",
+          "id": "answer",
+          "method": "scanner.session.input.answer",
+          "payload": {
+            "session_id": "synthetic-c-3",
+            "generation": 1,
+            "lease_id": "00000000-0000-4000-8000-000000000003",
+            "decision": "approve"
+          }
+        },
+        {
+          "protocol": 1,
+          "type": "response",
+          "id": "answer",
+          "method": "scanner.session.input.answer",
+          "payload": {
+            "accepted": false,
+            "state": "ended",
+            "reason": "expired"
+          }
+        }
+      ],
+      "note": "Synthetic ordered example; no real input, user data or native API call."
+    },
+    {
+      "name": "cancelled",
+      "timeline": [
+        {
+          "protocol": 1,
+          "type": "request",
+          "id": "start",
+          "method": "scanner.session.start",
+          "payload": {
+            "scan_kind": "student",
+            "target_id": "synthetic-target",
+            "input_policy": "cooperative_sections_v1"
+          }
+        },
+        {
+          "protocol": 1,
+          "type": "response",
+          "id": "start",
+          "method": "scanner.session.start",
+          "payload": {
+            "session_id": "synthetic-c-4",
+            "generation": 1,
+            "scan_kind": "student",
+            "student_scan_mode": "single",
+            "input_policy": "cooperative_sections_v1"
+          }
+        },
+        {
+          "protocol": 1,
+          "type": "event",
+          "method": "scanner.session.event",
+          "payload": {
+            "session_id": "synthetic-c-4",
+            "generation": 1,
+            "sequence": 1,
+            "scan_kind": "student",
+            "event_kind": "phase",
+            "phase": "capturing"
+          }
+        },
+        {
+          "protocol": 1,
+          "type": "event",
+          "method": "scanner.session.event",
+          "payload": {
+            "session_id": "synthetic-c-4",
+            "generation": 1,
+            "sequence": 2,
+            "scan_kind": "student",
+            "event_kind": "input_section_required",
+            "input_section": {
+              "version": 1,
+              "lease_id": "00000000-0000-4000-8000-000000000004",
+              "state": "requested",
+              "operation": "key_fallback",
+              "reason": "background_unavailable",
+              "request_timeout_ms": 60000,
+              "max_active_ms": 30000,
+              "idle_ms": 500,
+              "arming_timeout_ms": 5000
+            }
+          }
+        },
+        {
+          "protocol": 1,
+          "type": "request",
+          "id": "cancel",
+          "method": "scanner.session.cancel",
+          "payload": {
+            "session_id": "synthetic-c-4",
+            "generation": 1
+          }
+        },
+        {
+          "protocol": 1,
+          "type": "event",
+          "method": "scanner.session.event",
+          "payload": {
+            "session_id": "synthetic-c-4",
+            "generation": 1,
+            "sequence": 3,
+            "scan_kind": "student",
+            "event_kind": "input_section_ended",
+            "input_section": {
+              "version": 1,
+              "lease_id": "00000000-0000-4000-8000-000000000004",
+              "state": "ended",
+              "operation": "key_fallback",
+              "reason": "background_unavailable",
+              "outcome": "cancelled"
+            }
+          }
+        },
+        {
+          "protocol": 1,
+          "type": "response",
+          "id": "cancel",
+          "method": "scanner.session.cancel",
+          "payload": {
+            "accepted": true,
+            "terminal": null
+          }
+        },
+        {
+          "protocol": 1,
+          "type": "event",
+          "method": "scanner.session.event",
+          "payload": {
+            "session_id": "synthetic-c-4",
+            "generation": 1,
+            "sequence": 4,
+            "scan_kind": "student",
+            "event_kind": "terminal",
+            "outcome": "cancelled"
+          }
+        }
+      ],
+      "note": "Synthetic ordered example; no real input, user data or native API call."
+    },
+    {
+      "name": "input_interrupted",
+      "timeline": [
+        {
+          "protocol": 1,
+          "type": "request",
+          "id": "start",
+          "method": "scanner.session.start",
+          "payload": {
+            "scan_kind": "student",
+            "target_id": "synthetic-target",
+            "input_policy": "cooperative_sections_v1"
+          }
+        },
+        {
+          "protocol": 1,
+          "type": "response",
+          "id": "start",
+          "method": "scanner.session.start",
+          "payload": {
+            "session_id": "synthetic-c-5",
+            "generation": 1,
+            "scan_kind": "student",
+            "student_scan_mode": "single",
+            "input_policy": "cooperative_sections_v1"
+          }
+        },
+        {
+          "protocol": 1,
+          "type": "event",
+          "method": "scanner.session.event",
+          "payload": {
+            "session_id": "synthetic-c-5",
+            "generation": 1,
+            "sequence": 1,
+            "scan_kind": "student",
+            "event_kind": "phase",
+            "phase": "capturing"
+          }
+        },
+        {
+          "protocol": 1,
+          "type": "event",
+          "method": "scanner.session.event",
+          "payload": {
+            "session_id": "synthetic-c-5",
+            "generation": 1,
+            "sequence": 2,
+            "scan_kind": "student",
+            "event_kind": "input_section_required",
+            "input_section": {
+              "version": 1,
+              "lease_id": "00000000-0000-4000-8000-000000000005",
+              "state": "requested",
+              "operation": "key_fallback",
+              "reason": "background_unavailable",
+              "request_timeout_ms": 60000,
+              "max_active_ms": 30000,
+              "idle_ms": 500,
+              "arming_timeout_ms": 5000
+            }
+          }
+        },
+        {
+          "protocol": 1,
+          "type": "request",
+          "id": "answer",
+          "method": "scanner.session.input.answer",
+          "payload": {
+            "session_id": "synthetic-c-5",
+            "generation": 1,
+            "lease_id": "00000000-0000-4000-8000-000000000005",
+            "decision": "approve"
+          }
+        },
+        {
+          "protocol": 1,
+          "type": "response",
+          "id": "answer",
+          "method": "scanner.session.input.answer",
+          "payload": {
+            "accepted": true,
+            "state": "arming",
+            "reason": "approved"
+          }
+        },
+        {
+          "protocol": 1,
+          "type": "event",
+          "method": "scanner.session.event",
+          "payload": {
+            "session_id": "synthetic-c-5",
+            "generation": 1,
+            "sequence": 3,
+            "scan_kind": "student",
+            "event_kind": "input_section_active",
+            "input_section": {
+              "version": 1,
+              "lease_id": "00000000-0000-4000-8000-000000000005",
+              "state": "active",
+              "operation": "key_fallback",
+              "reason": "background_unavailable",
+              "max_active_ms": 30000
+            }
+          }
+        },
+        {
+          "protocol": 1,
+          "type": "event",
+          "method": "scanner.session.event",
+          "payload": {
+            "session_id": "synthetic-c-5",
+            "generation": 1,
+            "sequence": 4,
+            "scan_kind": "student",
+            "event_kind": "input_section_ended",
+            "input_section": {
+              "version": 1,
+              "lease_id": "00000000-0000-4000-8000-000000000005",
+              "state": "ended",
+              "operation": "key_fallback",
+              "reason": "background_unavailable",
+              "outcome": "interrupted"
+            }
+          }
+        },
+        {
+          "protocol": 1,
+          "type": "event",
+          "method": "scanner.session.event",
+          "payload": {
+            "session_id": "synthetic-c-5",
+            "generation": 1,
+            "sequence": 5,
+            "scan_kind": "student",
+            "event_kind": "paused",
+            "reason": "input_detected"
+          }
+        }
+      ],
+      "note": "Synthetic ordered example; no real input, user data or native API call."
+    },
+    {
+      "name": "duplicate_answer",
+      "timeline": [
+        {
+          "protocol": 1,
+          "type": "request",
+          "id": "start",
+          "method": "scanner.session.start",
+          "payload": {
+            "scan_kind": "student",
+            "target_id": "synthetic-target",
+            "input_policy": "cooperative_sections_v1"
+          }
+        },
+        {
+          "protocol": 1,
+          "type": "response",
+          "id": "start",
+          "method": "scanner.session.start",
+          "payload": {
+            "session_id": "synthetic-c-6",
+            "generation": 1,
+            "scan_kind": "student",
+            "student_scan_mode": "single",
+            "input_policy": "cooperative_sections_v1"
+          }
+        },
+        {
+          "protocol": 1,
+          "type": "event",
+          "method": "scanner.session.event",
+          "payload": {
+            "session_id": "synthetic-c-6",
+            "generation": 1,
+            "sequence": 1,
+            "scan_kind": "student",
+            "event_kind": "phase",
+            "phase": "capturing"
+          }
+        },
+        {
+          "protocol": 1,
+          "type": "event",
+          "method": "scanner.session.event",
+          "payload": {
+            "session_id": "synthetic-c-6",
+            "generation": 1,
+            "sequence": 2,
+            "scan_kind": "student",
+            "event_kind": "input_section_required",
+            "input_section": {
+              "version": 1,
+              "lease_id": "00000000-0000-4000-8000-000000000006",
+              "state": "requested",
+              "operation": "key_fallback",
+              "reason": "background_unavailable",
+              "request_timeout_ms": 60000,
+              "max_active_ms": 30000,
+              "idle_ms": 500,
+              "arming_timeout_ms": 5000
+            }
+          }
+        },
+        {
+          "protocol": 1,
+          "type": "request",
+          "id": "answer",
+          "method": "scanner.session.input.answer",
+          "payload": {
+            "session_id": "synthetic-c-6",
+            "generation": 1,
+            "lease_id": "00000000-0000-4000-8000-000000000006",
+            "decision": "approve"
+          }
+        },
+        {
+          "protocol": 1,
+          "type": "response",
+          "id": "answer",
+          "method": "scanner.session.input.answer",
+          "payload": {
+            "accepted": true,
+            "state": "arming",
+            "reason": "approved"
+          }
+        },
+        {
+          "protocol": 1,
+          "type": "event",
+          "method": "scanner.session.event",
+          "payload": {
+            "session_id": "synthetic-c-6",
+            "generation": 1,
+            "sequence": 3,
+            "scan_kind": "student",
+            "event_kind": "input_section_active",
+            "input_section": {
+              "version": 1,
+              "lease_id": "00000000-0000-4000-8000-000000000006",
+              "state": "active",
+              "operation": "key_fallback",
+              "reason": "background_unavailable",
+              "max_active_ms": 30000
+            }
+          }
+        },
+        {
+          "protocol": 1,
+          "type": "request",
+          "id": "duplicate-before-end",
+          "method": "scanner.session.input.answer",
+          "payload": {
+            "session_id": "synthetic-c-6",
+            "generation": 1,
+            "lease_id": "00000000-0000-4000-8000-000000000006",
+            "decision": "approve"
+          }
+        },
+        {
+          "protocol": 1,
+          "type": "response",
+          "id": "duplicate-before-end",
+          "method": "scanner.session.input.answer",
+          "payload": {
+            "accepted": true,
+            "state": "arming",
+            "reason": "approved"
+          }
+        },
+        {
+          "protocol": 1,
+          "type": "event",
+          "method": "scanner.session.event",
+          "payload": {
+            "session_id": "synthetic-c-6",
+            "generation": 1,
+            "sequence": 4,
+            "scan_kind": "student",
+            "event_kind": "input_section_ended",
+            "input_section": {
+              "version": 1,
+              "lease_id": "00000000-0000-4000-8000-000000000006",
+              "state": "ended",
+              "operation": "key_fallback",
+              "reason": "background_unavailable",
+              "outcome": "completed"
+            }
+          }
+        },
+        {
+          "protocol": 1,
+          "type": "request",
+          "id": "duplicate-after-end",
+          "method": "scanner.session.input.answer",
+          "payload": {
+            "session_id": "synthetic-c-6",
+            "generation": 1,
+            "lease_id": "00000000-0000-4000-8000-000000000006",
+            "decision": "approve"
+          }
+        },
+        {
+          "protocol": 1,
+          "type": "response",
+          "id": "duplicate-after-end",
+          "method": "scanner.session.input.answer",
+          "payload": {
+            "accepted": true,
+            "state": "arming",
+            "reason": "approved"
+          }
+        },
+        {
+          "protocol": 1,
+          "type": "request",
+          "id": "conflict",
+          "method": "scanner.session.input.answer",
+          "payload": {
+            "session_id": "synthetic-c-6",
+            "generation": 1,
+            "lease_id": "00000000-0000-4000-8000-000000000006",
+            "decision": "decline"
+          }
+        },
+        {
+          "protocol": 1,
+          "type": "response",
+          "id": "conflict",
+          "method": "scanner.session.input.answer",
+          "payload": {
+            "accepted": false,
+            "state": "ended",
+            "reason": "decision_conflict"
+          }
+        },
+        {
+          "protocol": 1,
+          "type": "event",
+          "method": "scanner.session.event",
+          "payload": {
+            "session_id": "synthetic-c-6",
+            "generation": 1,
+            "sequence": 5,
+            "scan_kind": "student",
+            "event_kind": "terminal",
+            "outcome": "completed"
+          }
+        }
+      ],
+      "note": "Synthetic ordered example; no real input, user data or native API call."
+    },
+    {
+      "name": "generation_changed",
+      "timeline": [
+        {
+          "protocol": 1,
+          "type": "request",
+          "id": "start",
+          "method": "scanner.session.start",
+          "payload": {
+            "scan_kind": "student",
+            "target_id": "synthetic-target",
+            "input_policy": "cooperative_sections_v1"
+          }
+        },
+        {
+          "protocol": 1,
+          "type": "response",
+          "id": "start",
+          "method": "scanner.session.start",
+          "payload": {
+            "session_id": "synthetic-c-7",
+            "generation": 2,
+            "scan_kind": "student",
+            "student_scan_mode": "single",
+            "input_policy": "cooperative_sections_v1"
+          }
+        },
+        {
+          "protocol": 1,
+          "type": "event",
+          "method": "scanner.session.event",
+          "payload": {
+            "session_id": "synthetic-c-7",
+            "generation": 2,
+            "sequence": 1,
+            "scan_kind": "student",
+            "event_kind": "phase",
+            "phase": "capturing"
+          }
+        },
+        {
+          "protocol": 1,
+          "type": "event",
+          "method": "scanner.session.event",
+          "payload": {
+            "session_id": "synthetic-c-7",
+            "generation": 2,
+            "sequence": 2,
+            "scan_kind": "student",
+            "event_kind": "input_section_required",
+            "input_section": {
+              "version": 1,
+              "lease_id": "00000000-0000-4000-8000-000000000007",
+              "state": "requested",
+              "operation": "key_fallback",
+              "reason": "background_unavailable",
+              "request_timeout_ms": 60000,
+              "max_active_ms": 30000,
+              "idle_ms": 500,
+              "arming_timeout_ms": 5000
+            }
+          }
+        },
+        {
+          "protocol": 1,
+          "type": "request",
+          "id": "stale-answer",
+          "method": "scanner.session.input.answer",
+          "payload": {
+            "session_id": "synthetic-c-7",
+            "generation": 1,
+            "lease_id": "00000000-0000-4000-8000-000000000007",
+            "decision": "approve"
+          }
+        },
+        {
+          "protocol": 1,
+          "type": "response",
+          "id": "stale-answer",
+          "method": "scanner.session.input.answer",
+          "payload": {
+            "accepted": false,
+            "state": null,
+            "reason": "stale_generation"
+          }
+        },
+        {
+          "protocol": 1,
+          "type": "request",
+          "id": "answer",
+          "method": "scanner.session.input.answer",
+          "payload": {
+            "session_id": "synthetic-c-7",
+            "generation": 2,
+            "lease_id": "00000000-0000-4000-8000-000000000007",
+            "decision": "approve"
+          }
+        },
+        {
+          "protocol": 1,
+          "type": "response",
+          "id": "answer",
+          "method": "scanner.session.input.answer",
+          "payload": {
+            "accepted": true,
+            "state": "arming",
+            "reason": "approved"
+          }
+        },
+        {
+          "protocol": 1,
+          "type": "event",
+          "method": "scanner.session.event",
+          "payload": {
+            "session_id": "synthetic-c-7",
+            "generation": 2,
+            "sequence": 3,
+            "scan_kind": "student",
+            "event_kind": "input_section_active",
+            "input_section": {
+              "version": 1,
+              "lease_id": "00000000-0000-4000-8000-000000000007",
+              "state": "active",
+              "operation": "key_fallback",
+              "reason": "background_unavailable",
+              "max_active_ms": 30000
+            }
+          }
+        },
+        {
+          "protocol": 1,
+          "type": "event",
+          "method": "scanner.session.event",
+          "payload": {
+            "session_id": "synthetic-c-7",
+            "generation": 2,
+            "sequence": 4,
+            "scan_kind": "student",
+            "event_kind": "input_section_ended",
+            "input_section": {
+              "version": 1,
+              "lease_id": "00000000-0000-4000-8000-000000000007",
+              "state": "ended",
+              "operation": "key_fallback",
+              "reason": "background_unavailable",
+              "outcome": "completed"
+            }
+          }
+        },
+        {
+          "protocol": 1,
+          "type": "event",
+          "method": "scanner.session.event",
+          "payload": {
+            "session_id": "synthetic-c-7",
+            "generation": 2,
+            "sequence": 5,
+            "scan_kind": "student",
+            "event_kind": "terminal",
+            "outcome": "completed"
+          }
+        }
+      ],
+      "note": "Synthetic ordered example; no real input, user data or native API call."
+    }
+  ]
+}

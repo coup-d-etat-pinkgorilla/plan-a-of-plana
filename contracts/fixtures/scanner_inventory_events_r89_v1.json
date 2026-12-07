@@ -1,0 +1,159 @@
+{
+  "version": 1,
+  "notes": "R-89 inventory events v1 (scanner-inventory-events-r89-v1.md). Every message is validated against scanner-protocol-v1.schema.json; valid says whether it must pass. Synthetic values only.",
+  "cases": [
+    {
+      "name": "start-request-opts-in",
+      "valid": true,
+      "message": {"protocol": 1, "id": "q1", "type": "request", "method": "scanner.session.start",
+                  "payload": {"scan_kind": "inventory", "target_id": "window", "profile_id": "profile-1",
+                              "inventory_scan_profile": "ooparts", "inventory_events_version": 1}}
+    },
+    {
+      "name": "start-request-student-refused",
+      "valid": false,
+      "message": {"protocol": 1, "id": "q2", "type": "request", "method": "scanner.session.start",
+                  "payload": {"scan_kind": "student", "target_id": "window", "inventory_events_version": 1}}
+    },
+    {
+      "name": "start-request-version-2-refused",
+      "valid": false,
+      "message": {"protocol": 1, "id": "q3", "type": "request", "method": "scanner.session.start",
+                  "payload": {"scan_kind": "inventory", "target_id": "window", "inventory_events_version": 2}}
+    },
+    {
+      "name": "start-response-echo",
+      "valid": true,
+      "message": {"protocol": 1, "id": "q1", "type": "response", "method": "scanner.session.start",
+                  "payload": {"session_id": "s1", "generation": 4, "scan_kind": "inventory",
+                              "inventory_events_version": 1}}
+    },
+    {
+      "name": "slot-read-identified",
+      "valid": true,
+      "message": {"protocol": 1, "type": "event", "method": "scanner.session.event",
+                  "payload": {"session_id": "s1", "generation": 4, "sequence": 7, "scan_kind": "inventory",
+                              "event_kind": "slot_read",
+                              "slot": {"index": 12, "revision": 1, "state": "identified",
+                                       "item_id": "Equipment_Icon_Necklace_Tier5", "candidates": [],
+                                       "quantity": {"quantity_kind": "numeric_candidate", "recognized_text": "x34",
+                                                    "quantity": "34", "thousands_quantity": null}}}}
+    },
+    {
+      "name": "slot-read-review-abbreviated",
+      "valid": true,
+      "message": {"protocol": 1, "type": "event", "method": "scanner.session.event",
+                  "payload": {"session_id": "s1", "generation": 4, "sequence": 8, "scan_kind": "inventory",
+                              "event_kind": "slot_read",
+                              "slot": {"index": 13, "revision": 1, "state": "review", "item_id": null,
+                                       "candidates": [{"item_id": "Item_Icon_Material_Antikythera_3", "score": 0.81}],
+                                       "quantity": {"quantity_kind": "abbreviated", "recognized_text": "x12K",
+                                                    "quantity": null, "thousands_quantity": "12000"}}}}
+    },
+    {
+      "name": "slot-read-review-unread-quantity",
+      "valid": true,
+      "message": {"protocol": 1, "type": "event", "method": "scanner.session.event",
+                  "payload": {"session_id": "s1", "generation": 4, "sequence": 9, "scan_kind": "inventory",
+                              "event_kind": "slot_read",
+                              "slot": {"index": 14, "revision": 1, "state": "review", "item_id": null,
+                                       "candidates": [], "quantity": null}}}
+    },
+    {
+      "name": "input-finished",
+      "valid": true,
+      "message": {"protocol": 1, "type": "event", "method": "scanner.session.event",
+                  "payload": {"session_id": "s1", "generation": 4, "sequence": 10, "scan_kind": "inventory",
+                              "event_kind": "input_finished",
+                              "input_finished": {"inventory_scan_profile": "ooparts", "pages": 9, "slots": 83,
+                                                 "read_slots": 0}}}
+    },
+    {
+      "name": "identified-slot-without-item-refused",
+      "valid": false,
+      "message": {"protocol": 1, "type": "event", "method": "scanner.session.event",
+                  "payload": {"session_id": "s1", "generation": 4, "sequence": 11, "scan_kind": "inventory",
+                              "event_kind": "slot_read",
+                              "slot": {"index": 15, "revision": 1, "state": "identified", "item_id": null,
+                                       "candidates": [], "quantity": null}}}
+    },
+    {
+      "name": "identified-slot-with-candidates-refused",
+      "valid": false,
+      "message": {"protocol": 1, "type": "event", "method": "scanner.session.event",
+                  "payload": {"session_id": "s1", "generation": 4, "sequence": 12, "scan_kind": "inventory",
+                              "event_kind": "slot_read",
+                              "slot": {"index": 16, "revision": 1, "state": "identified",
+                                       "item_id": "Equipment_Icon_Necklace_Tier5",
+                                       "candidates": [{"item_id": "Equipment_Icon_Necklace_Tier4", "score": 0.5}],
+                                       "quantity": null}}}
+    },
+    {
+      "name": "slot-read-revision-zero-refused",
+      "valid": false,
+      "message": {"protocol": 1, "type": "event", "method": "scanner.session.event",
+                  "payload": {"session_id": "s1", "generation": 4, "sequence": 13, "scan_kind": "inventory",
+                              "event_kind": "slot_read",
+                              "slot": {"index": 17, "revision": 0, "state": "review", "item_id": null,
+                                       "candidates": [], "quantity": null}}}
+    },
+    {
+      "name": "slot-read-without-slot-refused",
+      "valid": false,
+      "message": {"protocol": 1, "type": "event", "method": "scanner.session.event",
+                  "payload": {"session_id": "s1", "generation": 4, "sequence": 14, "scan_kind": "inventory",
+                              "event_kind": "slot_read"}}
+    },
+    {
+      "name": "student-input-finished-refused",
+      "valid": false,
+      "message": {"protocol": 1, "type": "event", "method": "scanner.session.event",
+                  "payload": {"session_id": "s2", "generation": 5, "sequence": 3, "scan_kind": "student",
+                              "event_kind": "input_finished",
+                              "input_finished": {"inventory_scan_profile": "ooparts", "pages": 1, "slots": 1,
+                                                 "read_slots": 0}}}
+    },
+    {
+      "name": "slot-on-progress-event-refused",
+      "valid": false,
+      "message": {"protocol": 1, "type": "event", "method": "scanner.session.event",
+                  "payload": {"session_id": "s1", "generation": 4, "sequence": 15, "scan_kind": "inventory",
+                              "event_kind": "progress", "current": 1, "total": null,
+                              "message_key": "scanner.inventory.grid",
+                              "slot": {"index": 18, "revision": 1, "state": "review", "item_id": null,
+                                       "candidates": [], "quantity": null}}}
+    },
+    {
+      "name": "snapshot-with-events",
+      "valid": true,
+      "message": {"protocol": 1, "id": "q4", "type": "response", "method": "scanner.session.snapshot",
+                  "payload": {"session_id": "s1", "generation": 4, "scan_kind": "inventory", "last_sequence": 2,
+                              "terminal": null, "control_state": "running", "reason": null,
+                              "inventory_events_version": 1, "candidates": [],
+                              "events": [
+                                {"protocol": 1, "type": "event", "method": "scanner.session.event",
+                                 "payload": {"session_id": "s1", "generation": 4, "sequence": 1,
+                                             "scan_kind": "inventory", "event_kind": "input_finished",
+                                             "input_finished": {"inventory_scan_profile": "equipment", "pages": 3,
+                                                                "slots": 20, "read_slots": 0}}},
+                                {"protocol": 1, "type": "event", "method": "scanner.session.event",
+                                 "payload": {"session_id": "s1", "generation": 4, "sequence": 2,
+                                             "scan_kind": "inventory", "event_kind": "slot_read",
+                                             "slot": {"index": 0, "revision": 1, "state": "review", "item_id": null,
+                                                      "candidates": [], "quantity": null}}}]}}
+    },
+    {
+      "name": "snapshot-without-opt-in-refuses-new-events",
+      "valid": false,
+      "message": {"protocol": 1, "id": "q5", "type": "response", "method": "scanner.session.snapshot",
+                  "payload": {"session_id": "s1", "generation": 4, "scan_kind": "inventory", "last_sequence": 1,
+                              "terminal": null, "control_state": "running", "reason": null, "candidates": [],
+                              "events": [
+                                {"protocol": 1, "type": "event", "method": "scanner.session.event",
+                                 "payload": {"session_id": "s1", "generation": 4, "sequence": 1,
+                                             "scan_kind": "inventory", "event_kind": "slot_read",
+                                             "slot": {"index": 0, "revision": 1, "state": "review", "item_id": null,
+                                                      "candidates": [], "quantity": null}}}]}}
+    }
+  ]
+}

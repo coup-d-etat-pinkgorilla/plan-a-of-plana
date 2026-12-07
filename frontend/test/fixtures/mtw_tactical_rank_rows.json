@@ -1,0 +1,147 @@
+[
+  {
+    "id": "rank.5",
+    "target": "target.tactical_rank",
+    "label": "5위",
+    "state": "runtime_renderer",
+    "runtime_parity": "equal",
+    "basis": "tools.export_tactical_rank_assets",
+    "recipe": {
+      "kind": "tactical_rank",
+      "sample": "5",
+      "font": {
+        "root": "extracted",
+        "path": "fonts/GyeonggiTitle-Bold.ttf",
+        "sha256": "f490194d9bf161f70076d01c9fb0a24d0019a324102de46c5fef579188ee96e6"
+      }
+    },
+    "resolution_id": null,
+    "dimensions": {
+      "width": 140,
+      "height": 100
+    },
+    "png_sha256": "b220db2303903410623f09c6f12d2abb0a47be724bdf162814b1ae82779ae1f0",
+    "pixel_sha256": "730c7189826c10a9257ae8fccb6dff5e920e75d093d31cdf6bf0bd0aa091ec61",
+    "status": {
+      "kind": "unknown",
+      "code": "generation_review",
+      "text": "생성 검수 그림 · 실행 인식에 쓰이지 않습니다."
+    }
+  },
+  {
+    "id": "rank.6",
+    "target": "target.tactical_rank",
+    "label": "6위",
+    "state": "runtime_renderer",
+    "runtime_parity": "equal",
+    "basis": "tools.export_tactical_rank_assets",
+    "recipe": {
+      "kind": "tactical_rank",
+      "sample": "6",
+      "font": {
+        "root": "extracted",
+        "path": "fonts/GyeonggiTitle-Bold.ttf",
+        "sha256": "f490194d9bf161f70076d01c9fb0a24d0019a324102de46c5fef579188ee96e6"
+      }
+    },
+    "resolution_id": null,
+    "dimensions": {
+      "width": 140,
+      "height": 100
+    },
+    "png_sha256": "dcd4b6b1706b29639dd8467f9c2e4eccd240f48d40912fddc9ec17e8a72ae83c",
+    "pixel_sha256": "ae5e85a9f18a9d7ad7edd24b5a2d0de0c7108d107928428d1d8b47d480707d6b",
+    "status": {
+      "kind": "unknown",
+      "code": "generation_review",
+      "text": "생성 검수 그림 · 실행 인식에 쓰이지 않습니다."
+    }
+  },
+  {
+    "id": "rank.7",
+    "target": "target.tactical_rank",
+    "label": "7위",
+    "state": "runtime_renderer",
+    "runtime_parity": "equal",
+    "basis": "tools.export_tactical_rank_assets",
+    "recipe": {
+      "kind": "tactical_rank",
+      "sample": "7",
+      "font": {
+        "root": "extracted",
+        "path": "fonts/GyeonggiTitle-Bold.ttf",
+        "sha256": "f490194d9bf161f70076d01c9fb0a24d0019a324102de46c5fef579188ee96e6"
+      }
+    },
+    "resolution_id": null,
+    "dimensions": {
+      "width": 140,
+      "height": 100
+    },
+    "png_sha256": "18be3eec2e377be7ecec1688bfe4b4b91eb0ced7bf4c6a3a700c0393afe87e65",
+    "pixel_sha256": "af620e8788ea02ebec81d089b8dcddb70fd1766a04ad0ba89ab78ee95dc48759",
+    "status": {
+      "kind": "unknown",
+      "code": "generation_review",
+      "text": "생성 검수 그림 · 실행 인식에 쓰이지 않습니다."
+    }
+  },
+  {
+    "id": "rank.8",
+    "target": "target.tactical_rank",
+    "label": "8위",
+    "state": "runtime_renderer",
+    "runtime_parity": "equal",
+    "basis": "tools.export_tactical_rank_assets",
+    "recipe": {
+      "kind": "tactical_rank",
+      "sample": "8",
+      "font": {
+        "root": "extracted",
+        "path": "fonts/GyeonggiTitle-Bold.ttf",
+        "sha256": "f490194d9bf161f70076d01c9fb0a24d0019a324102de46c5fef579188ee96e6"
+      }
+    },
+    "resolution_id": null,
+    "dimensions": {
+      "width": 140,
+      "height": 100
+    },
+    "png_sha256": "d7ba0db0590e222cf7e36d71f303f5dfddd29729f1086cfb1bf9c6644e1d4595",
+    "pixel_sha256": "cb2d6efe0dae97f918ff6a091fff5917b2e078fc52bd2e80782e84fc19dd492b",
+    "status": {
+      "kind": "unknown",
+      "code": "generation_review",
+      "text": "생성 검수 그림 · 실행 인식에 쓰이지 않습니다."
+    }
+  },
+  {
+    "id": "rank.glyph_sheet",
+    "target": "target.tactical_rank",
+    "label": "순위 판독 글자 · 숫자, 쉼표, 위",
+    "state": "runtime_renderer",
+    "runtime_parity": "equal",
+    "basis": "tools.export_tactical_rank_assets",
+    "recipe": {
+      "kind": "tactical_rank",
+      "sample": "glyph_sheet",
+      "font": {
+        "root": "extracted",
+        "path": "fonts/GyeonggiTitle-Bold.ttf",
+        "sha256": "f490194d9bf161f70076d01c9fb0a24d0019a324102de46c5fef579188ee96e6"
+      }
+    },
+    "resolution_id": null,
+    "dimensions": {
+      "width": 1344,
+      "height": 228
+    },
+    "png_sha256": "b95dda1a895eab6e835257c8e0dd067b365810506c049765786e08697ac0bf40",
+    "pixel_sha256": "514705a7166b8b03962e51bae31c6508ccd4aece3ed3374949c41291f6e34f4d",
+    "status": {
+      "kind": "unknown",
+      "code": "generation_review",
+      "text": "생성 검수 그림 · 실행 인식에 쓰이지 않습니다."
+    }
+  }
+]

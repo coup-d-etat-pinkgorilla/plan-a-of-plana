@@ -1,0 +1,238 @@
+{
+  "_source": "XB F5b proposal debug/xb_f5_contract_20261119 (wire.examples.json f36e8116..., manifest.example.json e0656352..., manifest.ready.example.json 7b6383b1..., example-generation mika.png). Manifests and PNG are base64 so line-ending conversion cannot change their bytes.",
+  "wire": {
+    "ready": {
+      "protocol": 1,
+      "type": "response",
+      "id": "r",
+      "method": "assets.prepare.status",
+      "payload": {
+        "game_dir": {
+          "path": "C:/Synthetic/BlueArchive",
+          "source": "auto",
+          "valid": true,
+          "reason": null,
+          "catalog_sha256": "0b6cc9486b251fc25a063376c8759aaf2a88d9f254de1a03fae427308e00dd99",
+          "bundle_revision": "123"
+        },
+        "cache": {
+          "state": "missing",
+          "catalog_sha256": null,
+          "bundle_revision": null,
+          "icons": 0,
+          "sprites": 0,
+          "fonts": 0,
+          "failed": null
+        },
+        "busy": false,
+        "scanner_busy": false,
+        "job": null,
+        "last_result": null,
+        "metadata": {
+          "data_version_id": null,
+          "data_snapshot_sha256": null,
+          "steam_bundle_revision": null,
+          "steam_matches_snapshot": null,
+          "jp_update_required": null
+        },
+        "native": {
+          "state": "unknown",
+          "required": null,
+          "available": null,
+          "missing": null,
+          "generated": null
+        },
+        "ui_images": {
+          "state": "ready",
+          "catalog_sha256": "0b6cc9486b251fc25a063376c8759aaf2a88d9f254de1a03fae427308e00dd99",
+          "bundle_revision": "123",
+          "recipe_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "generation_sha256": "7b6383b14f28a2e47327dd637ed78e18362ff2d1453339a050b77c4e3488bb79",
+          "total": 1,
+          "available": 1,
+          "failed": 0
+        }
+      }
+    },
+    "partial": {
+      "protocol": 1,
+      "type": "response",
+      "id": "r",
+      "method": "assets.prepare.status",
+      "payload": {
+        "game_dir": {
+          "path": "C:/Synthetic/BlueArchive",
+          "source": "auto",
+          "valid": true,
+          "reason": null,
+          "catalog_sha256": "0b6cc9486b251fc25a063376c8759aaf2a88d9f254de1a03fae427308e00dd99",
+          "bundle_revision": "123"
+        },
+        "cache": {
+          "state": "missing",
+          "catalog_sha256": null,
+          "bundle_revision": null,
+          "icons": 0,
+          "sprites": 0,
+          "fonts": 0,
+          "failed": null
+        },
+        "busy": false,
+        "scanner_busy": false,
+        "job": null,
+        "last_result": null,
+        "metadata": {
+          "data_version_id": null,
+          "data_snapshot_sha256": null,
+          "steam_bundle_revision": null,
+          "steam_matches_snapshot": null,
+          "jp_update_required": null
+        },
+        "native": {
+          "state": "unknown",
+          "required": null,
+          "available": null,
+          "missing": null,
+          "generated": null
+        },
+        "ui_images": {
+          "state": "partial",
+          "catalog_sha256": "0b6cc9486b251fc25a063376c8759aaf2a88d9f254de1a03fae427308e00dd99",
+          "bundle_revision": "123",
+          "recipe_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "generation_sha256": "e065635278b0b21b35a6bad42371c5638426ea7c0e4c7babe95afbc16cfd6885",
+          "total": 2,
+          "available": 1,
+          "failed": 1
+        }
+      }
+    },
+    "stale": {
+      "protocol": 1,
+      "type": "response",
+      "id": "r",
+      "method": "assets.prepare.status",
+      "payload": {
+        "game_dir": {
+          "path": "C:/Synthetic/BlueArchive",
+          "source": "auto",
+          "valid": true,
+          "reason": null,
+          "catalog_sha256": "0b6cc9486b251fc25a063376c8759aaf2a88d9f254de1a03fae427308e00dd99",
+          "bundle_revision": "123"
+        },
+        "cache": {
+          "state": "missing",
+          "catalog_sha256": null,
+          "bundle_revision": null,
+          "icons": 0,
+          "sprites": 0,
+          "fonts": 0,
+          "failed": null
+        },
+        "busy": false,
+        "scanner_busy": false,
+        "job": null,
+        "last_result": null,
+        "metadata": {
+          "data_version_id": null,
+          "data_snapshot_sha256": null,
+          "steam_bundle_revision": null,
+          "steam_matches_snapshot": null,
+          "jp_update_required": null
+        },
+        "native": {
+          "state": "unknown",
+          "required": null,
+          "available": null,
+          "missing": null,
+          "generated": null
+        },
+        "ui_images": {
+          "state": "stale",
+          "generation_sha256": null,
+          "catalog_sha256": null,
+          "bundle_revision": null,
+          "recipe_sha256": null,
+          "total": null,
+          "available": null,
+          "failed": null
+        }
+      }
+    },
+    "progress": {
+      "protocol": 1,
+      "type": "event",
+      "method": "assets.prepare.event",
+      "payload": {
+        "event_kind": "progress",
+        "job_id": "bafb93c56923472e9473be277ae35cd3",
+        "generation": 1,
+        "sequence": 8,
+        "state": "running",
+        "stage": "ui_images",
+        "done": 1,
+        "total": 2,
+        "unit": "files",
+        "created": null,
+        "available": 0,
+        "reused": null,
+        "failed": null,
+        "reason_codes": []
+      }
+    },
+    "terminal": {
+      "protocol": 1,
+      "type": "event",
+      "method": "assets.prepare.event",
+      "payload": {
+        "event_kind": "terminal",
+        "job_id": "bafb93c56923472e9473be277ae35cd3",
+        "generation": 1,
+        "sequence": 9,
+        "state": "partial",
+        "stage": "complete",
+        "done": 2,
+        "total": 2,
+        "unit": "files",
+        "created": 16,
+        "available": 16,
+        "reused": 0,
+        "failed": 0,
+        "reason_codes": [
+          "ui_assets_missing"
+        ]
+      }
+    },
+    "snapshot": {
+      "protocol": 1,
+      "type": "response",
+      "id": "r",
+      "method": "assets.prepare.snapshot",
+      "payload": {
+        "job": {
+          "job_id": "bafb93c56923472e9473be277ae35cd3",
+          "generation": 1,
+          "sequence": 8,
+          "state": "running",
+          "stage": "ui_images",
+          "done": 1,
+          "total": 2,
+          "unit": "files",
+          "created": null,
+          "available": 0,
+          "reused": null,
+          "failed": null,
+          "reason_codes": []
+        }
+      }
+    }
+  },
+  "manifests": {
+    "partial": "ew0KICAidmVyc2lvbiI6IDEsDQogICJjYXRhbG9nX3NoYTI1NiI6ICIwYjZjYzk0ODZiMjUxZmMyNWEwNjMzNzZjODc1OWFhZjJhODhkOWYyNTRkZTFhMDNmYWU0MjczMDhlMDBkZDk5IiwNCiAgImJ1bmRsZV9yZXZpc2lvbiI6ICIxMjMiLA0KICAicmVjaXBlX3NoYTI1NiI6ICJhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhIiwNCiAgImVudHJpZXMiOiB7DQogICAgImFzc2V0cy9zdHVkZW50X3BvcnRyYWl0cy9taWthLnBuZyI6IHsNCiAgICAgICJzdGF0dXMiOiAiYXZhaWxhYmxlIiwNCiAgICAgICJzaGEyNTYiOiAiMzcyNTQyMjIzMWYyMDA3Mzg0YWY1YWViMDJlNjE2MzVhM2UyOGU4ODljMmU5OTgwOTAyNWU4MTFiZjEwYTliOCIsDQogICAgICAiYnl0ZXMiOiA3NQ0KICAgIH0sDQogICAgImFzc2V0cy9pdGVtX2ljb25zL2N1cnJlbmN5L0l0ZW1fSWNvbl9TZWNyZXRTdG9uZS5wbmciOiB7DQogICAgICAic3RhdHVzIjogImZhaWxlZCIsDQogICAgICAicmVhc29uIjogInJlY2lwZV9taXNzaW5nIg0KICAgIH0NCiAgfQ0KfQ0K",
+    "ready": "ew0KICAidmVyc2lvbiI6IDEsDQogICJjYXRhbG9nX3NoYTI1NiI6ICIwYjZjYzk0ODZiMjUxZmMyNWEwNjMzNzZjODc1OWFhZjJhODhkOWYyNTRkZTFhMDNmYWU0MjczMDhlMDBkZDk5IiwNCiAgImJ1bmRsZV9yZXZpc2lvbiI6ICIxMjMiLA0KICAicmVjaXBlX3NoYTI1NiI6ICJhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhIiwNCiAgImVudHJpZXMiOiB7DQogICAgImFzc2V0cy9zdHVkZW50X3BvcnRyYWl0cy9taWthLnBuZyI6IHsNCiAgICAgICJzdGF0dXMiOiAiYXZhaWxhYmxlIiwNCiAgICAgICJzaGEyNTYiOiAiMzcyNTQyMjIzMWYyMDA3Mzg0YWY1YWViMDJlNjE2MzVhM2UyOGU4ODljMmU5OTgwOTAyNWU4MTFiZjEwYTliOCIsDQogICAgICAiYnl0ZXMiOiA3NQ0KICAgIH0NCiAgfQ0KfQ0K"
+  },
+  "png": {
+    "assets/student_portraits/mika.png": "iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAIAAAD91JpzAAAAEklEQVR4nGO0DZ7FwMDAxAAGAA3FAS5LUb5WAAAAAElFTkSuQmCC"
+  }
+}

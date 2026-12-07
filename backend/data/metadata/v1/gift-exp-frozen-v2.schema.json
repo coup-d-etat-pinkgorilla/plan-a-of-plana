@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Approved gift experience model v2",
+  "type": "object",
+  "required": ["schemaVersion", "decision", "gifts", "affinities", "commonFavorItemTags", "commonFavorItemTagNames", "modelSources", "migration", "source", "sourceFile", "sourceFileSha256", "scope", "replacement"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {"const": 2},
+    "decision": {"type": "string", "pattern": "^D-M3-EXP-2 /"},
+    "source": {"type": "string", "minLength": 1},
+    "sourceFile": {"const": "backend/data/metadata/v1/gift-exp-frozen-v1.json"},
+    "sourceFileSha256": {"$ref": "#/$defs/sha256"},
+    "scope": {"type": "string", "minLength": 1},
+    "replacement": {"type": "string", "minLength": 1},
+    "commonFavorItemTags": {"const": [108, 109, 513]},
+    "commonFavorItemTagNames": {"const": ["BC", "Bc", "ew"]},
+    "gifts": {
+      "type": "object", "minProperties": 52, "maxProperties": 52,
+      "propertyNames": {"pattern": "^[0-9]+$"},
+      "additionalProperties": {
+        "type": "object", "required": ["exp_value", "provenance"], "additionalProperties": false,
+        "properties": {"exp_value": {"type": "integer", "minimum": 1}, "provenance": {"type": "object"}}
+      }
+    },
+    "affinities": {
+      "type": "object", "minProperties": 265, "maxProperties": 265,
+      "propertyNames": {"pattern": "^[a-z0-9_]+$"},
+      "additionalProperties": {
+        "type": "object", "minProperties": 52, "maxProperties": 52,
+        "propertyNames": {"pattern": "^[0-9]+$"},
+        "additionalProperties": {
+          "type": "object", "required": ["multiplier", "expOne"], "additionalProperties": false,
+          "properties": {"multiplier": {"type": "integer", "minimum": 1, "maximum": 4}, "expOne": {"type": "integer", "minimum": 1}}
+        }
+      }
+    },
+    "modelSources": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "required": ["scope", "path", "sha256"], "additionalProperties": false,
+        "properties": {"scope": {"enum": ["repository", "client-store"]}, "path": {"type": "string", "pattern": "^[^:\\\\]+$"}, "sha256": {"$ref": "#/$defs/sha256"}}
+      }
+    },
+    "migration": {
+      "type": "object", "required": ["fromSchemaVersion", "fromSha256", "pairs", "changedPairs", "baseValueChanges"], "additionalProperties": false,
+      "properties": {"fromSchemaVersion": {"const": 1}, "fromSha256": {"$ref": "#/$defs/sha256"}, "pairs": {"const": 13780}, "changedPairs": {"const": 4137}, "baseValueChanges": {"const": 0}}
+    }
+  },
+  "$defs": {"sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}}
+}

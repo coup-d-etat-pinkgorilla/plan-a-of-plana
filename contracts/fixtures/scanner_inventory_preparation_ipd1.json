@@ -1,0 +1,3358 @@
+{
+  "version": 1,
+  "revision": 2,
+  "status": "MAIN_CONNECTED_GATE_PENDING",
+  "synthetic_only": true,
+  "description": "positive and negative are consumer cases; backend_only MUST be accepted by the consumer; report_context checks owning session.",
+  "positive": [
+    {
+      "id": "in-progress-before-click",
+      "value": {
+        "version": 1,
+        "generation": 7,
+        "source": "item",
+        "profile": "student_elephs",
+        "stage": "open_menu",
+        "status": "in_progress",
+        "error_code": null,
+        "attempts": []
+      }
+    },
+    {
+      "id": "in-progress-click",
+      "value": {
+        "version": 1,
+        "generation": 7,
+        "source": "item",
+        "profile": "student_elephs",
+        "stage": "open_menu",
+        "status": "in_progress",
+        "error_code": null,
+        "attempts": [
+          {
+            "attempt": 1,
+            "button": "filtermenu_button",
+            "methods_attempted": [],
+            "foreground_acquired": null,
+            "foreground": null,
+            "input_completed": false,
+            "input_error_code": null,
+            "observations": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "interrupted-before-click",
+      "value": {
+        "version": 1,
+        "generation": 7,
+        "source": "item",
+        "profile": "student_elephs",
+        "stage": "open_menu",
+        "status": "interrupted",
+        "error_code": "cancelled",
+        "attempts": []
+      }
+    },
+    {
+      "id": "interrupted-partial-input",
+      "value": {
+        "version": 1,
+        "generation": 7,
+        "source": "item",
+        "profile": "student_elephs",
+        "stage": "open_menu",
+        "status": "interrupted",
+        "error_code": "input_partial",
+        "attempts": [
+          {
+            "attempt": 1,
+            "button": "filtermenu_button",
+            "methods_attempted": [
+              "post_message"
+            ],
+            "foreground_acquired": false,
+            "foreground": {
+              "same_process": false,
+              "same_root": false,
+              "window_class": "other"
+            },
+            "input_completed": false,
+            "input_error_code": "input_partial",
+            "observations": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "ready-equipment-fallback",
+      "value": {
+        "version": 1,
+        "generation": 7,
+        "source": "equipment",
+        "profile": "equipment",
+        "stage": "open_menu",
+        "status": "ready",
+        "error_code": null,
+        "attempts": [
+          {
+            "attempt": 1,
+            "button": "eq_filtermenu_button",
+            "methods_attempted": [
+              "send_input",
+              "post_message"
+            ],
+            "foreground_acquired": true,
+            "foreground": {
+              "same_process": true,
+              "same_root": true,
+              "window_class": "unity"
+            },
+            "input_completed": true,
+            "input_error_code": null,
+            "observations": [
+              {
+                "observation": 1,
+                "scores": {
+                  "filter_title": 0.22,
+                  "sort_rule_check": null,
+                  "sort_name_rule_check": null,
+                  "eq_sort_rule_check": 0.73
+                },
+                "thresholds": {
+                  "filter_title": 0.85,
+                  "sort_check_visible": 0.68
+                },
+                "menu_ready": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ready-item-sort",
+      "value": {
+        "version": 1,
+        "generation": 7,
+        "source": "item",
+        "profile": "student_elephs",
+        "stage": "open_menu",
+        "status": "ready",
+        "error_code": null,
+        "attempts": [
+          {
+            "attempt": 1,
+            "button": "filtermenu_button",
+            "methods_attempted": [
+              "send_input"
+            ],
+            "foreground_acquired": true,
+            "foreground": {
+              "same_process": true,
+              "same_root": true,
+              "window_class": "unity"
+            },
+            "input_completed": true,
+            "input_error_code": null,
+            "observations": [
+              {
+                "observation": 1,
+                "scores": {
+                  "filter_title": 0.22,
+                  "sort_rule_check": 0.72,
+                  "sort_name_rule_check": null,
+                  "eq_sort_rule_check": null
+                },
+                "thresholds": {
+                  "filter_title": 0.85,
+                  "sort_check_visible": 0.68
+                },
+                "menu_ready": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ready-title",
+      "value": {
+        "version": 1,
+        "generation": 7,
+        "source": "item",
+        "profile": "student_elephs",
+        "stage": "open_menu",
+        "status": "ready",
+        "error_code": null,
+        "attempts": [
+          {
+            "attempt": 1,
+            "button": "filtermenu_button",
+            "methods_attempted": [
+              "send_input"
+            ],
+            "foreground_acquired": true,
+            "foreground": {
+              "same_process": true,
+              "same_root": true,
+              "window_class": "unity"
+            },
+            "input_completed": true,
+            "input_error_code": null,
+            "observations": [
+              {
+                "observation": 1,
+                "scores": {
+                  "filter_title": 0.91,
+                  "sort_rule_check": null,
+                  "sort_name_rule_check": null,
+                  "eq_sort_rule_check": null
+                },
+                "thresholds": {
+                  "filter_title": 0.85,
+                  "sort_check_visible": null
+                },
+                "menu_ready": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "unconfirmed-foreground-false",
+      "value": {
+        "version": 1,
+        "generation": 7,
+        "source": "item",
+        "profile": "student_elephs",
+        "stage": "open_menu",
+        "status": "unconfirmed",
+        "error_code": "inventory_filter_unconfirmed",
+        "attempts": [
+          {
+            "attempt": 1,
+            "button": "filtermenu_button",
+            "methods_attempted": [
+              "post_message"
+            ],
+            "foreground_acquired": false,
+            "foreground": {
+              "same_process": false,
+              "same_root": false,
+              "window_class": "other"
+            },
+            "input_completed": true,
+            "input_error_code": null,
+            "observations": [
+              {
+                "observation": 1,
+                "scores": {
+                  "filter_title": 0.22,
+                  "sort_rule_check": 0.31,
+                  "sort_name_rule_check": 0.27,
+                  "eq_sort_rule_check": null
+                },
+                "thresholds": {
+                  "filter_title": 0.85,
+                  "sort_check_visible": 0.68
+                },
+                "menu_ready": false
+              },
+              {
+                "observation": 2,
+                "scores": {
+                  "filter_title": 0.22,
+                  "sort_rule_check": 0.31,
+                  "sort_name_rule_check": 0.27,
+                  "eq_sort_rule_check": null
+                },
+                "thresholds": {
+                  "filter_title": 0.85,
+                  "sort_check_visible": 0.68
+                },
+                "menu_ready": false
+              },
+              {
+                "observation": 3,
+                "scores": {
+                  "filter_title": 0.22,
+                  "sort_rule_check": 0.31,
+                  "sort_name_rule_check": 0.27,
+                  "eq_sort_rule_check": null
+                },
+                "thresholds": {
+                  "filter_title": 0.85,
+                  "sort_check_visible": 0.68
+                },
+                "menu_ready": false
+              }
+            ]
+          },
+          {
+            "attempt": 2,
+            "button": "filtermenu_button",
+            "methods_attempted": [
+              "post_message"
+            ],
+            "foreground_acquired": false,
+            "foreground": {
+              "same_process": false,
+              "same_root": false,
+              "window_class": "other"
+            },
+            "input_completed": true,
+            "input_error_code": null,
+            "observations": [
+              {
+                "observation": 1,
+                "scores": {
+                  "filter_title": 0.22,
+                  "sort_rule_check": 0.31,
+                  "sort_name_rule_check": 0.27,
+                  "eq_sort_rule_check": null
+                },
+                "thresholds": {
+                  "filter_title": 0.85,
+                  "sort_check_visible": 0.68
+                },
+                "menu_ready": false
+              },
+              {
+                "observation": 2,
+                "scores": {
+                  "filter_title": 0.22,
+                  "sort_rule_check": 0.31,
+                  "sort_name_rule_check": 0.27,
+                  "eq_sort_rule_check": null
+                },
+                "thresholds": {
+                  "filter_title": 0.85,
+                  "sort_check_visible": 0.68
+                },
+                "menu_ready": false
+              },
+              {
+                "observation": 3,
+                "scores": {
+                  "filter_title": 0.22,
+                  "sort_rule_check": 0.31,
+                  "sort_name_rule_check": 0.27,
+                  "eq_sort_rule_check": null
+                },
+                "thresholds": {
+                  "filter_title": 0.85,
+                  "sort_check_visible": 0.68
+                },
+                "menu_ready": false
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "unconfirmed-foreground-true",
+      "value": {
+        "version": 1,
+        "generation": 7,
+        "source": "item",
+        "profile": "student_elephs",
+        "stage": "open_menu",
+        "status": "unconfirmed",
+        "error_code": "inventory_filter_unconfirmed",
+        "attempts": [
+          {
+            "attempt": 1,
+            "button": "filtermenu_button",
+            "methods_attempted": [
+              "send_input"
+            ],
+            "foreground_acquired": true,
+            "foreground": {
+              "same_process": true,
+              "same_root": true,
+              "window_class": "unity"
+            },
+            "input_completed": true,
+            "input_error_code": null,
+            "observations": [
+              {
+                "observation": 1,
+                "scores": {
+                  "filter_title": 0.22,
+                  "sort_rule_check": 0.31,
+                  "sort_name_rule_check": 0.27,
+                  "eq_sort_rule_check": null
+                },
+                "thresholds": {
+                  "filter_title": 0.85,
+                  "sort_check_visible": 0.68
+                },
+                "menu_ready": false
+              },
+              {
+                "observation": 2,
+                "scores": {
+                  "filter_title": 0.22,
+                  "sort_rule_check": 0.31,
+                  "sort_name_rule_check": 0.27,
+                  "eq_sort_rule_check": null
+                },
+                "thresholds": {
+                  "filter_title": 0.85,
+                  "sort_check_visible": 0.68
+                },
+                "menu_ready": false
+              },
+              {
+                "observation": 3,
+                "scores": {
+                  "filter_title": 0.22,
+                  "sort_rule_check": 0.31,
+                  "sort_name_rule_check": 0.27,
+                  "eq_sort_rule_check": null
+                },
+                "thresholds": {
+                  "filter_title": 0.85,
+                  "sort_check_visible": 0.68
+                },
+                "menu_ready": false
+              }
+            ]
+          },
+          {
+            "attempt": 2,
+            "button": "filtermenu_button",
+            "methods_attempted": [
+              "send_input"
+            ],
+            "foreground_acquired": true,
+            "foreground": {
+              "same_process": true,
+              "same_root": true,
+              "window_class": "unity"
+            },
+            "input_completed": true,
+            "input_error_code": null,
+            "observations": [
+              {
+                "observation": 1,
+                "scores": {
+                  "filter_title": 0.22,
+                  "sort_rule_check": 0.31,
+                  "sort_name_rule_check": 0.27,
+                  "eq_sort_rule_check": null
+                },
+                "thresholds": {
+                  "filter_title": 0.85,
+                  "sort_check_visible": 0.68
+                },
+                "menu_ready": false
+              },
+              {
+                "observation": 2,
+                "scores": {
+                  "filter_title": 0.22,
+                  "sort_rule_check": 0.31,
+                  "sort_name_rule_check": 0.27,
+                  "eq_sort_rule_check": null
+                },
+                "thresholds": {
+                  "filter_title": 0.85,
+                  "sort_check_visible": 0.68
+                },
+                "menu_ready": false
+              },
+              {
+                "observation": 3,
+                "scores": {
+                  "filter_title": 0.22,
+                  "sort_rule_check": 0.31,
+                  "sort_name_rule_check": 0.27,
+                  "eq_sort_rule_check": null
+                },
+                "thresholds": {
+                  "filter_title": 0.85,
+                  "sort_check_visible": 0.68
+                },
+                "menu_ready": false
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "unconfirmed-planner-foreground",
+      "value": {
+        "version": 1,
+        "generation": 7,
+        "source": "item",
+        "profile": "student_elephs",
+        "stage": "open_menu",
+        "status": "unconfirmed",
+        "error_code": "inventory_filter_unconfirmed",
+        "attempts": [
+          {
+            "attempt": 1,
+            "button": "filtermenu_button",
+            "methods_attempted": [
+              "post_message"
+            ],
+            "foreground_acquired": false,
+            "foreground": {
+              "same_process": false,
+              "same_root": false,
+              "window_class": "planner"
+            },
+            "input_completed": true,
+            "input_error_code": null,
+            "observations": [
+              {
+                "observation": 1,
+                "scores": {
+                  "filter_title": 0.22,
+                  "sort_rule_check": 0.31,
+                  "sort_name_rule_check": 0.27,
+                  "eq_sort_rule_check": null
+                },
+                "thresholds": {
+                  "filter_title": 0.85,
+                  "sort_check_visible": 0.68
+                },
+                "menu_ready": false
+              },
+              {
+                "observation": 2,
+                "scores": {
+                  "filter_title": 0.22,
+                  "sort_rule_check": 0.31,
+                  "sort_name_rule_check": 0.27,
+                  "eq_sort_rule_check": null
+                },
+                "thresholds": {
+                  "filter_title": 0.85,
+                  "sort_check_visible": 0.68
+                },
+                "menu_ready": false
+              },
+              {
+                "observation": 3,
+                "scores": {
+                  "filter_title": 0.22,
+                  "sort_rule_check": 0.31,
+                  "sort_name_rule_check": 0.27,
+                  "eq_sort_rule_check": null
+                },
+                "thresholds": {
+                  "filter_title": 0.85,
+                  "sort_check_visible": 0.68
+                },
+                "menu_ready": false
+              }
+            ]
+          },
+          {
+            "attempt": 2,
+            "button": "filtermenu_button",
+            "methods_attempted": [
+              "post_message"
+            ],
+            "foreground_acquired": false,
+            "foreground": {
+              "same_process": false,
+              "same_root": false,
+              "window_class": "planner"
+            },
+            "input_completed": true,
+            "input_error_code": null,
+            "observations": [
+              {
+                "observation": 1,
+                "scores": {
+                  "filter_title": 0.22,
+                  "sort_rule_check": 0.31,
+                  "sort_name_rule_check": 0.27,
+                  "eq_sort_rule_check": null
+                },
+                "thresholds": {
+                  "filter_title": 0.85,
+                  "sort_check_visible": 0.68
+                },
+                "menu_ready": false
+              },
+              {
+                "observation": 2,
+                "scores": {
+                  "filter_title": 0.22,
+                  "sort_rule_check": 0.31,
+                  "sort_name_rule_check": 0.27,
+                  "eq_sort_rule_check": null
+                },
+                "thresholds": {
+                  "filter_title": 0.85,
+                  "sort_check_visible": 0.68
+                },
+                "menu_ready": false
+              },
+              {
+                "observation": 3,
+                "scores": {
+                  "filter_title": 0.22,
+                  "sort_rule_check": 0.31,
+                  "sort_name_rule_check": 0.27,
+                  "eq_sort_rule_check": null
+                },
+                "thresholds": {
+                  "filter_title": 0.85,
+                  "sort_check_visible": 0.68
+                },
+                "menu_ready": false
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ready-post-message-with-foreground",
+      "value": {
+        "version": 1,
+        "generation": 7,
+        "source": "item",
+        "profile": "student_elephs",
+        "stage": "open_menu",
+        "status": "ready",
+        "error_code": null,
+        "attempts": [
+          {
+            "attempt": 1,
+            "button": "filtermenu_button",
+            "methods_attempted": [
+              "post_message"
+            ],
+            "foreground_acquired": true,
+            "foreground": {
+              "same_process": true,
+              "same_root": true,
+              "window_class": "unity"
+            },
+            "input_completed": true,
+            "input_error_code": null,
+            "observations": [
+              {
+                "observation": 1,
+                "scores": {
+                  "filter_title": 0.91,
+                  "sort_rule_check": null,
+                  "sort_name_rule_check": null,
+                  "eq_sort_rule_check": null
+                },
+                "thresholds": {
+                  "filter_title": 0.85,
+                  "sort_check_visible": null
+                },
+                "menu_ready": true
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "negative": [
+    {
+      "id": "closed-root",
+      "value": {
+        "version": 1,
+        "generation": 7,
+        "source": "item",
+        "profile": "student_elephs",
+        "stage": "open_menu",
+        "status": "ready",
+        "error_code": null,
+        "attempts": [
+          {
+            "attempt": 1,
+            "button": "filtermenu_button",
+            "methods_attempted": [
+              "send_input"
+            ],
+            "foreground_acquired": true,
+            "foreground": {
+              "same_process": true,
+              "same_root": true,
+              "window_class": "unity"
+            },
+            "input_completed": true,
+            "input_error_code": null,
+            "observations": [
+              {
+                "observation": 1,
+                "scores": {
+                  "filter_title": 0.91,
+                  "sort_rule_check": null,
+                  "sort_name_rule_check": null,
+                  "eq_sort_rule_check": null
+                },
+                "thresholds": {
+                  "filter_title": 0.85,
+                  "sort_check_visible": null
+                },
+                "menu_ready": true
+              }
+            ]
+          }
+        ],
+        "unexpected": true
+      }
+    },
+    {
+      "id": "closed-attempt",
+      "value": {
+        "version": 1,
+        "generation": 7,
+        "source": "item",
+        "profile": "student_elephs",
+        "stage": "open_menu",
+        "status": "ready",
+        "error_code": null,
+        "attempts": [
+          {
+            "attempt": 1,
+            "button": "filtermenu_button",
+            "methods_attempted": [
+              "send_input"
+            ],
+            "foreground_acquired": true,
+            "foreground": {
+              "same_process": true,
+              "same_root": true,
+              "window_class": "unity"
+            },
+            "input_completed": true,
+            "input_error_code": null,
+            "observations": [
+              {
+                "observation": 1,
+                "scores": {
+                  "filter_title": 0.91,
+                  "sort_rule_check": null,
+                  "sort_name_rule_check": null,
+                  "eq_sort_rule_check": null
+                },
+                "thresholds": {
+                  "filter_title": 0.85,
+                  "sort_check_visible": null
+                },
+                "menu_ready": true
+              }
+            ],
+            "screen": [
+              1,
+              2
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "closed-foreground",
+      "value": {
+        "version": 1,
+        "generation": 7,
+        "source": "item",
+        "profile": "student_elephs",
+        "stage": "open_menu",
+        "status": "ready",
+        "error_code": null,
+        "attempts": [
+          {
+            "attempt": 1,
+            "button": "filtermenu_button",
+            "methods_attempted": [
+              "send_input"
+            ],
+            "foreground_acquired": true,
+            "foreground": {
+              "same_process": true,
+              "same_root": true,
+              "window_class": "unity",
+              "pid": 123
+            },
+            "input_completed": true,
+            "input_error_code": null,
+            "observations": [
+              {
+                "observation": 1,
+                "scores": {
+                  "filter_title": 0.91,
+                  "sort_rule_check": null,
+                  "sort_name_rule_check": null,
+                  "eq_sort_rule_check": null
+                },
+                "thresholds": {
+                  "filter_title": 0.85,
+                  "sort_check_visible": null
+                },
+                "menu_ready": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "closed-observation",
+      "value": {
+        "version": 1,
+        "generation": 7,
+        "source": "item",
+        "profile": "student_elephs",
+        "stage": "open_menu",
+        "status": "ready",
+        "error_code": null,
+        "attempts": [
+          {
+            "attempt": 1,
+            "button": "filtermenu_button",
+            "methods_attempted": [
+              "send_input"
+            ],
+            "foreground_acquired": true,
+            "foreground": {
+              "same_process": true,
+              "same_root": true,
+              "window_class": "unity"
+            },
+            "input_completed": true,
+            "input_error_code": null,
+            "observations": [
+              {
+                "observation": 1,
+                "scores": {
+                  "filter_title": 0.91,
+                  "sort_rule_check": null,
+                  "sort_name_rule_check": null,
+                  "eq_sort_rule_check": null
+                },
+                "thresholds": {
+                  "filter_title": 0.85,
+                  "sort_check_visible": null
+                },
+                "menu_ready": true,
+                "path": "synthetic"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "closed-scores",
+      "value": {
+        "version": 1,
+        "generation": 7,
+        "source": "item",
+        "profile": "student_elephs",
+        "stage": "open_menu",
+        "status": "ready",
+        "error_code": null,
+        "attempts": [
+          {
+            "attempt": 1,
+            "button": "filtermenu_button",
+            "methods_attempted": [
+              "send_input"
+            ],
+            "foreground_acquired": true,
+            "foreground": {
+              "same_process": true,
+              "same_root": true,
+              "window_class": "unity"
+            },
+            "input_completed": true,
+            "input_error_code": null,
+            "observations": [
+              {
+                "observation": 1,
+                "scores": {
+                  "filter_title": 0.91,
+                  "sort_rule_check": null,
+                  "sort_name_rule_check": null,
+                  "eq_sort_rule_check": null,
+                  "extra": 0.5
+                },
+                "thresholds": {
+                  "filter_title": 0.85,
+                  "sort_check_visible": null
+                },
+                "menu_ready": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "closed-thresholds",
+      "value": {
+        "version": 1,
+        "generation": 7,
+        "source": "item",
+        "profile": "student_elephs",
+        "stage": "open_menu",
+        "status": "ready",
+        "error_code": null,
+        "attempts": [
+          {
+            "attempt": 1,
+            "button": "filtermenu_button",
+            "methods_attempted": [
+              "send_input"
+            ],
+            "foreground_acquired": true,
+            "foreground": {
+              "same_process": true,
+              "same_root": true,
+              "window_class": "unity"
+            },
+            "input_completed": true,
+            "input_error_code": null,
+            "observations": [
+              {
+                "observation": 1,
+                "scores": {
+                  "filter_title": 0.91,
+                  "sort_rule_check": null,
+                  "sort_name_rule_check": null,
+                  "eq_sort_rule_check": null
+                },
+                "thresholds": {
+                  "filter_title": 0.85,
+                  "sort_check_visible": null,
+                  "extra": 0.5
+                },
+                "menu_ready": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "raw-class-not-enum",
+      "value": {
+        "version": 1,
+        "generation": 7,
+        "source": "item",
+        "profile": "student_elephs",
+        "stage": "open_menu",
+        "status": "ready",
+        "error_code": null,
+        "attempts": [
+          {
+            "attempt": 1,
+            "button": "filtermenu_button",
+            "methods_attempted": [
+              "send_input"
+            ],
+            "foreground_acquired": true,
+            "foreground": {
+              "same_process": true,
+              "same_root": true,
+              "window_class": "FLUTTER_RUNNER_WIN32_WINDOW"
+            },
+            "input_completed": true,
+            "input_error_code": null,
+            "observations": [
+              {
+                "observation": 1,
+                "scores": {
+                  "filter_title": 0.91,
+                  "sort_rule_check": null,
+                  "sort_name_rule_check": null,
+                  "eq_sort_rule_check": null
+                },
+                "thresholds": {
+                  "filter_title": 0.85,
+                  "sort_check_visible": null
+                },
+                "menu_ready": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "method-not-enum",
+      "value": {
+        "version": 1,
+        "generation": 7,
+        "source": "item",
+        "profile": "student_elephs",
+        "stage": "open_menu",
+        "status": "ready",
+        "error_code": null,
+        "attempts": [
+          {
+            "attempt": 1,
+            "button": "filtermenu_button",
+            "methods_attempted": [
+              "hook"
+            ],
+            "foreground_acquired": true,
+            "foreground": {
+              "same_process": true,
+              "same_root": true,
+              "window_class": "unity"
+            },
+            "input_completed": true,
+            "input_error_code": null,
+            "observations": [
+              {
+                "observation": 1,
+                "scores": {
+                  "filter_title": 0.91,
+                  "sort_rule_check": null,
+                  "sort_name_rule_check": null,
+                  "eq_sort_rule_check": null
+                },
+                "thresholds": {
+                  "filter_title": 0.85,
+                  "sort_check_visible": null
+                },
+                "menu_ready": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "method-order",
+      "value": {
+        "version": 1,
+        "generation": 7,
+        "source": "item",
+        "profile": "student_elephs",
+        "stage": "open_menu",
+        "status": "ready",
+        "error_code": null,
+        "attempts": [
+          {
+            "attempt": 1,
+            "button": "filtermenu_button",
+            "methods_attempted": [
+              "post_message",
+              "send_input"
+            ],
+            "foreground_acquired": true,
+            "foreground": {
+              "same_process": true,
+              "same_root": true,
+              "window_class": "unity"
+            },
+            "input_completed": true,
+            "input_error_code": null,
+            "observations": [
+              {
+                "observation": 1,
+                "scores": {
+                  "filter_title": 0.91,
+                  "sort_rule_check": null,
+                  "sort_name_rule_check": null,
+                  "eq_sort_rule_check": null
+                },
+                "thresholds": {
+                  "filter_title": 0.85,
+                  "sort_check_visible": null
+                },
+                "menu_ready": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "error-not-enum",
+      "value": {
+        "version": 1,
+        "generation": 7,
+        "source": "item",
+        "profile": "student_elephs",
+        "stage": "open_menu",
+        "status": "ready",
+        "error_code": "arbitrary message",
+        "attempts": [
+          {
+            "attempt": 1,
+            "button": "filtermenu_button",
+            "methods_attempted": [
+              "send_input"
+            ],
+            "foreground_acquired": true,
+            "foreground": {
+              "same_process": true,
+              "same_root": true,
+              "window_class": "unity"
+            },
+            "input_completed": true,
+            "input_error_code": null,
+            "observations": [
+              {
+                "observation": 1,
+                "scores": {
+                  "filter_title": 0.91,
+                  "sort_rule_check": null,
+                  "sort_name_rule_check": null,
+                  "eq_sort_rule_check": null
+                },
+                "thresholds": {
+                  "filter_title": 0.85,
+                  "sort_check_visible": null
+                },
+                "menu_ready": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "score-range",
+      "value": {
+        "version": 1,
+        "generation": 7,
+        "source": "item",
+        "profile": "student_elephs",
+        "stage": "open_menu",
+        "status": "ready",
+        "error_code": null,
+        "attempts": [
+          {
+            "attempt": 1,
+            "button": "filtermenu_button",
+            "methods_attempted": [
+              "send_input"
+            ],
+            "foreground_acquired": true,
+            "foreground": {
+              "same_process": true,
+              "same_root": true,
+              "window_class": "unity"
+            },
+            "input_completed": true,
+            "input_error_code": null,
+            "observations": [
+              {
+                "observation": 1,
+                "scores": {
+                  "filter_title": 1.01,
+                  "sort_rule_check": null,
+                  "sort_name_rule_check": null,
+                  "eq_sort_rule_check": null
+                },
+                "thresholds": {
+                  "filter_title": 0.85,
+                  "sort_check_visible": null
+                },
+                "menu_ready": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "threshold-range",
+      "value": {
+        "version": 1,
+        "generation": 7,
+        "source": "item",
+        "profile": "student_elephs",
+        "stage": "open_menu",
+        "status": "ready",
+        "error_code": null,
+        "attempts": [
+          {
+            "attempt": 1,
+            "button": "filtermenu_button",
+            "methods_attempted": [
+              "send_input"
+            ],
+            "foreground_acquired": true,
+            "foreground": {
+              "same_process": true,
+              "same_root": true,
+              "window_class": "unity"
+            },
+            "input_completed": true,
+            "input_error_code": null,
+            "observations": [
+              {
+                "observation": 1,
+                "scores": {
+                  "filter_title": 0.91,
+                  "sort_rule_check": null,
+                  "sort_name_rule_check": null,
+                  "eq_sort_rule_check": null
+                },
+                "thresholds": {
+                  "filter_title": -0.1,
+                  "sort_check_visible": null
+                },
+                "menu_ready": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "bool-not-score",
+      "value": {
+        "version": 1,
+        "generation": 7,
+        "source": "item",
+        "profile": "student_elephs",
+        "stage": "open_menu",
+        "status": "ready",
+        "error_code": null,
+        "attempts": [
+          {
+            "attempt": 1,
+            "button": "filtermenu_button",
+            "methods_attempted": [
+              "send_input"
+            ],
+            "foreground_acquired": true,
+            "foreground": {
+              "same_process": true,
+              "same_root": true,
+              "window_class": "unity"
+            },
+            "input_completed": true,
+            "input_error_code": null,
+            "observations": [
+              {
+                "observation": 1,
+                "scores": {
+                  "filter_title": true,
+                  "sort_rule_check": null,
+                  "sort_name_rule_check": null,
+                  "eq_sort_rule_check": null
+                },
+                "thresholds": {
+                  "filter_title": 0.85,
+                  "sort_check_visible": null
+                },
+                "menu_ready": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "bool-not-generation",
+      "value": {
+        "version": 1,
+        "generation": true,
+        "source": "item",
+        "profile": "student_elephs",
+        "stage": "open_menu",
+        "status": "ready",
+        "error_code": null,
+        "attempts": [
+          {
+            "attempt": 1,
+            "button": "filtermenu_button",
+            "methods_attempted": [
+              "send_input"
+            ],
+            "foreground_acquired": true,
+            "foreground": {
+              "same_process": true,
+              "same_root": true,
+              "window_class": "unity"
+            },
+            "input_completed": true,
+            "input_error_code": null,
+            "observations": [
+              {
+                "observation": 1,
+                "scores": {
+                  "filter_title": 0.91,
+                  "sort_rule_check": null,
+                  "sort_name_rule_check": null,
+                  "eq_sort_rule_check": null
+                },
+                "thresholds": {
+                  "filter_title": 0.85,
+                  "sort_check_visible": null
+                },
+                "menu_ready": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "number-not-bool",
+      "value": {
+        "version": 1,
+        "generation": 7,
+        "source": "item",
+        "profile": "student_elephs",
+        "stage": "open_menu",
+        "status": "ready",
+        "error_code": null,
+        "attempts": [
+          {
+            "attempt": 1,
+            "button": "filtermenu_button",
+            "methods_attempted": [
+              "send_input"
+            ],
+            "foreground_acquired": true,
+            "foreground": {
+              "same_process": true,
+              "same_root": true,
+              "window_class": "unity"
+            },
+            "input_completed": 1,
+            "input_error_code": null,
+            "observations": [
+              {
+                "observation": 1,
+                "scores": {
+                  "filter_title": 0.91,
+                  "sort_rule_check": null,
+                  "sort_name_rule_check": null,
+                  "eq_sort_rule_check": null
+                },
+                "thresholds": {
+                  "filter_title": 0.85,
+                  "sort_check_visible": null
+                },
+                "menu_ready": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "attempt-count",
+      "value": {
+        "version": 1,
+        "generation": 7,
+        "source": "item",
+        "profile": "student_elephs",
+        "stage": "open_menu",
+        "status": "ready",
+        "error_code": null,
+        "attempts": [
+          {
+            "attempt": 1,
+            "button": "filtermenu_button",
+            "methods_attempted": [
+              "send_input"
+            ],
+            "foreground_acquired": true,
+            "foreground": {
+              "same_process": true,
+              "same_root": true,
+              "window_class": "unity"
+            },
+            "input_completed": true,
+            "input_error_code": null,
+            "observations": [
+              {
+                "observation": 1,
+                "scores": {
+                  "filter_title": 0.91,
+                  "sort_rule_check": null,
+                  "sort_name_rule_check": null,
+                  "eq_sort_rule_check": null
+                },
+                "thresholds": {
+                  "filter_title": 0.85,
+                  "sort_check_visible": null
+                },
+                "menu_ready": true
+              }
+            ]
+          },
+          {
+            "attempt": 1,
+            "button": "filtermenu_button",
+            "methods_attempted": [
+              "send_input"
+            ],
+            "foreground_acquired": true,
+            "foreground": {
+              "same_process": true,
+              "same_root": true,
+              "window_class": "unity"
+            },
+            "input_completed": true,
+            "input_error_code": null,
+            "observations": [
+              {
+                "observation": 1,
+                "scores": {
+                  "filter_title": 0.91,
+                  "sort_rule_check": null,
+                  "sort_name_rule_check": null,
+                  "eq_sort_rule_check": null
+                },
+                "thresholds": {
+                  "filter_title": 0.85,
+                  "sort_check_visible": null
+                },
+                "menu_ready": true
+              }
+            ]
+          },
+          {
+            "attempt": 1,
+            "button": "filtermenu_button",
+            "methods_attempted": [
+              "send_input"
+            ],
+            "foreground_acquired": true,
+            "foreground": {
+              "same_process": true,
+              "same_root": true,
+              "window_class": "unity"
+            },
+            "input_completed": true,
+            "input_error_code": null,
+            "observations": [
+              {
+                "observation": 1,
+                "scores": {
+                  "filter_title": 0.91,
+                  "sort_rule_check": null,
+                  "sort_name_rule_check": null,
+                  "eq_sort_rule_check": null
+                },
+                "thresholds": {
+                  "filter_title": 0.85,
+                  "sort_check_visible": null
+                },
+                "menu_ready": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "observation-count",
+      "value": {
+        "version": 1,
+        "generation": 7,
+        "source": "item",
+        "profile": "student_elephs",
+        "stage": "open_menu",
+        "status": "ready",
+        "error_code": null,
+        "attempts": [
+          {
+            "attempt": 1,
+            "button": "filtermenu_button",
+            "methods_attempted": [
+              "send_input"
+            ],
+            "foreground_acquired": true,
+            "foreground": {
+              "same_process": true,
+              "same_root": true,
+              "window_class": "unity"
+            },
+            "input_completed": true,
+            "input_error_code": null,
+            "observations": [
+              {
+                "observation": 1,
+                "scores": {
+                  "filter_title": 0.91,
+                  "sort_rule_check": null,
+                  "sort_name_rule_check": null,
+                  "eq_sort_rule_check": null
+                },
+                "thresholds": {
+                  "filter_title": 0.85,
+                  "sort_check_visible": null
+                },
+                "menu_ready": true
+              },
+              {
+                "observation": 1,
+                "scores": {
+                  "filter_title": 0.91,
+                  "sort_rule_check": null,
+                  "sort_name_rule_check": null,
+                  "eq_sort_rule_check": null
+                },
+                "thresholds": {
+                  "filter_title": 0.85,
+                  "sort_check_visible": null
+                },
+                "menu_ready": true
+              },
+              {
+                "observation": 1,
+                "scores": {
+                  "filter_title": 0.91,
+                  "sort_rule_check": null,
+                  "sort_name_rule_check": null,
+                  "eq_sort_rule_check": null
+                },
+                "thresholds": {
+                  "filter_title": 0.85,
+                  "sort_check_visible": null
+                },
+                "menu_ready": true
+              },
+              {
+                "observation": 1,
+                "scores": {
+                  "filter_title": 0.91,
+                  "sort_rule_check": null,
+                  "sort_name_rule_check": null,
+                  "eq_sort_rule_check": null
+                },
+                "thresholds": {
+                  "filter_title": 0.85,
+                  "sort_check_visible": null
+                },
+                "menu_ready": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "attempt-sequence",
+      "value": {
+        "version": 1,
+        "generation": 7,
+        "source": "item",
+        "profile": "student_elephs",
+        "stage": "open_menu",
+        "status": "ready",
+        "error_code": null,
+        "attempts": [
+          {
+            "attempt": 2,
+            "button": "filtermenu_button",
+            "methods_attempted": [
+              "send_input"
+            ],
+            "foreground_acquired": true,
+            "foreground": {
+              "same_process": true,
+              "same_root": true,
+              "window_class": "unity"
+            },
+            "input_completed": true,
+            "input_error_code": null,
+            "observations": [
+              {
+                "observation": 1,
+                "scores": {
+                  "filter_title": 0.91,
+                  "sort_rule_check": null,
+                  "sort_name_rule_check": null,
+                  "eq_sort_rule_check": null
+                },
+                "thresholds": {
+                  "filter_title": 0.85,
+                  "sort_check_visible": null
+                },
+                "menu_ready": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "observation-sequence",
+      "value": {
+        "version": 1,
+        "generation": 7,
+        "source": "item",
+        "profile": "student_elephs",
+        "stage": "open_menu",
+        "status": "ready",
+        "error_code": null,
+        "attempts": [
+          {
+            "attempt": 1,
+            "button": "filtermenu_button",
+            "methods_attempted": [
+              "send_input"
+            ],
+            "foreground_acquired": true,
+            "foreground": {
+              "same_process": true,
+              "same_root": true,
+              "window_class": "unity"
+            },
+            "input_completed": true,
+            "input_error_code": null,
+            "observations": [
+              {
+                "observation": 2,
+                "scores": {
+                  "filter_title": 0.91,
+                  "sort_rule_check": null,
+                  "sort_name_rule_check": null,
+                  "eq_sort_rule_check": null
+                },
+                "thresholds": {
+                  "filter_title": 0.85,
+                  "sort_check_visible": null
+                },
+                "menu_ready": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "source-profile",
+      "value": {
+        "version": 1,
+        "generation": 7,
+        "source": "item",
+        "profile": "equipment",
+        "stage": "open_menu",
+        "status": "ready",
+        "error_code": null,
+        "attempts": [
+          {
+            "attempt": 1,
+            "button": "filtermenu_button",
+            "methods_attempted": [
+              "send_input"
+            ],
+            "foreground_acquired": true,
+            "foreground": {
+              "same_process": true,
+              "same_root": true,
+              "window_class": "unity"
+            },
+            "input_completed": true,
+            "input_error_code": null,
+            "observations": [
+              {
+                "observation": 1,
+                "scores": {
+                  "filter_title": 0.91,
+                  "sort_rule_check": null,
+                  "sort_name_rule_check": null,
+                  "eq_sort_rule_check": null
+                },
+                "thresholds": {
+                  "filter_title": 0.85,
+                  "sort_check_visible": null
+                },
+                "menu_ready": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "source-button",
+      "value": {
+        "version": 1,
+        "generation": 7,
+        "source": "item",
+        "profile": "student_elephs",
+        "stage": "open_menu",
+        "status": "ready",
+        "error_code": null,
+        "attempts": [
+          {
+            "attempt": 1,
+            "button": "eq_filtermenu_button",
+            "methods_attempted": [
+              "send_input"
+            ],
+            "foreground_acquired": true,
+            "foreground": {
+              "same_process": true,
+              "same_root": true,
+              "window_class": "unity"
+            },
+            "input_completed": true,
+            "input_error_code": null,
+            "observations": [
+              {
+                "observation": 1,
+                "scores": {
+                  "filter_title": 0.91,
+                  "sort_rule_check": null,
+                  "sort_name_rule_check": null,
+                  "eq_sort_rule_check": null
+                },
+                "thresholds": {
+                  "filter_title": 0.85,
+                  "sort_check_visible": null
+                },
+                "menu_ready": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ready-error",
+      "value": {
+        "version": 1,
+        "generation": 7,
+        "source": "item",
+        "profile": "student_elephs",
+        "stage": "open_menu",
+        "status": "ready",
+        "error_code": "cancelled",
+        "attempts": [
+          {
+            "attempt": 1,
+            "button": "filtermenu_button",
+            "methods_attempted": [
+              "send_input"
+            ],
+            "foreground_acquired": true,
+            "foreground": {
+              "same_process": true,
+              "same_root": true,
+              "window_class": "unity"
+            },
+            "input_completed": true,
+            "input_error_code": null,
+            "observations": [
+              {
+                "observation": 1,
+                "scores": {
+                  "filter_title": 0.91,
+                  "sort_rule_check": null,
+                  "sort_name_rule_check": null,
+                  "eq_sort_rule_check": null
+                },
+                "thresholds": {
+                  "filter_title": 0.85,
+                  "sort_check_visible": null
+                },
+                "menu_ready": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "progress-error",
+      "value": {
+        "version": 1,
+        "generation": 7,
+        "source": "item",
+        "profile": "student_elephs",
+        "stage": "open_menu",
+        "status": "in_progress",
+        "error_code": "cancelled",
+        "attempts": []
+      }
+    },
+    {
+      "id": "interrupted-null",
+      "value": {
+        "version": 1,
+        "generation": 7,
+        "source": "item",
+        "profile": "student_elephs",
+        "stage": "open_menu",
+        "status": "interrupted",
+        "error_code": null,
+        "attempts": []
+      }
+    },
+    {
+      "id": "interrupted-unconfirmed",
+      "value": {
+        "version": 1,
+        "generation": 7,
+        "source": "item",
+        "profile": "student_elephs",
+        "stage": "open_menu",
+        "status": "interrupted",
+        "error_code": "inventory_filter_unconfirmed",
+        "attempts": []
+      }
+    },
+    {
+      "id": "unconfirmed-wrong-error",
+      "value": {
+        "version": 1,
+        "generation": 7,
+        "source": "item",
+        "profile": "student_elephs",
+        "stage": "open_menu",
+        "status": "unconfirmed",
+        "error_code": "cancelled",
+        "attempts": [
+          {
+            "attempt": 1,
+            "button": "filtermenu_button",
+            "methods_attempted": [
+              "post_message"
+            ],
+            "foreground_acquired": false,
+            "foreground": {
+              "same_process": false,
+              "same_root": false,
+              "window_class": "other"
+            },
+            "input_completed": true,
+            "input_error_code": null,
+            "observations": [
+              {
+                "observation": 1,
+                "scores": {
+                  "filter_title": 0.22,
+                  "sort_rule_check": 0.31,
+                  "sort_name_rule_check": 0.27,
+                  "eq_sort_rule_check": null
+                },
+                "thresholds": {
+                  "filter_title": 0.85,
+                  "sort_check_visible": 0.68
+                },
+                "menu_ready": false
+              },
+              {
+                "observation": 2,
+                "scores": {
+                  "filter_title": 0.22,
+                  "sort_rule_check": 0.31,
+                  "sort_name_rule_check": 0.27,
+                  "eq_sort_rule_check": null
+                },
+                "thresholds": {
+                  "filter_title": 0.85,
+                  "sort_check_visible": 0.68
+                },
+                "menu_ready": false
+              },
+              {
+                "observation": 3,
+                "scores": {
+                  "filter_title": 0.22,
+                  "sort_rule_check": 0.31,
+                  "sort_name_rule_check": 0.27,
+                  "eq_sort_rule_check": null
+                },
+                "thresholds": {
+                  "filter_title": 0.85,
+                  "sort_check_visible": 0.68
+                },
+                "menu_ready": false
+              }
+            ]
+          },
+          {
+            "attempt": 2,
+            "button": "filtermenu_button",
+            "methods_attempted": [
+              "post_message"
+            ],
+            "foreground_acquired": false,
+            "foreground": {
+              "same_process": false,
+              "same_root": false,
+              "window_class": "other"
+            },
+            "input_completed": true,
+            "input_error_code": null,
+            "observations": [
+              {
+                "observation": 1,
+                "scores": {
+                  "filter_title": 0.22,
+                  "sort_rule_check": 0.31,
+                  "sort_name_rule_check": 0.27,
+                  "eq_sort_rule_check": null
+                },
+                "thresholds": {
+                  "filter_title": 0.85,
+                  "sort_check_visible": 0.68
+                },
+                "menu_ready": false
+              },
+              {
+                "observation": 2,
+                "scores": {
+                  "filter_title": 0.22,
+                  "sort_rule_check": 0.31,
+                  "sort_name_rule_check": 0.27,
+                  "eq_sort_rule_check": null
+                },
+                "thresholds": {
+                  "filter_title": 0.85,
+                  "sort_check_visible": 0.68
+                },
+                "menu_ready": false
+              },
+              {
+                "observation": 3,
+                "scores": {
+                  "filter_title": 0.22,
+                  "sort_rule_check": 0.31,
+                  "sort_name_rule_check": 0.27,
+                  "eq_sort_rule_check": null
+                },
+                "thresholds": {
+                  "filter_title": 0.85,
+                  "sort_check_visible": 0.68
+                },
+                "menu_ready": false
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "unconfirmed-one-attempt",
+      "value": {
+        "version": 1,
+        "generation": 7,
+        "source": "item",
+        "profile": "student_elephs",
+        "stage": "open_menu",
+        "status": "unconfirmed",
+        "error_code": "inventory_filter_unconfirmed",
+        "attempts": [
+          {
+            "attempt": 1,
+            "button": "filtermenu_button",
+            "methods_attempted": [
+              "post_message"
+            ],
+            "foreground_acquired": false,
+            "foreground": {
+              "same_process": false,
+              "same_root": false,
+              "window_class": "other"
+            },
+            "input_completed": true,
+            "input_error_code": null,
+            "observations": [
+              {
+                "observation": 1,
+                "scores": {
+                  "filter_title": 0.22,
+                  "sort_rule_check": 0.31,
+                  "sort_name_rule_check": 0.27,
+                  "eq_sort_rule_check": null
+                },
+                "thresholds": {
+                  "filter_title": 0.85,
+                  "sort_check_visible": 0.68
+                },
+                "menu_ready": false
+              },
+              {
+                "observation": 2,
+                "scores": {
+                  "filter_title": 0.22,
+                  "sort_rule_check": 0.31,
+                  "sort_name_rule_check": 0.27,
+                  "eq_sort_rule_check": null
+                },
+                "thresholds": {
+                  "filter_title": 0.85,
+                  "sort_check_visible": 0.68
+                },
+                "menu_ready": false
+              },
+              {
+                "observation": 3,
+                "scores": {
+                  "filter_title": 0.22,
+                  "sort_rule_check": 0.31,
+                  "sort_name_rule_check": 0.27,
+                  "eq_sort_rule_check": null
+                },
+                "thresholds": {
+                  "filter_title": 0.85,
+                  "sort_check_visible": 0.68
+                },
+                "menu_ready": false
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "unconfirmed-short-observations",
+      "value": {
+        "version": 1,
+        "generation": 7,
+        "source": "item",
+        "profile": "student_elephs",
+        "stage": "open_menu",
+        "status": "unconfirmed",
+        "error_code": "inventory_filter_unconfirmed",
+        "attempts": [
+          {
+            "attempt": 1,
+            "button": "filtermenu_button",
+            "methods_attempted": [
+              "post_message"
+            ],
+            "foreground_acquired": false,
+            "foreground": {
+              "same_process": false,
+              "same_root": false,
+              "window_class": "other"
+            },
+            "input_completed": true,
+            "input_error_code": null,
+            "observations": [
+              {
+                "observation": 1,
+                "scores": {
+                  "filter_title": 0.22,
+                  "sort_rule_check": 0.31,
+                  "sort_name_rule_check": 0.27,
+                  "eq_sort_rule_check": null
+                },
+                "thresholds": {
+                  "filter_title": 0.85,
+                  "sort_check_visible": 0.68
+                },
+                "menu_ready": false
+              },
+              {
+                "observation": 2,
+                "scores": {
+                  "filter_title": 0.22,
+                  "sort_rule_check": 0.31,
+                  "sort_name_rule_check": 0.27,
+                  "eq_sort_rule_check": null
+                },
+                "thresholds": {
+                  "filter_title": 0.85,
+                  "sort_check_visible": 0.68
+                },
+                "menu_ready": false
+              }
+            ]
+          },
+          {
+            "attempt": 2,
+            "button": "filtermenu_button",
+            "methods_attempted": [
+              "post_message"
+            ],
+            "foreground_acquired": false,
+            "foreground": {
+              "same_process": false,
+              "same_root": false,
+              "window_class": "other"
+            },
+            "input_completed": true,
+            "input_error_code": null,
+            "observations": [
+              {
+                "observation": 1,
+                "scores": {
+                  "filter_title": 0.22,
+                  "sort_rule_check": 0.31,
+                  "sort_name_rule_check": 0.27,
+                  "eq_sort_rule_check": null
+                },
+                "thresholds": {
+                  "filter_title": 0.85,
+                  "sort_check_visible": 0.68
+                },
+                "menu_ready": false
+              },
+              {
+                "observation": 2,
+                "scores": {
+                  "filter_title": 0.22,
+                  "sort_rule_check": 0.31,
+                  "sort_name_rule_check": 0.27,
+                  "eq_sort_rule_check": null
+                },
+                "thresholds": {
+                  "filter_title": 0.85,
+                  "sort_check_visible": 0.68
+                },
+                "menu_ready": false
+              },
+              {
+                "observation": 3,
+                "scores": {
+                  "filter_title": 0.22,
+                  "sort_rule_check": 0.31,
+                  "sort_name_rule_check": 0.27,
+                  "eq_sort_rule_check": null
+                },
+                "thresholds": {
+                  "filter_title": 0.85,
+                  "sort_check_visible": 0.68
+                },
+                "menu_ready": false
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "unconfirmed-ready-observation",
+      "value": {
+        "version": 1,
+        "generation": 7,
+        "source": "item",
+        "profile": "student_elephs",
+        "stage": "open_menu",
+        "status": "unconfirmed",
+        "error_code": "inventory_filter_unconfirmed",
+        "attempts": [
+          {
+            "attempt": 1,
+            "button": "filtermenu_button",
+            "methods_attempted": [
+              "post_message"
+            ],
+            "foreground_acquired": false,
+            "foreground": {
+              "same_process": false,
+              "same_root": false,
+              "window_class": "other"
+            },
+            "input_completed": true,
+            "input_error_code": null,
+            "observations": [
+              {
+                "observation": 1,
+                "scores": {
+                  "filter_title": 0.22,
+                  "sort_rule_check": 0.31,
+                  "sort_name_rule_check": 0.27,
+                  "eq_sort_rule_check": null
+                },
+                "thresholds": {
+                  "filter_title": 0.85,
+                  "sort_check_visible": 0.68
+                },
+                "menu_ready": false
+              },
+              {
+                "observation": 2,
+                "scores": {
+                  "filter_title": 0.22,
+                  "sort_rule_check": 0.31,
+                  "sort_name_rule_check": 0.27,
+                  "eq_sort_rule_check": null
+                },
+                "thresholds": {
+                  "filter_title": 0.85,
+                  "sort_check_visible": 0.68
+                },
+                "menu_ready": false
+              },
+              {
+                "observation": 3,
+                "scores": {
+                  "filter_title": 0.22,
+                  "sort_rule_check": 0.31,
+                  "sort_name_rule_check": 0.27,
+                  "eq_sort_rule_check": null
+                },
+                "thresholds": {
+                  "filter_title": 0.85,
+                  "sort_check_visible": 0.68
+                },
+                "menu_ready": false
+              }
+            ]
+          },
+          {
+            "attempt": 2,
+            "button": "filtermenu_button",
+            "methods_attempted": [
+              "post_message"
+            ],
+            "foreground_acquired": false,
+            "foreground": {
+              "same_process": false,
+              "same_root": false,
+              "window_class": "other"
+            },
+            "input_completed": true,
+            "input_error_code": null,
+            "observations": [
+              {
+                "observation": 1,
+                "scores": {
+                  "filter_title": 0.22,
+                  "sort_rule_check": 0.31,
+                  "sort_name_rule_check": 0.27,
+                  "eq_sort_rule_check": null
+                },
+                "thresholds": {
+                  "filter_title": 0.85,
+                  "sort_check_visible": 0.68
+                },
+                "menu_ready": false
+              },
+              {
+                "observation": 2,
+                "scores": {
+                  "filter_title": 0.22,
+                  "sort_rule_check": 0.31,
+                  "sort_name_rule_check": 0.27,
+                  "eq_sort_rule_check": null
+                },
+                "thresholds": {
+                  "filter_title": 0.85,
+                  "sort_check_visible": 0.68
+                },
+                "menu_ready": false
+              },
+              {
+                "observation": 3,
+                "scores": {
+                  "filter_title": 0.22,
+                  "sort_rule_check": 0.31,
+                  "sort_name_rule_check": 0.27,
+                  "eq_sort_rule_check": null
+                },
+                "thresholds": {
+                  "filter_title": 0.85,
+                  "sort_check_visible": 0.68
+                },
+                "menu_ready": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ready-no-observation",
+      "value": {
+        "version": 1,
+        "generation": 7,
+        "source": "item",
+        "profile": "student_elephs",
+        "stage": "open_menu",
+        "status": "ready",
+        "error_code": null,
+        "attempts": [
+          {
+            "attempt": 1,
+            "button": "filtermenu_button",
+            "methods_attempted": [
+              "send_input"
+            ],
+            "foreground_acquired": true,
+            "foreground": {
+              "same_process": true,
+              "same_root": true,
+              "window_class": "unity"
+            },
+            "input_completed": true,
+            "input_error_code": null,
+            "observations": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "ready-before-last",
+      "value": {
+        "version": 1,
+        "generation": 7,
+        "source": "item",
+        "profile": "student_elephs",
+        "stage": "open_menu",
+        "status": "ready",
+        "error_code": null,
+        "attempts": [
+          {
+            "attempt": 1,
+            "button": "filtermenu_button",
+            "methods_attempted": [
+              "send_input"
+            ],
+            "foreground_acquired": true,
+            "foreground": {
+              "same_process": true,
+              "same_root": true,
+              "window_class": "unity"
+            },
+            "input_completed": true,
+            "input_error_code": null,
+            "observations": [
+              {
+                "observation": 1,
+                "scores": {
+                  "filter_title": 0.91,
+                  "sort_rule_check": null,
+                  "sort_name_rule_check": null,
+                  "eq_sort_rule_check": null
+                },
+                "thresholds": {
+                  "filter_title": 0.85,
+                  "sort_check_visible": null
+                },
+                "menu_ready": true
+              },
+              {
+                "observation": 2,
+                "scores": {
+                  "filter_title": 0.91,
+                  "sort_rule_check": null,
+                  "sort_name_rule_check": null,
+                  "eq_sort_rule_check": null
+                },
+                "thresholds": {
+                  "filter_title": 0.85,
+                  "sort_check_visible": null
+                },
+                "menu_ready": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "progress-ready",
+      "value": {
+        "version": 1,
+        "generation": 7,
+        "source": "item",
+        "profile": "student_elephs",
+        "stage": "open_menu",
+        "status": "in_progress",
+        "error_code": null,
+        "attempts": [
+          {
+            "attempt": 1,
+            "button": "filtermenu_button",
+            "methods_attempted": [
+              "send_input"
+            ],
+            "foreground_acquired": true,
+            "foreground": {
+              "same_process": true,
+              "same_root": true,
+              "window_class": "unity"
+            },
+            "input_completed": true,
+            "input_error_code": null,
+            "observations": [
+              {
+                "observation": 1,
+                "scores": {
+                  "filter_title": 0.91,
+                  "sort_rule_check": null,
+                  "sort_name_rule_check": null,
+                  "eq_sort_rule_check": null
+                },
+                "thresholds": {
+                  "filter_title": 0.85,
+                  "sort_check_visible": null
+                },
+                "menu_ready": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "input-error-completed",
+      "value": {
+        "version": 1,
+        "generation": 7,
+        "source": "item",
+        "profile": "student_elephs",
+        "stage": "open_menu",
+        "status": "ready",
+        "error_code": null,
+        "attempts": [
+          {
+            "attempt": 1,
+            "button": "filtermenu_button",
+            "methods_attempted": [
+              "send_input"
+            ],
+            "foreground_acquired": true,
+            "foreground": {
+              "same_process": true,
+              "same_root": true,
+              "window_class": "unity"
+            },
+            "input_completed": true,
+            "input_error_code": "input_partial",
+            "observations": [
+              {
+                "observation": 1,
+                "scores": {
+                  "filter_title": 0.91,
+                  "sort_rule_check": null,
+                  "sort_name_rule_check": null,
+                  "eq_sort_rule_check": null
+                },
+                "thresholds": {
+                  "filter_title": 0.85,
+                  "sort_check_visible": null
+                },
+                "menu_ready": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "observation-input-incomplete",
+      "value": {
+        "version": 1,
+        "generation": 7,
+        "source": "item",
+        "profile": "student_elephs",
+        "stage": "open_menu",
+        "status": "ready",
+        "error_code": null,
+        "attempts": [
+          {
+            "attempt": 1,
+            "button": "filtermenu_button",
+            "methods_attempted": [
+              "send_input"
+            ],
+            "foreground_acquired": true,
+            "foreground": {
+              "same_process": true,
+              "same_root": true,
+              "window_class": "unity"
+            },
+            "input_completed": false,
+            "input_error_code": null,
+            "observations": [
+              {
+                "observation": 1,
+                "scores": {
+                  "filter_title": 0.91,
+                  "sort_rule_check": null,
+                  "sort_name_rule_check": null,
+                  "eq_sort_rule_check": null
+                },
+                "thresholds": {
+                  "filter_title": 0.85,
+                  "sort_check_visible": null
+                },
+                "menu_ready": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "completed-no-method",
+      "value": {
+        "version": 1,
+        "generation": 7,
+        "source": "item",
+        "profile": "student_elephs",
+        "stage": "open_menu",
+        "status": "ready",
+        "error_code": null,
+        "attempts": [
+          {
+            "attempt": 1,
+            "button": "filtermenu_button",
+            "methods_attempted": [],
+            "foreground_acquired": true,
+            "foreground": {
+              "same_process": true,
+              "same_root": true,
+              "window_class": "unity"
+            },
+            "input_completed": true,
+            "input_error_code": null,
+            "observations": [
+              {
+                "observation": 1,
+                "scores": {
+                  "filter_title": 0.91,
+                  "sort_rule_check": null,
+                  "sort_name_rule_check": null,
+                  "eq_sort_rule_check": null
+                },
+                "thresholds": {
+                  "filter_title": 0.85,
+                  "sort_check_visible": null
+                },
+                "menu_ready": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "send-input-foreground-false",
+      "value": {
+        "version": 1,
+        "generation": 7,
+        "source": "item",
+        "profile": "student_elephs",
+        "stage": "open_menu",
+        "status": "ready",
+        "error_code": null,
+        "attempts": [
+          {
+            "attempt": 1,
+            "button": "filtermenu_button",
+            "methods_attempted": [
+              "send_input"
+            ],
+            "foreground_acquired": false,
+            "foreground": {
+              "same_process": true,
+              "same_root": true,
+              "window_class": "unity"
+            },
+            "input_completed": true,
+            "input_error_code": null,
+            "observations": [
+              {
+                "observation": 1,
+                "scores": {
+                  "filter_title": 0.91,
+                  "sort_rule_check": null,
+                  "sort_name_rule_check": null,
+                  "eq_sort_rule_check": null
+                },
+                "thresholds": {
+                  "filter_title": 0.85,
+                  "sort_check_visible": null
+                },
+                "menu_ready": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "null-acquired-with-relation",
+      "value": {
+        "version": 1,
+        "generation": 7,
+        "source": "item",
+        "profile": "student_elephs",
+        "stage": "open_menu",
+        "status": "ready",
+        "error_code": null,
+        "attempts": [
+          {
+            "attempt": 1,
+            "button": "filtermenu_button",
+            "methods_attempted": [
+              "post_message"
+            ],
+            "foreground_acquired": null,
+            "foreground": {
+              "same_process": true,
+              "same_root": true,
+              "window_class": "unity"
+            },
+            "input_completed": true,
+            "input_error_code": null,
+            "observations": [
+              {
+                "observation": 1,
+                "scores": {
+                  "filter_title": 0.91,
+                  "sort_rule_check": null,
+                  "sort_name_rule_check": null,
+                  "eq_sort_rule_check": null
+                },
+                "thresholds": {
+                  "filter_title": 0.85,
+                  "sort_check_visible": null
+                },
+                "menu_ready": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "null-acquired-with-method",
+      "value": {
+        "version": 1,
+        "generation": 7,
+        "source": "item",
+        "profile": "student_elephs",
+        "stage": "open_menu",
+        "status": "ready",
+        "error_code": null,
+        "attempts": [
+          {
+            "attempt": 1,
+            "button": "filtermenu_button",
+            "methods_attempted": [
+              "post_message"
+            ],
+            "foreground_acquired": null,
+            "foreground": null,
+            "input_completed": true,
+            "input_error_code": null,
+            "observations": [
+              {
+                "observation": 1,
+                "scores": {
+                  "filter_title": 0.91,
+                  "sort_rule_check": null,
+                  "sort_name_rule_check": null,
+                  "eq_sort_rule_check": null
+                },
+                "thresholds": {
+                  "filter_title": 0.85,
+                  "sort_check_visible": null
+                },
+                "menu_ready": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "required-key-missing",
+      "value": {
+        "version": 1,
+        "generation": 7,
+        "source": "item",
+        "profile": "student_elephs",
+        "status": "ready",
+        "error_code": null,
+        "attempts": [
+          {
+            "attempt": 1,
+            "button": "filtermenu_button",
+            "methods_attempted": [
+              "send_input"
+            ],
+            "foreground_acquired": true,
+            "foreground": {
+              "same_process": true,
+              "same_root": true,
+              "window_class": "unity"
+            },
+            "input_completed": true,
+            "input_error_code": null,
+            "observations": [
+              {
+                "observation": 1,
+                "scores": {
+                  "filter_title": 0.91,
+                  "sort_rule_check": null,
+                  "sort_name_rule_check": null,
+                  "eq_sort_rule_check": null
+                },
+                "thresholds": {
+                  "filter_title": 0.85,
+                  "sort_check_visible": null
+                },
+                "menu_ready": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "field-present-null",
+      "value": null
+    }
+  ],
+  "backend_only": [
+    {
+      "id": "do-not-recompute-score",
+      "value": {
+        "version": 1,
+        "generation": 7,
+        "source": "item",
+        "profile": "student_elephs",
+        "stage": "open_menu",
+        "status": "ready",
+        "error_code": null,
+        "attempts": [
+          {
+            "attempt": 1,
+            "button": "filtermenu_button",
+            "methods_attempted": [
+              "send_input"
+            ],
+            "foreground_acquired": true,
+            "foreground": {
+              "same_process": true,
+              "same_root": true,
+              "window_class": "unity"
+            },
+            "input_completed": true,
+            "input_error_code": null,
+            "observations": [
+              {
+                "observation": 1,
+                "scores": {
+                  "filter_title": 0.1,
+                  "sort_rule_check": null,
+                  "sort_name_rule_check": null,
+                  "eq_sort_rule_check": null
+                },
+                "thresholds": {
+                  "filter_title": 0.85,
+                  "sort_check_visible": null
+                },
+                "menu_ready": true
+              }
+            ]
+          }
+        ]
+      },
+      "consumer_accepts": true,
+      "producer_accepts": false
+    },
+    {
+      "id": "do-not-enforce-short-circuit",
+      "value": {
+        "version": 1,
+        "generation": 7,
+        "source": "item",
+        "profile": "student_elephs",
+        "stage": "open_menu",
+        "status": "ready",
+        "error_code": null,
+        "attempts": [
+          {
+            "attempt": 1,
+            "button": "filtermenu_button",
+            "methods_attempted": [
+              "send_input"
+            ],
+            "foreground_acquired": true,
+            "foreground": {
+              "same_process": true,
+              "same_root": true,
+              "window_class": "unity"
+            },
+            "input_completed": true,
+            "input_error_code": null,
+            "observations": [
+              {
+                "observation": 1,
+                "scores": {
+                  "filter_title": 0.91,
+                  "sort_rule_check": 0.2,
+                  "sort_name_rule_check": null,
+                  "eq_sort_rule_check": null
+                },
+                "thresholds": {
+                  "filter_title": 0.85,
+                  "sort_check_visible": null
+                },
+                "menu_ready": true
+              }
+            ]
+          }
+        ]
+      },
+      "consumer_accepts": true,
+      "producer_accepts": false
+    }
+  ],
+  "report_context": [
+    {
+      "id": "own-inventory",
+      "value": {
+        "version": 1,
+        "generation": 7,
+        "source": "item",
+        "profile": "student_elephs",
+        "stage": "open_menu",
+        "status": "unconfirmed",
+        "error_code": "inventory_filter_unconfirmed",
+        "attempts": [
+          {
+            "attempt": 1,
+            "button": "filtermenu_button",
+            "methods_attempted": [
+              "post_message"
+            ],
+            "foreground_acquired": false,
+            "foreground": {
+              "same_process": false,
+              "same_root": false,
+              "window_class": "planner"
+            },
+            "input_completed": true,
+            "input_error_code": null,
+            "observations": [
+              {
+                "observation": 1,
+                "scores": {
+                  "filter_title": 0.22,
+                  "sort_rule_check": 0.31,
+                  "sort_name_rule_check": 0.27,
+                  "eq_sort_rule_check": null
+                },
+                "thresholds": {
+                  "filter_title": 0.85,
+                  "sort_check_visible": 0.68
+                },
+                "menu_ready": false
+              },
+              {
+                "observation": 2,
+                "scores": {
+                  "filter_title": 0.22,
+                  "sort_rule_check": 0.31,
+                  "sort_name_rule_check": 0.27,
+                  "eq_sort_rule_check": null
+                },
+                "thresholds": {
+                  "filter_title": 0.85,
+                  "sort_check_visible": 0.68
+                },
+                "menu_ready": false
+              },
+              {
+                "observation": 3,
+                "scores": {
+                  "filter_title": 0.22,
+                  "sort_rule_check": 0.31,
+                  "sort_name_rule_check": 0.27,
+                  "eq_sort_rule_check": null
+                },
+                "thresholds": {
+                  "filter_title": 0.85,
+                  "sort_check_visible": 0.68
+                },
+                "menu_ready": false
+              }
+            ]
+          },
+          {
+            "attempt": 2,
+            "button": "filtermenu_button",
+            "methods_attempted": [
+              "post_message"
+            ],
+            "foreground_acquired": false,
+            "foreground": {
+              "same_process": false,
+              "same_root": false,
+              "window_class": "planner"
+            },
+            "input_completed": true,
+            "input_error_code": null,
+            "observations": [
+              {
+                "observation": 1,
+                "scores": {
+                  "filter_title": 0.22,
+                  "sort_rule_check": 0.31,
+                  "sort_name_rule_check": 0.27,
+                  "eq_sort_rule_check": null
+                },
+                "thresholds": {
+                  "filter_title": 0.85,
+                  "sort_check_visible": 0.68
+                },
+                "menu_ready": false
+              },
+              {
+                "observation": 2,
+                "scores": {
+                  "filter_title": 0.22,
+                  "sort_rule_check": 0.31,
+                  "sort_name_rule_check": 0.27,
+                  "eq_sort_rule_check": null
+                },
+                "thresholds": {
+                  "filter_title": 0.85,
+                  "sort_check_visible": 0.68
+                },
+                "menu_ready": false
+              },
+              {
+                "observation": 3,
+                "scores": {
+                  "filter_title": 0.22,
+                  "sort_rule_check": 0.31,
+                  "sort_name_rule_check": 0.27,
+                  "eq_sort_rule_check": null
+                },
+                "thresholds": {
+                  "filter_title": 0.85,
+                  "sort_check_visible": 0.68
+                },
+                "menu_ready": false
+              }
+            ]
+          }
+        ]
+      },
+      "context": {
+        "scan_kind": "inventory",
+        "generation": 7
+      },
+      "accepted": true
+    },
+    {
+      "id": "student-reject",
+      "value": {
+        "version": 1,
+        "generation": 7,
+        "source": "item",
+        "profile": "student_elephs",
+        "stage": "open_menu",
+        "status": "unconfirmed",
+        "error_code": "inventory_filter_unconfirmed",
+        "attempts": [
+          {
+            "attempt": 1,
+            "button": "filtermenu_button",
+            "methods_attempted": [
+              "post_message"
+            ],
+            "foreground_acquired": false,
+            "foreground": {
+              "same_process": false,
+              "same_root": false,
+              "window_class": "planner"
+            },
+            "input_completed": true,
+            "input_error_code": null,
+            "observations": [
+              {
+                "observation": 1,
+                "scores": {
+                  "filter_title": 0.22,
+                  "sort_rule_check": 0.31,
+                  "sort_name_rule_check": 0.27,
+                  "eq_sort_rule_check": null
+                },
+                "thresholds": {
+                  "filter_title": 0.85,
+                  "sort_check_visible": 0.68
+                },
+                "menu_ready": false
+              },
+              {
+                "observation": 2,
+                "scores": {
+                  "filter_title": 0.22,
+                  "sort_rule_check": 0.31,
+                  "sort_name_rule_check": 0.27,
+                  "eq_sort_rule_check": null
+                },
+                "thresholds": {
+                  "filter_title": 0.85,
+                  "sort_check_visible": 0.68
+                },
+                "menu_ready": false
+              },
+              {
+                "observation": 3,
+                "scores": {
+                  "filter_title": 0.22,
+                  "sort_rule_check": 0.31,
+                  "sort_name_rule_check": 0.27,
+                  "eq_sort_rule_check": null
+                },
+                "thresholds": {
+                  "filter_title": 0.85,
+                  "sort_check_visible": 0.68
+                },
+                "menu_ready": false
+              }
+            ]
+          },
+          {
+            "attempt": 2,
+            "button": "filtermenu_button",
+            "methods_attempted": [
+              "post_message"
+            ],
+            "foreground_acquired": false,
+            "foreground": {
+              "same_process": false,
+              "same_root": false,
+              "window_class": "planner"
+            },
+            "input_completed": true,
+            "input_error_code": null,
+            "observations": [
+              {
+                "observation": 1,
+                "scores": {
+                  "filter_title": 0.22,
+                  "sort_rule_check": 0.31,
+                  "sort_name_rule_check": 0.27,
+                  "eq_sort_rule_check": null
+                },
+                "thresholds": {
+                  "filter_title": 0.85,
+                  "sort_check_visible": 0.68
+                },
+                "menu_ready": false
+              },
+              {
+                "observation": 2,
+                "scores": {
+                  "filter_title": 0.22,
+                  "sort_rule_check": 0.31,
+                  "sort_name_rule_check": 0.27,
+                  "eq_sort_rule_check": null
+                },
+                "thresholds": {
+                  "filter_title": 0.85,
+                  "sort_check_visible": 0.68
+                },
+                "menu_ready": false
+              },
+              {
+                "observation": 3,
+                "scores": {
+                  "filter_title": 0.22,
+                  "sort_rule_check": 0.31,
+                  "sort_name_rule_check": 0.27,
+                  "eq_sort_rule_check": null
+                },
+                "thresholds": {
+                  "filter_title": 0.85,
+                  "sort_check_visible": 0.68
+                },
+                "menu_ready": false
+              }
+            ]
+          }
+        ]
+      },
+      "context": {
+        "scan_kind": "student",
+        "generation": 7
+      },
+      "accepted": false
+    },
+    {
+      "id": "stale-generation-reject",
+      "value": {
+        "version": 1,
+        "generation": 7,
+        "source": "item",
+        "profile": "student_elephs",
+        "stage": "open_menu",
+        "status": "unconfirmed",
+        "error_code": "inventory_filter_unconfirmed",
+        "attempts": [
+          {
+            "attempt": 1,
+            "button": "filtermenu_button",
+            "methods_attempted": [
+              "post_message"
+            ],
+            "foreground_acquired": false,
+            "foreground": {
+              "same_process": false,
+              "same_root": false,
+              "window_class": "planner"
+            },
+            "input_completed": true,
+            "input_error_code": null,
+            "observations": [
+              {
+                "observation": 1,
+                "scores": {
+                  "filter_title": 0.22,
+                  "sort_rule_check": 0.31,
+                  "sort_name_rule_check": 0.27,
+                  "eq_sort_rule_check": null
+                },
+                "thresholds": {
+                  "filter_title": 0.85,
+                  "sort_check_visible": 0.68
+                },
+                "menu_ready": false
+              },
+              {
+                "observation": 2,
+                "scores": {
+                  "filter_title": 0.22,
+                  "sort_rule_check": 0.31,
+                  "sort_name_rule_check": 0.27,
+                  "eq_sort_rule_check": null
+                },
+                "thresholds": {
+                  "filter_title": 0.85,
+                  "sort_check_visible": 0.68
+                },
+                "menu_ready": false
+              },
+              {
+                "observation": 3,
+                "scores": {
+                  "filter_title": 0.22,
+                  "sort_rule_check": 0.31,
+                  "sort_name_rule_check": 0.27,
+                  "eq_sort_rule_check": null
+                },
+                "thresholds": {
+                  "filter_title": 0.85,
+                  "sort_check_visible": 0.68
+                },
+                "menu_ready": false
+              }
+            ]
+          },
+          {
+            "attempt": 2,
+            "button": "filtermenu_button",
+            "methods_attempted": [
+              "post_message"
+            ],
+            "foreground_acquired": false,
+            "foreground": {
+              "same_process": false,
+              "same_root": false,
+              "window_class": "planner"
+            },
+            "input_completed": true,
+            "input_error_code": null,
+            "observations": [
+              {
+                "observation": 1,
+                "scores": {
+                  "filter_title": 0.22,
+                  "sort_rule_check": 0.31,
+                  "sort_name_rule_check": 0.27,
+                  "eq_sort_rule_check": null
+                },
+                "thresholds": {
+                  "filter_title": 0.85,
+                  "sort_check_visible": 0.68
+                },
+                "menu_ready": false
+              },
+              {
+                "observation": 2,
+                "scores": {
+                  "filter_title": 0.22,
+                  "sort_rule_check": 0.31,
+                  "sort_name_rule_check": 0.27,
+                  "eq_sort_rule_check": null
+                },
+                "thresholds": {
+                  "filter_title": 0.85,
+                  "sort_check_visible": 0.68
+                },
+                "menu_ready": false
+              },
+              {
+                "observation": 3,
+                "scores": {
+                  "filter_title": 0.22,
+                  "sort_rule_check": 0.31,
+                  "sort_name_rule_check": 0.27,
+                  "eq_sort_rule_check": null
+                },
+                "thresholds": {
+                  "filter_title": 0.85,
+                  "sort_check_visible": 0.68
+                },
+                "menu_ready": false
+              }
+            ]
+          }
+        ]
+      },
+      "context": {
+        "scan_kind": "inventory",
+        "generation": 8
+      },
+      "accepted": false
+    },
+    {
+      "id": "bool-generation-reject",
+      "value": {
+        "version": 1,
+        "generation": 7,
+        "source": "item",
+        "profile": "student_elephs",
+        "stage": "open_menu",
+        "status": "unconfirmed",
+        "error_code": "inventory_filter_unconfirmed",
+        "attempts": [
+          {
+            "attempt": 1,
+            "button": "filtermenu_button",
+            "methods_attempted": [
+              "post_message"
+            ],
+            "foreground_acquired": false,
+            "foreground": {
+              "same_process": false,
+              "same_root": false,
+              "window_class": "planner"
+            },
+            "input_completed": true,
+            "input_error_code": null,
+            "observations": [
+              {
+                "observation": 1,
+                "scores": {
+                  "filter_title": 0.22,
+                  "sort_rule_check": 0.31,
+                  "sort_name_rule_check": 0.27,
+                  "eq_sort_rule_check": null
+                },
+                "thresholds": {
+                  "filter_title": 0.85,
+                  "sort_check_visible": 0.68
+                },
+                "menu_ready": false
+              },
+              {
+                "observation": 2,
+                "scores": {
+                  "filter_title": 0.22,
+                  "sort_rule_check": 0.31,
+                  "sort_name_rule_check": 0.27,
+                  "eq_sort_rule_check": null
+                },
+                "thresholds": {
+                  "filter_title": 0.85,
+                  "sort_check_visible": 0.68
+                },
+                "menu_ready": false
+              },
+              {
+                "observation": 3,
+                "scores": {
+                  "filter_title": 0.22,
+                  "sort_rule_check": 0.31,
+                  "sort_name_rule_check": 0.27,
+                  "eq_sort_rule_check": null
+                },
+                "thresholds": {
+                  "filter_title": 0.85,
+                  "sort_check_visible": 0.68
+                },
+                "menu_ready": false
+              }
+            ]
+          },
+          {
+            "attempt": 2,
+            "button": "filtermenu_button",
+            "methods_attempted": [
+              "post_message"
+            ],
+            "foreground_acquired": false,
+            "foreground": {
+              "same_process": false,
+              "same_root": false,
+              "window_class": "planner"
+            },
+            "input_completed": true,
+            "input_error_code": null,
+            "observations": [
+              {
+                "observation": 1,
+                "scores": {
+                  "filter_title": 0.22,
+                  "sort_rule_check": 0.31,
+                  "sort_name_rule_check": 0.27,
+                  "eq_sort_rule_check": null
+                },
+                "thresholds": {
+                  "filter_title": 0.85,
+                  "sort_check_visible": 0.68
+                },
+                "menu_ready": false
+              },
+              {
+                "observation": 2,
+                "scores": {
+                  "filter_title": 0.22,
+                  "sort_rule_check": 0.31,
+                  "sort_name_rule_check": 0.27,
+                  "eq_sort_rule_check": null
+                },
+                "thresholds": {
+                  "filter_title": 0.85,
+                  "sort_check_visible": 0.68
+                },
+                "menu_ready": false
+              },
+              {
+                "observation": 3,
+                "scores": {
+                  "filter_title": 0.22,
+                  "sort_rule_check": 0.31,
+                  "sort_name_rule_check": 0.27,
+                  "eq_sort_rule_check": null
+                },
+                "thresholds": {
+                  "filter_title": 0.85,
+                  "sort_check_visible": 0.68
+                },
+                "menu_ready": false
+              }
+            ]
+          }
+        ]
+      },
+      "context": {
+        "scan_kind": "inventory",
+        "generation": true
+      },
+      "accepted": false
+    }
+  ]
+}

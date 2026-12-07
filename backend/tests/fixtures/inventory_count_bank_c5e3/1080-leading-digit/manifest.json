@@ -1,0 +1,842 @@
+{
+  "source_size": [
+    1920,
+    1080
+  ],
+  "source_trace": "debug/scanner_c5e_live/1080-equipment-seed-fallback/trace.json",
+  "tiles": [
+    {
+      "file": "slot-000.png",
+      "observed_slot": 0,
+      "identity": "Equipment_Icon_Exp_3",
+      "quantity": "32",
+      "source_frame": "frame-06.png",
+      "sha256": "348e6c58461d3d598524b2d62da084bea256f7841cf42cf400e989932279de1f"
+    },
+    {
+      "file": "slot-001.png",
+      "observed_slot": 1,
+      "identity": "Equipment_Icon_Exp_2",
+      "quantity": "25972",
+      "source_frame": "frame-06.png",
+      "sha256": "d3cfb77bfbdb77ffb2abb02beb5330237b325ace006857ee584cb93c6ddaf29a"
+    },
+    {
+      "file": "slot-002.png",
+      "observed_slot": 2,
+      "identity": "Equipment_Icon_Exp_1",
+      "quantity": "27090",
+      "source_frame": "frame-07.png",
+      "sha256": "5564624a04e0fea45646963f65f544c994d7d3464444accb7b17b3248f711c0a"
+    },
+    {
+      "file": "slot-003.png",
+      "observed_slot": 3,
+      "identity": "Equipment_Icon_Exp_0",
+      "quantity": "29512",
+      "source_frame": "frame-08.png",
+      "sha256": "88dd47f63420a017f494fea36e210651a97135a98eb208eaa82e21f6f8aaa16e"
+    },
+    {
+      "file": "slot-004.png",
+      "observed_slot": 4,
+      "identity": "Equipment_Icon_Necklace_Useall_Piece",
+      "quantity": "153",
+      "source_frame": "frame-09.png",
+      "sha256": "9e6999db7f25a3ae88f8790423d4d04466e52c7b6c403b48a5642e81c10d2c63"
+    },
+    {
+      "file": "slot-005.png",
+      "observed_slot": 5,
+      "identity": "Equipment_Icon_Watch_Useall_Piece",
+      "quantity": "3153",
+      "source_frame": "frame-10.png",
+      "sha256": "a7f07d919d3bba78f6174846dddf668dc9bf8fbe4147e59576fdc54145afa577"
+    },
+    {
+      "file": "slot-006.png",
+      "observed_slot": 6,
+      "identity": "Equipment_Icon_Charm_Useall_Piece",
+      "quantity": "5552",
+      "source_frame": "frame-11.png",
+      "sha256": "c4f02214c3ba2c7f0b3b0314428a78734145ba6ff89b328ec66796d285045fb7"
+    },
+    {
+      "file": "slot-007.png",
+      "observed_slot": 7,
+      "identity": "Equipment_Icon_Hairpin_Useall_Piece",
+      "quantity": "417",
+      "source_frame": "frame-12.png",
+      "sha256": "1a786f75c486fc6af6d65aa8c7880edfbc787a2766d3ff5e1c3bd1d8753d8a5d"
+    },
+    {
+      "file": "slot-008.png",
+      "observed_slot": 8,
+      "identity": "Equipment_Icon_Badge_Useall_Piece",
+      "quantity": "5517",
+      "source_frame": "frame-13.png",
+      "sha256": "ac26ab409f3284a07d20de20418f35b38dd387943637d2be238372de47504bd7"
+    },
+    {
+      "file": "slot-009.png",
+      "observed_slot": 9,
+      "identity": "Equipment_Icon_Bag_Useall_Piece",
+      "quantity": "5596",
+      "source_frame": "frame-14.png",
+      "sha256": "3f81b8682305e589ab167b984cc0b069d8c37f9473f998c8549e85d80f651845"
+    },
+    {
+      "file": "slot-010.png",
+      "observed_slot": 10,
+      "identity": "Equipment_Icon_Shoes_Useall_Piece",
+      "quantity": "5566",
+      "source_frame": "frame-15.png",
+      "sha256": "cfca36a25da6e24228d3bc3f290278295e022629f02c7db8aa1aa906b968f952"
+    },
+    {
+      "file": "slot-011.png",
+      "observed_slot": 11,
+      "identity": "Equipment_Icon_Gloves_Useall_Piece",
+      "quantity": "5129",
+      "source_frame": "frame-16.png",
+      "sha256": "b1c41011176a37ae3782c7198edc9c67edf9c1e0dba2313ffc479071e23b9364"
+    },
+    {
+      "file": "slot-012.png",
+      "observed_slot": 12,
+      "identity": "Equipment_Icon_Hat_Useall_Piece",
+      "quantity": "5511",
+      "source_frame": "frame-17.png",
+      "sha256": "223ab55d59912f2d50803e95a9d851e2f3d79ab10479ff58168c92f20bddf4a4"
+    },
+    {
+      "file": "slot-013.png",
+      "observed_slot": 13,
+      "identity": "Equipment_Icon_Necklace_Tier10",
+      "quantity": "66",
+      "source_frame": "frame-18.png",
+      "sha256": "50f87a945207392d5218e99a03d22a24b25b72cbb864ebcceabd9c72386c5075"
+    },
+    {
+      "file": "slot-014.png",
+      "observed_slot": 14,
+      "identity": "Equipment_Icon_Necklace_Tier8",
+      "quantity": "191",
+      "source_frame": "frame-19.png",
+      "sha256": "33b696c0c3134318dd679e75c8b307831919f07bf4c3b600174aebf3eacc3708"
+    },
+    {
+      "file": "slot-015.png",
+      "observed_slot": 15,
+      "identity": "Equipment_Icon_Necklace_Tier7",
+      "quantity": "25",
+      "source_frame": "frame-20.png",
+      "sha256": "521b1bae243cb9b6c35816e837605c4787ed1a5de6864a96b2fd568d279e62e2"
+    },
+    {
+      "file": "slot-016.png",
+      "observed_slot": 16,
+      "identity": "Equipment_Icon_Necklace_Tier6",
+      "quantity": "482",
+      "source_frame": "frame-22.png",
+      "sha256": "9a83831ff90be29c6382401236171ba851f1f07b31bddfa036f7b7780c2269ec"
+    },
+    {
+      "file": "slot-017.png",
+      "observed_slot": 17,
+      "identity": "Equipment_Icon_Necklace_Tier5",
+      "quantity": "256",
+      "source_frame": "frame-23.png",
+      "sha256": "bd3dc79f2dda534be0f32644df5037e638fefba381384c762b4c815ed386d713"
+    },
+    {
+      "file": "slot-018.png",
+      "observed_slot": 18,
+      "identity": "Equipment_Icon_Necklace_Tier4",
+      "quantity": "1736",
+      "source_frame": "frame-24.png",
+      "sha256": "7251c21ec22baf9b14136a107cbb91cc020ff68000f0308631b12dd9e4922055"
+    },
+    {
+      "file": "slot-019.png",
+      "observed_slot": 19,
+      "identity": "Equipment_Icon_Necklace_Tier3",
+      "quantity": "1719",
+      "source_frame": "frame-25.png",
+      "sha256": "c24ec38df25af332064909d8d6eca1a1d5f9dce6b618ffdfd8d50a5a694e97d0"
+    },
+    {
+      "file": "slot-020.png",
+      "observed_slot": 20,
+      "identity": "Equipment_Icon_Necklace_Tier2",
+      "quantity": "2119",
+      "source_frame": "frame-27.png",
+      "sha256": "33d7abe20a204fc9fd1ab84d661370229b38fc4003c9554aa327232bfc0d58f9"
+    },
+    {
+      "file": "slot-021.png",
+      "observed_slot": 21,
+      "identity": "Equipment_Icon_Watch_Tier10",
+      "quantity": "273",
+      "source_frame": "frame-29.png",
+      "sha256": "c52b0bef871e805ea65df82ced8e0b6a6c12f63bd39650ab0e3be57935b17b90"
+    },
+    {
+      "file": "slot-022.png",
+      "observed_slot": 22,
+      "identity": "Equipment_Icon_Watch_Tier9",
+      "quantity": "314",
+      "source_frame": "frame-30.png",
+      "sha256": "01d4f7f00772cfd606aed387c6969c626886159eca57ce2cc031bbc86f48269f"
+    },
+    {
+      "file": "slot-023.png",
+      "observed_slot": 23,
+      "identity": "Equipment_Icon_Watch_Tier8",
+      "quantity": "385",
+      "source_frame": "frame-31.png",
+      "sha256": "03c9714884591df236f3ea888a33cbaff1cf867da51eb70e5d71de668650cc12"
+    },
+    {
+      "file": "slot-024.png",
+      "observed_slot": 24,
+      "identity": "Equipment_Icon_Watch_Tier7",
+      "quantity": "699",
+      "source_frame": "frame-32.png",
+      "sha256": "b597350d17b693c34c3324d9b5c7975bb64c572a84ca56bd672341e86e422179"
+    },
+    {
+      "file": "slot-025.png",
+      "observed_slot": 25,
+      "identity": "Equipment_Icon_Charm_Tier10",
+      "quantity": "441",
+      "source_frame": "frame-34.png",
+      "sha256": "393891985c3be9647c823aee2341d4cce43a9f81fa8d74daa4878b0b93bd718f"
+    },
+    {
+      "file": "slot-026.png",
+      "observed_slot": 26,
+      "identity": "Equipment_Icon_Charm_Tier9",
+      "quantity": "88",
+      "source_frame": "frame-35.png",
+      "sha256": "c20c92047b512e4730df43bdb63bb787d76c6d351ad0635b42783740dea98777"
+    },
+    {
+      "file": "slot-027.png",
+      "observed_slot": 27,
+      "identity": "Equipment_Icon_Charm_Tier8",
+      "quantity": "550",
+      "source_frame": "frame-37.png",
+      "sha256": "409b156f3a8ca0810b215f66d1fa42aecca26eceffd372c787c312bbe340afe6"
+    },
+    {
+      "file": "slot-028.png",
+      "observed_slot": 28,
+      "identity": "Equipment_Icon_Charm_Tier7",
+      "quantity": "1017",
+      "source_frame": "frame-38.png",
+      "sha256": "b89996699046eea028313da485e61eda1b6e8d6912b52c08fad575c71d0cc253"
+    },
+    {
+      "file": "slot-029.png",
+      "observed_slot": 29,
+      "identity": "Equipment_Icon_Charm_Tier6",
+      "quantity": "180",
+      "source_frame": "frame-40.png",
+      "sha256": "8e0dec4affca1eee29466a23e976ba03f9a3a38abfe284ece8b3e200347972e4"
+    },
+    {
+      "file": "slot-030.png",
+      "observed_slot": 30,
+      "identity": "Equipment_Icon_Charm_Tier5",
+      "quantity": "736",
+      "source_frame": "frame-41.png",
+      "sha256": "5d635d3241554df06723e290642e4f1d8fb4c5041685e757b0ed97cff60ccc74"
+    },
+    {
+      "file": "slot-031.png",
+      "observed_slot": 31,
+      "identity": "Equipment_Icon_Charm_Tier4",
+      "quantity": "663",
+      "source_frame": "frame-42.png",
+      "sha256": "739dc43110962a9f7bf34af1d17a09c8480ef5a2220d0eeae2c5d45b95d7928b"
+    },
+    {
+      "file": "slot-032.png",
+      "observed_slot": 32,
+      "identity": "Equipment_Icon_Charm_Tier3",
+      "quantity": "592",
+      "source_frame": "frame-43.png",
+      "sha256": "6e92ee2697d37a47106b309c0aeee7e78d9243c2f6d43358155b605562bdfbf5"
+    },
+    {
+      "file": "slot-033.png",
+      "observed_slot": 33,
+      "identity": "Equipment_Icon_Charm_Tier2",
+      "quantity": "652",
+      "source_frame": "frame-44.png",
+      "sha256": "3d2be8b91893cdf75967348c52cc6a02783c5168a6f3b3d8b299a7535831b850"
+    },
+    {
+      "file": "slot-034.png",
+      "observed_slot": 34,
+      "identity": "Equipment_Icon_Hairpin_Tier9",
+      "quantity": "54",
+      "source_frame": "frame-45.png",
+      "sha256": "1049ee335cd65b9a7280f255ea396cd32ca814d35c81813e22b0f4144ce5b378"
+    },
+    {
+      "file": "slot-035.png",
+      "observed_slot": 35,
+      "identity": "Equipment_Icon_Hairpin_Tier7",
+      "quantity": "229",
+      "source_frame": "frame-46.png",
+      "sha256": "b6c990ae0ccbbc5b5ea6aa6da4cec19cfbd989a48d914f11d58d5e7b6f753772"
+    },
+    {
+      "file": "slot-036.png",
+      "observed_slot": 36,
+      "identity": "Equipment_Icon_Hairpin_Tier4",
+      "quantity": "396",
+      "source_frame": "frame-47.png",
+      "sha256": "41b23495fea9566ca8721cfca133ae6b043d594e637b00a06a6d37463899067d"
+    },
+    {
+      "file": "slot-037.png",
+      "observed_slot": 37,
+      "identity": "Equipment_Icon_Hairpin_Tier3",
+      "quantity": "209",
+      "source_frame": "frame-48.png",
+      "sha256": "89fcb1bde40fda2d82d652499303ad9607e1059705f5dfef13c88ef2629a7938"
+    },
+    {
+      "file": "slot-038.png",
+      "observed_slot": 38,
+      "identity": "Equipment_Icon_Hairpin_Tier2",
+      "quantity": "1062",
+      "source_frame": "frame-49.png",
+      "sha256": "c6caa7c0168afa135a792befe3eab4fc506a2e784179049c5e03903cbff0f1b9"
+    },
+    {
+      "file": "slot-039.png",
+      "observed_slot": 39,
+      "identity": "Equipment_Icon_Badge_Tier10",
+      "quantity": "629",
+      "source_frame": "frame-50.png",
+      "sha256": "7d8129389da6c0073068d1804055d49f88c959b4db939e1f0b577a48c5f82903"
+    },
+    {
+      "file": "slot-040.png",
+      "observed_slot": 40,
+      "identity": "Equipment_Icon_Badge_Tier9",
+      "quantity": "1332",
+      "source_frame": "frame-52.png",
+      "sha256": "08f4d83e2ed6bc27aefc1a99159ad66ab52c9f47edf0bded6c447889bafa5234"
+    },
+    {
+      "file": "slot-041.png",
+      "observed_slot": 41,
+      "identity": "Equipment_Icon_Badge_Tier8",
+      "quantity": "1085",
+      "source_frame": "frame-53.png",
+      "sha256": "404d068d408189a1c08573a8eff09fad1aa6b06e21ebe949a3e3c2e2f161416b"
+    },
+    {
+      "file": "slot-042.png",
+      "observed_slot": 42,
+      "identity": "Equipment_Icon_Badge_Tier7",
+      "quantity": "1747",
+      "source_frame": "frame-54.png",
+      "sha256": "28cb083bbc02d78b670ec369ec6acfed414dddaea2aaba5a52aa2c2e0d68b3ce"
+    },
+    {
+      "file": "slot-043.png",
+      "observed_slot": 43,
+      "identity": "Equipment_Icon_Badge_Tier6",
+      "quantity": "605",
+      "source_frame": "frame-55.png",
+      "sha256": "8a4979b8313406d095fc0976545cf1573003e7e56ad7f3367ccb35f8060241a8"
+    },
+    {
+      "file": "slot-044.png",
+      "observed_slot": 44,
+      "identity": "Equipment_Icon_Badge_Tier5",
+      "quantity": "1149",
+      "source_frame": "frame-57.png",
+      "sha256": "1a8062b8631c76df66570c58ba7096948ce84e0de9da72896b976e98cbf7c6cb"
+    },
+    {
+      "file": "slot-045.png",
+      "observed_slot": 45,
+      "identity": "Equipment_Icon_Badge_Tier4",
+      "quantity": "1012",
+      "source_frame": "frame-59.png",
+      "sha256": "269adc58ba028194eb205da1922513c3bc6a00634d65648a22372db213c04b5c"
+    },
+    {
+      "file": "slot-046.png",
+      "observed_slot": 46,
+      "identity": "Equipment_Icon_Badge_Tier3",
+      "quantity": "1050",
+      "source_frame": "frame-61.png",
+      "sha256": "35d0102b9bce2ac46b9b179756325be0e46e648edaf91ce23cdd6074a3816c1e"
+    },
+    {
+      "file": "slot-047.png",
+      "observed_slot": 47,
+      "identity": "Equipment_Icon_Badge_Tier2",
+      "quantity": "1105",
+      "source_frame": "frame-62.png",
+      "sha256": "ddf30573e563c47120fd856560aaccb481d739fe8cf8ed55e595d8a8b6ddd19b"
+    },
+    {
+      "file": "slot-048.png",
+      "observed_slot": 48,
+      "identity": "Equipment_Icon_Bag_Tier10",
+      "quantity": "694",
+      "source_frame": "frame-63.png",
+      "sha256": "b5272b0b9c4d11281c846ab5b140f7d3eafc3489606804cffc533aa4776385d0"
+    },
+    {
+      "file": "slot-049.png",
+      "observed_slot": 49,
+      "identity": "Equipment_Icon_Bag_Tier9",
+      "quantity": "436",
+      "source_frame": "frame-64.png",
+      "sha256": "fca4957098d52a4a53c7c0ca07007958420ae8b84eb4c0be0e3ecdd2d80fa0e5"
+    },
+    {
+      "file": "slot-050.png",
+      "observed_slot": 50,
+      "identity": "Equipment_Icon_Bag_Tier8",
+      "quantity": "2194",
+      "source_frame": "frame-65.png",
+      "sha256": "8d8c3de8aba57ad41ab9f3105db9acea009ba3eee68c6e9048def68f7f58c6ff"
+    },
+    {
+      "file": "slot-051.png",
+      "observed_slot": 51,
+      "identity": "Equipment_Icon_Bag_Tier7",
+      "quantity": "1876",
+      "source_frame": "frame-66.png",
+      "sha256": "b39ca2446953fac21a916d8b78e191d5a7fb3cf4a925747db5096991218ea1df"
+    },
+    {
+      "file": "slot-052.png",
+      "observed_slot": 52,
+      "identity": "Equipment_Icon_Bag_Tier6",
+      "quantity": "2522",
+      "source_frame": "frame-68.png",
+      "sha256": "d7a207782d22b937a6666629ce1054ba4068a2061e3da9c0b76e41b24088f012"
+    },
+    {
+      "file": "slot-053.png",
+      "observed_slot": 53,
+      "identity": "Equipment_Icon_Bag_Tier5",
+      "quantity": "2067",
+      "source_frame": "frame-69.png",
+      "sha256": "35535a90e54ed21a606ae3e17f9f5d5443d5676bc52291333bdf39890998dafe"
+    },
+    {
+      "file": "slot-054.png",
+      "observed_slot": 54,
+      "identity": "Equipment_Icon_Bag_Tier4",
+      "quantity": "2127",
+      "source_frame": "frame-70.png",
+      "sha256": "141af72da036de5878a508edb59b7c56de1ca038184a0be90f66e5ec42b7a4e7"
+    },
+    {
+      "file": "slot-055.png",
+      "observed_slot": 55,
+      "identity": "Equipment_Icon_Bag_Tier3",
+      "quantity": "1370",
+      "source_frame": "frame-72.png",
+      "sha256": "617dfa192f1f8dfbd9aa882d0421d51eb93ce44b60f4caa719202b49ab25d472"
+    },
+    {
+      "file": "slot-056.png",
+      "observed_slot": 56,
+      "identity": "Equipment_Icon_Bag_Tier2",
+      "quantity": "880",
+      "source_frame": "frame-74.png",
+      "sha256": "ffd86120271a8ff00de9acd99a16c8f3baaf4a286eae1ba0cdc45db8d38c7680"
+    },
+    {
+      "file": "slot-057.png",
+      "observed_slot": 57,
+      "identity": "Equipment_Icon_Shoes_Tier10",
+      "quantity": "548",
+      "source_frame": "frame-76.png",
+      "sha256": "8e87af5b2865f659cd76db9e115f380fbedabd934909d0c9f6984fe8f25dc468"
+    },
+    {
+      "file": "slot-058.png",
+      "observed_slot": 58,
+      "identity": "Equipment_Icon_Shoes_Tier9",
+      "quantity": "122",
+      "source_frame": "frame-77.png",
+      "sha256": "ad9e4229f004720d6aa46bc24e29fb7d052280991e9d57b2e5ea9d1fb3940957"
+    },
+    {
+      "file": "slot-059.png",
+      "observed_slot": 59,
+      "identity": "Equipment_Icon_Shoes_Tier8",
+      "quantity": "1010",
+      "source_frame": "frame-79.png",
+      "sha256": "6f504b41cb50ac5fbd500a7aed57562b243b8d03540a0461c1a49bfe7f61d6ba"
+    },
+    {
+      "file": "slot-060.png",
+      "observed_slot": 60,
+      "identity": "Equipment_Icon_Shoes_Tier7",
+      "quantity": "1214",
+      "source_frame": "frame-80.png",
+      "sha256": "4e4c0544c8a8c0c08a2b8a5783ab2c949f0b1d8def7d97cd029032e53f6f710a"
+    },
+    {
+      "file": "slot-061.png",
+      "observed_slot": 61,
+      "identity": "Equipment_Icon_Shoes_Tier6",
+      "quantity": "402",
+      "source_frame": "frame-81.png",
+      "sha256": "989595a69469b1d89abe7a03a4436079309ff4205b2497550f23d63bdf78570e"
+    },
+    {
+      "file": "slot-062.png",
+      "observed_slot": 62,
+      "identity": "Equipment_Icon_Shoes_Tier5",
+      "quantity": "793",
+      "source_frame": "frame-82.png",
+      "sha256": "0eb0e0cb9f0b425ac527209654e33798e804a11e968f722f6d297ce2722cc080"
+    },
+    {
+      "file": "slot-063.png",
+      "observed_slot": 63,
+      "identity": "Equipment_Icon_Shoes_Tier4",
+      "quantity": "1707",
+      "source_frame": "frame-83.png",
+      "sha256": "4e4d28bc479b4a855e40edd40736c3b43c569d60dfffc0f1896d70a30e16bdc1"
+    },
+    {
+      "file": "slot-064.png",
+      "observed_slot": 64,
+      "identity": "Equipment_Icon_Shoes_Tier3",
+      "quantity": "1160",
+      "source_frame": "frame-84.png",
+      "sha256": "a9cde8a01ea9c00bf2e250a45e008ce241e45abf33dc5bdffd63d4c696258f36"
+    },
+    {
+      "file": "slot-065.png",
+      "observed_slot": 65,
+      "identity": "Equipment_Icon_Shoes_Tier2",
+      "quantity": "1496",
+      "source_frame": "frame-88.png",
+      "sha256": "5cde8e0b89d5c42d7642bcc93077c34cac2d7cb53f477a8db86b3e08a1c5c742"
+    },
+    {
+      "file": "slot-066.png",
+      "observed_slot": 66,
+      "identity": "Equipment_Icon_Gloves_Tier10",
+      "quantity": "413",
+      "source_frame": "frame-89.png",
+      "sha256": "cef269cc343b65e1ea2080370a498a6d9918500ac77e3ec7882ddf378abf658e"
+    },
+    {
+      "file": "slot-067.png",
+      "observed_slot": 67,
+      "identity": "Equipment_Icon_Gloves_Tier9",
+      "quantity": "388",
+      "source_frame": "frame-90.png",
+      "sha256": "c6e7c08a2f9c3dc39d20001a5e08dcc6110f441f7e1f978f6a2935afe7e45d36"
+    },
+    {
+      "file": "slot-068.png",
+      "observed_slot": 68,
+      "identity": "Equipment_Icon_Gloves_Tier8",
+      "quantity": "418",
+      "source_frame": "frame-91.png",
+      "sha256": "f5773a26afa4cbc94fed1b56744134ffdd744f2e168f9203a1464f57b1e7cde5"
+    },
+    {
+      "file": "slot-069.png",
+      "observed_slot": 69,
+      "identity": "Equipment_Icon_Gloves_Tier7",
+      "quantity": "1010",
+      "source_frame": "frame-92.png",
+      "sha256": "fb96184411d3916883ced156ba06f20ba03eb12d29e7f96fd33fc1c7ef78d489"
+    },
+    {
+      "file": "slot-070.png",
+      "observed_slot": 70,
+      "identity": "Equipment_Icon_Gloves_Tier5",
+      "quantity": "345",
+      "source_frame": "frame-93.png",
+      "sha256": "9ad340ee04a27289f32fdad6afffcac2eb21bd2ceab8c02868a2306621bb8b58"
+    },
+    {
+      "file": "slot-071.png",
+      "observed_slot": 71,
+      "identity": "Equipment_Icon_Gloves_Tier4",
+      "quantity": "357",
+      "source_frame": "frame-95.png",
+      "sha256": "bc990b23883702fe0bd18c1f29363227aa28d6221fc2950166fac809ddcf5dbc"
+    },
+    {
+      "file": "slot-072.png",
+      "observed_slot": 72,
+      "identity": "Equipment_Icon_Gloves_Tier3",
+      "quantity": "264",
+      "source_frame": "frame-96.png",
+      "sha256": "f12b70fbf71699fa0ddf5e1cf527c85af0c4c8aaa95d4b829a164ca675ad27e4"
+    },
+    {
+      "file": "slot-073.png",
+      "observed_slot": 73,
+      "identity": "Equipment_Icon_Gloves_Tier2",
+      "quantity": "387",
+      "source_frame": "frame-97.png",
+      "sha256": "a2ca442c064549a778e4dbccd6d3faadd0fc7bd295adb281b1ca40f6271f3874"
+    },
+    {
+      "file": "slot-074.png",
+      "observed_slot": 74,
+      "identity": "Equipment_Icon_Hat_Tier10",
+      "quantity": "138",
+      "source_frame": "frame-98.png",
+      "sha256": "1314822191c37c5d751dd44a250a32f1818529b20f733b4432f20783cc6ed578"
+    },
+    {
+      "file": "slot-075.png",
+      "observed_slot": 75,
+      "identity": "Equipment_Icon_Hat_Tier9",
+      "quantity": "309",
+      "source_frame": "frame-99.png",
+      "sha256": "4315fd514393fabab8a1b9c44b7acb1e70ef204a79e45897b78c11bb3e356e3e"
+    },
+    {
+      "file": "slot-076.png",
+      "observed_slot": 76,
+      "identity": "Equipment_Icon_Hat_Tier8",
+      "quantity": "605",
+      "source_frame": "frame-100.png",
+      "sha256": "f91f7e482ff6d3942489c5e24e0d9e5ea66d43b5c2cdb0ac4b4de449c59ddb8d"
+    },
+    {
+      "file": "slot-077.png",
+      "observed_slot": 77,
+      "identity": "Equipment_Icon_Hat_Tier7",
+      "quantity": "1518",
+      "source_frame": "frame-101.png",
+      "sha256": "2518288b80eeb12ee4e4a0e3a32e1e491ca885355018e4d0ad900c256e5dbb98"
+    },
+    {
+      "file": "slot-078.png",
+      "observed_slot": 78,
+      "identity": "Equipment_Icon_Hat_Tier6",
+      "quantity": "212",
+      "source_frame": "frame-102.png",
+      "sha256": "05cb722d40d9f6a9b7320128af6f7e2f8ca4c76ed8bc4410d8fb2cdea449161c"
+    },
+    {
+      "file": "slot-079.png",
+      "observed_slot": 79,
+      "identity": "Equipment_Icon_Hat_Tier5",
+      "quantity": "991",
+      "source_frame": "frame-103.png",
+      "sha256": "d59aec508aac63eee352726f9e69787156e5416cbe8f204ee923d207a09fe656"
+    },
+    {
+      "file": "slot-080.png",
+      "observed_slot": 80,
+      "identity": "Equipment_Icon_Hat_Tier4",
+      "quantity": "649",
+      "source_frame": "frame-104.png",
+      "sha256": "65675ccbf0e7319b7096bc848b15ab0955f895ff6ee8c1ba342596c8bb9b9fca"
+    },
+    {
+      "file": "slot-081.png",
+      "observed_slot": 81,
+      "identity": "Equipment_Icon_Hat_Tier3",
+      "quantity": "169",
+      "source_frame": "frame-105.png",
+      "sha256": "f0b963ea712c92886a076bc1bdd0c9c69df62f759252475d52373a4bb5aca5a5"
+    },
+    {
+      "file": "slot-082.png",
+      "observed_slot": 82,
+      "identity": "Equipment_Icon_Hat_Tier2",
+      "quantity": "243",
+      "source_frame": "frame-106.png",
+      "sha256": "302abdbb94aae25cba2fcc1a1cce708fd05b412e08bdb1aa00fa2a32dfe959ec"
+    },
+    {
+      "file": "slot-083.png",
+      "observed_slot": 83,
+      "identity": "Equipment_Icon_Necklace_Tier1",
+      "quantity": "815",
+      "source_frame": "frame-108.png",
+      "sha256": "05fb0d2a529d41a1889fc7fb5ed065b99c86f685f775f24fda0670893c98c6d4"
+    },
+    {
+      "file": "slot-084.png",
+      "observed_slot": 84,
+      "identity": "Equipment_Icon_Watch_Tier1",
+      "quantity": "175",
+      "source_frame": "frame-109.png",
+      "sha256": "b4fe33a1a0dfa5955504c0e2898617f63a78daf2a3863f6f649bc7b8f26c77b7"
+    },
+    {
+      "file": "slot-085.png",
+      "observed_slot": 85,
+      "identity": "Equipment_Icon_Charm_Tier1",
+      "quantity": "224",
+      "source_frame": "frame-111.png",
+      "sha256": "28bfff032adbd53da549b5e24533c0153b6d526b39103681213def2088948283"
+    },
+    {
+      "file": "slot-086.png",
+      "observed_slot": 86,
+      "identity": "Equipment_Icon_Hairpin_Tier1",
+      "quantity": "789",
+      "source_frame": "frame-113.png",
+      "sha256": "2ea9a4d576a5686a458fe29efe1279cac26bfd5f8432e0ba91308fa418f4d243"
+    },
+    {
+      "file": "slot-087.png",
+      "observed_slot": 87,
+      "identity": "Equipment_Icon_Badge_Tier1",
+      "quantity": "261",
+      "source_frame": "frame-114.png",
+      "sha256": "25c7174538d0d29a6a407e37ec141047328dbf0f0bf4b903019ae5ff2fcd322f"
+    },
+    {
+      "file": "slot-088.png",
+      "observed_slot": 88,
+      "identity": "Equipment_Icon_Bag_Tier1",
+      "quantity": "282",
+      "source_frame": "frame-115.png",
+      "sha256": "782ed611fefcddb841ed92aaa9cb2e5f0d9b1001a4b57c25d6f1d48219b43d35"
+    },
+    {
+      "file": "slot-089.png",
+      "observed_slot": 89,
+      "identity": "Equipment_Icon_Shoes_Tier1",
+      "quantity": "870",
+      "source_frame": "frame-116.png",
+      "sha256": "22b0569bae52aa8ec5b51dcaf50e9c15bc095409dabbce3f014da832f9de5987"
+    },
+    {
+      "file": "slot-090.png",
+      "observed_slot": 90,
+      "identity": "Equipment_Icon_Gloves_Tier1",
+      "quantity": "218",
+      "source_frame": "frame-118.png",
+      "sha256": "a614df5f5a344c8ec98c697dfb593b867fb5dc9d5256bce9c235b1eeedc2b9f2"
+    },
+    {
+      "file": "slot-091.png",
+      "observed_slot": 91,
+      "identity": "Equipment_Icon_Hat_Tier1",
+      "quantity": "188",
+      "source_frame": "frame-119.png",
+      "sha256": "cadf188560cb68bc7618b0a6d58921b78d994223b150d65305df42f3cebab8f8"
+    },
+    {
+      "file": "slot-092.png",
+      "observed_slot": 92,
+      "identity": "Equipment_Icon_WeaponExpGrowthZ_3",
+      "quantity": "48",
+      "source_frame": "frame-120.png",
+      "sha256": "6420df54bdbd668185192398fcf1efc89900e6ace7025bd82b3176246972c7be"
+    },
+    {
+      "file": "slot-093.png",
+      "observed_slot": 93,
+      "identity": "Equipment_Icon_WeaponExpGrowthZ_2",
+      "quantity": "262",
+      "source_frame": "frame-121.png",
+      "sha256": "7689c4b9374c1cd3c52281ae9eaaa7c4f61baddbe0242c9349983f80e03eb28e"
+    },
+    {
+      "file": "slot-094.png",
+      "observed_slot": 94,
+      "identity": "Equipment_Icon_WeaponExpGrowthZ_1",
+      "quantity": "1252",
+      "source_frame": "frame-122.png",
+      "sha256": "79bab8202c5fee0a150c36010a67c5316d9bddc3de624ed0860826378fd7e6d3"
+    },
+    {
+      "file": "slot-095.png",
+      "observed_slot": 95,
+      "identity": "Equipment_Icon_WeaponExpGrowthC_3",
+      "quantity": "6",
+      "source_frame": "frame-123.png",
+      "sha256": "ae995753bf713b9d616a4598826351baf727c806d6a36ccc0a53ac2d333c0ff7"
+    },
+    {
+      "file": "slot-096.png",
+      "observed_slot": 96,
+      "identity": "Equipment_Icon_WeaponExpGrowthC_2",
+      "quantity": "231",
+      "source_frame": "frame-124.png",
+      "sha256": "603d5f79b905109c0d7456554b879594f22a4636a5545b0b38922c40d6409a52"
+    },
+    {
+      "file": "slot-097.png",
+      "observed_slot": 97,
+      "identity": "Equipment_Icon_WeaponExpGrowthC_1",
+      "quantity": "11253",
+      "source_frame": "frame-126.png",
+      "sha256": "47e72a05bf45bd04f7d990a302bd8dd43fc00b18464d41d20d0454d1e57a91c9"
+    },
+    {
+      "file": "slot-098.png",
+      "observed_slot": 98,
+      "identity": "Equipment_Icon_WeaponExpGrowthB_3",
+      "quantity": "21",
+      "source_frame": "frame-128.png",
+      "sha256": "f091c9fb6987132ddc63f5075dc4b7ada327b9351b8f4eb09c552657349343e8"
+    },
+    {
+      "file": "slot-099.png",
+      "observed_slot": 99,
+      "identity": "Equipment_Icon_WeaponExpGrowthB_2",
+      "quantity": "334",
+      "source_frame": "frame-129.png",
+      "sha256": "197f90987512d0094ac67547e23aad479ff961a05f53e82746c7def2e315d630"
+    },
+    {
+      "file": "slot-100.png",
+      "observed_slot": 100,
+      "identity": "Equipment_Icon_WeaponExpGrowthB_1",
+      "quantity": "13559",
+      "source_frame": "frame-130.png",
+      "sha256": "e367997ff813d59d5c29e86c8ec2e7af00b9b9bb4c8f15fef5e7eb3cf8cc293e"
+    },
+    {
+      "file": "slot-101.png",
+      "observed_slot": 101,
+      "identity": "Equipment_Icon_WeaponExpGrowthA_3",
+      "quantity": "17",
+      "source_frame": "frame-132.png",
+      "sha256": "7134f3151dfcca5620c87f5b94ee3a640aa7963416ff9aeac1b7aebae5510a33"
+    },
+    {
+      "file": "slot-102.png",
+      "observed_slot": 102,
+      "identity": "Equipment_Icon_WeaponExpGrowthA_2",
+      "quantity": "353",
+      "source_frame": "frame-134.png",
+      "sha256": "1ff16773a891818d2adb5b5dbf77fd5bafee6ecce7a41a1a7f3de2c2a414f51a"
+    },
+    {
+      "file": "slot-103.png",
+      "observed_slot": 103,
+      "identity": "Equipment_Icon_WeaponExpGrowthA_1",
+      "quantity": "21567",
+      "source_frame": "frame-136.png",
+      "sha256": "15369a2f98bbb5fad068ce0aee81cebdcd2e4d93f8b4d0dfc2b18f7984b8d612"
+    }
+  ],
+  "source": "104 real 1920x1080 equipment slot crops; full set pins session learning order and 23/98 truncated exact labels for O0"
+}

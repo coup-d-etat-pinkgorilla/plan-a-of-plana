@@ -1,0 +1,3856 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ba-planner.local/contracts/developer-tools-metadata-read-v1.schema.json",
+  "title": "MM A read-only developer tools v1",
+  "$defs": {
+    "status": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "enum": [
+            "ok",
+            "warn",
+            "blocked",
+            "unknown",
+            "manual"
+          ]
+        },
+        "code": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "code",
+        "text"
+      ],
+      "additionalProperties": false
+    },
+    "source": {
+      "type": "object",
+      "properties": {
+        "state": {
+          "enum": [
+            "store",
+            "manual",
+            "generated",
+            "none",
+            "unverified"
+          ]
+        },
+        "kind": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "version_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "sha256": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "relative_ref": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^(?!.*(?:\\\\|:|(?:^|/)\\.\\.?(?:/|$)))[a-zA-Z0-9_./-]+$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "state",
+        "kind",
+        "version_id",
+        "sha256",
+        "relative_ref"
+      ],
+      "additionalProperties": false
+    },
+    "asset": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "role": {
+          "enum": [
+            "ui",
+            "recognition"
+          ]
+        },
+        "relative_path": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^(?!.*(?:\\\\|:|(?:^|/)\\.\\.?(?:/|$)))[a-zA-Z0-9_./-]+$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "availability": {
+          "enum": [
+            "present",
+            "missing",
+            "unverified"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "role",
+        "relative_path",
+        "availability"
+      ],
+      "additionalProperties": false
+    },
+    "version": {
+      "type": "object",
+      "properties": {
+        "server": {
+          "enum": [
+            "jp",
+            "steam"
+          ]
+        },
+        "version_id": {
+          "type": "string"
+        },
+        "sha256": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "server",
+        "version_id",
+        "sha256"
+      ],
+      "additionalProperties": false
+    },
+    "fact": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "status": {
+          "$ref": "#/$defs/status"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/source"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "label",
+        "value",
+        "status",
+        "source"
+      ],
+      "additionalProperties": false
+    },
+    "facet": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "count": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "label",
+        "count"
+      ],
+      "additionalProperties": false
+    },
+    "unavailable_reason": {
+      "enum": [
+        "aliases_unavailable",
+        "blocked_standalone_review_pending",
+        "catalog_unavailable",
+        "checks_not_implemented",
+        "field_provenance_unverified",
+        "inventory_unavailable",
+        "shared_relations_unverified",
+        "source_verification_unavailable",
+        "store_status_unavailable",
+        "verification_incomplete"
+      ]
+    },
+    "capabilities": {
+      "type": "object",
+      "properties": {
+        "aliases_edit": {
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "const": false
+            },
+            "disabled_reason": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "enabled",
+            "disabled_reason"
+          ],
+          "additionalProperties": false
+        },
+        "item_names_edit": {
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "const": false
+            },
+            "disabled_reason": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "enabled",
+            "disabled_reason"
+          ],
+          "additionalProperties": false
+        },
+        "installations_edit": {
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "const": false
+            },
+            "disabled_reason": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "enabled",
+            "disabled_reason"
+          ],
+          "additionalProperties": false
+        },
+        "assets_check": {
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "const": false
+            },
+            "disabled_reason": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "enabled",
+            "disabled_reason"
+          ],
+          "additionalProperties": false
+        },
+        "checks_start": {
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "const": false
+            },
+            "disabled_reason": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "enabled",
+            "disabled_reason"
+          ],
+          "additionalProperties": false
+        },
+        "changes_review": {
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "const": false
+            },
+            "disabled_reason": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "enabled",
+            "disabled_reason"
+          ],
+          "additionalProperties": false
+        },
+        "update_execute": {
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "const": false
+            },
+            "disabled_reason": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "enabled",
+            "disabled_reason"
+          ],
+          "additionalProperties": false
+        },
+        "release_build": {
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "const": false
+            },
+            "disabled_reason": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "enabled",
+            "disabled_reason"
+          ],
+          "additionalProperties": false
+        },
+        "forms_edit": {
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "const": false
+            },
+            "disabled_reason": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "enabled",
+            "disabled_reason"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "aliases_edit",
+        "item_names_edit",
+        "installations_edit",
+        "assets_check",
+        "checks_start",
+        "changes_review",
+        "update_execute",
+        "release_build",
+        "forms_edit"
+      ],
+      "additionalProperties": false
+    },
+    "field": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "type": [
+                "string",
+                "number",
+                "boolean",
+                "null"
+              ]
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": [
+                  "string",
+                  "number",
+                  "boolean",
+                  "null"
+                ]
+              }
+            }
+          ]
+        },
+        "value_state": {
+          "enum": [
+            "present",
+            "unknown",
+            "not_applicable"
+          ]
+        },
+        "source": {
+          "$ref": "#/$defs/source"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "value",
+        "value_state",
+        "source",
+        "note"
+      ],
+      "additionalProperties": false
+    },
+    "student": {
+      "type": "object",
+      "properties": {
+        "student_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9_]{1,128}$"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "tag": {
+          "enum": [
+            "added",
+            "changed",
+            null
+          ]
+        },
+        "school": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "aliases": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "attack": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "defense": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "form_count": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "kr": {
+          "enum": [
+            "released",
+            "unreleased",
+            "unknown"
+          ]
+        },
+        "jp": {
+          "enum": [
+            "released",
+            "unreleased",
+            "unknown"
+          ]
+        },
+        "completeness": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "slot": {
+                "enum": [
+                  "stats",
+                  "gifts",
+                  "growth",
+                  "portrait",
+                  "eleph",
+                  "recognition"
+                ]
+              },
+              "status": {
+                "$ref": "#/$defs/status"
+              }
+            },
+            "required": [
+              "slot",
+              "status"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "last_change_at": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "last_change_fields": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "status": {
+          "$ref": "#/$defs/status"
+        },
+        "portrait": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/asset"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "group_label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source": {
+          "$ref": "#/$defs/source"
+        },
+        "flags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "problems": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "status": {
+                "$ref": "#/$defs/status"
+              },
+              "text": {
+                "type": "string"
+              },
+              "target_tab_id": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "target_id": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "status",
+              "text",
+              "target_tab_id",
+              "target_id"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "student_id",
+        "name",
+        "tag",
+        "school",
+        "aliases",
+        "attack",
+        "defense",
+        "form_count",
+        "kr",
+        "jp",
+        "completeness",
+        "last_change_at",
+        "last_change_fields",
+        "status",
+        "portrait",
+        "group_label",
+        "source",
+        "flags",
+        "problems"
+      ],
+      "additionalProperties": false
+    },
+    "item": {
+      "type": "object",
+      "properties": {
+        "item_id": {
+          "type": "string"
+        },
+        "category": {
+          "enum": [
+            "equipment",
+            "material",
+            "blueprint",
+            "report",
+            "note",
+            "bd",
+            "ooparts",
+            "workbook",
+            "gift",
+            "eleph",
+            "currency"
+          ]
+        },
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "name_state": {
+          "enum": [
+            "korean",
+            "english",
+            "id_only",
+            "unknown"
+          ]
+        },
+        "icon_state": {
+          "enum": [
+            "present",
+            "missing",
+            "install_missing",
+            "unknown"
+          ]
+        },
+        "scan_state": {
+          "enum": [
+            "recognized",
+            "no_template",
+            "not_scanned",
+            "unknown"
+          ]
+        },
+        "source": {
+          "$ref": "#/$defs/source"
+        },
+        "used_by": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "is_new": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "manual": {
+          "type": "boolean"
+        },
+        "category_note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "usage": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "address_key": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "jp_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "kr_note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "line_label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "line": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "previews": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "screen_id": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "label",
+              "screen_id"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "icon": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/asset"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "item_id",
+        "category",
+        "name",
+        "name_state",
+        "icon_state",
+        "scan_state",
+        "source",
+        "used_by",
+        "is_new",
+        "manual",
+        "category_note",
+        "usage",
+        "address_key",
+        "jp_name",
+        "kr_note",
+        "line_label",
+        "line",
+        "previews",
+        "icon"
+      ],
+      "additionalProperties": false
+    },
+    "data_capabilities": {
+      "$ref": "#/$defs/capabilities"
+    },
+    "data_status": {
+      "type": "object",
+      "properties": {
+        "store_connected": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "lock_versions": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/version"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "install_jp": {
+          "enum": [
+            "found",
+            "missing",
+            "unknown"
+          ]
+        },
+        "install_steam": {
+          "enum": [
+            "found",
+            "missing",
+            "unknown"
+          ]
+        },
+        "last_checked_at": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "release_readiness": {
+          "$ref": "#/$defs/status"
+        },
+        "rail_badges": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "tab_id": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 9
+              },
+              "status": {
+                "$ref": "#/$defs/status"
+              },
+              "count": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "completed": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "total": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "tab_id",
+              "status",
+              "count",
+              "completed",
+              "total"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "capabilities": {
+          "$ref": "#/$defs/capabilities"
+        }
+      },
+      "required": [
+        "store_connected",
+        "lock_versions",
+        "install_jp",
+        "install_steam",
+        "last_checked_at",
+        "release_readiness",
+        "rail_badges",
+        "capabilities"
+      ],
+      "additionalProperties": false
+    },
+    "data_students_list": {
+      "type": "object",
+      "properties": {
+        "rows": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/student"
+          }
+        },
+        "next_cursor": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "total": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "filters": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/facet"
+          }
+        },
+        "categories": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/facet"
+          }
+        }
+      },
+      "required": [
+        "rows",
+        "next_cursor",
+        "total",
+        "filters",
+        "categories"
+      ],
+      "additionalProperties": false
+    },
+    "data_items_list": {
+      "type": "object",
+      "properties": {
+        "rows": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/item"
+          }
+        },
+        "next_cursor": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "total": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "filters": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/facet"
+          }
+        },
+        "categories": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/facet"
+          }
+        },
+        "new_count": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "rows",
+        "next_cursor",
+        "total",
+        "filters",
+        "categories",
+        "new_count"
+      ],
+      "additionalProperties": false
+    },
+    "data_students_basic_get": {
+      "type": "object",
+      "properties": {
+        "student_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9_]{1,128}$"
+        },
+        "fields": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "field": {
+                "$ref": "#/$defs/field"
+              },
+              "badge": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/status"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "attributes": {
+                "anyOf": [
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "mono": {
+                "type": "boolean"
+              },
+              "origin": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "version_id": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "relative_ref": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "pattern": "^(?!.*(?:\\\\|:|(?:^|/)\\.\\.?(?:/|$)))[a-zA-Z0-9_./-]+$"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "extracted_at": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "version_id",
+                    "relative_ref",
+                    "extracted_at"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "comparisons": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "base_release_id": {
+                      "type": "string"
+                    },
+                    "changed": {
+                      "anyOf": [
+                        {
+                          "type": "boolean"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "before": {
+                      "anyOf": [
+                        {
+                          "$ref": "#/$defs/field"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "after": {
+                      "anyOf": [
+                        {
+                          "$ref": "#/$defs/field"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "base_release_id",
+                    "changed",
+                    "before",
+                    "after"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "id",
+              "label",
+              "field",
+              "badge",
+              "attributes",
+              "mono",
+              "origin",
+              "comparisons"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "student_id",
+        "fields"
+      ],
+      "additionalProperties": false
+    },
+    "data_students_forms_get": {
+      "type": "object",
+      "properties": {
+        "group_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "members": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "student_id": {
+                "type": "string",
+                "pattern": "^[a-z0-9_]{1,128}$"
+              },
+              "form_id": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "name": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "form_label": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "attack": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "defense": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "kr": {
+                "enum": [
+                  "released",
+                  "unreleased",
+                  "unknown"
+                ]
+              },
+              "status": {
+                "$ref": "#/$defs/status"
+              },
+              "tag": {
+                "enum": [
+                  "added",
+                  "changed",
+                  null
+                ]
+              }
+            },
+            "required": [
+              "student_id",
+              "form_id",
+              "name",
+              "form_label",
+              "attack",
+              "defense",
+              "kr",
+              "status",
+              "tag"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "shares": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "enum": [
+                  "bond",
+                  "gift_preference",
+                  "favorite_gear",
+                  "eleph"
+                ]
+              },
+              "shared": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "source": {
+                "$ref": "#/$defs/source"
+              },
+              "note": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "kind",
+              "shared",
+              "source",
+              "note"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "group_id",
+        "members",
+        "shares"
+      ],
+      "additionalProperties": false
+    },
+    "data_students_aliases_get": {
+      "type": "object",
+      "properties": {
+        "student_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9_]{1,128}$"
+        },
+        "aliases": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "schema_version": {
+          "const": 1
+        },
+        "storage_ref": {
+          "type": "string",
+          "pattern": "^(?!.*(?:\\\\|:|(?:^|/)\\.\\.?(?:/|$)))[a-zA-Z0-9_./-]+$"
+        },
+        "shared_with": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "alias": {
+                "type": "string"
+              },
+              "student_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]{1,128}$"
+                }
+              }
+            },
+            "required": [
+              "alias",
+              "student_ids"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "source": {
+          "$ref": "#/$defs/source"
+        }
+      },
+      "required": [
+        "student_id",
+        "aliases",
+        "revision",
+        "schema_version",
+        "storage_ref",
+        "shared_with",
+        "source"
+      ],
+      "additionalProperties": false
+    },
+    "data_students_aliases_index": {
+      "type": "object",
+      "properties": {
+        "by_student": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "student_id": {
+                "type": "string",
+                "pattern": "^[a-z0-9_]{1,128}$"
+              },
+              "name": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "aliases": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "student_id",
+              "name",
+              "aliases"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "by_alias": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "normalized": {
+                "type": "string"
+              },
+              "student_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]{1,128}$"
+                }
+              }
+            },
+            "required": [
+              "normalized",
+              "student_ids"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "blocked_standalone": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "blocked_standalone_source": {
+          "$ref": "#/$defs/source"
+        },
+        "blocked_standalone_verified": {
+          "const": false
+        }
+      },
+      "required": [
+        "by_student",
+        "by_alias",
+        "blocked_standalone",
+        "revision",
+        "blocked_standalone_source",
+        "blocked_standalone_verified"
+      ],
+      "additionalProperties": false
+    },
+    "data_sources_get": {
+      "type": "object",
+      "properties": {
+        "store_path_display": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "path_redacted": {
+          "const": true
+        },
+        "locked": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/version"
+          }
+        },
+        "latest": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/version"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "behind_count": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "key_present": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "kinds": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string"
+              },
+              "locked_version": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "latest_version": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "item_count": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "status": {
+                "$ref": "#/$defs/status"
+              }
+            },
+            "required": [
+              "kind",
+              "locked_version",
+              "latest_version",
+              "item_count",
+              "status"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "checked_snapshot_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "checks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/fact"
+          }
+        },
+        "generated": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/fact"
+          }
+        }
+      },
+      "required": [
+        "store_path_display",
+        "path_redacted",
+        "locked",
+        "latest",
+        "behind_count",
+        "key_present",
+        "kinds",
+        "checked_snapshot_id",
+        "checks",
+        "generated"
+      ],
+      "additionalProperties": false
+    },
+    "request_capabilities": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "integer",
+          "const": 1
+        },
+        "method": {
+          "const": "metadata.manager.capabilities"
+        },
+        "params": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "version",
+        "method",
+        "params"
+      ],
+      "additionalProperties": false
+    },
+    "page_capabilities": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "schema_version": {
+              "type": "integer",
+              "const": 1
+            },
+            "availability": {
+              "const": "available"
+            },
+            "snapshot_id": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "state_revision": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "data": {
+              "$ref": "#/$defs/data_capabilities"
+            },
+            "unavailable_reasons": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/unavailable_reason"
+              },
+              "maxItems": 0
+            }
+          },
+          "required": [
+            "schema_version",
+            "availability",
+            "snapshot_id",
+            "state_revision",
+            "data",
+            "unavailable_reasons"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "schema_version": {
+              "type": "integer",
+              "const": 1
+            },
+            "availability": {
+              "const": "partial"
+            },
+            "snapshot_id": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "state_revision": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "data": {
+              "$ref": "#/$defs/data_capabilities"
+            },
+            "unavailable_reasons": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/unavailable_reason"
+              },
+              "minItems": 1
+            }
+          },
+          "required": [
+            "schema_version",
+            "availability",
+            "snapshot_id",
+            "state_revision",
+            "data",
+            "unavailable_reasons"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "schema_version": {
+              "type": "integer",
+              "const": 1
+            },
+            "availability": {
+              "const": "unavailable"
+            },
+            "snapshot_id": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "state_revision": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "data": {
+              "type": "null"
+            },
+            "unavailable_reasons": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/unavailable_reason"
+              },
+              "minItems": 1
+            }
+          },
+          "required": [
+            "schema_version",
+            "availability",
+            "snapshot_id",
+            "state_revision",
+            "data",
+            "unavailable_reasons"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "response_capabilities": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "integer",
+          "const": 1
+        },
+        "ok": {
+          "const": true
+        },
+        "result": {
+          "$ref": "#/$defs/page_capabilities"
+        }
+      },
+      "required": [
+        "version",
+        "ok",
+        "result"
+      ],
+      "additionalProperties": false
+    },
+    "request_items_list": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "integer",
+          "const": 1
+        },
+        "method": {
+          "const": "metadata.manager.items.list"
+        },
+        "params": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string",
+              "maxLength": 200
+            },
+            "filter_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "category_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "cursor": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 2048
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "limit": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 200
+            }
+          },
+          "required": [
+            "query",
+            "filter_ids",
+            "category_ids",
+            "cursor",
+            "limit"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "version",
+        "method",
+        "params"
+      ],
+      "additionalProperties": false
+    },
+    "page_items_list": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "schema_version": {
+              "type": "integer",
+              "const": 1
+            },
+            "availability": {
+              "const": "available"
+            },
+            "snapshot_id": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "state_revision": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "data": {
+              "$ref": "#/$defs/data_items_list"
+            },
+            "unavailable_reasons": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/unavailable_reason"
+              },
+              "maxItems": 0
+            }
+          },
+          "required": [
+            "schema_version",
+            "availability",
+            "snapshot_id",
+            "state_revision",
+            "data",
+            "unavailable_reasons"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "schema_version": {
+              "type": "integer",
+              "const": 1
+            },
+            "availability": {
+              "const": "partial"
+            },
+            "snapshot_id": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "state_revision": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "data": {
+              "$ref": "#/$defs/data_items_list"
+            },
+            "unavailable_reasons": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/unavailable_reason"
+              },
+              "minItems": 1
+            }
+          },
+          "required": [
+            "schema_version",
+            "availability",
+            "snapshot_id",
+            "state_revision",
+            "data",
+            "unavailable_reasons"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "schema_version": {
+              "type": "integer",
+              "const": 1
+            },
+            "availability": {
+              "const": "unavailable"
+            },
+            "snapshot_id": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "state_revision": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "data": {
+              "type": "null"
+            },
+            "unavailable_reasons": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/unavailable_reason"
+              },
+              "minItems": 1
+            }
+          },
+          "required": [
+            "schema_version",
+            "availability",
+            "snapshot_id",
+            "state_revision",
+            "data",
+            "unavailable_reasons"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "response_items_list": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "integer",
+          "const": 1
+        },
+        "ok": {
+          "const": true
+        },
+        "result": {
+          "$ref": "#/$defs/page_items_list"
+        }
+      },
+      "required": [
+        "version",
+        "ok",
+        "result"
+      ],
+      "additionalProperties": false
+    },
+    "request_sources_get": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "integer",
+          "const": 1
+        },
+        "method": {
+          "const": "metadata.manager.sources.get"
+        },
+        "params": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "version",
+        "method",
+        "params"
+      ],
+      "additionalProperties": false
+    },
+    "page_sources_get": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "schema_version": {
+              "type": "integer",
+              "const": 1
+            },
+            "availability": {
+              "const": "available"
+            },
+            "snapshot_id": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "state_revision": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "data": {
+              "$ref": "#/$defs/data_sources_get"
+            },
+            "unavailable_reasons": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/unavailable_reason"
+              },
+              "maxItems": 0
+            }
+          },
+          "required": [
+            "schema_version",
+            "availability",
+            "snapshot_id",
+            "state_revision",
+            "data",
+            "unavailable_reasons"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "schema_version": {
+              "type": "integer",
+              "const": 1
+            },
+            "availability": {
+              "const": "partial"
+            },
+            "snapshot_id": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "state_revision": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "data": {
+              "$ref": "#/$defs/data_sources_get"
+            },
+            "unavailable_reasons": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/unavailable_reason"
+              },
+              "minItems": 1
+            }
+          },
+          "required": [
+            "schema_version",
+            "availability",
+            "snapshot_id",
+            "state_revision",
+            "data",
+            "unavailable_reasons"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "schema_version": {
+              "type": "integer",
+              "const": 1
+            },
+            "availability": {
+              "const": "unavailable"
+            },
+            "snapshot_id": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "state_revision": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "data": {
+              "type": "null"
+            },
+            "unavailable_reasons": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/unavailable_reason"
+              },
+              "minItems": 1
+            }
+          },
+          "required": [
+            "schema_version",
+            "availability",
+            "snapshot_id",
+            "state_revision",
+            "data",
+            "unavailable_reasons"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "response_sources_get": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "integer",
+          "const": 1
+        },
+        "ok": {
+          "const": true
+        },
+        "result": {
+          "$ref": "#/$defs/page_sources_get"
+        }
+      },
+      "required": [
+        "version",
+        "ok",
+        "result"
+      ],
+      "additionalProperties": false
+    },
+    "request_status": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "integer",
+          "const": 1
+        },
+        "method": {
+          "const": "metadata.manager.status"
+        },
+        "params": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "version",
+        "method",
+        "params"
+      ],
+      "additionalProperties": false
+    },
+    "page_status": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "schema_version": {
+              "type": "integer",
+              "const": 1
+            },
+            "availability": {
+              "const": "available"
+            },
+            "snapshot_id": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "state_revision": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "data": {
+              "$ref": "#/$defs/data_status"
+            },
+            "unavailable_reasons": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/unavailable_reason"
+              },
+              "maxItems": 0
+            }
+          },
+          "required": [
+            "schema_version",
+            "availability",
+            "snapshot_id",
+            "state_revision",
+            "data",
+            "unavailable_reasons"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "schema_version": {
+              "type": "integer",
+              "const": 1
+            },
+            "availability": {
+              "const": "partial"
+            },
+            "snapshot_id": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "state_revision": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "data": {
+              "$ref": "#/$defs/data_status"
+            },
+            "unavailable_reasons": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/unavailable_reason"
+              },
+              "minItems": 1
+            }
+          },
+          "required": [
+            "schema_version",
+            "availability",
+            "snapshot_id",
+            "state_revision",
+            "data",
+            "unavailable_reasons"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "schema_version": {
+              "type": "integer",
+              "const": 1
+            },
+            "availability": {
+              "const": "unavailable"
+            },
+            "snapshot_id": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "state_revision": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "data": {
+              "type": "null"
+            },
+            "unavailable_reasons": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/unavailable_reason"
+              },
+              "minItems": 1
+            }
+          },
+          "required": [
+            "schema_version",
+            "availability",
+            "snapshot_id",
+            "state_revision",
+            "data",
+            "unavailable_reasons"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "response_status": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "integer",
+          "const": 1
+        },
+        "ok": {
+          "const": true
+        },
+        "result": {
+          "$ref": "#/$defs/page_status"
+        }
+      },
+      "required": [
+        "version",
+        "ok",
+        "result"
+      ],
+      "additionalProperties": false
+    },
+    "request_students_aliases_get": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "integer",
+          "const": 1
+        },
+        "method": {
+          "const": "metadata.manager.students.aliases.get"
+        },
+        "params": {
+          "type": "object",
+          "properties": {
+            "student_id": {
+              "type": "string",
+              "pattern": "^[a-z0-9_]{1,128}$"
+            }
+          },
+          "required": [
+            "student_id"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "version",
+        "method",
+        "params"
+      ],
+      "additionalProperties": false
+    },
+    "page_students_aliases_get": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "schema_version": {
+              "type": "integer",
+              "const": 1
+            },
+            "availability": {
+              "const": "available"
+            },
+            "snapshot_id": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "state_revision": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "data": {
+              "$ref": "#/$defs/data_students_aliases_get"
+            },
+            "unavailable_reasons": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/unavailable_reason"
+              },
+              "maxItems": 0
+            }
+          },
+          "required": [
+            "schema_version",
+            "availability",
+            "snapshot_id",
+            "state_revision",
+            "data",
+            "unavailable_reasons"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "schema_version": {
+              "type": "integer",
+              "const": 1
+            },
+            "availability": {
+              "const": "partial"
+            },
+            "snapshot_id": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "state_revision": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "data": {
+              "$ref": "#/$defs/data_students_aliases_get"
+            },
+            "unavailable_reasons": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/unavailable_reason"
+              },
+              "minItems": 1
+            }
+          },
+          "required": [
+            "schema_version",
+            "availability",
+            "snapshot_id",
+            "state_revision",
+            "data",
+            "unavailable_reasons"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "schema_version": {
+              "type": "integer",
+              "const": 1
+            },
+            "availability": {
+              "const": "unavailable"
+            },
+            "snapshot_id": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "state_revision": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "data": {
+              "type": "null"
+            },
+            "unavailable_reasons": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/unavailable_reason"
+              },
+              "minItems": 1
+            }
+          },
+          "required": [
+            "schema_version",
+            "availability",
+            "snapshot_id",
+            "state_revision",
+            "data",
+            "unavailable_reasons"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "response_students_aliases_get": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "integer",
+          "const": 1
+        },
+        "ok": {
+          "const": true
+        },
+        "result": {
+          "$ref": "#/$defs/page_students_aliases_get"
+        }
+      },
+      "required": [
+        "version",
+        "ok",
+        "result"
+      ],
+      "additionalProperties": false
+    },
+    "request_students_aliases_index": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "integer",
+          "const": 1
+        },
+        "method": {
+          "const": "metadata.manager.students.aliases.index"
+        },
+        "params": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "version",
+        "method",
+        "params"
+      ],
+      "additionalProperties": false
+    },
+    "page_students_aliases_index": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "schema_version": {
+              "type": "integer",
+              "const": 1
+            },
+            "availability": {
+              "const": "available"
+            },
+            "snapshot_id": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "state_revision": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "data": {
+              "$ref": "#/$defs/data_students_aliases_index"
+            },
+            "unavailable_reasons": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/unavailable_reason"
+              },
+              "maxItems": 0
+            }
+          },
+          "required": [
+            "schema_version",
+            "availability",
+            "snapshot_id",
+            "state_revision",
+            "data",
+            "unavailable_reasons"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "schema_version": {
+              "type": "integer",
+              "const": 1
+            },
+            "availability": {
+              "const": "partial"
+            },
+            "snapshot_id": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "state_revision": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "data": {
+              "$ref": "#/$defs/data_students_aliases_index"
+            },
+            "unavailable_reasons": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/unavailable_reason"
+              },
+              "minItems": 1
+            }
+          },
+          "required": [
+            "schema_version",
+            "availability",
+            "snapshot_id",
+            "state_revision",
+            "data",
+            "unavailable_reasons"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "schema_version": {
+              "type": "integer",
+              "const": 1
+            },
+            "availability": {
+              "const": "unavailable"
+            },
+            "snapshot_id": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "state_revision": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "data": {
+              "type": "null"
+            },
+            "unavailable_reasons": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/unavailable_reason"
+              },
+              "minItems": 1
+            }
+          },
+          "required": [
+            "schema_version",
+            "availability",
+            "snapshot_id",
+            "state_revision",
+            "data",
+            "unavailable_reasons"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "response_students_aliases_index": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "integer",
+          "const": 1
+        },
+        "ok": {
+          "const": true
+        },
+        "result": {
+          "$ref": "#/$defs/page_students_aliases_index"
+        }
+      },
+      "required": [
+        "version",
+        "ok",
+        "result"
+      ],
+      "additionalProperties": false
+    },
+    "request_students_basic_get": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "integer",
+          "const": 1
+        },
+        "method": {
+          "const": "metadata.manager.students.basic.get"
+        },
+        "params": {
+          "type": "object",
+          "properties": {
+            "student_id": {
+              "type": "string",
+              "pattern": "^[a-z0-9_]{1,128}$"
+            }
+          },
+          "required": [
+            "student_id"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "version",
+        "method",
+        "params"
+      ],
+      "additionalProperties": false
+    },
+    "page_students_basic_get": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "schema_version": {
+              "type": "integer",
+              "const": 1
+            },
+            "availability": {
+              "const": "available"
+            },
+            "snapshot_id": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "state_revision": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "data": {
+              "$ref": "#/$defs/data_students_basic_get"
+            },
+            "unavailable_reasons": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/unavailable_reason"
+              },
+              "maxItems": 0
+            }
+          },
+          "required": [
+            "schema_version",
+            "availability",
+            "snapshot_id",
+            "state_revision",
+            "data",
+            "unavailable_reasons"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "schema_version": {
+              "type": "integer",
+              "const": 1
+            },
+            "availability": {
+              "const": "partial"
+            },
+            "snapshot_id": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "state_revision": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "data": {
+              "$ref": "#/$defs/data_students_basic_get"
+            },
+            "unavailable_reasons": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/unavailable_reason"
+              },
+              "minItems": 1
+            }
+          },
+          "required": [
+            "schema_version",
+            "availability",
+            "snapshot_id",
+            "state_revision",
+            "data",
+            "unavailable_reasons"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "schema_version": {
+              "type": "integer",
+              "const": 1
+            },
+            "availability": {
+              "const": "unavailable"
+            },
+            "snapshot_id": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "state_revision": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "data": {
+              "type": "null"
+            },
+            "unavailable_reasons": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/unavailable_reason"
+              },
+              "minItems": 1
+            }
+          },
+          "required": [
+            "schema_version",
+            "availability",
+            "snapshot_id",
+            "state_revision",
+            "data",
+            "unavailable_reasons"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "response_students_basic_get": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "integer",
+          "const": 1
+        },
+        "ok": {
+          "const": true
+        },
+        "result": {
+          "$ref": "#/$defs/page_students_basic_get"
+        }
+      },
+      "required": [
+        "version",
+        "ok",
+        "result"
+      ],
+      "additionalProperties": false
+    },
+    "request_students_forms_get": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "integer",
+          "const": 1
+        },
+        "method": {
+          "const": "metadata.manager.students.forms.get"
+        },
+        "params": {
+          "type": "object",
+          "properties": {
+            "student_id": {
+              "type": "string",
+              "pattern": "^[a-z0-9_]{1,128}$"
+            }
+          },
+          "required": [
+            "student_id"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "version",
+        "method",
+        "params"
+      ],
+      "additionalProperties": false
+    },
+    "page_students_forms_get": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "schema_version": {
+              "type": "integer",
+              "const": 1
+            },
+            "availability": {
+              "const": "available"
+            },
+            "snapshot_id": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "state_revision": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "data": {
+              "$ref": "#/$defs/data_students_forms_get"
+            },
+            "unavailable_reasons": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/unavailable_reason"
+              },
+              "maxItems": 0
+            }
+          },
+          "required": [
+            "schema_version",
+            "availability",
+            "snapshot_id",
+            "state_revision",
+            "data",
+            "unavailable_reasons"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "schema_version": {
+              "type": "integer",
+              "const": 1
+            },
+            "availability": {
+              "const": "partial"
+            },
+            "snapshot_id": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "state_revision": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "data": {
+              "$ref": "#/$defs/data_students_forms_get"
+            },
+            "unavailable_reasons": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/unavailable_reason"
+              },
+              "minItems": 1
+            }
+          },
+          "required": [
+            "schema_version",
+            "availability",
+            "snapshot_id",
+            "state_revision",
+            "data",
+            "unavailable_reasons"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "schema_version": {
+              "type": "integer",
+              "const": 1
+            },
+            "availability": {
+              "const": "unavailable"
+            },
+            "snapshot_id": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "state_revision": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "data": {
+              "type": "null"
+            },
+            "unavailable_reasons": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/unavailable_reason"
+              },
+              "minItems": 1
+            }
+          },
+          "required": [
+            "schema_version",
+            "availability",
+            "snapshot_id",
+            "state_revision",
+            "data",
+            "unavailable_reasons"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "response_students_forms_get": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "integer",
+          "const": 1
+        },
+        "ok": {
+          "const": true
+        },
+        "result": {
+          "$ref": "#/$defs/page_students_forms_get"
+        }
+      },
+      "required": [
+        "version",
+        "ok",
+        "result"
+      ],
+      "additionalProperties": false
+    },
+    "request_students_list": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "integer",
+          "const": 1
+        },
+        "method": {
+          "const": "metadata.manager.students.list"
+        },
+        "params": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string",
+              "maxLength": 200
+            },
+            "filter_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "category_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "cursor": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 2048
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "limit": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 200
+            },
+            "server": {
+              "enum": [
+                "all",
+                "kr",
+                "jp"
+              ]
+            }
+          },
+          "required": [
+            "query",
+            "filter_ids",
+            "category_ids",
+            "cursor",
+            "limit",
+            "server"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "version",
+        "method",
+        "params"
+      ],
+      "additionalProperties": false
+    },
+    "page_students_list": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "schema_version": {
+              "type": "integer",
+              "const": 1
+            },
+            "availability": {
+              "const": "available"
+            },
+            "snapshot_id": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "state_revision": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "data": {
+              "$ref": "#/$defs/data_students_list"
+            },
+            "unavailable_reasons": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/unavailable_reason"
+              },
+              "maxItems": 0
+            }
+          },
+          "required": [
+            "schema_version",
+            "availability",
+            "snapshot_id",
+            "state_revision",
+            "data",
+            "unavailable_reasons"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "schema_version": {
+              "type": "integer",
+              "const": 1
+            },
+            "availability": {
+              "const": "partial"
+            },
+            "snapshot_id": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "state_revision": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "data": {
+              "$ref": "#/$defs/data_students_list"
+            },
+            "unavailable_reasons": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/unavailable_reason"
+              },
+              "minItems": 1
+            }
+          },
+          "required": [
+            "schema_version",
+            "availability",
+            "snapshot_id",
+            "state_revision",
+            "data",
+            "unavailable_reasons"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "schema_version": {
+              "type": "integer",
+              "const": 1
+            },
+            "availability": {
+              "const": "unavailable"
+            },
+            "snapshot_id": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "state_revision": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "data": {
+              "type": "null"
+            },
+            "unavailable_reasons": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/unavailable_reason"
+              },
+              "minItems": 1
+            }
+          },
+          "required": [
+            "schema_version",
+            "availability",
+            "snapshot_id",
+            "state_revision",
+            "data",
+            "unavailable_reasons"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "response_students_list": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "integer",
+          "const": 1
+        },
+        "ok": {
+          "const": true
+        },
+        "result": {
+          "$ref": "#/$defs/page_students_list"
+        }
+      },
+      "required": [
+        "version",
+        "ok",
+        "result"
+      ],
+      "additionalProperties": false
+    },
+    "error": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "integer",
+          "const": 1
+        },
+        "ok": {
+          "const": false
+        },
+        "error": {
+          "type": "object",
+          "properties": {
+            "type": {
+              "enum": [
+                "Busy",
+                "Cancelled",
+                "IdempotencyConflict",
+                "Internal",
+                "NotFound",
+                "PreviewExpired",
+                "RevisionConflict",
+                "StaleSnapshot",
+                "Unavailable",
+                "Validation"
+              ]
+            },
+            "message": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "message"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "version",
+        "ok",
+        "error"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "anyOf": [
+    {
+      "$ref": "#/$defs/request_capabilities"
+    },
+    {
+      "$ref": "#/$defs/request_items_list"
+    },
+    {
+      "$ref": "#/$defs/request_sources_get"
+    },
+    {
+      "$ref": "#/$defs/request_status"
+    },
+    {
+      "$ref": "#/$defs/request_students_aliases_get"
+    },
+    {
+      "$ref": "#/$defs/request_students_aliases_index"
+    },
+    {
+      "$ref": "#/$defs/request_students_basic_get"
+    },
+    {
+      "$ref": "#/$defs/request_students_forms_get"
+    },
+    {
+      "$ref": "#/$defs/request_students_list"
+    },
+    {
+      "$ref": "#/$defs/response_capabilities"
+    },
+    {
+      "$ref": "#/$defs/response_items_list"
+    },
+    {
+      "$ref": "#/$defs/response_sources_get"
+    },
+    {
+      "$ref": "#/$defs/response_status"
+    },
+    {
+      "$ref": "#/$defs/response_students_aliases_get"
+    },
+    {
+      "$ref": "#/$defs/response_students_aliases_index"
+    },
+    {
+      "$ref": "#/$defs/response_students_basic_get"
+    },
+    {
+      "$ref": "#/$defs/response_students_forms_get"
+    },
+    {
+      "$ref": "#/$defs/response_students_list"
+    },
+    {
+      "$ref": "#/$defs/error"
+    }
+  ]
+}

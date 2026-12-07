@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "synthetic": true,
+  "events": [
+    {
+      "sequence": 1,
+      "event_kind": "paused",
+      "payload": {
+        "reason": "input_focus_changed"
+      }
+    },
+    {
+      "sequence": 2,
+      "event_kind": "resumed",
+      "payload": {
+        "reason": null
+      }
+    },
+    {
+      "sequence": 3,
+      "event_kind": "paused",
+      "payload": {
+        "reason": "input_geometry_changed"
+      }
+    }
+  ],
+  "note": "Only event projection fixture. Completed-only export guard is unchanged. Outer kinds use ScannerEventKind.wireName (CF 18:32)."
+}

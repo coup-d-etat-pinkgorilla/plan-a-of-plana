@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "scope": "ROI-only regression of nearest-whole-bank false50 fallback; no source full screen copies, nicknames or IDs",
+  "records": [
+    {
+      "file": "rank-49-1280.png",
+      "rank": 49,
+      "case_id": "ds-011",
+      "source_sha256": "bb59f83aebda89bd62915c11f414f24c1267bd66f68c9d64ef9cc97ccdc73952",
+      "source_size": [
+        2560,
+        1440
+      ],
+      "replay_size": [
+        1280,
+        720
+      ],
+      "sha256": "062f853d0071e703cfd5887b5023d433e1a0f0a269d48fc8be8b6e1e2e5e0a51",
+      "bytes": 2204,
+      "region": "basic_relationship_rank_region",
+      "label": "manually inspected rank-only ROI (2026-10-31); not inferred from classifier",
+      "partition": "validation, not training/holdout/promotion"
+    },
+    {
+      "file": "rank-36-1920.png",
+      "rank": 36,
+      "case_id": "ds-019",
+      "source_sha256": "b8fd5ab9bf51b8500ef6ce04149ab326e07c9180415e43b043ad47dfb33e920c",
+      "source_size": [
+        2560,
+        1440
+      ],
+      "replay_size": [
+        1920,
+        1080
+      ],
+      "sha256": "b978237a28c8792b2a69c6a3313899da547ea8c6bbbee004ad57722d866c43dd",
+      "bytes": 4269,
+      "region": "basic_relationship_rank_region",
+      "label": "manually inspected rank-only ROI (2026-10-31); not inferred from classifier",
+      "partition": "validation, not training/holdout/promotion"
+    },
+    {
+      "file": "rank-50-1280.png",
+      "rank": 50,
+      "case_id": "ds-003",
+      "source_sha256": "8791472852bcf04601b840c025acc06f68daebe762d71e36c3a73ed5bc8c8961",
+      "source_size": [
+        2560,
+        1440
+      ],
+      "replay_size": [
+        1280,
+        720
+      ],
+      "sha256": "cb57bc50edfe3828ce6609f6829b90b3b346fedc3b9cb685846ff1d5d2bed8e9",
+      "bytes": 2113,
+      "region": "basic_relationship_rank_region",
+      "label": "manually inspected rank-only ROI (2026-10-31); not inferred from classifier",
+      "partition": "validation, not training/holdout/promotion"
+    }
+  ]
+}

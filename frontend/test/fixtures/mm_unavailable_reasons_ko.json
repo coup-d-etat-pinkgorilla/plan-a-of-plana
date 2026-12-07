@@ -1,0 +1,16 @@
+{
+  "check_history_unavailable": "점검 기록을 읽을 수 없습니다.",
+  "asset_mapping_unverified": "자산 원본 연결을 검증하지 않았습니다.",
+  "gift_model_unavailable": "선물 계산 자료를 읽을 수 없습니다.",
+  "gift_tier_unverified": "선물 네 단계 분류 근거를 확인하지 못했습니다.",
+  "growth_table_unavailable": "성장 재화 표를 읽을 수 없습니다.",
+  "installation_not_probed": "현재 게임 설치본 점검을 실행하지 않았습니다.",
+  "recognition_assets_unavailable": "인식용 파생 자산을 읽을 수 없습니다.",
+  "recognition_coverage_unverified": "실제 인식 가능 범위를 검증하지 않았습니다.",
+  "template_preview_unavailable": "이 템플릿의 실제 이미지를 준비하지 못했습니다.",
+  "generation_receipt_unavailable": "템플릿 생성 근거를 확인하지 못했습니다.",
+  "baseline_unavailable": "비교할 기준 자료를 읽을 수 없습니다.",
+  "change_history_unavailable": "변경·승인 기록을 읽을 수 없습니다.",
+  "update_execution_unavailable": "업데이트 실행 기록이 없습니다.",
+  "release_evidence_unavailable": "배포 산출물의 검증 근거가 없습니다."
+}

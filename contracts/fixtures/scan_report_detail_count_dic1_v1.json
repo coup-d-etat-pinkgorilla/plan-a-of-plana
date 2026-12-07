@@ -1,0 +1,3070 @@
+{
+  "version": 1,
+  "description": "DIC1 synthetic summary inputs; no captured/user data. Defensive cases need not be valid repository entries.",
+  "required_detail_profiles": [
+    "equipment",
+    "activity_reports",
+    "tech_notes",
+    "tactical_bd",
+    "ooparts",
+    "presents",
+    "student_elephs"
+  ],
+  "cases": [
+    {
+      "id": "required_id_equipment",
+      "snapshot": {
+        "scan_kind": "inventory",
+        "terminal": "completed",
+        "candidates": [
+          {
+            "candidate_id": "synthetic-1",
+            "session_id": "synthetic-session",
+            "generation": 1,
+            "revision": 1,
+            "scan_kind": "inventory",
+            "payload": {
+              "version": 1,
+              "catalog_revision": "synthetic",
+              "entries": [
+                {
+                  "key": "synthetic_item",
+                  "item_id": "synthetic_item",
+                  "quantity": "42",
+                  "observed_slot": 7,
+                  "inventory_scan_profile": "equipment"
+                }
+              ]
+            },
+            "evidence": [
+              {
+                "field": "entries[7].item_id",
+                "source": "inventory_detail_template",
+                "status": "ok",
+                "confidence": 1.0,
+                "note": ""
+              }
+            ],
+            "review_required": false,
+            "approved": false,
+            "audit": []
+          }
+        ]
+      },
+      "expected": {
+        "fallback_cells": 0,
+        "unconfirmed_cells": 0,
+        "failed_slots": 0
+      }
+    },
+    {
+      "id": "required_id_activity_reports",
+      "snapshot": {
+        "scan_kind": "inventory",
+        "terminal": "completed",
+        "candidates": [
+          {
+            "candidate_id": "synthetic-1",
+            "session_id": "synthetic-session",
+            "generation": 1,
+            "revision": 1,
+            "scan_kind": "inventory",
+            "payload": {
+              "version": 1,
+              "catalog_revision": "synthetic",
+              "entries": [
+                {
+                  "key": "synthetic_item",
+                  "item_id": "synthetic_item",
+                  "quantity": "42",
+                  "observed_slot": 7,
+                  "inventory_scan_profile": "activity_reports"
+                }
+              ]
+            },
+            "evidence": [
+              {
+                "field": "entries[7].item_id",
+                "source": "inventory_detail_template",
+                "status": "ok",
+                "confidence": 1.0,
+                "note": ""
+              }
+            ],
+            "review_required": false,
+            "approved": false,
+            "audit": []
+          }
+        ]
+      },
+      "expected": {
+        "fallback_cells": 0,
+        "unconfirmed_cells": 0,
+        "failed_slots": 0
+      }
+    },
+    {
+      "id": "required_id_tech_notes",
+      "snapshot": {
+        "scan_kind": "inventory",
+        "terminal": "completed",
+        "candidates": [
+          {
+            "candidate_id": "synthetic-1",
+            "session_id": "synthetic-session",
+            "generation": 1,
+            "revision": 1,
+            "scan_kind": "inventory",
+            "payload": {
+              "version": 1,
+              "catalog_revision": "synthetic",
+              "entries": [
+                {
+                  "key": "synthetic_item",
+                  "item_id": "synthetic_item",
+                  "quantity": "42",
+                  "observed_slot": 7,
+                  "inventory_scan_profile": "tech_notes"
+                }
+              ]
+            },
+            "evidence": [
+              {
+                "field": "entries[7].item_id",
+                "source": "inventory_detail_template",
+                "status": "ok",
+                "confidence": 1.0,
+                "note": ""
+              }
+            ],
+            "review_required": false,
+            "approved": false,
+            "audit": []
+          }
+        ]
+      },
+      "expected": {
+        "fallback_cells": 0,
+        "unconfirmed_cells": 0,
+        "failed_slots": 0
+      }
+    },
+    {
+      "id": "required_id_tactical_bd",
+      "snapshot": {
+        "scan_kind": "inventory",
+        "terminal": "completed",
+        "candidates": [
+          {
+            "candidate_id": "synthetic-1",
+            "session_id": "synthetic-session",
+            "generation": 1,
+            "revision": 1,
+            "scan_kind": "inventory",
+            "payload": {
+              "version": 1,
+              "catalog_revision": "synthetic",
+              "entries": [
+                {
+                  "key": "synthetic_item",
+                  "item_id": "synthetic_item",
+                  "quantity": "42",
+                  "observed_slot": 7,
+                  "inventory_scan_profile": "tactical_bd"
+                }
+              ]
+            },
+            "evidence": [
+              {
+                "field": "entries[7].item_id",
+                "source": "inventory_detail_template",
+                "status": "ok",
+                "confidence": 1.0,
+                "note": ""
+              }
+            ],
+            "review_required": false,
+            "approved": false,
+            "audit": []
+          }
+        ]
+      },
+      "expected": {
+        "fallback_cells": 0,
+        "unconfirmed_cells": 0,
+        "failed_slots": 0
+      }
+    },
+    {
+      "id": "required_id_ooparts",
+      "snapshot": {
+        "scan_kind": "inventory",
+        "terminal": "completed",
+        "candidates": [
+          {
+            "candidate_id": "synthetic-1",
+            "session_id": "synthetic-session",
+            "generation": 1,
+            "revision": 1,
+            "scan_kind": "inventory",
+            "payload": {
+              "version": 1,
+              "catalog_revision": "synthetic",
+              "entries": [
+                {
+                  "key": "synthetic_item",
+                  "item_id": "synthetic_item",
+                  "quantity": "42",
+                  "observed_slot": 7,
+                  "inventory_scan_profile": "ooparts"
+                }
+              ]
+            },
+            "evidence": [
+              {
+                "field": "entries[7].item_id",
+                "source": "inventory_detail_template",
+                "status": "ok",
+                "confidence": 1.0,
+                "note": ""
+              }
+            ],
+            "review_required": false,
+            "approved": false,
+            "audit": []
+          }
+        ]
+      },
+      "expected": {
+        "fallback_cells": 0,
+        "unconfirmed_cells": 0,
+        "failed_slots": 0
+      }
+    },
+    {
+      "id": "required_id_presents",
+      "snapshot": {
+        "scan_kind": "inventory",
+        "terminal": "completed",
+        "candidates": [
+          {
+            "candidate_id": "synthetic-1",
+            "session_id": "synthetic-session",
+            "generation": 1,
+            "revision": 1,
+            "scan_kind": "inventory",
+            "payload": {
+              "version": 1,
+              "catalog_revision": "synthetic",
+              "entries": [
+                {
+                  "key": "synthetic_item",
+                  "item_id": "synthetic_item",
+                  "quantity": "42",
+                  "observed_slot": 7,
+                  "inventory_scan_profile": "presents"
+                }
+              ]
+            },
+            "evidence": [
+              {
+                "field": "entries[7].item_id",
+                "source": "inventory_detail_template",
+                "status": "ok",
+                "confidence": 1.0,
+                "note": ""
+              }
+            ],
+            "review_required": false,
+            "approved": false,
+            "audit": []
+          }
+        ]
+      },
+      "expected": {
+        "fallback_cells": 0,
+        "unconfirmed_cells": 0,
+        "failed_slots": 0
+      }
+    },
+    {
+      "id": "required_id_student_elephs",
+      "snapshot": {
+        "scan_kind": "inventory",
+        "terminal": "completed",
+        "candidates": [
+          {
+            "candidate_id": "synthetic-1",
+            "session_id": "synthetic-session",
+            "generation": 1,
+            "revision": 1,
+            "scan_kind": "inventory",
+            "payload": {
+              "version": 1,
+              "catalog_revision": "synthetic",
+              "entries": [
+                {
+                  "key": "synthetic_item",
+                  "item_id": "synthetic_item",
+                  "quantity": "42",
+                  "observed_slot": 7,
+                  "inventory_scan_profile": "student_elephs"
+                }
+              ]
+            },
+            "evidence": [
+              {
+                "field": "entries[7].item_id",
+                "source": "inventory_detail_template",
+                "status": "ok",
+                "confidence": 1.0,
+                "note": ""
+              }
+            ],
+            "review_required": false,
+            "approved": false,
+            "audit": []
+          }
+        ]
+      },
+      "expected": {
+        "fallback_cells": 0,
+        "unconfirmed_cells": 0,
+        "failed_slots": 0
+      }
+    },
+    {
+      "id": "direct_count",
+      "snapshot": {
+        "scan_kind": "inventory",
+        "terminal": "completed",
+        "candidates": [
+          {
+            "candidate_id": "synthetic-1",
+            "session_id": "synthetic-session",
+            "generation": 1,
+            "revision": 1,
+            "scan_kind": "inventory",
+            "payload": {
+              "version": 1,
+              "catalog_revision": "synthetic",
+              "entries": [
+                {
+                  "key": "synthetic_item",
+                  "item_id": "synthetic_item",
+                  "quantity": "42",
+                  "observed_slot": 7,
+                  "inventory_scan_profile": "ooparts"
+                }
+              ]
+            },
+            "evidence": [
+              {
+                "field": "entries[7].item_id",
+                "source": "inventory_detail_template",
+                "status": "ok",
+                "confidence": 1.0,
+                "note": ""
+              },
+              {
+                "field": "entries[7].quantity",
+                "source": "inventory_detail_count",
+                "status": "ok",
+                "confidence": 1.0,
+                "note": ""
+              }
+            ],
+            "review_required": false,
+            "approved": false,
+            "audit": []
+          }
+        ]
+      },
+      "expected": {
+        "fallback_cells": 0,
+        "unconfirmed_cells": 0,
+        "failed_slots": 0
+      }
+    },
+    {
+      "id": "slots_alias",
+      "snapshot": {
+        "scan_kind": "inventory",
+        "terminal": "completed",
+        "candidates": [
+          {
+            "candidate_id": "synthetic-1",
+            "session_id": "synthetic-session",
+            "generation": 1,
+            "revision": 1,
+            "scan_kind": "inventory",
+            "payload": {
+              "version": 1,
+              "catalog_revision": "synthetic",
+              "entries": [
+                {
+                  "key": "synthetic_item",
+                  "item_id": "synthetic_item",
+                  "quantity": "42",
+                  "observed_slot": 7,
+                  "inventory_scan_profile": "ooparts"
+                }
+              ]
+            },
+            "evidence": [
+              {
+                "field": "slots[7].item_id",
+                "source": "inventory_detail_template",
+                "status": "ok",
+                "confidence": 1.0,
+                "note": ""
+              }
+            ],
+            "review_required": false,
+            "approved": false,
+            "audit": []
+          }
+        ]
+      },
+      "expected": {
+        "fallback_cells": 0,
+        "unconfirmed_cells": 0,
+        "failed_slots": 0
+      }
+    },
+    {
+      "id": "payload_order_is_not_slot",
+      "snapshot": {
+        "scan_kind": "inventory",
+        "terminal": "completed",
+        "candidates": [
+          {
+            "candidate_id": "synthetic-1",
+            "session_id": "synthetic-session",
+            "generation": 1,
+            "revision": 1,
+            "scan_kind": "inventory",
+            "payload": {
+              "version": 1,
+              "catalog_revision": "synthetic",
+              "entries": [
+                {
+                  "key": "other",
+                  "item_id": "other",
+                  "quantity": "42",
+                  "observed_slot": 99,
+                  "inventory_scan_profile": "ooparts"
+                },
+                {
+                  "key": "synthetic_item",
+                  "item_id": "synthetic_item",
+                  "quantity": "42",
+                  "observed_slot": 7,
+                  "inventory_scan_profile": "ooparts"
+                }
+              ]
+            },
+            "evidence": [
+              {
+                "field": "entries[7].item_id",
+                "source": "inventory_detail_template",
+                "status": "ok",
+                "confidence": 1.0,
+                "note": ""
+              }
+            ],
+            "review_required": false,
+            "approved": false,
+            "audit": []
+          }
+        ]
+      },
+      "expected": {
+        "fallback_cells": 0,
+        "unconfirmed_cells": 0,
+        "failed_slots": 0
+      }
+    },
+    {
+      "id": "repeated_required_id",
+      "snapshot": {
+        "scan_kind": "inventory",
+        "terminal": "completed",
+        "candidates": [
+          {
+            "candidate_id": "synthetic-1",
+            "session_id": "synthetic-session",
+            "generation": 1,
+            "revision": 1,
+            "scan_kind": "inventory",
+            "payload": {
+              "version": 1,
+              "catalog_revision": "synthetic",
+              "entries": [
+                {
+                  "key": "synthetic_item",
+                  "item_id": "synthetic_item",
+                  "quantity": "42",
+                  "observed_slot": 7,
+                  "inventory_scan_profile": "ooparts"
+                }
+              ]
+            },
+            "evidence": [
+              {
+                "field": "entries[7].item_id",
+                "source": "inventory_detail_template",
+                "status": "ok",
+                "confidence": 1.0,
+                "note": ""
+              },
+              {
+                "field": "entries[7].item_id",
+                "source": "inventory_detail_template",
+                "status": "ok",
+                "confidence": 1.0,
+                "note": ""
+              },
+              {
+                "field": "slots[7].item_id",
+                "source": "inventory_detail_template",
+                "status": "ok",
+                "confidence": 1.0,
+                "note": ""
+              }
+            ],
+            "review_required": false,
+            "approved": false,
+            "audit": []
+          }
+        ]
+      },
+      "expected": {
+        "fallback_cells": 0,
+        "unconfirmed_cells": 0,
+        "failed_slots": 0
+      }
+    },
+    {
+      "id": "profile_null",
+      "snapshot": {
+        "scan_kind": "inventory",
+        "terminal": "completed",
+        "candidates": [
+          {
+            "candidate_id": "synthetic-1",
+            "session_id": "synthetic-session",
+            "generation": 1,
+            "revision": 1,
+            "scan_kind": "inventory",
+            "payload": {
+              "version": 1,
+              "catalog_revision": "synthetic",
+              "entries": [
+                {
+                  "key": "synthetic_item",
+                  "item_id": "synthetic_item",
+                  "quantity": "42",
+                  "observed_slot": 7,
+                  "inventory_scan_profile": null
+                }
+              ]
+            },
+            "evidence": [
+              {
+                "field": "entries[7].item_id",
+                "source": "inventory_detail_template",
+                "status": "ok",
+                "confidence": 1.0,
+                "note": ""
+              }
+            ],
+            "review_required": false,
+            "approved": false,
+            "audit": []
+          }
+        ]
+      },
+      "expected": {
+        "fallback_cells": 1,
+        "unconfirmed_cells": 0,
+        "failed_slots": 0
+      }
+    },
+    {
+      "id": "profile_visible_grid",
+      "snapshot": {
+        "scan_kind": "inventory",
+        "terminal": "completed",
+        "candidates": [
+          {
+            "candidate_id": "synthetic-1",
+            "session_id": "synthetic-session",
+            "generation": 1,
+            "revision": 1,
+            "scan_kind": "inventory",
+            "payload": {
+              "version": 1,
+              "catalog_revision": "synthetic",
+              "entries": [
+                {
+                  "key": "synthetic_item",
+                  "item_id": "synthetic_item",
+                  "quantity": "42",
+                  "observed_slot": 7,
+                  "inventory_scan_profile": "visible-grid"
+                }
+              ]
+            },
+            "evidence": [
+              {
+                "field": "entries[7].item_id",
+                "source": "inventory_detail_template",
+                "status": "ok",
+                "confidence": 1.0,
+                "note": ""
+              }
+            ],
+            "review_required": false,
+            "approved": false,
+            "audit": []
+          }
+        ]
+      },
+      "expected": {
+        "fallback_cells": 1,
+        "unconfirmed_cells": 0,
+        "failed_slots": 0
+      }
+    },
+    {
+      "id": "profile_unknown",
+      "snapshot": {
+        "scan_kind": "inventory",
+        "terminal": "completed",
+        "candidates": [
+          {
+            "candidate_id": "synthetic-1",
+            "session_id": "synthetic-session",
+            "generation": 1,
+            "revision": 1,
+            "scan_kind": "inventory",
+            "payload": {
+              "version": 1,
+              "catalog_revision": "synthetic",
+              "entries": [
+                {
+                  "key": "synthetic_item",
+                  "item_id": "synthetic_item",
+                  "quantity": "42",
+                  "observed_slot": 7,
+                  "inventory_scan_profile": "future_profile"
+                }
+              ]
+            },
+            "evidence": [
+              {
+                "field": "entries[7].item_id",
+                "source": "inventory_detail_template",
+                "status": "ok",
+                "confidence": 1.0,
+                "note": ""
+              }
+            ],
+            "review_required": false,
+            "approved": false,
+            "audit": []
+          }
+        ]
+      },
+      "expected": {
+        "fallback_cells": 1,
+        "unconfirmed_cells": 0,
+        "failed_slots": 0
+      }
+    },
+    {
+      "id": "profile_empty",
+      "snapshot": {
+        "scan_kind": "inventory",
+        "terminal": "completed",
+        "candidates": [
+          {
+            "candidate_id": "synthetic-1",
+            "session_id": "synthetic-session",
+            "generation": 1,
+            "revision": 1,
+            "scan_kind": "inventory",
+            "payload": {
+              "version": 1,
+              "catalog_revision": "synthetic",
+              "entries": [
+                {
+                  "key": "synthetic_item",
+                  "item_id": "synthetic_item",
+                  "quantity": "42",
+                  "observed_slot": 7,
+                  "inventory_scan_profile": ""
+                }
+              ]
+            },
+            "evidence": [
+              {
+                "field": "entries[7].item_id",
+                "source": "inventory_detail_template",
+                "status": "ok",
+                "confidence": 1.0,
+                "note": ""
+              }
+            ],
+            "review_required": false,
+            "approved": false,
+            "audit": []
+          }
+        ]
+      },
+      "expected": {
+        "fallback_cells": 1,
+        "unconfirmed_cells": 0,
+        "failed_slots": 0
+      }
+    },
+    {
+      "id": "profile_absent",
+      "snapshot": {
+        "scan_kind": "inventory",
+        "terminal": "completed",
+        "candidates": [
+          {
+            "candidate_id": "synthetic-1",
+            "session_id": "synthetic-session",
+            "generation": 1,
+            "revision": 1,
+            "scan_kind": "inventory",
+            "payload": {
+              "version": 1,
+              "catalog_revision": "synthetic",
+              "entries": [
+                {
+                  "key": "synthetic_item",
+                  "item_id": "synthetic_item",
+                  "quantity": "42",
+                  "observed_slot": 7
+                }
+              ]
+            },
+            "evidence": [
+              {
+                "field": "entries[7].item_id",
+                "source": "inventory_detail_template",
+                "status": "ok",
+                "confidence": 1.0,
+                "note": ""
+              }
+            ],
+            "review_required": false,
+            "approved": false,
+            "audit": []
+          }
+        ]
+      },
+      "expected": {
+        "fallback_cells": 1,
+        "unconfirmed_cells": 0,
+        "failed_slots": 0
+      }
+    },
+    {
+      "id": "entry_absent",
+      "snapshot": {
+        "scan_kind": "inventory",
+        "terminal": "completed",
+        "candidates": [
+          {
+            "candidate_id": "synthetic-1",
+            "session_id": "synthetic-session",
+            "generation": 1,
+            "revision": 1,
+            "scan_kind": "inventory",
+            "payload": {
+              "version": 1,
+              "catalog_revision": "synthetic",
+              "entries": []
+            },
+            "evidence": [
+              {
+                "field": "entries[7].item_id",
+                "source": "inventory_detail_template",
+                "status": "ok",
+                "confidence": 1.0,
+                "note": ""
+              }
+            ],
+            "review_required": false,
+            "approved": false,
+            "audit": []
+          }
+        ]
+      },
+      "expected": {
+        "fallback_cells": 1,
+        "unconfirmed_cells": 0,
+        "failed_slots": 0
+      }
+    },
+    {
+      "id": "slot_mismatch",
+      "snapshot": {
+        "scan_kind": "inventory",
+        "terminal": "completed",
+        "candidates": [
+          {
+            "candidate_id": "synthetic-1",
+            "session_id": "synthetic-session",
+            "generation": 1,
+            "revision": 1,
+            "scan_kind": "inventory",
+            "payload": {
+              "version": 1,
+              "catalog_revision": "synthetic",
+              "entries": [
+                {
+                  "key": "synthetic_item",
+                  "item_id": "synthetic_item",
+                  "quantity": "42",
+                  "observed_slot": 0,
+                  "inventory_scan_profile": "ooparts"
+                }
+              ]
+            },
+            "evidence": [
+              {
+                "field": "entries[7].item_id",
+                "source": "inventory_detail_template",
+                "status": "ok",
+                "confidence": 1.0,
+                "note": ""
+              }
+            ],
+            "review_required": false,
+            "approved": false,
+            "audit": []
+          }
+        ]
+      },
+      "expected": {
+        "fallback_cells": 1,
+        "unconfirmed_cells": 0,
+        "failed_slots": 0
+      }
+    },
+    {
+      "id": "duplicate_binding",
+      "snapshot": {
+        "scan_kind": "inventory",
+        "terminal": "completed",
+        "candidates": [
+          {
+            "candidate_id": "synthetic-1",
+            "session_id": "synthetic-session",
+            "generation": 1,
+            "revision": 1,
+            "scan_kind": "inventory",
+            "payload": {
+              "version": 1,
+              "catalog_revision": "synthetic",
+              "entries": [
+                {
+                  "key": "synthetic_item",
+                  "item_id": "synthetic_item",
+                  "quantity": "42",
+                  "observed_slot": 7,
+                  "inventory_scan_profile": "ooparts"
+                },
+                {
+                  "key": "other",
+                  "item_id": "other",
+                  "quantity": "42",
+                  "observed_slot": 7,
+                  "inventory_scan_profile": "ooparts"
+                }
+              ]
+            },
+            "evidence": [
+              {
+                "field": "entries[7].item_id",
+                "source": "inventory_detail_template",
+                "status": "ok",
+                "confidence": 1.0,
+                "note": ""
+              }
+            ],
+            "review_required": false,
+            "approved": false,
+            "audit": []
+          }
+        ]
+      },
+      "expected": {
+        "fallback_cells": 1,
+        "unconfirmed_cells": 0,
+        "failed_slots": 0
+      }
+    },
+    {
+      "id": "three_duplicate_bindings",
+      "snapshot": {
+        "scan_kind": "inventory",
+        "terminal": "completed",
+        "candidates": [
+          {
+            "candidate_id": "synthetic-1",
+            "session_id": "synthetic-session",
+            "generation": 1,
+            "revision": 1,
+            "scan_kind": "inventory",
+            "payload": {
+              "version": 1,
+              "catalog_revision": "synthetic",
+              "entries": [
+                {
+                  "key": "synthetic_item",
+                  "item_id": "synthetic_item",
+                  "quantity": "42",
+                  "observed_slot": 7,
+                  "inventory_scan_profile": "ooparts"
+                },
+                {
+                  "key": "synthetic_item",
+                  "item_id": "synthetic_item",
+                  "quantity": "42",
+                  "observed_slot": 7,
+                  "inventory_scan_profile": "ooparts"
+                },
+                {
+                  "key": "synthetic_item",
+                  "item_id": "synthetic_item",
+                  "quantity": "42",
+                  "observed_slot": 7,
+                  "inventory_scan_profile": "ooparts"
+                }
+              ]
+            },
+            "evidence": [
+              {
+                "field": "entries[7].item_id",
+                "source": "inventory_detail_template",
+                "status": "ok",
+                "confidence": 1.0,
+                "note": ""
+              }
+            ],
+            "review_required": false,
+            "approved": false,
+            "audit": []
+          }
+        ]
+      },
+      "expected": {
+        "fallback_cells": 1,
+        "unconfirmed_cells": 0,
+        "failed_slots": 0
+      }
+    },
+    {
+      "id": "string_slot",
+      "snapshot": {
+        "scan_kind": "inventory",
+        "terminal": "completed",
+        "candidates": [
+          {
+            "candidate_id": "synthetic-1",
+            "session_id": "synthetic-session",
+            "generation": 1,
+            "revision": 1,
+            "scan_kind": "inventory",
+            "payload": {
+              "version": 1,
+              "catalog_revision": "synthetic",
+              "entries": [
+                {
+                  "key": "synthetic_item",
+                  "item_id": "synthetic_item",
+                  "quantity": "42",
+                  "observed_slot": "7",
+                  "inventory_scan_profile": "ooparts"
+                }
+              ]
+            },
+            "evidence": [
+              {
+                "field": "entries[7].item_id",
+                "source": "inventory_detail_template",
+                "status": "ok",
+                "confidence": 1.0,
+                "note": ""
+              }
+            ],
+            "review_required": false,
+            "approved": false,
+            "audit": []
+          }
+        ]
+      },
+      "expected": {
+        "fallback_cells": 1,
+        "unconfirmed_cells": 0,
+        "failed_slots": 0
+      }
+    },
+    {
+      "id": "boolean_slot",
+      "snapshot": {
+        "scan_kind": "inventory",
+        "terminal": "completed",
+        "candidates": [
+          {
+            "candidate_id": "synthetic-1",
+            "session_id": "synthetic-session",
+            "generation": 1,
+            "revision": 1,
+            "scan_kind": "inventory",
+            "payload": {
+              "version": 1,
+              "catalog_revision": "synthetic",
+              "entries": [
+                {
+                  "key": "synthetic_item",
+                  "item_id": "synthetic_item",
+                  "quantity": "42",
+                  "observed_slot": true,
+                  "inventory_scan_profile": "ooparts"
+                }
+              ]
+            },
+            "evidence": [
+              {
+                "field": "entries[1].item_id",
+                "source": "inventory_detail_template",
+                "status": "ok",
+                "confidence": 1.0,
+                "note": ""
+              }
+            ],
+            "review_required": false,
+            "approved": false,
+            "audit": []
+          }
+        ]
+      },
+      "expected": {
+        "fallback_cells": 1,
+        "unconfirmed_cells": 0,
+        "failed_slots": 0
+      }
+    },
+    {
+      "id": "item_null",
+      "snapshot": {
+        "scan_kind": "inventory",
+        "terminal": "completed",
+        "candidates": [
+          {
+            "candidate_id": "synthetic-1",
+            "session_id": "synthetic-session",
+            "generation": 1,
+            "revision": 1,
+            "scan_kind": "inventory",
+            "payload": {
+              "version": 1,
+              "catalog_revision": "synthetic",
+              "entries": [
+                {
+                  "key": null,
+                  "item_id": null,
+                  "quantity": "42",
+                  "observed_slot": 7,
+                  "inventory_scan_profile": "ooparts"
+                }
+              ]
+            },
+            "evidence": [
+              {
+                "field": "entries[7].item_id",
+                "source": "inventory_detail_template",
+                "status": "ok",
+                "confidence": 1.0,
+                "note": ""
+              }
+            ],
+            "review_required": false,
+            "approved": false,
+            "audit": []
+          }
+        ]
+      },
+      "expected": {
+        "fallback_cells": 1,
+        "unconfirmed_cells": 0,
+        "failed_slots": 0
+      }
+    },
+    {
+      "id": "item_empty",
+      "snapshot": {
+        "scan_kind": "inventory",
+        "terminal": "completed",
+        "candidates": [
+          {
+            "candidate_id": "synthetic-1",
+            "session_id": "synthetic-session",
+            "generation": 1,
+            "revision": 1,
+            "scan_kind": "inventory",
+            "payload": {
+              "version": 1,
+              "catalog_revision": "synthetic",
+              "entries": [
+                {
+                  "key": "",
+                  "item_id": "",
+                  "quantity": "42",
+                  "observed_slot": 7,
+                  "inventory_scan_profile": "ooparts"
+                }
+              ]
+            },
+            "evidence": [
+              {
+                "field": "entries[7].item_id",
+                "source": "inventory_detail_template",
+                "status": "ok",
+                "confidence": 1.0,
+                "note": ""
+              }
+            ],
+            "review_required": false,
+            "approved": false,
+            "audit": []
+          }
+        ]
+      },
+      "expected": {
+        "fallback_cells": 1,
+        "unconfirmed_cells": 0,
+        "failed_slots": 0
+      }
+    },
+    {
+      "id": "item_invalid",
+      "snapshot": {
+        "scan_kind": "inventory",
+        "terminal": "completed",
+        "candidates": [
+          {
+            "candidate_id": "synthetic-1",
+            "session_id": "synthetic-session",
+            "generation": 1,
+            "revision": 1,
+            "scan_kind": "inventory",
+            "payload": {
+              "version": 1,
+              "catalog_revision": "synthetic",
+              "entries": [
+                {
+                  "key": "bad token",
+                  "item_id": "bad token",
+                  "quantity": "42",
+                  "observed_slot": 7,
+                  "inventory_scan_profile": "ooparts"
+                }
+              ]
+            },
+            "evidence": [
+              {
+                "field": "entries[7].item_id",
+                "source": "inventory_detail_template",
+                "status": "ok",
+                "confidence": 1.0,
+                "note": ""
+              }
+            ],
+            "review_required": false,
+            "approved": false,
+            "audit": []
+          }
+        ]
+      },
+      "expected": {
+        "fallback_cells": 1,
+        "unconfirmed_cells": 0,
+        "failed_slots": 0
+      }
+    },
+    {
+      "id": "item_absent",
+      "snapshot": {
+        "scan_kind": "inventory",
+        "terminal": "completed",
+        "candidates": [
+          {
+            "candidate_id": "synthetic-1",
+            "session_id": "synthetic-session",
+            "generation": 1,
+            "revision": 1,
+            "scan_kind": "inventory",
+            "payload": {
+              "version": 1,
+              "catalog_revision": "synthetic",
+              "entries": [
+                {
+                  "key": "synthetic_item",
+                  "quantity": "42",
+                  "observed_slot": 7,
+                  "inventory_scan_profile": "ooparts"
+                }
+              ]
+            },
+            "evidence": [
+              {
+                "field": "entries[7].item_id",
+                "source": "inventory_detail_template",
+                "status": "ok",
+                "confidence": 1.0,
+                "note": ""
+              }
+            ],
+            "review_required": false,
+            "approved": false,
+            "audit": []
+          }
+        ]
+      },
+      "expected": {
+        "fallback_cells": 1,
+        "unconfirmed_cells": 0,
+        "failed_slots": 0
+      }
+    },
+    {
+      "id": "id_status_verified",
+      "snapshot": {
+        "scan_kind": "inventory",
+        "terminal": "completed",
+        "candidates": [
+          {
+            "candidate_id": "synthetic-1",
+            "session_id": "synthetic-session",
+            "generation": 1,
+            "revision": 1,
+            "scan_kind": "inventory",
+            "payload": {
+              "version": 1,
+              "catalog_revision": "synthetic",
+              "entries": [
+                {
+                  "key": "synthetic_item",
+                  "item_id": "synthetic_item",
+                  "quantity": "42",
+                  "observed_slot": 7,
+                  "inventory_scan_profile": "ooparts"
+                }
+              ]
+            },
+            "evidence": [
+              {
+                "field": "entries[7].item_id",
+                "source": "inventory_detail_template",
+                "status": "verified",
+                "confidence": 1.0,
+                "note": ""
+              }
+            ],
+            "review_required": false,
+            "approved": false,
+            "audit": []
+          }
+        ]
+      },
+      "expected": {
+        "fallback_cells": 1,
+        "unconfirmed_cells": 0,
+        "failed_slots": 0
+      }
+    },
+    {
+      "id": "id_status_inferred",
+      "snapshot": {
+        "scan_kind": "inventory",
+        "terminal": "completed",
+        "candidates": [
+          {
+            "candidate_id": "synthetic-1",
+            "session_id": "synthetic-session",
+            "generation": 1,
+            "revision": 1,
+            "scan_kind": "inventory",
+            "payload": {
+              "version": 1,
+              "catalog_revision": "synthetic",
+              "entries": [
+                {
+                  "key": "synthetic_item",
+                  "item_id": "synthetic_item",
+                  "quantity": "42",
+                  "observed_slot": 7,
+                  "inventory_scan_profile": "ooparts"
+                }
+              ]
+            },
+            "evidence": [
+              {
+                "field": "entries[7].item_id",
+                "source": "inventory_detail_template",
+                "status": "inferred",
+                "confidence": 1.0,
+                "note": ""
+              }
+            ],
+            "review_required": false,
+            "approved": false,
+            "audit": []
+          }
+        ]
+      },
+      "expected": {
+        "fallback_cells": 1,
+        "unconfirmed_cells": 0,
+        "failed_slots": 0
+      }
+    },
+    {
+      "id": "id_status_uncertain",
+      "snapshot": {
+        "scan_kind": "inventory",
+        "terminal": "completed",
+        "candidates": [
+          {
+            "candidate_id": "synthetic-1",
+            "session_id": "synthetic-session",
+            "generation": 1,
+            "revision": 1,
+            "scan_kind": "inventory",
+            "payload": {
+              "version": 1,
+              "catalog_revision": "synthetic",
+              "entries": [
+                {
+                  "key": "synthetic_item",
+                  "item_id": "synthetic_item",
+                  "quantity": "42",
+                  "observed_slot": 7,
+                  "inventory_scan_profile": "ooparts"
+                }
+              ]
+            },
+            "evidence": [
+              {
+                "field": "entries[7].item_id",
+                "source": "inventory_detail_template",
+                "status": "uncertain",
+                "confidence": 1.0,
+                "note": ""
+              }
+            ],
+            "review_required": false,
+            "approved": false,
+            "audit": []
+          }
+        ]
+      },
+      "expected": {
+        "fallback_cells": 1,
+        "unconfirmed_cells": 1,
+        "failed_slots": 1
+      }
+    },
+    {
+      "id": "id_status_partial",
+      "snapshot": {
+        "scan_kind": "inventory",
+        "terminal": "completed",
+        "candidates": [
+          {
+            "candidate_id": "synthetic-1",
+            "session_id": "synthetic-session",
+            "generation": 1,
+            "revision": 1,
+            "scan_kind": "inventory",
+            "payload": {
+              "version": 1,
+              "catalog_revision": "synthetic",
+              "entries": [
+                {
+                  "key": "synthetic_item",
+                  "item_id": "synthetic_item",
+                  "quantity": "42",
+                  "observed_slot": 7,
+                  "inventory_scan_profile": "ooparts"
+                }
+              ]
+            },
+            "evidence": [
+              {
+                "field": "entries[7].item_id",
+                "source": "inventory_detail_template",
+                "status": "partial",
+                "confidence": 1.0,
+                "note": ""
+              }
+            ],
+            "review_required": false,
+            "approved": false,
+            "audit": []
+          }
+        ]
+      },
+      "expected": {
+        "fallback_cells": 1,
+        "unconfirmed_cells": 1,
+        "failed_slots": 1
+      }
+    },
+    {
+      "id": "id_status_conflict",
+      "snapshot": {
+        "scan_kind": "inventory",
+        "terminal": "completed",
+        "candidates": [
+          {
+            "candidate_id": "synthetic-1",
+            "session_id": "synthetic-session",
+            "generation": 1,
+            "revision": 1,
+            "scan_kind": "inventory",
+            "payload": {
+              "version": 1,
+              "catalog_revision": "synthetic",
+              "entries": [
+                {
+                  "key": "synthetic_item",
+                  "item_id": "synthetic_item",
+                  "quantity": "42",
+                  "observed_slot": 7,
+                  "inventory_scan_profile": "ooparts"
+                }
+              ]
+            },
+            "evidence": [
+              {
+                "field": "entries[7].item_id",
+                "source": "inventory_detail_template",
+                "status": "conflict",
+                "confidence": 1.0,
+                "note": ""
+              }
+            ],
+            "review_required": false,
+            "approved": false,
+            "audit": []
+          }
+        ]
+      },
+      "expected": {
+        "fallback_cells": 1,
+        "unconfirmed_cells": 1,
+        "failed_slots": 1
+      }
+    },
+    {
+      "id": "explicit_field_suffix",
+      "snapshot": {
+        "scan_kind": "inventory",
+        "terminal": "completed",
+        "candidates": [
+          {
+            "candidate_id": "synthetic-1",
+            "session_id": "synthetic-session",
+            "generation": 1,
+            "revision": 1,
+            "scan_kind": "inventory",
+            "payload": {
+              "version": 1,
+              "catalog_revision": "synthetic",
+              "entries": [
+                {
+                  "key": "synthetic_item",
+                  "item_id": "synthetic_item",
+                  "quantity": "42",
+                  "observed_slot": 7,
+                  "inventory_scan_profile": "ooparts"
+                }
+              ]
+            },
+            "evidence": [
+              {
+                "field": "entries[7].item_id_fallback",
+                "source": "inventory_detail_template",
+                "status": "ok",
+                "confidence": 1.0,
+                "note": ""
+              }
+            ],
+            "review_required": false,
+            "approved": false,
+            "audit": []
+          }
+        ]
+      },
+      "expected": {
+        "fallback_cells": 1,
+        "unconfirmed_cells": 0,
+        "failed_slots": 0
+      }
+    },
+    {
+      "id": "wrong_field",
+      "snapshot": {
+        "scan_kind": "inventory",
+        "terminal": "completed",
+        "candidates": [
+          {
+            "candidate_id": "synthetic-1",
+            "session_id": "synthetic-session",
+            "generation": 1,
+            "revision": 1,
+            "scan_kind": "inventory",
+            "payload": {
+              "version": 1,
+              "catalog_revision": "synthetic",
+              "entries": [
+                {
+                  "key": "synthetic_item",
+                  "item_id": "synthetic_item",
+                  "quantity": "42",
+                  "observed_slot": 7,
+                  "inventory_scan_profile": "ooparts"
+                }
+              ]
+            },
+            "evidence": [
+              {
+                "field": "entries[7].quantity",
+                "source": "inventory_detail_template",
+                "status": "ok",
+                "confidence": 1.0,
+                "note": ""
+              }
+            ],
+            "review_required": false,
+            "approved": false,
+            "audit": []
+          }
+        ]
+      },
+      "expected": {
+        "fallback_cells": 1,
+        "unconfirmed_cells": 0,
+        "failed_slots": 0
+      }
+    },
+    {
+      "id": "whole_slot",
+      "snapshot": {
+        "scan_kind": "inventory",
+        "terminal": "completed",
+        "candidates": [
+          {
+            "candidate_id": "synthetic-1",
+            "session_id": "synthetic-session",
+            "generation": 1,
+            "revision": 1,
+            "scan_kind": "inventory",
+            "payload": {
+              "version": 1,
+              "catalog_revision": "synthetic",
+              "entries": [
+                {
+                  "key": "synthetic_item",
+                  "item_id": "synthetic_item",
+                  "quantity": "42",
+                  "observed_slot": 7,
+                  "inventory_scan_profile": "ooparts"
+                }
+              ]
+            },
+            "evidence": [
+              {
+                "field": "slots[7]",
+                "source": "inventory_detail_template",
+                "status": "ok",
+                "confidence": 1.0,
+                "note": ""
+              }
+            ],
+            "review_required": false,
+            "approved": false,
+            "audit": []
+          }
+        ]
+      },
+      "expected": {
+        "fallback_cells": 1,
+        "unconfirmed_cells": 0,
+        "failed_slots": 0
+      }
+    },
+    {
+      "id": "same_cell_real_fallback",
+      "snapshot": {
+        "scan_kind": "inventory",
+        "terminal": "completed",
+        "candidates": [
+          {
+            "candidate_id": "synthetic-1",
+            "session_id": "synthetic-session",
+            "generation": 1,
+            "revision": 1,
+            "scan_kind": "inventory",
+            "payload": {
+              "version": 1,
+              "catalog_revision": "synthetic",
+              "entries": [
+                {
+                  "key": "synthetic_item",
+                  "item_id": "synthetic_item",
+                  "quantity": "42",
+                  "observed_slot": 7,
+                  "inventory_scan_profile": "ooparts"
+                }
+              ]
+            },
+            "evidence": [
+              {
+                "field": "entries[7].item_id",
+                "source": "inventory_detail_template",
+                "status": "ok",
+                "confidence": 1.0,
+                "note": ""
+              },
+              {
+                "field": "slots[7].item_id",
+                "source": "verified_grid_detail_fallback",
+                "status": "ok",
+                "confidence": 1.0,
+                "note": ""
+              }
+            ],
+            "review_required": false,
+            "approved": false,
+            "audit": []
+          }
+        ]
+      },
+      "expected": {
+        "fallback_cells": 1,
+        "unconfirmed_cells": 0,
+        "failed_slots": 0
+      }
+    },
+    {
+      "id": "same_cell_reverse_order",
+      "snapshot": {
+        "scan_kind": "inventory",
+        "terminal": "completed",
+        "candidates": [
+          {
+            "candidate_id": "synthetic-1",
+            "session_id": "synthetic-session",
+            "generation": 1,
+            "revision": 1,
+            "scan_kind": "inventory",
+            "payload": {
+              "version": 1,
+              "catalog_revision": "synthetic",
+              "entries": [
+                {
+                  "key": "synthetic_item",
+                  "item_id": "synthetic_item",
+                  "quantity": "42",
+                  "observed_slot": 7,
+                  "inventory_scan_profile": "ooparts"
+                }
+              ]
+            },
+            "evidence": [
+              {
+                "field": "slots[7].item_id",
+                "source": "verified_grid_detail_fallback",
+                "status": "ok",
+                "confidence": 1.0,
+                "note": ""
+              },
+              {
+                "field": "entries[7].item_id",
+                "source": "inventory_detail_template",
+                "status": "ok",
+                "confidence": 1.0,
+                "note": ""
+              }
+            ],
+            "review_required": false,
+            "approved": false,
+            "audit": []
+          }
+        ]
+      },
+      "expected": {
+        "fallback_cells": 1,
+        "unconfirmed_cells": 0,
+        "failed_slots": 0
+      }
+    },
+    {
+      "id": "synth_detail_stays",
+      "snapshot": {
+        "scan_kind": "inventory",
+        "terminal": "completed",
+        "candidates": [
+          {
+            "candidate_id": "synthetic-1",
+            "session_id": "synthetic-session",
+            "generation": 1,
+            "revision": 1,
+            "scan_kind": "inventory",
+            "payload": {
+              "version": 1,
+              "catalog_revision": "synthetic",
+              "entries": [
+                {
+                  "key": "synthetic_item",
+                  "item_id": "synthetic_item",
+                  "quantity": "42",
+                  "observed_slot": 7,
+                  "inventory_scan_profile": "ooparts"
+                }
+              ]
+            },
+            "evidence": [
+              {
+                "field": "entries[7].item_id",
+                "source": "synth_detail_icon",
+                "status": "ok",
+                "confidence": 1.0,
+                "note": ""
+              }
+            ],
+            "review_required": false,
+            "approved": false,
+            "audit": []
+          }
+        ]
+      },
+      "expected": {
+        "fallback_cells": 1,
+        "unconfirmed_cells": 0,
+        "failed_slots": 0
+      }
+    },
+    {
+      "id": "panel_partial",
+      "snapshot": {
+        "scan_kind": "inventory",
+        "terminal": "completed",
+        "candidates": [
+          {
+            "candidate_id": "synthetic-1",
+            "session_id": "synthetic-session",
+            "generation": 1,
+            "revision": 1,
+            "scan_kind": "inventory",
+            "payload": {
+              "version": 1,
+              "catalog_revision": "synthetic",
+              "entries": [
+                {
+                  "key": "synthetic_item",
+                  "item_id": "synthetic_item",
+                  "quantity": "42",
+                  "observed_slot": 7,
+                  "inventory_scan_profile": "ooparts"
+                }
+              ]
+            },
+            "evidence": [
+              {
+                "field": "slots[7]",
+                "source": "inventory_detail_panel",
+                "status": "partial",
+                "confidence": 1.0,
+                "note": ""
+              }
+            ],
+            "review_required": false,
+            "approved": false,
+            "audit": []
+          }
+        ]
+      },
+      "expected": {
+        "fallback_cells": 1,
+        "unconfirmed_cells": 1,
+        "failed_slots": 1
+      }
+    },
+    {
+      "id": "quantity_uncertain",
+      "snapshot": {
+        "scan_kind": "inventory",
+        "terminal": "completed",
+        "candidates": [
+          {
+            "candidate_id": "synthetic-1",
+            "session_id": "synthetic-session",
+            "generation": 1,
+            "revision": 1,
+            "scan_kind": "inventory",
+            "payload": {
+              "version": 1,
+              "catalog_revision": "synthetic",
+              "entries": [
+                {
+                  "key": "synthetic_item",
+                  "item_id": "synthetic_item",
+                  "quantity": "42",
+                  "observed_slot": 7,
+                  "inventory_scan_profile": "ooparts"
+                }
+              ]
+            },
+            "evidence": [
+              {
+                "field": "entries[7].item_id",
+                "source": "inventory_detail_template",
+                "status": "ok",
+                "confidence": 1.0,
+                "note": ""
+              },
+              {
+                "field": "entries[7].quantity",
+                "source": "inventory_detail_count",
+                "status": "uncertain",
+                "confidence": 1.0,
+                "note": ""
+              }
+            ],
+            "review_required": false,
+            "approved": false,
+            "audit": []
+          }
+        ]
+      },
+      "expected": {
+        "fallback_cells": 0,
+        "unconfirmed_cells": 1,
+        "failed_slots": 0
+      }
+    },
+    {
+      "id": "inventory_detail_pitch",
+      "snapshot": {
+        "scan_kind": "inventory",
+        "terminal": "completed",
+        "candidates": [
+          {
+            "candidate_id": "synthetic-1",
+            "session_id": "synthetic-session",
+            "generation": 1,
+            "revision": 1,
+            "scan_kind": "inventory",
+            "payload": {
+              "version": 1,
+              "catalog_revision": "synthetic",
+              "entries": [
+                {
+                  "key": "synthetic_item",
+                  "item_id": "synthetic_item",
+                  "quantity": "42",
+                  "observed_slot": 7,
+                  "inventory_scan_profile": "ooparts"
+                }
+              ]
+            },
+            "evidence": [
+              {
+                "field": "entries[7].item_id",
+                "source": "inventory_detail_template",
+                "status": "ok",
+                "confidence": 1.0,
+                "note": ""
+              },
+              {
+                "field": "entries[7].quantity",
+                "source": "inventory_detail_pitch",
+                "status": "ok",
+                "confidence": 1.0,
+                "note": ""
+              }
+            ],
+            "review_required": false,
+            "approved": false,
+            "audit": []
+          }
+        ]
+      },
+      "expected": {
+        "fallback_cells": 1,
+        "unconfirmed_cells": 0,
+        "failed_slots": 0
+      }
+    },
+    {
+      "id": "inventory_detail_pitch_uncertain",
+      "snapshot": {
+        "scan_kind": "inventory",
+        "terminal": "completed",
+        "candidates": [
+          {
+            "candidate_id": "synthetic-1",
+            "session_id": "synthetic-session",
+            "generation": 1,
+            "revision": 1,
+            "scan_kind": "inventory",
+            "payload": {
+              "version": 1,
+              "catalog_revision": "synthetic",
+              "entries": [
+                {
+                  "key": "synthetic_item",
+                  "item_id": "synthetic_item",
+                  "quantity": "42",
+                  "observed_slot": 7,
+                  "inventory_scan_profile": "ooparts"
+                }
+              ]
+            },
+            "evidence": [
+              {
+                "field": "entries[7].item_id",
+                "source": "inventory_detail_template",
+                "status": "ok",
+                "confidence": 1.0,
+                "note": ""
+              },
+              {
+                "field": "entries[7].quantity",
+                "source": "inventory_detail_pitch",
+                "status": "uncertain",
+                "confidence": 1.0,
+                "note": ""
+              }
+            ],
+            "review_required": false,
+            "approved": false,
+            "audit": []
+          }
+        ]
+      },
+      "expected": {
+        "fallback_cells": 1,
+        "unconfirmed_cells": 1,
+        "failed_slots": 0
+      }
+    },
+    {
+      "id": "inventory_detail_pitch_aliases",
+      "snapshot": {
+        "scan_kind": "inventory",
+        "terminal": "completed",
+        "candidates": [
+          {
+            "candidate_id": "synthetic-1",
+            "session_id": "synthetic-session",
+            "generation": 1,
+            "revision": 1,
+            "scan_kind": "inventory",
+            "payload": {
+              "version": 1,
+              "catalog_revision": "synthetic",
+              "entries": [
+                {
+                  "key": "synthetic_item",
+                  "item_id": "synthetic_item",
+                  "quantity": "42",
+                  "observed_slot": 7,
+                  "inventory_scan_profile": "ooparts"
+                }
+              ]
+            },
+            "evidence": [
+              {
+                "field": "entries[7].item_id",
+                "source": "inventory_detail_template",
+                "status": "ok",
+                "confidence": 1.0,
+                "note": ""
+              },
+              {
+                "field": "entries[7].quantity",
+                "source": "inventory_detail_pitch",
+                "status": "ok",
+                "confidence": 1.0,
+                "note": ""
+              },
+              {
+                "field": "slots[7].quantity",
+                "source": "inventory_detail_pitch",
+                "status": "ok",
+                "confidence": 1.0,
+                "note": ""
+              }
+            ],
+            "review_required": false,
+            "approved": false,
+            "audit": []
+          }
+        ]
+      },
+      "expected": {
+        "fallback_cells": 1,
+        "unconfirmed_cells": 0,
+        "failed_slots": 0
+      }
+    },
+    {
+      "id": "inventory_detail_item_bank",
+      "snapshot": {
+        "scan_kind": "inventory",
+        "terminal": "completed",
+        "candidates": [
+          {
+            "candidate_id": "synthetic-1",
+            "session_id": "synthetic-session",
+            "generation": 1,
+            "revision": 1,
+            "scan_kind": "inventory",
+            "payload": {
+              "version": 1,
+              "catalog_revision": "synthetic",
+              "entries": [
+                {
+                  "key": "synthetic_item",
+                  "item_id": "synthetic_item",
+                  "quantity": "42",
+                  "observed_slot": 7,
+                  "inventory_scan_profile": "ooparts"
+                }
+              ]
+            },
+            "evidence": [
+              {
+                "field": "entries[7].item_id",
+                "source": "inventory_detail_template",
+                "status": "ok",
+                "confidence": 1.0,
+                "note": ""
+              },
+              {
+                "field": "entries[7].quantity",
+                "source": "inventory_detail_item_bank",
+                "status": "ok",
+                "confidence": 1.0,
+                "note": ""
+              }
+            ],
+            "review_required": false,
+            "approved": false,
+            "audit": []
+          }
+        ]
+      },
+      "expected": {
+        "fallback_cells": 1,
+        "unconfirmed_cells": 0,
+        "failed_slots": 0
+      }
+    },
+    {
+      "id": "inventory_detail_item_bank_uncertain",
+      "snapshot": {
+        "scan_kind": "inventory",
+        "terminal": "completed",
+        "candidates": [
+          {
+            "candidate_id": "synthetic-1",
+            "session_id": "synthetic-session",
+            "generation": 1,
+            "revision": 1,
+            "scan_kind": "inventory",
+            "payload": {
+              "version": 1,
+              "catalog_revision": "synthetic",
+              "entries": [
+                {
+                  "key": "synthetic_item",
+                  "item_id": "synthetic_item",
+                  "quantity": "42",
+                  "observed_slot": 7,
+                  "inventory_scan_profile": "ooparts"
+                }
+              ]
+            },
+            "evidence": [
+              {
+                "field": "entries[7].item_id",
+                "source": "inventory_detail_template",
+                "status": "ok",
+                "confidence": 1.0,
+                "note": ""
+              },
+              {
+                "field": "entries[7].quantity",
+                "source": "inventory_detail_item_bank",
+                "status": "uncertain",
+                "confidence": 1.0,
+                "note": ""
+              }
+            ],
+            "review_required": false,
+            "approved": false,
+            "audit": []
+          }
+        ]
+      },
+      "expected": {
+        "fallback_cells": 1,
+        "unconfirmed_cells": 1,
+        "failed_slots": 0
+      }
+    },
+    {
+      "id": "inventory_detail_item_bank_aliases",
+      "snapshot": {
+        "scan_kind": "inventory",
+        "terminal": "completed",
+        "candidates": [
+          {
+            "candidate_id": "synthetic-1",
+            "session_id": "synthetic-session",
+            "generation": 1,
+            "revision": 1,
+            "scan_kind": "inventory",
+            "payload": {
+              "version": 1,
+              "catalog_revision": "synthetic",
+              "entries": [
+                {
+                  "key": "synthetic_item",
+                  "item_id": "synthetic_item",
+                  "quantity": "42",
+                  "observed_slot": 7,
+                  "inventory_scan_profile": "ooparts"
+                }
+              ]
+            },
+            "evidence": [
+              {
+                "field": "entries[7].item_id",
+                "source": "inventory_detail_template",
+                "status": "ok",
+                "confidence": 1.0,
+                "note": ""
+              },
+              {
+                "field": "entries[7].quantity",
+                "source": "inventory_detail_item_bank",
+                "status": "ok",
+                "confidence": 1.0,
+                "note": ""
+              },
+              {
+                "field": "slots[7].quantity",
+                "source": "inventory_detail_item_bank",
+                "status": "ok",
+                "confidence": 1.0,
+                "note": ""
+              }
+            ],
+            "review_required": false,
+            "approved": false,
+            "audit": []
+          }
+        ]
+      },
+      "expected": {
+        "fallback_cells": 1,
+        "unconfirmed_cells": 0,
+        "failed_slots": 0
+      }
+    },
+    {
+      "id": "verified_grid_count_fallback",
+      "snapshot": {
+        "scan_kind": "inventory",
+        "terminal": "completed",
+        "candidates": [
+          {
+            "candidate_id": "synthetic-1",
+            "session_id": "synthetic-session",
+            "generation": 1,
+            "revision": 1,
+            "scan_kind": "inventory",
+            "payload": {
+              "version": 1,
+              "catalog_revision": "synthetic",
+              "entries": [
+                {
+                  "key": "synthetic_item",
+                  "item_id": "synthetic_item",
+                  "quantity": "42",
+                  "observed_slot": 7,
+                  "inventory_scan_profile": "ooparts"
+                }
+              ]
+            },
+            "evidence": [
+              {
+                "field": "entries[7].item_id",
+                "source": "inventory_detail_template",
+                "status": "ok",
+                "confidence": 1.0,
+                "note": ""
+              },
+              {
+                "field": "entries[7].quantity",
+                "source": "verified_grid_count_fallback",
+                "status": "ok",
+                "confidence": 1.0,
+                "note": ""
+              }
+            ],
+            "review_required": false,
+            "approved": false,
+            "audit": []
+          }
+        ]
+      },
+      "expected": {
+        "fallback_cells": 1,
+        "unconfirmed_cells": 0,
+        "failed_slots": 0
+      }
+    },
+    {
+      "id": "verified_grid_count_fallback_uncertain",
+      "snapshot": {
+        "scan_kind": "inventory",
+        "terminal": "completed",
+        "candidates": [
+          {
+            "candidate_id": "synthetic-1",
+            "session_id": "synthetic-session",
+            "generation": 1,
+            "revision": 1,
+            "scan_kind": "inventory",
+            "payload": {
+              "version": 1,
+              "catalog_revision": "synthetic",
+              "entries": [
+                {
+                  "key": "synthetic_item",
+                  "item_id": "synthetic_item",
+                  "quantity": "42",
+                  "observed_slot": 7,
+                  "inventory_scan_profile": "ooparts"
+                }
+              ]
+            },
+            "evidence": [
+              {
+                "field": "entries[7].item_id",
+                "source": "inventory_detail_template",
+                "status": "ok",
+                "confidence": 1.0,
+                "note": ""
+              },
+              {
+                "field": "entries[7].quantity",
+                "source": "verified_grid_count_fallback",
+                "status": "uncertain",
+                "confidence": 1.0,
+                "note": ""
+              }
+            ],
+            "review_required": false,
+            "approved": false,
+            "audit": []
+          }
+        ]
+      },
+      "expected": {
+        "fallback_cells": 1,
+        "unconfirmed_cells": 1,
+        "failed_slots": 0
+      }
+    },
+    {
+      "id": "verified_grid_count_fallback_aliases",
+      "snapshot": {
+        "scan_kind": "inventory",
+        "terminal": "completed",
+        "candidates": [
+          {
+            "candidate_id": "synthetic-1",
+            "session_id": "synthetic-session",
+            "generation": 1,
+            "revision": 1,
+            "scan_kind": "inventory",
+            "payload": {
+              "version": 1,
+              "catalog_revision": "synthetic",
+              "entries": [
+                {
+                  "key": "synthetic_item",
+                  "item_id": "synthetic_item",
+                  "quantity": "42",
+                  "observed_slot": 7,
+                  "inventory_scan_profile": "ooparts"
+                }
+              ]
+            },
+            "evidence": [
+              {
+                "field": "entries[7].item_id",
+                "source": "inventory_detail_template",
+                "status": "ok",
+                "confidence": 1.0,
+                "note": ""
+              },
+              {
+                "field": "entries[7].quantity",
+                "source": "verified_grid_count_fallback",
+                "status": "ok",
+                "confidence": 1.0,
+                "note": ""
+              },
+              {
+                "field": "slots[7].quantity",
+                "source": "verified_grid_count_fallback",
+                "status": "ok",
+                "confidence": 1.0,
+                "note": ""
+              }
+            ],
+            "review_required": false,
+            "approved": false,
+            "audit": []
+          }
+        ]
+      },
+      "expected": {
+        "fallback_cells": 1,
+        "unconfirmed_cells": 0,
+        "failed_slots": 0
+      }
+    },
+    {
+      "id": "inventory_detail_pitch_id_not_quantity",
+      "snapshot": {
+        "scan_kind": "inventory",
+        "terminal": "completed",
+        "candidates": [
+          {
+            "candidate_id": "synthetic-1",
+            "session_id": "synthetic-session",
+            "generation": 1,
+            "revision": 1,
+            "scan_kind": "inventory",
+            "payload": {
+              "version": 1,
+              "catalog_revision": "synthetic",
+              "entries": [
+                {
+                  "key": "synthetic_item",
+                  "item_id": "synthetic_item",
+                  "quantity": "42",
+                  "observed_slot": 7,
+                  "inventory_scan_profile": "ooparts"
+                }
+              ]
+            },
+            "evidence": [
+              {
+                "field": "entries[7].item_id",
+                "source": "inventory_detail_pitch",
+                "status": "ok",
+                "confidence": 1.0,
+                "note": ""
+              }
+            ],
+            "review_required": false,
+            "approved": false,
+            "audit": []
+          }
+        ]
+      },
+      "expected": {
+        "fallback_cells": 0,
+        "unconfirmed_cells": 0,
+        "failed_slots": 0
+      }
+    },
+    {
+      "id": "inventory_detail_pitch_non_slot",
+      "snapshot": {
+        "scan_kind": "inventory",
+        "terminal": "completed",
+        "candidates": [
+          {
+            "candidate_id": "synthetic-1",
+            "session_id": "synthetic-session",
+            "generation": 1,
+            "revision": 1,
+            "scan_kind": "inventory",
+            "payload": {
+              "version": 1,
+              "catalog_revision": "synthetic",
+              "entries": [
+                {
+                  "key": "synthetic_item",
+                  "item_id": "synthetic_item",
+                  "quantity": "42",
+                  "observed_slot": 7,
+                  "inventory_scan_profile": "ooparts"
+                }
+              ]
+            },
+            "evidence": [
+              {
+                "field": "quantity",
+                "source": "inventory_detail_pitch",
+                "status": "ok",
+                "confidence": 1.0,
+                "note": ""
+              }
+            ],
+            "review_required": false,
+            "approved": false,
+            "audit": []
+          }
+        ]
+      },
+      "expected": {
+        "fallback_cells": 0,
+        "unconfirmed_cells": 0,
+        "failed_slots": 0
+      }
+    },
+    {
+      "id": "inventory_detail_pitch_visible_grid",
+      "snapshot": {
+        "scan_kind": "inventory",
+        "terminal": "completed",
+        "candidates": [
+          {
+            "candidate_id": "synthetic-1",
+            "session_id": "synthetic-session",
+            "generation": 1,
+            "revision": 1,
+            "scan_kind": "inventory",
+            "payload": {
+              "version": 1,
+              "catalog_revision": "synthetic",
+              "entries": [
+                {
+                  "key": "synthetic_item",
+                  "item_id": "synthetic_item",
+                  "quantity": "42",
+                  "observed_slot": 7,
+                  "inventory_scan_profile": null
+                }
+              ]
+            },
+            "evidence": [
+              {
+                "field": "slots[7].quantity",
+                "source": "inventory_detail_pitch",
+                "status": "ok",
+                "confidence": 1.0,
+                "note": ""
+              }
+            ],
+            "review_required": false,
+            "approved": false,
+            "audit": []
+          }
+        ]
+      },
+      "expected": {
+        "fallback_cells": 1,
+        "unconfirmed_cells": 0,
+        "failed_slots": 0
+      }
+    },
+    {
+      "id": "inventory_detail_item_bank_id_not_quantity",
+      "snapshot": {
+        "scan_kind": "inventory",
+        "terminal": "completed",
+        "candidates": [
+          {
+            "candidate_id": "synthetic-1",
+            "session_id": "synthetic-session",
+            "generation": 1,
+            "revision": 1,
+            "scan_kind": "inventory",
+            "payload": {
+              "version": 1,
+              "catalog_revision": "synthetic",
+              "entries": [
+                {
+                  "key": "synthetic_item",
+                  "item_id": "synthetic_item",
+                  "quantity": "42",
+                  "observed_slot": 7,
+                  "inventory_scan_profile": "ooparts"
+                }
+              ]
+            },
+            "evidence": [
+              {
+                "field": "entries[7].item_id",
+                "source": "inventory_detail_item_bank",
+                "status": "ok",
+                "confidence": 1.0,
+                "note": ""
+              }
+            ],
+            "review_required": false,
+            "approved": false,
+            "audit": []
+          }
+        ]
+      },
+      "expected": {
+        "fallback_cells": 0,
+        "unconfirmed_cells": 0,
+        "failed_slots": 0
+      }
+    },
+    {
+      "id": "inventory_detail_item_bank_non_slot",
+      "snapshot": {
+        "scan_kind": "inventory",
+        "terminal": "completed",
+        "candidates": [
+          {
+            "candidate_id": "synthetic-1",
+            "session_id": "synthetic-session",
+            "generation": 1,
+            "revision": 1,
+            "scan_kind": "inventory",
+            "payload": {
+              "version": 1,
+              "catalog_revision": "synthetic",
+              "entries": [
+                {
+                  "key": "synthetic_item",
+                  "item_id": "synthetic_item",
+                  "quantity": "42",
+                  "observed_slot": 7,
+                  "inventory_scan_profile": "ooparts"
+                }
+              ]
+            },
+            "evidence": [
+              {
+                "field": "quantity",
+                "source": "inventory_detail_item_bank",
+                "status": "ok",
+                "confidence": 1.0,
+                "note": ""
+              }
+            ],
+            "review_required": false,
+            "approved": false,
+            "audit": []
+          }
+        ]
+      },
+      "expected": {
+        "fallback_cells": 0,
+        "unconfirmed_cells": 0,
+        "failed_slots": 0
+      }
+    },
+    {
+      "id": "inventory_detail_item_bank_visible_grid",
+      "snapshot": {
+        "scan_kind": "inventory",
+        "terminal": "completed",
+        "candidates": [
+          {
+            "candidate_id": "synthetic-1",
+            "session_id": "synthetic-session",
+            "generation": 1,
+            "revision": 1,
+            "scan_kind": "inventory",
+            "payload": {
+              "version": 1,
+              "catalog_revision": "synthetic",
+              "entries": [
+                {
+                  "key": "synthetic_item",
+                  "item_id": "synthetic_item",
+                  "quantity": "42",
+                  "observed_slot": 7,
+                  "inventory_scan_profile": null
+                }
+              ]
+            },
+            "evidence": [
+              {
+                "field": "slots[7].quantity",
+                "source": "inventory_detail_item_bank",
+                "status": "ok",
+                "confidence": 1.0,
+                "note": ""
+              }
+            ],
+            "review_required": false,
+            "approved": false,
+            "audit": []
+          }
+        ]
+      },
+      "expected": {
+        "fallback_cells": 1,
+        "unconfirmed_cells": 0,
+        "failed_slots": 0
+      }
+    },
+    {
+      "id": "ignore_shadow",
+      "snapshot": {
+        "scan_kind": "inventory",
+        "terminal": "completed",
+        "candidates": [
+          {
+            "candidate_id": "synthetic-1",
+            "session_id": "synthetic-session",
+            "generation": 1,
+            "revision": 1,
+            "scan_kind": "inventory",
+            "payload": {
+              "version": 1,
+              "catalog_revision": "synthetic",
+              "entries": [
+                {
+                  "key": "synthetic_item",
+                  "item_id": "synthetic_item",
+                  "quantity": "42",
+                  "observed_slot": 7,
+                  "inventory_scan_profile": "ooparts"
+                }
+              ]
+            },
+            "evidence": [
+              {
+                "field": "entries[7].item_id",
+                "source": "inventory_detail_template",
+                "status": "shadow",
+                "confidence": 1.0,
+                "note": ""
+              },
+              {
+                "field": "entries[7].quantity",
+                "source": "inventory_detail_pitch",
+                "status": "shadow",
+                "confidence": 1.0,
+                "note": ""
+              }
+            ],
+            "review_required": false,
+            "approved": false,
+            "audit": []
+          }
+        ]
+      },
+      "expected": {
+        "fallback_cells": 0,
+        "unconfirmed_cells": 0,
+        "failed_slots": 0
+      }
+    },
+    {
+      "id": "ignore_deferred",
+      "snapshot": {
+        "scan_kind": "inventory",
+        "terminal": "completed",
+        "candidates": [
+          {
+            "candidate_id": "synthetic-1",
+            "session_id": "synthetic-session",
+            "generation": 1,
+            "revision": 1,
+            "scan_kind": "inventory",
+            "payload": {
+              "version": 1,
+              "catalog_revision": "synthetic",
+              "entries": [
+                {
+                  "key": "synthetic_item",
+                  "item_id": "synthetic_item",
+                  "quantity": "42",
+                  "observed_slot": 7,
+                  "inventory_scan_profile": "ooparts"
+                }
+              ]
+            },
+            "evidence": [
+              {
+                "field": "entries[7].item_id",
+                "source": "inventory_detail_template",
+                "status": "deferred",
+                "confidence": 1.0,
+                "note": ""
+              },
+              {
+                "field": "entries[7].quantity",
+                "source": "inventory_detail_pitch",
+                "status": "deferred",
+                "confidence": 1.0,
+                "note": ""
+              }
+            ],
+            "review_required": false,
+            "approved": false,
+            "audit": []
+          }
+        ]
+      },
+      "expected": {
+        "fallback_cells": 0,
+        "unconfirmed_cells": 0,
+        "failed_slots": 0
+      }
+    },
+    {
+      "id": "ignore_skipped",
+      "snapshot": {
+        "scan_kind": "inventory",
+        "terminal": "completed",
+        "candidates": [
+          {
+            "candidate_id": "synthetic-1",
+            "session_id": "synthetic-session",
+            "generation": 1,
+            "revision": 1,
+            "scan_kind": "inventory",
+            "payload": {
+              "version": 1,
+              "catalog_revision": "synthetic",
+              "entries": [
+                {
+                  "key": "synthetic_item",
+                  "item_id": "synthetic_item",
+                  "quantity": "42",
+                  "observed_slot": 7,
+                  "inventory_scan_profile": "ooparts"
+                }
+              ]
+            },
+            "evidence": [
+              {
+                "field": "entries[7].item_id",
+                "source": "inventory_detail_template",
+                "status": "skipped",
+                "confidence": 1.0,
+                "note": ""
+              },
+              {
+                "field": "entries[7].quantity",
+                "source": "inventory_detail_pitch",
+                "status": "skipped",
+                "confidence": 1.0,
+                "note": ""
+              }
+            ],
+            "review_required": false,
+            "approved": false,
+            "audit": []
+          }
+        ]
+      },
+      "expected": {
+        "fallback_cells": 0,
+        "unconfirmed_cells": 0,
+        "failed_slots": 0
+      }
+    },
+    {
+      "id": "ignore_stat_and_unlock",
+      "snapshot": {
+        "scan_kind": "inventory",
+        "terminal": "completed",
+        "candidates": [
+          {
+            "candidate_id": "synthetic-1",
+            "session_id": "synthetic-session",
+            "generation": 1,
+            "revision": 1,
+            "scan_kind": "inventory",
+            "payload": {
+              "version": 1,
+              "catalog_revision": "synthetic",
+              "entries": [
+                {
+                  "key": "synthetic_item",
+                  "item_id": "synthetic_item",
+                  "quantity": "42",
+                  "observed_slot": 7,
+                  "inventory_scan_profile": "ooparts"
+                }
+              ]
+            },
+            "evidence": [
+              {
+                "field": "student_stat_validation",
+                "source": "formula_fallback",
+                "status": "mismatch",
+                "confidence": 1.0,
+                "note": ""
+              },
+              {
+                "field": "weapon_level_fallback",
+                "source": "bounded_weapon_unlock",
+                "status": "ok",
+                "confidence": 1.0,
+                "note": ""
+              }
+            ],
+            "review_required": false,
+            "approved": false,
+            "audit": []
+          }
+        ]
+      },
+      "expected": {
+        "fallback_cells": 0,
+        "unconfirmed_cells": 0,
+        "failed_slots": 0
+      }
+    },
+    {
+      "id": "candidate_scope",
+      "snapshot": {
+        "scan_kind": "inventory",
+        "terminal": "completed",
+        "candidates": [
+          {
+            "candidate_id": "synthetic-2",
+            "session_id": "synthetic-session",
+            "generation": 1,
+            "revision": 1,
+            "scan_kind": "inventory",
+            "payload": {
+              "version": 1,
+              "catalog_revision": "synthetic",
+              "entries": [
+                {
+                  "key": "synthetic_item",
+                  "item_id": "synthetic_item",
+                  "quantity": "42",
+                  "observed_slot": 7,
+                  "inventory_scan_profile": "ooparts"
+                }
+              ]
+            },
+            "evidence": [
+              {
+                "field": "entries[7].quantity",
+                "source": "inventory_detail_pitch",
+                "status": "ok",
+                "confidence": 1.0,
+                "note": ""
+              }
+            ],
+            "review_required": false,
+            "approved": false,
+            "audit": []
+          },
+          {
+            "candidate_id": "synthetic-2",
+            "session_id": "synthetic-session",
+            "generation": 1,
+            "revision": 1,
+            "scan_kind": "inventory",
+            "payload": {
+              "version": 1,
+              "catalog_revision": "synthetic",
+              "entries": [
+                {
+                  "key": "synthetic_item",
+                  "item_id": "synthetic_item",
+                  "quantity": "42",
+                  "observed_slot": 7,
+                  "inventory_scan_profile": "ooparts"
+                }
+              ]
+            },
+            "evidence": [
+              {
+                "field": "entries[7].quantity",
+                "source": "inventory_detail_pitch",
+                "status": "ok",
+                "confidence": 1.0,
+                "note": ""
+              }
+            ],
+            "review_required": false,
+            "approved": false,
+            "audit": []
+          }
+        ]
+      },
+      "expected": {
+        "fallback_cells": 2,
+        "unconfirmed_cells": 0,
+        "failed_slots": 0
+      }
+    },
+    {
+      "id": "empty_session",
+      "snapshot": {
+        "scan_kind": "inventory",
+        "terminal": "completed",
+        "candidates": []
+      },
+      "expected": {
+        "fallback_cells": 0,
+        "unconfirmed_cells": 0,
+        "failed_slots": 0
+      }
+    },
+    {
+      "id": "student_weapon_fallback",
+      "snapshot": {
+        "scan_kind": "student",
+        "terminal": "completed",
+        "candidates": [
+          {
+            "candidate_id": "synthetic-1",
+            "session_id": "synthetic-session",
+            "generation": 1,
+            "revision": 1,
+            "scan_kind": "student",
+            "payload": {
+              "version": 1,
+              "student_id": "synthetic_student",
+              "values": {},
+              "provenance": {}
+            },
+            "evidence": [
+              {
+                "field": "weapon_level_fallback",
+                "source": "weapon_panel_fallback",
+                "status": "ok",
+                "confidence": 1.0,
+                "note": ""
+              }
+            ],
+            "review_required": false,
+            "approved": false,
+            "audit": []
+          }
+        ]
+      },
+      "expected": {
+        "fallback_cells": 1,
+        "unconfirmed_cells": 0,
+        "failed_slots": 0
+      }
+    },
+    {
+      "id": "student_no_id_exemption",
+      "snapshot": {
+        "scan_kind": "student",
+        "terminal": "completed",
+        "candidates": [
+          {
+            "candidate_id": "synthetic-1",
+            "session_id": "synthetic-session",
+            "generation": 1,
+            "revision": 1,
+            "scan_kind": "student",
+            "payload": {
+              "version": 1,
+              "student_id": "synthetic_student",
+              "values": {},
+              "provenance": {}
+            },
+            "evidence": [
+              {
+                "field": "entries[7].item_id",
+                "source": "inventory_detail_template",
+                "status": "ok",
+                "confidence": 1.0,
+                "note": ""
+              }
+            ],
+            "review_required": false,
+            "approved": false,
+            "audit": []
+          }
+        ]
+      },
+      "expected": {
+        "fallback_cells": 1,
+        "unconfirmed_cells": 0,
+        "failed_slots": 0
+      }
+    },
+    {
+      "id": "student_no_new_quantity_rule",
+      "snapshot": {
+        "scan_kind": "student",
+        "terminal": "completed",
+        "candidates": [
+          {
+            "candidate_id": "synthetic-1",
+            "session_id": "synthetic-session",
+            "generation": 1,
+            "revision": 1,
+            "scan_kind": "student",
+            "payload": {
+              "version": 1,
+              "student_id": "synthetic_student",
+              "values": {},
+              "provenance": {}
+            },
+            "evidence": [
+              {
+                "field": "entries[7].quantity",
+                "source": "inventory_detail_pitch",
+                "status": "ok",
+                "confidence": 1.0,
+                "note": ""
+              },
+              {
+                "field": "entries[7].quantity",
+                "source": "inventory_detail_item_bank",
+                "status": "ok",
+                "confidence": 1.0,
+                "note": ""
+              }
+            ],
+            "review_required": false,
+            "approved": false,
+            "audit": []
+          }
+        ]
+      },
+      "expected": {
+        "fallback_cells": 0,
+        "unconfirmed_cells": 0,
+        "failed_slots": 0
+      }
+    }
+  ]
+}

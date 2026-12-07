@@ -1,0 +1,227 @@
+{
+  "additions": {
+    "chiaki_swimsuit": {
+      "character_id": 26016,
+      "gift_affinity": {
+        "preferred_tags": [
+          "BB",
+          "aY",
+          "CX",
+          "Cx"
+        ],
+        "unique_tags": [
+          "Iy",
+          "IZ"
+        ]
+      },
+      "student": {
+        "attack_type": "Piercing",
+        "combat_class": "special",
+        "defense_type": "Heavy",
+        "display_name": "치아키(수영복)",
+        "equipment_slot_1": "Hat",
+        "equipment_slot_2": "Hairpin",
+        "equipment_slot_3": "Watch",
+        "group": "치아키",
+        "has_favorite_item": "no",
+        "position": "back",
+        "rarity": "1",
+        "role": "dealer",
+        "school": "Gehenna",
+        "template_name": "chiaki_swimsuit.png",
+        "variant": "수영복",
+        "weapon_type": "AR"
+      }
+    },
+    "ibuki_swimsuit": {
+      "character_id": 20060,
+      "gift_affinity": {
+        "preferred_tags": [
+          "al",
+          "aJ",
+          "CX",
+          "Cx"
+        ],
+        "unique_tags": [
+          "Ix",
+          "IY"
+        ]
+      },
+      "student": {
+        "attack_type": "Explosive",
+        "combat_class": "special",
+        "defense_type": "Special",
+        "display_name": "이부키(수영복)",
+        "equipment_slot_1": "Shoes",
+        "equipment_slot_2": "Badge",
+        "equipment_slot_3": "Necklace",
+        "group": "이부키",
+        "has_favorite_item": "no",
+        "position": "back",
+        "rarity": "3",
+        "role": "supporter",
+        "school": "Gehenna",
+        "template_name": "ibuki_swimsuit.png",
+        "variant": "수영복",
+        "weapon_type": "AR"
+      }
+    },
+    "iroha_swimsuit": {
+      "character_id": 10148,
+      "gift_affinity": {
+        "preferred_tags": [
+          "BB",
+          "Bb",
+          "CX",
+          "Cx"
+        ],
+        "unique_tags": [
+          "Iw",
+          "IX"
+        ]
+      },
+      "student": {
+        "attack_type": "Explosive",
+        "combat_class": "striker",
+        "defense_type": "Special",
+        "display_name": "이로하(수영복)",
+        "equipment_slot_1": "Hat",
+        "equipment_slot_2": "Badge",
+        "equipment_slot_3": "Watch",
+        "group": "이로하",
+        "has_favorite_item": "no",
+        "position": "middle",
+        "rarity": "3",
+        "role": "dealer",
+        "school": "Gehenna",
+        "template_name": "iroha_swimsuit.png",
+        "variant": "수영복",
+        "weapon_type": "HG"
+      }
+    },
+    "makoto_swimsuit": {
+      "character_id": 10146,
+      "gift_affinity": {
+        "preferred_tags": [
+          "ak",
+          "av",
+          "CX",
+          "Cx"
+        ],
+        "unique_tags": [
+          "Iu",
+          "IV"
+        ]
+      },
+      "student": {
+        "attack_type": "Mystic",
+        "combat_class": "striker",
+        "defense_type": "Heavy",
+        "display_name": "마코토(수영복)",
+        "equipment_slot_1": "Hat",
+        "equipment_slot_2": "Hairpin",
+        "equipment_slot_3": "Watch",
+        "group": "마코토",
+        "has_favorite_item": "no",
+        "position": "back",
+        "rarity": "3",
+        "role": "dealer",
+        "school": "Gehenna",
+        "template_name": "makoto_swimsuit.png",
+        "variant": "수영복",
+        "weapon_type": "SR"
+      }
+    },
+    "satsuki_swimsuit": {
+      "character_id": 10147,
+      "gift_affinity": {
+        "preferred_tags": [
+          "BB",
+          "Ba",
+          "CX",
+          "Cx"
+        ],
+        "unique_tags": [
+          "Iv",
+          "IW"
+        ]
+      },
+      "student": {
+        "attack_type": "Sonic",
+        "combat_class": "striker",
+        "defense_type": "Elastic",
+        "display_name": "사츠키(수영복)",
+        "equipment_slot_1": "Gloves",
+        "equipment_slot_2": "Hairpin",
+        "equipment_slot_3": "Necklace",
+        "group": "사츠키",
+        "has_favorite_item": "no",
+        "position": "middle",
+        "rarity": "3",
+        "role": "healer",
+        "school": "Gehenna",
+        "template_name": "satsuki_swimsuit.png",
+        "variant": "수영복",
+        "weapon_type": "HG"
+      }
+    }
+  },
+  "base_catalog": "de5244c970dbfefd8161f709c2d2026579d86791b9c8287b7f2f5ea284772160",
+  "base_forms": "f5d8b22fea1d8106d0a31c1dc22e00085d7315a784c53fcb2a05c8d541414381",
+  "crosswalk": "cfdef6df35e638f075d836347d6a9ce47a86c257996a9750ef79e92495b7e534",
+  "enum_codes": {
+    "attack_type": {
+      "Explosive": "2",
+      "Mystic": "4",
+      "Piercing": "1",
+      "Sonic": "6"
+    },
+    "defense_type": {
+      "Composite": "6",
+      "Elastic": "5",
+      "Heavy": "1",
+      "Light": "0",
+      "Special": "2"
+    },
+    "role": {
+      "dealer": "1",
+      "healer": "4",
+      "supporter": "3",
+      "t_s": "5",
+      "tanker": "2"
+    },
+    "school": {
+      "Abydos": "5",
+      "Arius": "7",
+      "ETC": "13",
+      "Gehenna": "4",
+      "Highlander": "16",
+      "Hyakkiyako": "1",
+      "Millennium": "6",
+      "Red Winter": "2",
+      "SRT": "11",
+      "Sakugawa": "15",
+      "Shanhaijing": "8",
+      "Tokiwadai": "14",
+      "Trinity": "3",
+      "Valkyrie": "9",
+      "Wild Hunt": "10"
+    },
+    "weapon_type": {
+      "AR": "3",
+      "FT": "19",
+      "GL": "4",
+      "HG": "5",
+      "MG": "15",
+      "MT": "17",
+      "RG": "9",
+      "RL": "6",
+      "SG": "1",
+      "SMG": "2",
+      "SR": "7"
+    }
+  },
+  "expanded_catalog": "128d9290f170bad0e6c60d45bd22b3010289079df2ce9c4db37d9ef238f617cc",
+  "expanded_forms": "664ff1551e5a7ab42f5675495c4e0799e72d7fe89c411038d99e5a9434628621",
+  "lock": "022499167249ed8d62f2a712c0a33a692e8387f144459ea9d1621cdbbacf2b06"
+}

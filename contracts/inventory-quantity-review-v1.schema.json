@@ -1,0 +1,355 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://baplanner.local/contracts/inventory-quantity-review-v1.schema.json",
+  "title": "QPV1 additive inventory entry fields",
+  "$comment": "Apply this schema to the QPV1 field projection of an existing inventory entry. Identity is verified separately. Runtime additionally freezes original metadata, compares selected values, rejects stale revisions and prevents automatic approval.",
+  "$defs": {
+    "producer": {
+      "type": "object",
+      "properties": {
+        "quantity_kind": {
+          "enum": [
+            "numeric_candidate",
+            "abbreviated",
+            "unreadable",
+            "unseen_saved"
+          ]
+        },
+        "recognized_text": {
+          "type": "string",
+          "pattern": "^[x0-9K]*$",
+          "maxLength": 128
+        },
+        "thousands_quantity": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^(0|[1-9][0-9]*)$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "quantity": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^(0|[1-9][0-9]*)$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "previous_quantity": {
+          "type": "string",
+          "pattern": "^[1-9][0-9]*$"
+        }
+      },
+      "required": [
+        "quantity_kind",
+        "recognized_text",
+        "quantity"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "quantity_kind": {
+                "const": "numeric_candidate"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "quantity": {
+                "type": "string",
+                "pattern": "^(0|[1-9][0-9]*)$"
+              },
+              "thousands_quantity": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "quantity_kind": {
+                "const": "abbreviated"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "thousands_quantity"
+            ],
+            "properties": {
+              "quantity": {
+                "type": "null"
+              },
+              "thousands_quantity": {
+                "type": "string",
+                "pattern": "^(0|[1-9][0-9]*)$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "quantity_kind": {
+                "const": "unreadable"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "quantity": {
+                "type": "null"
+              },
+              "thousands_quantity": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "quantity_kind": {
+                "const": "unseen_saved"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "previous_quantity",
+              "thousands_quantity"
+            ],
+            "properties": {
+              "quantity": {
+                "const": null
+              },
+              "recognized_text": {
+                "const": ""
+              },
+              "thousands_quantity": {
+                "const": null
+              }
+            }
+          },
+          "else": {
+            "not": {
+              "required": [
+                "previous_quantity"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "approved": {
+      "type": "object",
+      "properties": {
+        "quantity_kind": {
+          "enum": [
+            "numeric_candidate",
+            "abbreviated",
+            "unreadable",
+            "unseen_saved"
+          ]
+        },
+        "recognized_text": {
+          "type": "string",
+          "pattern": "^[x0-9K]*$",
+          "maxLength": 128
+        },
+        "thousands_quantity": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^(0|[1-9][0-9]*)$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "quantity": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)$"
+        },
+        "quantity_provenance": {
+          "enum": [
+            "user_confirmed_candidate",
+            "user_selected_thousands",
+            "user_entered_quantity",
+            "user_confirmed_absence"
+          ]
+        },
+        "previous_quantity": {
+          "type": "string",
+          "pattern": "^[1-9][0-9]*$"
+        }
+      },
+      "required": [
+        "quantity_kind",
+        "recognized_text",
+        "quantity",
+        "quantity_provenance"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "quantity_kind": {
+                "const": "unseen_saved"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "previous_quantity",
+              "thousands_quantity"
+            ],
+            "properties": {
+              "quantity": {
+                "const": "0"
+              },
+              "recognized_text": {
+                "const": ""
+              },
+              "thousands_quantity": {
+                "const": null
+              },
+              "quantity_provenance": {
+                "const": "user_confirmed_absence"
+              }
+            }
+          },
+          "else": {
+            "not": {
+              "required": [
+                "previous_quantity"
+              ]
+            },
+            "properties": {
+              "quantity_provenance": {
+                "not": {
+                  "const": "user_confirmed_absence"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "storedReview": {
+      "type": "object",
+      "properties": {
+        "quantity_kind": {
+          "enum": [
+            "numeric_candidate",
+            "abbreviated",
+            "unreadable",
+            "unseen_saved"
+          ]
+        },
+        "recognized_text": {
+          "type": "string",
+          "pattern": "^[x0-9K]*$",
+          "maxLength": 128
+        },
+        "thousands_quantity": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^(0|[1-9][0-9]*)$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "quantity": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)$"
+        },
+        "quantity_provenance": {
+          "enum": [
+            "user_confirmed_candidate",
+            "user_selected_thousands",
+            "user_entered_quantity",
+            "user_confirmed_absence"
+          ]
+        },
+        "resource_key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "previous_quantity": {
+          "type": "string",
+          "pattern": "^[1-9][0-9]*$"
+        }
+      },
+      "required": [
+        "resource_key",
+        "quantity_kind",
+        "recognized_text",
+        "thousands_quantity",
+        "quantity",
+        "quantity_provenance"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "quantity_kind": {
+                "const": "unseen_saved"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "previous_quantity",
+              "thousands_quantity"
+            ],
+            "properties": {
+              "quantity": {
+                "const": "0"
+              },
+              "recognized_text": {
+                "const": ""
+              },
+              "thousands_quantity": {
+                "const": null
+              },
+              "quantity_provenance": {
+                "const": "user_confirmed_absence"
+              }
+            }
+          },
+          "else": {
+            "not": {
+              "required": [
+                "previous_quantity"
+              ]
+            },
+            "properties": {
+              "quantity_provenance": {
+                "not": {
+                  "const": "user_confirmed_absence"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

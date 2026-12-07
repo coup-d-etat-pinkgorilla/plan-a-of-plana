@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "rule": "contracts/startup-user-data-v1.md, section 'User data location in a distribution (AW-56)'",
+  "note": "Shared by the backend (backend/core/runtime_paths.py) and the release launcher. Paths are relative to a fresh temporary folder; {install} and {outside} are its install and outside folders as absolute paths, {INSTALL} the install path in upper case. A case without localappdata uses {outside}\\default-local. user_dir and storage_root stand for BA_PLANNER_USER_DIR and BA_PLANNER_STORAGE_ROOT; a missing key means unset.",
+  "layout": {
+    "folders": [
+      "install/app/backend",
+      "install/app/inner",
+      "install/app/repo",
+      "install/app-staging",
+      "install/app-previous",
+      "install/app-rejected-20261130",
+      "install/data",
+      "install/app2",
+      "install/apple",
+      "outside/target",
+      "outside/chosen"
+    ],
+    "junctions": [
+      ["outside/into-app", "install/app/inner"],
+      ["outside/into-root", "install"],
+      ["install/out-link", "outside/target"],
+      ["outside/chosen/repository", "install/app/repo"]
+    ]
+  },
+  "cases": [
+    {"name": "relative folder name", "user_dir": "user", "expected": "refused"},
+    {"name": "dot-relative", "user_dir": ".\\user", "expected": "refused"},
+    {"name": "parent-relative, even one that leaves app", "user_dir": "..\\..\\user", "expected": "refused"},
+    {"name": "drive-relative", "user_dir": "C:user", "expected": "refused"},
+    {"name": "root-relative", "user_dir": "\\user", "expected": "refused"},
+    {"name": "home shorthand", "user_dir": "~\\BA Planner", "expected": "refused"},
+    {"name": "relative account store", "user_dir": "{outside}\\user", "storage_root": "repository", "expected": "refused"},
+    {"name": "inside app", "user_dir": "{install}\\app\\user", "expected": "refused"},
+    {"name": "the app folder itself", "user_dir": "{install}\\app", "expected": "refused"},
+    {"name": "inside app, other letter case", "user_dir": "{INSTALL}\\APP\\User", "expected": "refused"},
+    {"name": "dot-dot into app", "user_dir": "{install}\\data\\..\\app\\user", "expected": "refused"},
+    {"name": "forward slashes into app", "user_dir": "{install}/app/user", "expected": "refused"},
+    {"name": "extended-length path into app", "user_dir": "\\\\?\\{install}\\app\\user", "expected": "refused"},
+    {"name": "inside app-staging", "user_dir": "{install}\\app-staging\\user", "expected": "refused"},
+    {"name": "inside app-previous", "user_dir": "{install}\\app-previous\\user", "expected": "refused"},
+    {"name": "inside an app-rejected folder", "user_dir": "{install}\\app-rejected-20261130\\user", "expected": "refused"},
+    {"name": "junction into app", "user_dir": "{outside}\\into-app\\user", "expected": "refused"},
+    {"name": "junction to the install root, then app", "user_dir": "{outside}\\into-root\\app\\user", "expected": "refused"},
+    {"name": "account store inside app", "user_dir": "{outside}\\user", "storage_root": "{install}\\app\\repo", "expected": "refused"},
+    {"name": "user folder inside app, account store outside", "user_dir": "{install}\\app\\user", "storage_root": "{outside}\\repo", "expected": "refused"},
+    {"name": "account store reached by a junction in the user folder", "user_dir": "{outside}\\chosen", "expected": "refused"},
+    {"name": "default folder inside app", "localappdata": "{install}\\app\\local", "expected": "refused"},
+    {"name": "default folder from a relative LOCALAPPDATA", "localappdata": "local", "expected": "refused"},
+    {"name": "outside", "user_dir": "{outside}\\user", "expected": "allowed"},
+    {"name": "extended-length path outside", "user_dir": "\\\\?\\{outside}\\user", "expected": "allowed"},
+    {"name": "the install root itself", "user_dir": "{install}", "expected": "allowed"},
+    {"name": "beside app", "user_dir": "{install}\\data\\user", "expected": "allowed"},
+    {"name": "a name that only starts like app", "user_dir": "{install}\\app2\\user", "expected": "allowed"},
+    {"name": "a longer name starting with app", "user_dir": "{install}\\apple\\user", "expected": "allowed"},
+    {"name": "junction from the install root to outside", "user_dir": "{install}\\out-link\\user", "expected": "allowed"},
+    {"name": "default folder outside", "localappdata": "{outside}\\local", "expected": "allowed"},
+    {"name": "account store outside", "user_dir": "{outside}\\user", "storage_root": "{outside}\\repo", "expected": "allowed"}
+  ]
+}

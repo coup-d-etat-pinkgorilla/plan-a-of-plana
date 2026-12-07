@@ -1,0 +1,2414 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:ba-planner:metadata-generation:proposal-v2",
+  "title": "MTW2 generation.get proposal — not emitted",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/request"
+    },
+    {
+      "$ref": "#/$defs/response"
+    },
+    {
+      "$ref": "#/$defs/error"
+    }
+  ],
+  "$defs": {
+    "status": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "enum": [
+            "ok",
+            "warn",
+            "blocked",
+            "unknown",
+            "manual"
+          ]
+        },
+        "code": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "code",
+        "text"
+      ],
+      "additionalProperties": false
+    },
+    "b_png": {
+      "type": "object",
+      "properties": {
+        "mime": {
+          "const": "image/png"
+        },
+        "encoding": {
+          "const": "base64"
+        },
+        "data": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 1398104,
+          "pattern": "^[A-Za-z0-9+/]+={0,2}$"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "pixel_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "dimensions": {
+          "$ref": "#/$defs/b_dimensions"
+        }
+      },
+      "required": [
+        "mime",
+        "encoding",
+        "data",
+        "sha256",
+        "pixel_sha256",
+        "dimensions"
+      ],
+      "additionalProperties": false
+    },
+    "b_dimensions": {
+      "type": "object",
+      "properties": {
+        "width": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2048
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2048
+        }
+      },
+      "required": [
+        "width",
+        "height"
+      ],
+      "additionalProperties": false
+    },
+    "b_template_preview": {
+      "type": "object",
+      "properties": {
+        "template_id": {
+          "$ref": "#/$defs/id"
+        },
+        "snapshot_id": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "image": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/b_png"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "status": {
+          "$ref": "#/$defs/status"
+        },
+        "unavailable_reasons": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "template_preview_unavailable"
+            ]
+          },
+          "maxItems": 1,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "template_id",
+        "snapshot_id",
+        "image",
+        "status",
+        "unavailable_reasons"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "image": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "unavailable_reasons": {
+                "minItems": 1
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "unavailable_reasons": {
+                "maxItems": 0
+              }
+            }
+          }
+        }
+      ],
+      "description": "Independent preview outcome. template_id must equal request.preview_id; snapshot_id must equal request.snapshot_id and Page.snapshot_id. Failure never downgrades list availability. These request/response equality constraints require runtime validation."
+    },
+    "error": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "integer",
+          "const": 1
+        },
+        "ok": {
+          "const": false
+        },
+        "error": {
+          "type": "object",
+          "properties": {
+            "type": {
+              "enum": [
+                "Busy",
+                "Cancelled",
+                "IdempotencyConflict",
+                "Internal",
+                "NotFound",
+                "PreviewExpired",
+                "RevisionConflict",
+                "StaleSnapshot",
+                "Unavailable",
+                "Validation"
+              ]
+            },
+            "message": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "message"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "version",
+        "ok",
+        "error"
+      ],
+      "additionalProperties": false
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9_.-]{1,128}$",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "sha": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$",
+      "minLength": 64,
+      "maxLength": 64
+    },
+    "target": {
+      "enum": [
+        "target.student_portrait",
+        "target.student_level",
+        "target.relationship_rank",
+        "target.weapon_level",
+        "target.combat",
+        "target.basic_skill",
+        "target.level_menu",
+        "target.skill_menu",
+        "target.star",
+        "target.potential",
+        "target.attributes",
+        "target.entry",
+        "target.panel",
+        "target.weapon_menu_level",
+        "target.weapon_menu_star",
+        "target.weapon_state",
+        "target.equipment_level",
+        "target.equipment_tier",
+        "target.equipment_flag",
+        "target.equipment_favorite",
+        "target.equipment_control",
+        "target.equipment_background",
+        "target.inventory_grid",
+        "target.inventory_count",
+        "target.inventory_detail_icon",
+        "target.inventory_detail_name",
+        "target.inventory_detail_count",
+        "target.inventory_page",
+        "target.inventory_navigation",
+        "target.tactical_student",
+        "target.tactical_rank",
+        "target.tactical_name"
+      ]
+    },
+    "pin": {
+      "type": "object",
+      "properties": {
+        "root": {
+          "enum": [
+            "registered",
+            "extracted"
+          ]
+        },
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^(?!\\.{1,2}(?:/|$))[A-Za-z0-9_.-]+(?:/(?!\\.{1,2}(?:/|$))[A-Za-z0-9_.-]+)*$"
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha"
+        }
+      },
+      "required": [
+        "root",
+        "path",
+        "sha256"
+      ],
+      "additionalProperties": false
+    },
+    "size": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 2048
+      },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "rgba": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 255
+      },
+      "minItems": 4,
+      "maxItems": 4
+    },
+    "sprite": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "sprite"
+        },
+        "size": {
+          "$ref": "#/$defs/size"
+        },
+        "source": {
+          "$ref": "#/$defs/pin"
+        }
+      },
+      "required": [
+        "kind",
+        "size",
+        "source"
+      ],
+      "additionalProperties": false
+    },
+    "runtime_numeric": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "runtime_numeric"
+        },
+        "entry": {
+          "type": "object",
+          "properties": {
+            "numeric_field": {
+              "enum": [
+                "student_level",
+                "weapon_level",
+                "relationship_rank"
+              ]
+            },
+            "layout_width": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 3
+            },
+            "position": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 2
+            },
+            "digit": {
+              "type": "string",
+              "pattern": "^[0-9]$"
+            },
+            "font_size": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 128
+            }
+          },
+          "required": [
+            "numeric_field",
+            "layout_width",
+            "position",
+            "digit",
+            "font_size"
+          ],
+          "additionalProperties": false,
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "layout_width": {
+                    "const": 1
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "position": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 0
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "layout_width": {
+                    "const": 2
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "position": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "layout_width": {
+                    "const": 3
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "position": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 2
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "numeric_field": {
+                    "enum": [
+                      "student_level",
+                      "weapon_level"
+                    ]
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "layout_width": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 2
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "font": {
+          "$ref": "#/$defs/pin"
+        },
+        "spec": {
+          "$ref": "#/$defs/pin"
+        }
+      },
+      "required": [
+        "kind",
+        "entry",
+        "font",
+        "spec"
+      ],
+      "additionalProperties": false
+    },
+    "bank": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "bank"
+        },
+        "source": {
+          "$ref": "#/$defs/pin"
+        },
+        "index": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100000
+        },
+        "field": {
+          "enum": [
+            "student_level",
+            "weapon_level",
+            "relationship_rank",
+            "equipment_level"
+          ]
+        },
+        "size": {
+          "$ref": "#/$defs/size"
+        },
+        "record_sha256": {
+          "$ref": "#/$defs/sha"
+        }
+      },
+      "required": [
+        "kind",
+        "source",
+        "index",
+        "field",
+        "size",
+        "record_sha256"
+      ],
+      "additionalProperties": false
+    },
+    "text_recipe": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "text"
+        },
+        "size": {
+          "$ref": "#/$defs/size"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[^\\x00-\\x1f\\x7f]+$"
+        },
+        "font": {
+          "$ref": "#/$defs/pin"
+        },
+        "font_size": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 256
+        },
+        "fill": {
+          "$ref": "#/$defs/rgba"
+        },
+        "stroke": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 12
+        },
+        "outline": {
+          "$ref": "#/$defs/rgba"
+        },
+        "shear": {
+          "type": "number",
+          "minimum": -1,
+          "maximum": 1
+        }
+      },
+      "required": [
+        "kind",
+        "size",
+        "text",
+        "font",
+        "font_size",
+        "fill",
+        "stroke",
+        "outline",
+        "shear"
+      ],
+      "additionalProperties": false
+    },
+    "compose": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "compose"
+        },
+        "size": {
+          "$ref": "#/$defs/size"
+        },
+        "layers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "at": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 2047
+                },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "recipe": {
+                "$ref": "#/$defs/sprite"
+              }
+            },
+            "required": [
+              "at",
+              "recipe"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 8
+        }
+      },
+      "required": [
+        "kind",
+        "size",
+        "layers"
+      ],
+      "additionalProperties": false
+    },
+    "recipe": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/runtime_numeric"
+        },
+        {
+          "$ref": "#/$defs/bank"
+        },
+        {
+          "$ref": "#/$defs/text_recipe"
+        },
+        {
+          "$ref": "#/$defs/sprite"
+        },
+        {
+          "$ref": "#/$defs/compose"
+        },
+        {
+          "$ref": "#/$defs/tactical_rank"
+        }
+      ]
+    },
+    "row": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "target": {
+          "$ref": "#/$defs/target"
+        },
+        "label": {
+          "type": "string",
+          "maxLength": 4096
+        },
+        "state": {
+          "enum": [
+            "runtime_renderer",
+            "bank_decode",
+            "draft"
+          ]
+        },
+        "runtime_parity": {
+          "enum": [
+            "equal",
+            "different",
+            "not_checked"
+          ]
+        },
+        "basis": {
+          "enum": [
+            "core.student_numeric_renderer",
+            "registered_bitset_decode_not_new_font_synthesis",
+            "draft_medium28_centered_not_game_geometry",
+            "extracted_star_art_draft32px_spacing36px",
+            "extracted_sprite_draft96x80_not_runtime_roi",
+            "tools.export_tactical_rank_assets"
+          ]
+        },
+        "recipe": {
+          "$ref": "#/$defs/recipe"
+        },
+        "resolution_id": {
+          "type": "null"
+        },
+        "dimensions": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/b_dimensions"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "png_sha256": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/sha"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "pixel_sha256": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/sha"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "status": {
+          "$ref": "#/$defs/status"
+        }
+      },
+      "required": [
+        "id",
+        "target",
+        "label",
+        "state",
+        "runtime_parity",
+        "basis",
+        "recipe",
+        "resolution_id",
+        "dimensions",
+        "png_sha256",
+        "pixel_sha256",
+        "status"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "const": "runtime_renderer"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "runtime_parity": {
+                "enum": [
+                  "equal",
+                  "different"
+                ]
+              }
+            },
+            "oneOf": [
+              {
+                "properties": {
+                  "recipe": {
+                    "$ref": "#/$defs/runtime_numeric"
+                  },
+                  "basis": {
+                    "const": "core.student_numeric_renderer"
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "recipe": {
+                    "$ref": "#/$defs/tactical_rank"
+                  },
+                  "basis": {
+                    "const": "tools.export_tactical_rank_assets"
+                  },
+                  "target": {
+                    "const": "target.tactical_rank"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "const": "bank_decode"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "runtime_parity": {
+                "const": "not_checked"
+              },
+              "recipe": {
+                "$ref": "#/$defs/bank"
+              },
+              "basis": {
+                "const": "registered_bitset_decode_not_new_font_synthesis"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "const": "draft"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "runtime_parity": {
+                "const": "not_checked"
+              },
+              "recipe": {
+                "oneOf": [
+                  {
+                    "$ref": "#/$defs/text_recipe"
+                  },
+                  {
+                    "$ref": "#/$defs/sprite"
+                  },
+                  {
+                    "$ref": "#/$defs/compose"
+                  }
+                ]
+              },
+              "basis": {
+                "enum": [
+                  "draft_medium28_centered_not_game_geometry",
+                  "extracted_star_art_draft32px_spacing36px",
+                  "extracted_sprite_draft96x80_not_runtime_roi"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "coverage_item": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "$ref": "#/$defs/target"
+        },
+        "label": {
+          "type": "string",
+          "maxLength": 4096
+        },
+        "counts": {
+          "type": "object",
+          "properties": {
+            "runtime_renderer": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 2147483647
+            },
+            "bank_decode": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 2147483647
+            },
+            "draft": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 2147483647
+            }
+          },
+          "required": [
+            "runtime_renderer",
+            "bank_decode",
+            "draft"
+          ],
+          "additionalProperties": false
+        },
+        "state": {
+          "enum": [
+            "generated",
+            "existing_recognition_generator",
+            "missing_source"
+          ]
+        },
+        "reason": {
+          "enum": [
+            "generation_recipes_available",
+            "existing_inventory_generator",
+            "portrait_source_and_layout_missing",
+            "tactical_portrait_source_and_layout_missing",
+            "attribute_source_and_layout_missing"
+          ]
+        }
+      },
+      "required": [
+        "target",
+        "label",
+        "counts",
+        "state",
+        "reason"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "const": "generated"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "reason": {
+                "const": "generation_recipes_available"
+              },
+              "counts": {
+                "anyOf": [
+                  {
+                    "properties": {
+                      "runtime_renderer": {
+                        "minimum": 1
+                      }
+                    }
+                  },
+                  {
+                    "properties": {
+                      "bank_decode": {
+                        "minimum": 1
+                      }
+                    }
+                  },
+                  {
+                    "properties": {
+                      "draft": {
+                        "minimum": 1
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "const": "existing_recognition_generator"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "reason": {
+                "const": "existing_inventory_generator"
+              },
+              "target": {
+                "enum": [
+                  "target.inventory_grid",
+                  "target.inventory_detail_icon",
+                  "target.inventory_count"
+                ]
+              },
+              "counts": {
+                "properties": {
+                  "runtime_renderer": {
+                    "const": 0
+                  },
+                  "bank_decode": {
+                    "const": 0
+                  },
+                  "draft": {
+                    "const": 0
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "const": "missing_source"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "reason": {
+                "enum": [
+                  "portrait_source_and_layout_missing",
+                  "tactical_portrait_source_and_layout_missing",
+                  "attribute_source_and_layout_missing"
+                ]
+              },
+              "counts": {
+                "properties": {
+                  "runtime_renderer": {
+                    "const": 0
+                  },
+                  "bank_decode": {
+                    "const": 0
+                  },
+                  "draft": {
+                    "const": 0
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "reason": {
+                "const": "portrait_source_and_layout_missing"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "target": {
+                "const": "target.student_portrait"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "reason": {
+                "const": "tactical_portrait_source_and_layout_missing"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "target": {
+                "const": "target.tactical_student"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "reason": {
+                "const": "attribute_source_and_layout_missing"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "target": {
+                "const": "target.attributes"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "coverage": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/coverage_item"
+      },
+      "minItems": 32,
+      "maxItems": 32,
+      "allOf": [
+        {
+          "contains": {
+            "properties": {
+              "target": {
+                "const": "target.student_portrait"
+              }
+            },
+            "required": [
+              "target"
+            ]
+          },
+          "minContains": 1,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "properties": {
+              "target": {
+                "const": "target.student_level"
+              }
+            },
+            "required": [
+              "target"
+            ]
+          },
+          "minContains": 1,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "properties": {
+              "target": {
+                "const": "target.relationship_rank"
+              }
+            },
+            "required": [
+              "target"
+            ]
+          },
+          "minContains": 1,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "properties": {
+              "target": {
+                "const": "target.weapon_level"
+              }
+            },
+            "required": [
+              "target"
+            ]
+          },
+          "minContains": 1,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "properties": {
+              "target": {
+                "const": "target.combat"
+              }
+            },
+            "required": [
+              "target"
+            ]
+          },
+          "minContains": 1,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "properties": {
+              "target": {
+                "const": "target.basic_skill"
+              }
+            },
+            "required": [
+              "target"
+            ]
+          },
+          "minContains": 1,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "properties": {
+              "target": {
+                "const": "target.level_menu"
+              }
+            },
+            "required": [
+              "target"
+            ]
+          },
+          "minContains": 1,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "properties": {
+              "target": {
+                "const": "target.skill_menu"
+              }
+            },
+            "required": [
+              "target"
+            ]
+          },
+          "minContains": 1,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "properties": {
+              "target": {
+                "const": "target.star"
+              }
+            },
+            "required": [
+              "target"
+            ]
+          },
+          "minContains": 1,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "properties": {
+              "target": {
+                "const": "target.potential"
+              }
+            },
+            "required": [
+              "target"
+            ]
+          },
+          "minContains": 1,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "properties": {
+              "target": {
+                "const": "target.attributes"
+              }
+            },
+            "required": [
+              "target"
+            ]
+          },
+          "minContains": 1,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "properties": {
+              "target": {
+                "const": "target.entry"
+              }
+            },
+            "required": [
+              "target"
+            ]
+          },
+          "minContains": 1,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "properties": {
+              "target": {
+                "const": "target.panel"
+              }
+            },
+            "required": [
+              "target"
+            ]
+          },
+          "minContains": 1,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "properties": {
+              "target": {
+                "const": "target.weapon_menu_level"
+              }
+            },
+            "required": [
+              "target"
+            ]
+          },
+          "minContains": 1,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "properties": {
+              "target": {
+                "const": "target.weapon_menu_star"
+              }
+            },
+            "required": [
+              "target"
+            ]
+          },
+          "minContains": 1,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "properties": {
+              "target": {
+                "const": "target.weapon_state"
+              }
+            },
+            "required": [
+              "target"
+            ]
+          },
+          "minContains": 1,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "properties": {
+              "target": {
+                "const": "target.equipment_level"
+              }
+            },
+            "required": [
+              "target"
+            ]
+          },
+          "minContains": 1,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "properties": {
+              "target": {
+                "const": "target.equipment_tier"
+              }
+            },
+            "required": [
+              "target"
+            ]
+          },
+          "minContains": 1,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "properties": {
+              "target": {
+                "const": "target.equipment_flag"
+              }
+            },
+            "required": [
+              "target"
+            ]
+          },
+          "minContains": 1,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "properties": {
+              "target": {
+                "const": "target.equipment_favorite"
+              }
+            },
+            "required": [
+              "target"
+            ]
+          },
+          "minContains": 1,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "properties": {
+              "target": {
+                "const": "target.equipment_control"
+              }
+            },
+            "required": [
+              "target"
+            ]
+          },
+          "minContains": 1,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "properties": {
+              "target": {
+                "const": "target.equipment_background"
+              }
+            },
+            "required": [
+              "target"
+            ]
+          },
+          "minContains": 1,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "properties": {
+              "target": {
+                "const": "target.inventory_grid"
+              }
+            },
+            "required": [
+              "target"
+            ]
+          },
+          "minContains": 1,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "properties": {
+              "target": {
+                "const": "target.inventory_count"
+              }
+            },
+            "required": [
+              "target"
+            ]
+          },
+          "minContains": 1,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "properties": {
+              "target": {
+                "const": "target.inventory_detail_icon"
+              }
+            },
+            "required": [
+              "target"
+            ]
+          },
+          "minContains": 1,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "properties": {
+              "target": {
+                "const": "target.inventory_detail_name"
+              }
+            },
+            "required": [
+              "target"
+            ]
+          },
+          "minContains": 1,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "properties": {
+              "target": {
+                "const": "target.inventory_detail_count"
+              }
+            },
+            "required": [
+              "target"
+            ]
+          },
+          "minContains": 1,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "properties": {
+              "target": {
+                "const": "target.inventory_page"
+              }
+            },
+            "required": [
+              "target"
+            ]
+          },
+          "minContains": 1,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "properties": {
+              "target": {
+                "const": "target.inventory_navigation"
+              }
+            },
+            "required": [
+              "target"
+            ]
+          },
+          "minContains": 1,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "properties": {
+              "target": {
+                "const": "target.tactical_student"
+              }
+            },
+            "required": [
+              "target"
+            ]
+          },
+          "minContains": 1,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "properties": {
+              "target": {
+                "const": "target.tactical_rank"
+              }
+            },
+            "required": [
+              "target"
+            ]
+          },
+          "minContains": 1,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "properties": {
+              "target": {
+                "const": "target.tactical_name"
+              }
+            },
+            "required": [
+              "target"
+            ]
+          },
+          "minContains": 1,
+          "maxContains": 1
+        }
+      ]
+    },
+    "state_facet": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "enum": [
+            "runtime_renderer",
+            "bank_decode",
+            "draft"
+          ]
+        },
+        "label": {
+          "type": "string",
+          "maxLength": 4096
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2147483647
+        }
+      },
+      "required": [
+        "id",
+        "label",
+        "count"
+      ],
+      "additionalProperties": false
+    },
+    "target_facet": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/target"
+        },
+        "label": {
+          "type": "string",
+          "maxLength": 4096
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2147483647
+        }
+      },
+      "required": [
+        "id",
+        "label",
+        "count"
+      ],
+      "additionalProperties": false
+    },
+    "data": {
+      "type": "object",
+      "properties": {
+        "apply_supported": {
+          "const": false
+        },
+        "rows": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/row"
+          },
+          "minItems": 0,
+          "maxItems": 200
+        },
+        "total": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2147483647
+        },
+        "next_cursor": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 2048
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "filters": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/state_facet"
+          },
+          "minItems": 3,
+          "maxItems": 3,
+          "allOf": [
+            {
+              "contains": {
+                "properties": {
+                  "id": {
+                    "const": "runtime_renderer"
+                  }
+                },
+                "required": [
+                  "id"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "properties": {
+                  "id": {
+                    "const": "bank_decode"
+                  }
+                },
+                "required": [
+                  "id"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "properties": {
+                  "id": {
+                    "const": "draft"
+                  }
+                },
+                "required": [
+                  "id"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            }
+          ]
+        },
+        "categories": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/target_facet"
+          },
+          "minItems": 32,
+          "maxItems": 32,
+          "allOf": [
+            {
+              "contains": {
+                "properties": {
+                  "id": {
+                    "const": "target.student_portrait"
+                  }
+                },
+                "required": [
+                  "id"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "properties": {
+                  "id": {
+                    "const": "target.student_level"
+                  }
+                },
+                "required": [
+                  "id"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "properties": {
+                  "id": {
+                    "const": "target.relationship_rank"
+                  }
+                },
+                "required": [
+                  "id"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "properties": {
+                  "id": {
+                    "const": "target.weapon_level"
+                  }
+                },
+                "required": [
+                  "id"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "properties": {
+                  "id": {
+                    "const": "target.combat"
+                  }
+                },
+                "required": [
+                  "id"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "properties": {
+                  "id": {
+                    "const": "target.basic_skill"
+                  }
+                },
+                "required": [
+                  "id"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "properties": {
+                  "id": {
+                    "const": "target.level_menu"
+                  }
+                },
+                "required": [
+                  "id"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "properties": {
+                  "id": {
+                    "const": "target.skill_menu"
+                  }
+                },
+                "required": [
+                  "id"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "properties": {
+                  "id": {
+                    "const": "target.star"
+                  }
+                },
+                "required": [
+                  "id"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "properties": {
+                  "id": {
+                    "const": "target.potential"
+                  }
+                },
+                "required": [
+                  "id"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "properties": {
+                  "id": {
+                    "const": "target.attributes"
+                  }
+                },
+                "required": [
+                  "id"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "properties": {
+                  "id": {
+                    "const": "target.entry"
+                  }
+                },
+                "required": [
+                  "id"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "properties": {
+                  "id": {
+                    "const": "target.panel"
+                  }
+                },
+                "required": [
+                  "id"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "properties": {
+                  "id": {
+                    "const": "target.weapon_menu_level"
+                  }
+                },
+                "required": [
+                  "id"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "properties": {
+                  "id": {
+                    "const": "target.weapon_menu_star"
+                  }
+                },
+                "required": [
+                  "id"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "properties": {
+                  "id": {
+                    "const": "target.weapon_state"
+                  }
+                },
+                "required": [
+                  "id"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "properties": {
+                  "id": {
+                    "const": "target.equipment_level"
+                  }
+                },
+                "required": [
+                  "id"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "properties": {
+                  "id": {
+                    "const": "target.equipment_tier"
+                  }
+                },
+                "required": [
+                  "id"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "properties": {
+                  "id": {
+                    "const": "target.equipment_flag"
+                  }
+                },
+                "required": [
+                  "id"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "properties": {
+                  "id": {
+                    "const": "target.equipment_favorite"
+                  }
+                },
+                "required": [
+                  "id"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "properties": {
+                  "id": {
+                    "const": "target.equipment_control"
+                  }
+                },
+                "required": [
+                  "id"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "properties": {
+                  "id": {
+                    "const": "target.equipment_background"
+                  }
+                },
+                "required": [
+                  "id"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "properties": {
+                  "id": {
+                    "const": "target.inventory_grid"
+                  }
+                },
+                "required": [
+                  "id"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "properties": {
+                  "id": {
+                    "const": "target.inventory_count"
+                  }
+                },
+                "required": [
+                  "id"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "properties": {
+                  "id": {
+                    "const": "target.inventory_detail_icon"
+                  }
+                },
+                "required": [
+                  "id"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "properties": {
+                  "id": {
+                    "const": "target.inventory_detail_name"
+                  }
+                },
+                "required": [
+                  "id"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "properties": {
+                  "id": {
+                    "const": "target.inventory_detail_count"
+                  }
+                },
+                "required": [
+                  "id"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "properties": {
+                  "id": {
+                    "const": "target.inventory_page"
+                  }
+                },
+                "required": [
+                  "id"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "properties": {
+                  "id": {
+                    "const": "target.inventory_navigation"
+                  }
+                },
+                "required": [
+                  "id"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "properties": {
+                  "id": {
+                    "const": "target.tactical_student"
+                  }
+                },
+                "required": [
+                  "id"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "properties": {
+                  "id": {
+                    "const": "target.tactical_rank"
+                  }
+                },
+                "required": [
+                  "id"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "properties": {
+                  "id": {
+                    "const": "target.tactical_name"
+                  }
+                },
+                "required": [
+                  "id"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            }
+          ]
+        },
+        "coverage": {
+          "$ref": "#/$defs/coverage"
+        },
+        "preview": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/b_template_preview"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "apply_supported",
+        "rows",
+        "total",
+        "next_cursor",
+        "filters",
+        "categories",
+        "coverage",
+        "preview"
+      ],
+      "additionalProperties": false
+    },
+    "page": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "type": "integer",
+          "const": 1
+        },
+        "availability": {
+          "enum": [
+            "available",
+            "partial",
+            "unavailable"
+          ]
+        },
+        "snapshot_id": {
+          "$ref": "#/$defs/sha"
+        },
+        "state_revision": {
+          "type": "null"
+        },
+        "data": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/data"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "unavailable_reasons": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "draft_layout_unverified",
+              "generation_source_missing",
+              "generation_inputs_unavailable"
+            ]
+          },
+          "minItems": 0,
+          "maxItems": 3,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "schema_version",
+        "availability",
+        "snapshot_id",
+        "state_revision",
+        "data",
+        "unavailable_reasons"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "availability": {
+                "const": "available"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "data": {
+                "$ref": "#/$defs/data"
+              },
+              "unavailable_reasons": {
+                "maxItems": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "availability": {
+                "const": "partial"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "data": {
+                "$ref": "#/$defs/data"
+              },
+              "unavailable_reasons": {
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "availability": {
+                "const": "unavailable"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "data": {
+                "type": "null"
+              },
+              "unavailable_reasons": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    "request": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "integer",
+          "const": 1
+        },
+        "method": {
+          "const": "metadata.manager.generation.get"
+        },
+        "params": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string",
+              "maxLength": 200
+            },
+            "filter_ids": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "runtime_renderer",
+                  "bank_decode",
+                  "draft"
+                ]
+              },
+              "minItems": 0,
+              "maxItems": 3,
+              "uniqueItems": true
+            },
+            "target_ids": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/target"
+              },
+              "minItems": 0,
+              "maxItems": 32,
+              "uniqueItems": true
+            },
+            "cursor": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2048
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "limit": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 200
+            },
+            "preview_id": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/id"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "snapshot_id": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/sha"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "query",
+            "filter_ids",
+            "target_ids",
+            "cursor",
+            "limit",
+            "preview_id",
+            "snapshot_id"
+          ],
+          "additionalProperties": false,
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "preview_id": {
+                    "type": "string"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "snapshot_id": {
+                    "$ref": "#/$defs/sha"
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "cursor": {
+                    "type": "string"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "snapshot_id": {
+                    "$ref": "#/$defs/sha"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "required": [
+        "version",
+        "method",
+        "params"
+      ],
+      "additionalProperties": false
+    },
+    "response": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "integer",
+          "const": 1
+        },
+        "ok": {
+          "const": true
+        },
+        "result": {
+          "$ref": "#/$defs/page"
+        }
+      },
+      "required": [
+        "version",
+        "ok",
+        "result"
+      ],
+      "additionalProperties": false
+    },
+    "tactical_rank": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "tactical_rank"
+        },
+        "sample": {
+          "enum": [
+            "glyph_sheet",
+            "5",
+            "6",
+            "7",
+            "8"
+          ]
+        },
+        "font": {
+          "$ref": "#/$defs/pin",
+          "properties": {
+            "root": {
+              "const": "extracted"
+            }
+          }
+        }
+      },
+      "required": [
+        "kind",
+        "sample",
+        "font"
+      ]
+    }
+  }
+}

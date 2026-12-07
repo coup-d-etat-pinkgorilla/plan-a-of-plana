@@ -1,0 +1,3237 @@
+{
+  "kind": "synthetic_contract_examples_only",
+  "cases": [
+    {
+      "id": "overview_get",
+      "method": "overview.get",
+      "request": {
+        "version": 1,
+        "method": "metadata.manager.overview.get",
+        "params": {}
+      },
+      "response": {
+        "version": 1,
+        "ok": true,
+        "result": {
+          "schema_version": 1,
+          "availability": "partial",
+          "snapshot_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "state_revision": null,
+          "data": {
+            "groups": [
+              {
+                "id": "synthetic_a",
+                "title": "합성 예시",
+                "target_tab_id": 1,
+                "items": [
+                  {
+                    "id": "synthetic_a",
+                    "name": "합성 예시",
+                    "note": null,
+                    "value": null,
+                    "value_note": null,
+                    "diff_from": null,
+                    "diff_to": null,
+                    "mono": false,
+                    "source": null,
+                    "status": {
+                      "kind": "unknown",
+                      "code": "synthetic_unverified",
+                      "text": "합성 예시 · 미검증"
+                    }
+                  }
+                ],
+                "top_issue": null,
+                "foot_note": null,
+                "kpis": [],
+                "coverage": []
+              }
+            ],
+            "runs": [],
+            "base_release": null,
+            "checked_at": null,
+            "duration_ms": null,
+            "acknowledged": []
+          },
+          "unavailable_reasons": [
+            "verification_incomplete"
+          ]
+        }
+      }
+    },
+    {
+      "id": "students_detail_get",
+      "method": "students.detail.get",
+      "request": {
+        "version": 1,
+        "method": "metadata.manager.students.detail.get",
+        "params": {
+          "student_id": "synthetic_a"
+        }
+      },
+      "response": {
+        "version": 1,
+        "ok": true,
+        "result": {
+          "schema_version": 1,
+          "availability": "partial",
+          "snapshot_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "state_revision": null,
+          "data": {
+            "student_id": "synthetic_a",
+            "headline": null,
+            "basic": {
+              "student_id": "synthetic_a",
+              "fields": []
+            },
+            "forms": {
+              "group_id": null,
+              "members": [],
+              "shares": []
+            },
+            "assets": [
+              {
+                "label": "합성 예시",
+                "status": {
+                  "kind": "unknown",
+                  "code": "synthetic_unverified",
+                  "text": "합성 예시 · 미검증"
+                },
+                "address_key": null,
+                "note": null,
+                "preview": null
+              }
+            ],
+            "bundles": [],
+            "asset_scope": null,
+            "asset_note": null,
+            "history": []
+          },
+          "unavailable_reasons": [
+            "verification_incomplete"
+          ]
+        }
+      }
+    },
+    {
+      "id": "students_gifts_get",
+      "method": "students.gifts.get",
+      "request": {
+        "version": 1,
+        "method": "metadata.manager.students.gifts.get",
+        "params": {
+          "student_id": "synthetic_a"
+        }
+      },
+      "response": {
+        "version": 1,
+        "ok": true,
+        "result": {
+          "schema_version": 1,
+          "availability": "partial",
+          "snapshot_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "state_revision": null,
+          "data": {
+            "student_id": "synthetic_a",
+            "tiers": [
+              {
+                "id": "favorite",
+                "label": "최애",
+                "collapsed": false,
+                "gifts": [
+                  {
+                    "item_id": "synthetic_a",
+                    "name": null,
+                    "personal": null,
+                    "favor": null,
+                    "source": {
+                      "state": "unverified",
+                      "kind": null,
+                      "version_id": null,
+                      "sha256": null,
+                      "relative_ref": null
+                    },
+                    "icon": null,
+                    "liked_by": null,
+                    "status": {
+                      "kind": "unknown",
+                      "code": "synthetic_unverified",
+                      "text": "합성 예시 · 미검증"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "liked",
+                "label": "좋아함",
+                "collapsed": false,
+                "gifts": []
+              },
+              {
+                "id": "okay",
+                "label": "괜찮음",
+                "collapsed": false,
+                "gifts": []
+              },
+              {
+                "id": "normal",
+                "label": "보통",
+                "collapsed": true,
+                "gifts": []
+              }
+            ],
+            "source": {
+              "state": "unverified",
+              "kind": null,
+              "version_id": null,
+              "sha256": null,
+              "relative_ref": null
+            },
+            "calc_version": null,
+            "shared_with": null,
+            "group_id": null,
+            "manual_count": null,
+            "unclassified": []
+          },
+          "unavailable_reasons": [
+            "verification_incomplete"
+          ]
+        }
+      }
+    },
+    {
+      "id": "students_growth_get",
+      "method": "students.growth.get",
+      "request": {
+        "version": 1,
+        "method": "metadata.manager.students.growth.get",
+        "params": {
+          "student_id": "synthetic_a"
+        }
+      },
+      "response": {
+        "version": 1,
+        "ok": true,
+        "result": {
+          "schema_version": 1,
+          "availability": "partial",
+          "snapshot_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "state_revision": null,
+          "data": {
+            "student_id": "synthetic_a",
+            "calc_version": null,
+            "categories": [
+              {
+                "id": "level",
+                "label": "합성 예시",
+                "segment": "합성 예시",
+                "status": {
+                  "kind": "unknown",
+                  "code": "synthetic_unverified",
+                  "text": "합성 예시 · 미검증"
+                },
+                "note": null,
+                "tables": [
+                  {
+                    "title": "합성 예시",
+                    "range": "합성 예시",
+                    "columns": [
+                      {
+                        "label": "합성 재료",
+                        "item_id": "synthetic_item",
+                        "icon": null
+                      }
+                    ],
+                    "rows": [
+                      {
+                        "stage": "1 → 2",
+                        "credit": {
+                          "state": "value",
+                          "value": 100
+                        },
+                        "cells": [
+                          {
+                            "state": "value",
+                            "value": 2
+                          }
+                        ]
+                      },
+                      {
+                        "stage": "2 → 3",
+                        "credit": {
+                          "state": "not_used",
+                          "value": null
+                        },
+                        "cells": [
+                          {
+                            "state": "missing",
+                            "value": null
+                          }
+                        ]
+                      }
+                    ],
+                    "sum": null,
+                    "note": null,
+                    "source": {
+                      "state": "unverified",
+                      "kind": null,
+                      "version_id": null,
+                      "sha256": null,
+                      "relative_ref": null
+                    }
+                  }
+                ]
+              }
+            ],
+            "totals": []
+          },
+          "unavailable_reasons": [
+            "verification_incomplete"
+          ]
+        }
+      }
+    },
+    {
+      "id": "installations_links_get",
+      "method": "installations.links.get",
+      "request": {
+        "version": 1,
+        "method": "metadata.manager.installations.links.get",
+        "params": {
+          "query": "",
+          "filter_ids": [],
+          "category_ids": [],
+          "cursor": null,
+          "limit": 20
+        }
+      },
+      "response": {
+        "version": 1,
+        "ok": true,
+        "result": {
+          "schema_version": 1,
+          "availability": "partial",
+          "snapshot_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "state_revision": null,
+          "data": {
+            "folders": [
+              {
+                "label": "합성 설치",
+                "path_display": null,
+                "found": "unknown",
+                "note": null
+              }
+            ],
+            "run": {
+              "status": {
+                "kind": "unknown",
+                "code": "synthetic_unverified",
+                "text": "합성 예시 · 미검증"
+              },
+              "text": "합성 예시",
+              "progress": null,
+              "failed": null,
+              "counts": []
+            },
+            "scope": null,
+            "rows": [],
+            "next_cursor": null,
+            "total": null,
+            "filters": [],
+            "categories": [],
+            "impact": {
+              "kind": "unknown",
+              "code": "synthetic_unverified",
+              "text": "합성 예시 · 미검증"
+            },
+            "impact_note": null,
+            "impact_facts": [],
+            "supplement_title": null,
+            "supplement": [],
+            "folder_search": null,
+            "failures": null
+          },
+          "unavailable_reasons": [
+            "verification_incomplete"
+          ]
+        }
+      }
+    },
+    {
+      "id": "recognition_get",
+      "method": "recognition.get",
+      "request": {
+        "version": 1,
+        "method": "metadata.manager.recognition.get",
+        "params": {
+          "query": "",
+          "filter_ids": [],
+          "category_ids": [],
+          "cursor": null,
+          "limit": 20,
+          "resolution_id": "1280x720",
+          "preview_id": null,
+          "snapshot_id": null
+        }
+      },
+      "response": {
+        "version": 1,
+        "ok": true,
+        "result": {
+          "schema_version": 1,
+          "availability": "partial",
+          "snapshot_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "state_revision": null,
+          "data": {
+            "resolutions": [
+              "1280x720",
+              "1920x1080",
+              "2560x1440"
+            ],
+            "categories": [],
+            "gaps": [],
+            "runs": [],
+            "bundle_version": null,
+            "templates": [
+              {
+                "id": "synthetic_a",
+                "identity": "synthetic_a",
+                "label": null,
+                "category_id": "synthetic_a",
+                "role": "recognition",
+                "variant": "runtime",
+                "representation": "normalized_grid",
+                "resolution_id": "1280x720",
+                "dimensions": null,
+                "pixel_sha256": null,
+                "status": {
+                  "kind": "unknown",
+                  "code": "synthetic_unverified",
+                  "text": "합성 예시 · 미검증"
+                },
+                "source": {
+                  "state": "generated",
+                  "kind": "synthetic_template_generator",
+                  "version_id": "synthetic-v1",
+                  "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                  "relative_ref": "synthetic/generator.py"
+                },
+                "recipe": {
+                  "generator_id": "synthetic_generator",
+                  "generator_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                  "spec_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+                  "input_fingerprint": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+                  "background_key": "Synthetic_Pink_Background",
+                  "icon_key": "Synthetic_Icon",
+                  "icon_scale": 1.06,
+                  "offset_units": {
+                    "x": 3.5,
+                    "y": 1.2
+                  },
+                  "alpha": 1.0,
+                  "crop_px": null,
+                  "normalization": null,
+                  "status": {
+                    "kind": "unknown",
+                    "code": "synthetic_unverified",
+                    "text": "합성 예시 · 미검증"
+                  }
+                }
+              }
+            ],
+            "next_cursor": null,
+            "total": 1,
+            "filters": [],
+            "template_categories": [],
+            "preview": null,
+            "resolution_labels": [
+              {
+                "id": "1280x720",
+                "label": "1280 × 720"
+              },
+              {
+                "id": "1920x1080",
+                "label": "1920 × 1080"
+              },
+              {
+                "id": "2560x1440",
+                "label": "2560 × 1440"
+              }
+            ],
+            "summary_truncated": {
+              "gaps": false,
+              "categories": false,
+              "runs": false
+            }
+          },
+          "unavailable_reasons": [
+            "verification_incomplete"
+          ]
+        }
+      }
+    },
+    {
+      "id": "changes_get",
+      "method": "changes.get",
+      "request": {
+        "version": 1,
+        "method": "metadata.manager.changes.get",
+        "params": {
+          "query": "",
+          "filter_ids": [],
+          "category_ids": [],
+          "cursor": null,
+          "limit": 20,
+          "base_id": null
+        }
+      },
+      "response": {
+        "version": 1,
+        "ok": true,
+        "result": {
+          "schema_version": 1,
+          "availability": "partial",
+          "snapshot_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "state_revision": null,
+          "data": {
+            "bases": [],
+            "base_id": null,
+            "changes": [
+              {
+                "id": "synthetic_a",
+                "level": null,
+                "state": "pending",
+                "kind": "student",
+                "target": "합성 예시",
+                "field": "합성 예시",
+                "source": {
+                  "state": "unverified",
+                  "kind": null,
+                  "version_id": null,
+                  "sha256": null,
+                  "relative_ref": null
+                },
+                "status": {
+                  "kind": "unknown",
+                  "code": "synthetic_unverified",
+                  "text": "합성 예시 · 미검증"
+                },
+                "before": null,
+                "after": null,
+                "deleted": false,
+                "target_mono": false,
+                "subject": null,
+                "reason": null,
+                "note_line": null,
+                "portrait": null,
+                "facts": [],
+                "related": []
+              }
+            ],
+            "next_cursor": null,
+            "total": null,
+            "filters": [],
+            "categories": []
+          },
+          "unavailable_reasons": [
+            "verification_incomplete"
+          ]
+        }
+      }
+    },
+    {
+      "id": "update_plan_get",
+      "method": "update.plan.get",
+      "request": {
+        "version": 1,
+        "method": "metadata.manager.update.plan.get",
+        "params": {}
+      },
+      "response": {
+        "version": 1,
+        "ok": true,
+        "result": {
+          "schema_version": 1,
+          "availability": "partial",
+          "snapshot_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "state_revision": null,
+          "data": {
+            "title": "합성 예시",
+            "steps": [
+              {
+                "number": 1,
+                "title": "합성 예시",
+                "state": "locked",
+                "status": {
+                  "kind": "unknown",
+                  "code": "synthetic_unverified",
+                  "text": "합성 예시 · 미검증"
+                },
+                "when": null,
+                "output": null,
+                "sha256": null,
+                "log": [],
+                "facts": [],
+                "executable": false
+              }
+            ],
+            "history": []
+          },
+          "unavailable_reasons": [
+            "verification_incomplete"
+          ]
+        }
+      }
+    },
+    {
+      "id": "release_plan_get",
+      "method": "release.plan.get",
+      "request": {
+        "version": 1,
+        "method": "metadata.manager.release.plan.get",
+        "params": {}
+      },
+      "response": {
+        "version": 1,
+        "ok": true,
+        "result": {
+          "schema_version": 1,
+          "availability": "partial",
+          "snapshot_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "state_revision": null,
+          "data": {
+            "version": null,
+            "data_version": null,
+            "snapshot": [],
+            "first_run": [],
+            "history": [],
+            "bundles": [
+              {
+                "id": "synthetic_a",
+                "label": "합성 예시",
+                "status": {
+                  "kind": "unknown",
+                  "code": "synthetic_unverified",
+                  "text": "합성 예시 · 미검증"
+                },
+                "checked": null
+              }
+            ],
+            "note_title": null,
+            "note_lines": [],
+            "note_acknowledged": [],
+            "planned": [
+              {
+                "label": "합성 예시",
+                "name": null,
+                "size_bytes": null,
+                "sha256": null,
+                "status": {
+                  "kind": "unknown",
+                  "code": "synthetic_unverified",
+                  "text": "합성 예시 · 미검증"
+                }
+              }
+            ],
+            "artifacts": null,
+            "built_at": null
+          },
+          "unavailable_reasons": [
+            "verification_incomplete"
+          ]
+        }
+      }
+    },
+    {
+      "id": "recognition_preview_synthetic_pixel",
+      "method": "recognition.get",
+      "request": {
+        "version": 1,
+        "method": "metadata.manager.recognition.get",
+        "params": {
+          "query": "",
+          "filter_ids": [],
+          "category_ids": [],
+          "cursor": null,
+          "limit": 20,
+          "resolution_id": "1280x720",
+          "preview_id": "synthetic_a",
+          "snapshot_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      },
+      "response": {
+        "version": 1,
+        "ok": true,
+        "result": {
+          "schema_version": 1,
+          "availability": "partial",
+          "snapshot_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "state_revision": null,
+          "data": {
+            "resolutions": [
+              "1280x720",
+              "1920x1080",
+              "2560x1440"
+            ],
+            "categories": [],
+            "gaps": [],
+            "runs": [],
+            "bundle_version": null,
+            "templates": [
+              {
+                "id": "synthetic_a",
+                "identity": "synthetic_a",
+                "label": null,
+                "category_id": "synthetic_a",
+                "role": "recognition",
+                "variant": "runtime",
+                "representation": "normalized_grid",
+                "resolution_id": "1280x720",
+                "dimensions": {
+                  "width": 1,
+                  "height": 1
+                },
+                "pixel_sha256": "f0bc95f583f2d0e748ef5c457a8a0b812a0e2dff5760c824843816687ba070d6",
+                "status": {
+                  "kind": "unknown",
+                  "code": "synthetic_unverified",
+                  "text": "합성 예시 · 미검증"
+                },
+                "source": {
+                  "state": "generated",
+                  "kind": "synthetic_template_generator",
+                  "version_id": "synthetic-v1",
+                  "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                  "relative_ref": "synthetic/generator.py"
+                },
+                "recipe": {
+                  "generator_id": "synthetic_generator",
+                  "generator_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                  "spec_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+                  "input_fingerprint": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+                  "background_key": "Synthetic_Pink_Background",
+                  "icon_key": "Synthetic_Icon",
+                  "icon_scale": 1.06,
+                  "offset_units": {
+                    "x": 3.5,
+                    "y": 1.2
+                  },
+                  "alpha": 1.0,
+                  "crop_px": null,
+                  "normalization": null,
+                  "status": {
+                    "kind": "unknown",
+                    "code": "synthetic_unverified",
+                    "text": "합성 예시 · 미검증"
+                  }
+                }
+              }
+            ],
+            "next_cursor": null,
+            "total": 1,
+            "filters": [],
+            "template_categories": [],
+            "preview": {
+              "template_id": "synthetic_a",
+              "status": {
+                "kind": "unknown",
+                "code": "synthetic_unverified",
+                "text": "합성 예시 · 미검증"
+              },
+              "image": {
+                "mime": "image/png",
+                "encoding": "base64",
+                "data": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGN40HDgPwAHhAMgwg4g8wAAAABJRU5ErkJggg==",
+                "sha256": "ba4026f113978b1aa6a9adf67b1ff1835271995a4448944c1bc1c2e8778d79ec",
+                "pixel_sha256": "f0bc95f583f2d0e748ef5c457a8a0b812a0e2dff5760c824843816687ba070d6",
+                "dimensions": {
+                  "width": 1,
+                  "height": 1
+                }
+              },
+              "snapshot_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "unavailable_reasons": []
+            },
+            "resolution_labels": [
+              {
+                "id": "1280x720",
+                "label": "1280 × 720"
+              },
+              {
+                "id": "1920x1080",
+                "label": "1920 × 1080"
+              },
+              {
+                "id": "2560x1440",
+                "label": "2560 × 1440"
+              }
+            ],
+            "summary_truncated": {
+              "gaps": false,
+              "categories": false,
+              "runs": false
+            }
+          },
+          "unavailable_reasons": [
+            "verification_incomplete"
+          ]
+        }
+      }
+    },
+    {
+      "id": "overview_get_available_shape",
+      "method": "overview.get",
+      "request": {
+        "version": 1,
+        "method": "metadata.manager.overview.get",
+        "params": {}
+      },
+      "response": {
+        "version": 1,
+        "ok": true,
+        "result": {
+          "schema_version": 1,
+          "availability": "available",
+          "snapshot_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "state_revision": null,
+          "data": {
+            "groups": [
+              {
+                "id": "synthetic_a",
+                "title": "합성 예시",
+                "target_tab_id": 1,
+                "items": [
+                  {
+                    "id": "synthetic_a",
+                    "name": "합성 예시",
+                    "note": null,
+                    "value": null,
+                    "value_note": null,
+                    "diff_from": null,
+                    "diff_to": null,
+                    "mono": false,
+                    "source": null,
+                    "status": {
+                      "kind": "unknown",
+                      "code": "synthetic_unverified",
+                      "text": "합성 예시 · 미검증"
+                    }
+                  }
+                ],
+                "top_issue": null,
+                "foot_note": null,
+                "kpis": [],
+                "coverage": []
+              }
+            ],
+            "runs": [],
+            "base_release": null,
+            "checked_at": null,
+            "duration_ms": null,
+            "acknowledged": []
+          },
+          "unavailable_reasons": []
+        }
+      }
+    },
+    {
+      "id": "students_detail_get_available_shape",
+      "method": "students.detail.get",
+      "request": {
+        "version": 1,
+        "method": "metadata.manager.students.detail.get",
+        "params": {
+          "student_id": "synthetic_a"
+        }
+      },
+      "response": {
+        "version": 1,
+        "ok": true,
+        "result": {
+          "schema_version": 1,
+          "availability": "available",
+          "snapshot_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "state_revision": null,
+          "data": {
+            "student_id": "synthetic_a",
+            "headline": null,
+            "basic": {
+              "student_id": "synthetic_a",
+              "fields": []
+            },
+            "forms": {
+              "group_id": null,
+              "members": [],
+              "shares": []
+            },
+            "assets": [
+              {
+                "label": "합성 예시",
+                "status": {
+                  "kind": "unknown",
+                  "code": "synthetic_unverified",
+                  "text": "합성 예시 · 미검증"
+                },
+                "address_key": null,
+                "note": null,
+                "preview": null
+              }
+            ],
+            "bundles": [],
+            "asset_scope": null,
+            "asset_note": null,
+            "history": []
+          },
+          "unavailable_reasons": []
+        }
+      }
+    },
+    {
+      "id": "students_gifts_get_available_shape",
+      "method": "students.gifts.get",
+      "request": {
+        "version": 1,
+        "method": "metadata.manager.students.gifts.get",
+        "params": {
+          "student_id": "synthetic_a"
+        }
+      },
+      "response": {
+        "version": 1,
+        "ok": true,
+        "result": {
+          "schema_version": 1,
+          "availability": "available",
+          "snapshot_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "state_revision": null,
+          "data": {
+            "student_id": "synthetic_a",
+            "tiers": [
+              {
+                "id": "favorite",
+                "label": "최애",
+                "collapsed": false,
+                "gifts": [
+                  {
+                    "item_id": "synthetic_a",
+                    "name": null,
+                    "personal": null,
+                    "favor": null,
+                    "source": {
+                      "state": "unverified",
+                      "kind": null,
+                      "version_id": null,
+                      "sha256": null,
+                      "relative_ref": null
+                    },
+                    "icon": null,
+                    "liked_by": null,
+                    "status": {
+                      "kind": "unknown",
+                      "code": "synthetic_unverified",
+                      "text": "합성 예시 · 미검증"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "liked",
+                "label": "좋아함",
+                "collapsed": false,
+                "gifts": []
+              },
+              {
+                "id": "okay",
+                "label": "괜찮음",
+                "collapsed": false,
+                "gifts": []
+              },
+              {
+                "id": "normal",
+                "label": "보통",
+                "collapsed": true,
+                "gifts": []
+              }
+            ],
+            "source": {
+              "state": "unverified",
+              "kind": null,
+              "version_id": null,
+              "sha256": null,
+              "relative_ref": null
+            },
+            "calc_version": null,
+            "shared_with": null,
+            "group_id": null,
+            "manual_count": null,
+            "unclassified": []
+          },
+          "unavailable_reasons": []
+        }
+      }
+    },
+    {
+      "id": "students_growth_get_available_shape",
+      "method": "students.growth.get",
+      "request": {
+        "version": 1,
+        "method": "metadata.manager.students.growth.get",
+        "params": {
+          "student_id": "synthetic_a"
+        }
+      },
+      "response": {
+        "version": 1,
+        "ok": true,
+        "result": {
+          "schema_version": 1,
+          "availability": "available",
+          "snapshot_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "state_revision": null,
+          "data": {
+            "student_id": "synthetic_a",
+            "calc_version": null,
+            "categories": [
+              {
+                "id": "level",
+                "label": "합성 예시",
+                "segment": "합성 예시",
+                "status": {
+                  "kind": "unknown",
+                  "code": "synthetic_unverified",
+                  "text": "합성 예시 · 미검증"
+                },
+                "note": null,
+                "tables": [
+                  {
+                    "title": "합성 예시",
+                    "range": "합성 예시",
+                    "columns": [
+                      {
+                        "label": "합성 재료",
+                        "item_id": "synthetic_item",
+                        "icon": null
+                      }
+                    ],
+                    "rows": [
+                      {
+                        "stage": "1 → 2",
+                        "credit": {
+                          "state": "value",
+                          "value": 100
+                        },
+                        "cells": [
+                          {
+                            "state": "value",
+                            "value": 2
+                          }
+                        ]
+                      },
+                      {
+                        "stage": "2 → 3",
+                        "credit": {
+                          "state": "not_used",
+                          "value": null
+                        },
+                        "cells": [
+                          {
+                            "state": "missing",
+                            "value": null
+                          }
+                        ]
+                      }
+                    ],
+                    "sum": null,
+                    "note": null,
+                    "source": {
+                      "state": "unverified",
+                      "kind": null,
+                      "version_id": null,
+                      "sha256": null,
+                      "relative_ref": null
+                    }
+                  }
+                ]
+              }
+            ],
+            "totals": []
+          },
+          "unavailable_reasons": []
+        }
+      }
+    },
+    {
+      "id": "installations_links_get_available_shape",
+      "method": "installations.links.get",
+      "request": {
+        "version": 1,
+        "method": "metadata.manager.installations.links.get",
+        "params": {
+          "query": "",
+          "filter_ids": [],
+          "category_ids": [],
+          "cursor": null,
+          "limit": 20
+        }
+      },
+      "response": {
+        "version": 1,
+        "ok": true,
+        "result": {
+          "schema_version": 1,
+          "availability": "available",
+          "snapshot_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "state_revision": null,
+          "data": {
+            "folders": [
+              {
+                "label": "합성 설치",
+                "path_display": null,
+                "found": "unknown",
+                "note": null
+              }
+            ],
+            "run": {
+              "status": {
+                "kind": "unknown",
+                "code": "synthetic_unverified",
+                "text": "합성 예시 · 미검증"
+              },
+              "text": "합성 예시",
+              "progress": null,
+              "failed": null,
+              "counts": []
+            },
+            "scope": null,
+            "rows": [],
+            "next_cursor": null,
+            "total": null,
+            "filters": [],
+            "categories": [],
+            "impact": {
+              "kind": "unknown",
+              "code": "synthetic_unverified",
+              "text": "합성 예시 · 미검증"
+            },
+            "impact_note": null,
+            "impact_facts": [],
+            "supplement_title": null,
+            "supplement": [],
+            "folder_search": null,
+            "failures": null
+          },
+          "unavailable_reasons": []
+        }
+      }
+    },
+    {
+      "id": "recognition_get_available_shape",
+      "method": "recognition.get",
+      "request": {
+        "version": 1,
+        "method": "metadata.manager.recognition.get",
+        "params": {
+          "query": "",
+          "filter_ids": [],
+          "category_ids": [],
+          "cursor": null,
+          "limit": 20,
+          "resolution_id": "1280x720",
+          "preview_id": null,
+          "snapshot_id": null
+        }
+      },
+      "response": {
+        "version": 1,
+        "ok": true,
+        "result": {
+          "schema_version": 1,
+          "availability": "available",
+          "snapshot_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "state_revision": null,
+          "data": {
+            "resolutions": [
+              "1280x720",
+              "1920x1080",
+              "2560x1440"
+            ],
+            "categories": [],
+            "gaps": [],
+            "runs": [],
+            "bundle_version": null,
+            "templates": [
+              {
+                "id": "synthetic_a",
+                "identity": "synthetic_a",
+                "label": null,
+                "category_id": "synthetic_a",
+                "role": "recognition",
+                "variant": "runtime",
+                "representation": "normalized_grid",
+                "resolution_id": "1280x720",
+                "dimensions": null,
+                "pixel_sha256": null,
+                "status": {
+                  "kind": "unknown",
+                  "code": "synthetic_unverified",
+                  "text": "합성 예시 · 미검증"
+                },
+                "source": {
+                  "state": "generated",
+                  "kind": "synthetic_template_generator",
+                  "version_id": "synthetic-v1",
+                  "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                  "relative_ref": "synthetic/generator.py"
+                },
+                "recipe": {
+                  "generator_id": "synthetic_generator",
+                  "generator_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                  "spec_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+                  "input_fingerprint": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+                  "background_key": "Synthetic_Pink_Background",
+                  "icon_key": "Synthetic_Icon",
+                  "icon_scale": 1.06,
+                  "offset_units": {
+                    "x": 3.5,
+                    "y": 1.2
+                  },
+                  "alpha": 1.0,
+                  "crop_px": null,
+                  "normalization": null,
+                  "status": {
+                    "kind": "unknown",
+                    "code": "synthetic_unverified",
+                    "text": "합성 예시 · 미검증"
+                  }
+                }
+              }
+            ],
+            "next_cursor": null,
+            "total": 1,
+            "filters": [],
+            "template_categories": [],
+            "preview": null,
+            "resolution_labels": [
+              {
+                "id": "1280x720",
+                "label": "1280 × 720"
+              },
+              {
+                "id": "1920x1080",
+                "label": "1920 × 1080"
+              },
+              {
+                "id": "2560x1440",
+                "label": "2560 × 1440"
+              }
+            ],
+            "summary_truncated": {
+              "gaps": false,
+              "categories": false,
+              "runs": false
+            }
+          },
+          "unavailable_reasons": []
+        }
+      }
+    },
+    {
+      "id": "changes_get_available_shape",
+      "method": "changes.get",
+      "request": {
+        "version": 1,
+        "method": "metadata.manager.changes.get",
+        "params": {
+          "query": "",
+          "filter_ids": [],
+          "category_ids": [],
+          "cursor": null,
+          "limit": 20,
+          "base_id": null
+        }
+      },
+      "response": {
+        "version": 1,
+        "ok": true,
+        "result": {
+          "schema_version": 1,
+          "availability": "available",
+          "snapshot_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "state_revision": null,
+          "data": {
+            "bases": [],
+            "base_id": null,
+            "changes": [
+              {
+                "id": "synthetic_a",
+                "level": null,
+                "state": "pending",
+                "kind": "student",
+                "target": "합성 예시",
+                "field": "합성 예시",
+                "source": {
+                  "state": "unverified",
+                  "kind": null,
+                  "version_id": null,
+                  "sha256": null,
+                  "relative_ref": null
+                },
+                "status": {
+                  "kind": "unknown",
+                  "code": "synthetic_unverified",
+                  "text": "합성 예시 · 미검증"
+                },
+                "before": null,
+                "after": null,
+                "deleted": false,
+                "target_mono": false,
+                "subject": null,
+                "reason": null,
+                "note_line": null,
+                "portrait": null,
+                "facts": [],
+                "related": []
+              }
+            ],
+            "next_cursor": null,
+            "total": null,
+            "filters": [],
+            "categories": []
+          },
+          "unavailable_reasons": []
+        }
+      }
+    },
+    {
+      "id": "update_plan_get_available_shape",
+      "method": "update.plan.get",
+      "request": {
+        "version": 1,
+        "method": "metadata.manager.update.plan.get",
+        "params": {}
+      },
+      "response": {
+        "version": 1,
+        "ok": true,
+        "result": {
+          "schema_version": 1,
+          "availability": "available",
+          "snapshot_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "state_revision": null,
+          "data": {
+            "title": "합성 예시",
+            "steps": [
+              {
+                "number": 1,
+                "title": "합성 예시",
+                "state": "locked",
+                "status": {
+                  "kind": "unknown",
+                  "code": "synthetic_unverified",
+                  "text": "합성 예시 · 미검증"
+                },
+                "when": null,
+                "output": null,
+                "sha256": null,
+                "log": [],
+                "facts": [],
+                "executable": false
+              }
+            ],
+            "history": []
+          },
+          "unavailable_reasons": []
+        }
+      }
+    },
+    {
+      "id": "release_plan_get_available_shape",
+      "method": "release.plan.get",
+      "request": {
+        "version": 1,
+        "method": "metadata.manager.release.plan.get",
+        "params": {}
+      },
+      "response": {
+        "version": 1,
+        "ok": true,
+        "result": {
+          "schema_version": 1,
+          "availability": "available",
+          "snapshot_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "state_revision": null,
+          "data": {
+            "version": null,
+            "data_version": null,
+            "snapshot": [],
+            "first_run": [],
+            "history": [],
+            "bundles": [
+              {
+                "id": "synthetic_a",
+                "label": "합성 예시",
+                "status": {
+                  "kind": "unknown",
+                  "code": "synthetic_unverified",
+                  "text": "합성 예시 · 미검증"
+                },
+                "checked": null
+              }
+            ],
+            "note_title": null,
+            "note_lines": [],
+            "note_acknowledged": [],
+            "planned": [
+              {
+                "label": "합성 예시",
+                "name": null,
+                "size_bytes": null,
+                "sha256": null,
+                "status": {
+                  "kind": "unknown",
+                  "code": "synthetic_unverified",
+                  "text": "합성 예시 · 미검증"
+                }
+              }
+            ],
+            "artifacts": null,
+            "built_at": null
+          },
+          "unavailable_reasons": []
+        }
+      }
+    },
+    {
+      "id": "overview_get_unavailable",
+      "method": "overview.get",
+      "request": {
+        "version": 1,
+        "method": "metadata.manager.overview.get",
+        "params": {}
+      },
+      "response": {
+        "version": 1,
+        "ok": true,
+        "result": {
+          "schema_version": 1,
+          "availability": "unavailable",
+          "snapshot_id": null,
+          "state_revision": null,
+          "data": null,
+          "unavailable_reasons": [
+            "verification_incomplete"
+          ]
+        }
+      }
+    },
+    {
+      "id": "students_detail_get_unavailable",
+      "method": "students.detail.get",
+      "request": {
+        "version": 1,
+        "method": "metadata.manager.students.detail.get",
+        "params": {
+          "student_id": "synthetic_a"
+        }
+      },
+      "response": {
+        "version": 1,
+        "ok": true,
+        "result": {
+          "schema_version": 1,
+          "availability": "unavailable",
+          "snapshot_id": null,
+          "state_revision": null,
+          "data": null,
+          "unavailable_reasons": [
+            "verification_incomplete"
+          ]
+        }
+      }
+    },
+    {
+      "id": "students_gifts_get_unavailable",
+      "method": "students.gifts.get",
+      "request": {
+        "version": 1,
+        "method": "metadata.manager.students.gifts.get",
+        "params": {
+          "student_id": "synthetic_a"
+        }
+      },
+      "response": {
+        "version": 1,
+        "ok": true,
+        "result": {
+          "schema_version": 1,
+          "availability": "unavailable",
+          "snapshot_id": null,
+          "state_revision": null,
+          "data": null,
+          "unavailable_reasons": [
+            "verification_incomplete"
+          ]
+        }
+      }
+    },
+    {
+      "id": "students_growth_get_unavailable",
+      "method": "students.growth.get",
+      "request": {
+        "version": 1,
+        "method": "metadata.manager.students.growth.get",
+        "params": {
+          "student_id": "synthetic_a"
+        }
+      },
+      "response": {
+        "version": 1,
+        "ok": true,
+        "result": {
+          "schema_version": 1,
+          "availability": "unavailable",
+          "snapshot_id": null,
+          "state_revision": null,
+          "data": null,
+          "unavailable_reasons": [
+            "verification_incomplete"
+          ]
+        }
+      }
+    },
+    {
+      "id": "installations_links_get_unavailable",
+      "method": "installations.links.get",
+      "request": {
+        "version": 1,
+        "method": "metadata.manager.installations.links.get",
+        "params": {
+          "query": "합성 예시",
+          "filter_ids": [],
+          "category_ids": [],
+          "cursor": null,
+          "limit": 1
+        }
+      },
+      "response": {
+        "version": 1,
+        "ok": true,
+        "result": {
+          "schema_version": 1,
+          "availability": "unavailable",
+          "snapshot_id": null,
+          "state_revision": null,
+          "data": null,
+          "unavailable_reasons": [
+            "verification_incomplete"
+          ]
+        }
+      }
+    },
+    {
+      "id": "recognition_get_unavailable",
+      "method": "recognition.get",
+      "request": {
+        "version": 1,
+        "method": "metadata.manager.recognition.get",
+        "params": {
+          "query": "합성 예시",
+          "filter_ids": [],
+          "category_ids": [],
+          "cursor": null,
+          "limit": 1,
+          "resolution_id": "1280x720",
+          "preview_id": null,
+          "snapshot_id": null
+        }
+      },
+      "response": {
+        "version": 1,
+        "ok": true,
+        "result": {
+          "schema_version": 1,
+          "availability": "unavailable",
+          "snapshot_id": null,
+          "state_revision": null,
+          "data": null,
+          "unavailable_reasons": [
+            "verification_incomplete"
+          ]
+        }
+      }
+    },
+    {
+      "id": "changes_get_unavailable",
+      "method": "changes.get",
+      "request": {
+        "version": 1,
+        "method": "metadata.manager.changes.get",
+        "params": {
+          "query": "합성 예시",
+          "filter_ids": [],
+          "category_ids": [],
+          "cursor": null,
+          "limit": 1,
+          "base_id": null
+        }
+      },
+      "response": {
+        "version": 1,
+        "ok": true,
+        "result": {
+          "schema_version": 1,
+          "availability": "unavailable",
+          "snapshot_id": null,
+          "state_revision": null,
+          "data": null,
+          "unavailable_reasons": [
+            "verification_incomplete"
+          ]
+        }
+      }
+    },
+    {
+      "id": "update_plan_get_unavailable",
+      "method": "update.plan.get",
+      "request": {
+        "version": 1,
+        "method": "metadata.manager.update.plan.get",
+        "params": {}
+      },
+      "response": {
+        "version": 1,
+        "ok": true,
+        "result": {
+          "schema_version": 1,
+          "availability": "unavailable",
+          "snapshot_id": null,
+          "state_revision": null,
+          "data": null,
+          "unavailable_reasons": [
+            "verification_incomplete"
+          ]
+        }
+      }
+    },
+    {
+      "id": "release_plan_get_unavailable",
+      "method": "release.plan.get",
+      "request": {
+        "version": 1,
+        "method": "metadata.manager.release.plan.get",
+        "params": {}
+      },
+      "response": {
+        "version": 1,
+        "ok": true,
+        "result": {
+          "schema_version": 1,
+          "availability": "unavailable",
+          "snapshot_id": null,
+          "state_revision": null,
+          "data": null,
+          "unavailable_reasons": [
+            "verification_incomplete"
+          ]
+        }
+      }
+    },
+    {
+      "id": "reason_check_history_unavailable",
+      "method": "overview.get",
+      "request": {
+        "version": 1,
+        "method": "metadata.manager.overview.get",
+        "params": {}
+      },
+      "response": {
+        "version": 1,
+        "ok": true,
+        "result": {
+          "schema_version": 1,
+          "availability": "partial",
+          "snapshot_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "state_revision": null,
+          "data": {
+            "groups": [
+              {
+                "id": "synthetic_a",
+                "title": "합성 예시",
+                "target_tab_id": 1,
+                "items": [
+                  {
+                    "id": "synthetic_a",
+                    "name": "합성 예시",
+                    "note": null,
+                    "value": null,
+                    "value_note": null,
+                    "diff_from": null,
+                    "diff_to": null,
+                    "mono": false,
+                    "source": null,
+                    "status": {
+                      "kind": "unknown",
+                      "code": "synthetic_unverified",
+                      "text": "합성 예시 · 미검증"
+                    }
+                  }
+                ],
+                "top_issue": null,
+                "foot_note": null,
+                "kpis": [],
+                "coverage": []
+              }
+            ],
+            "runs": [],
+            "base_release": null,
+            "checked_at": null,
+            "duration_ms": null,
+            "acknowledged": []
+          },
+          "unavailable_reasons": [
+            "check_history_unavailable"
+          ]
+        }
+      }
+    },
+    {
+      "id": "reason_asset_mapping_unverified",
+      "method": "installations.links.get",
+      "request": {
+        "version": 1,
+        "method": "metadata.manager.installations.links.get",
+        "params": {
+          "query": "",
+          "filter_ids": [],
+          "category_ids": [],
+          "cursor": null,
+          "limit": 20
+        }
+      },
+      "response": {
+        "version": 1,
+        "ok": true,
+        "result": {
+          "schema_version": 1,
+          "availability": "partial",
+          "snapshot_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "state_revision": null,
+          "data": {
+            "folders": [
+              {
+                "label": "합성 설치",
+                "path_display": null,
+                "found": "unknown",
+                "note": null
+              }
+            ],
+            "run": {
+              "status": {
+                "kind": "unknown",
+                "code": "synthetic_unverified",
+                "text": "합성 예시 · 미검증"
+              },
+              "text": "합성 예시",
+              "progress": null,
+              "failed": null,
+              "counts": []
+            },
+            "scope": null,
+            "rows": [],
+            "next_cursor": null,
+            "total": null,
+            "filters": [],
+            "categories": [],
+            "impact": {
+              "kind": "unknown",
+              "code": "synthetic_unverified",
+              "text": "합성 예시 · 미검증"
+            },
+            "impact_note": null,
+            "impact_facts": [],
+            "supplement_title": null,
+            "supplement": [],
+            "folder_search": null,
+            "failures": null
+          },
+          "unavailable_reasons": [
+            "asset_mapping_unverified"
+          ]
+        }
+      }
+    },
+    {
+      "id": "reason_gift_model_unavailable",
+      "method": "students.gifts.get",
+      "request": {
+        "version": 1,
+        "method": "metadata.manager.students.gifts.get",
+        "params": {
+          "student_id": "synthetic_a"
+        }
+      },
+      "response": {
+        "version": 1,
+        "ok": true,
+        "result": {
+          "schema_version": 1,
+          "availability": "unavailable",
+          "snapshot_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "state_revision": null,
+          "data": null,
+          "unavailable_reasons": [
+            "gift_model_unavailable"
+          ]
+        }
+      }
+    },
+    {
+      "id": "reason_gift_tier_unverified",
+      "method": "students.gifts.get",
+      "request": {
+        "version": 1,
+        "method": "metadata.manager.students.gifts.get",
+        "params": {
+          "student_id": "synthetic_a"
+        }
+      },
+      "response": {
+        "version": 1,
+        "ok": true,
+        "result": {
+          "schema_version": 1,
+          "availability": "partial",
+          "snapshot_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "state_revision": null,
+          "data": {
+            "student_id": "synthetic_a",
+            "tiers": [
+              {
+                "id": "favorite",
+                "label": "최애",
+                "collapsed": false,
+                "gifts": [
+                  {
+                    "item_id": "synthetic_a",
+                    "name": null,
+                    "personal": null,
+                    "favor": null,
+                    "source": {
+                      "state": "unverified",
+                      "kind": null,
+                      "version_id": null,
+                      "sha256": null,
+                      "relative_ref": null
+                    },
+                    "icon": null,
+                    "liked_by": null,
+                    "status": {
+                      "kind": "unknown",
+                      "code": "synthetic_unverified",
+                      "text": "합성 예시 · 미검증"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "liked",
+                "label": "좋아함",
+                "collapsed": false,
+                "gifts": []
+              },
+              {
+                "id": "okay",
+                "label": "괜찮음",
+                "collapsed": false,
+                "gifts": []
+              },
+              {
+                "id": "normal",
+                "label": "보통",
+                "collapsed": true,
+                "gifts": []
+              }
+            ],
+            "source": {
+              "state": "unverified",
+              "kind": null,
+              "version_id": null,
+              "sha256": null,
+              "relative_ref": null
+            },
+            "calc_version": null,
+            "shared_with": null,
+            "group_id": null,
+            "manual_count": null,
+            "unclassified": []
+          },
+          "unavailable_reasons": [
+            "gift_tier_unverified"
+          ]
+        }
+      }
+    },
+    {
+      "id": "reason_growth_table_unavailable",
+      "method": "students.growth.get",
+      "request": {
+        "version": 1,
+        "method": "metadata.manager.students.growth.get",
+        "params": {
+          "student_id": "synthetic_a"
+        }
+      },
+      "response": {
+        "version": 1,
+        "ok": true,
+        "result": {
+          "schema_version": 1,
+          "availability": "unavailable",
+          "snapshot_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "state_revision": null,
+          "data": null,
+          "unavailable_reasons": [
+            "growth_table_unavailable"
+          ]
+        }
+      }
+    },
+    {
+      "id": "reason_installation_not_probed",
+      "method": "installations.links.get",
+      "request": {
+        "version": 1,
+        "method": "metadata.manager.installations.links.get",
+        "params": {
+          "query": "",
+          "filter_ids": [],
+          "category_ids": [],
+          "cursor": null,
+          "limit": 20
+        }
+      },
+      "response": {
+        "version": 1,
+        "ok": true,
+        "result": {
+          "schema_version": 1,
+          "availability": "partial",
+          "snapshot_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "state_revision": null,
+          "data": {
+            "folders": [
+              {
+                "label": "합성 설치",
+                "path_display": null,
+                "found": "unknown",
+                "note": null
+              }
+            ],
+            "run": {
+              "status": {
+                "kind": "unknown",
+                "code": "synthetic_unverified",
+                "text": "합성 예시 · 미검증"
+              },
+              "text": "합성 예시",
+              "progress": null,
+              "failed": null,
+              "counts": []
+            },
+            "scope": null,
+            "rows": [],
+            "next_cursor": null,
+            "total": null,
+            "filters": [],
+            "categories": [],
+            "impact": {
+              "kind": "unknown",
+              "code": "synthetic_unverified",
+              "text": "합성 예시 · 미검증"
+            },
+            "impact_note": null,
+            "impact_facts": [],
+            "supplement_title": null,
+            "supplement": [],
+            "folder_search": null,
+            "failures": null
+          },
+          "unavailable_reasons": [
+            "installation_not_probed"
+          ]
+        }
+      }
+    },
+    {
+      "id": "reason_recognition_assets_unavailable",
+      "method": "recognition.get",
+      "request": {
+        "version": 1,
+        "method": "metadata.manager.recognition.get",
+        "params": {
+          "query": "",
+          "filter_ids": [],
+          "category_ids": [],
+          "cursor": null,
+          "limit": 20,
+          "resolution_id": "1280x720",
+          "preview_id": null,
+          "snapshot_id": null
+        }
+      },
+      "response": {
+        "version": 1,
+        "ok": true,
+        "result": {
+          "schema_version": 1,
+          "availability": "partial",
+          "snapshot_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "state_revision": null,
+          "data": {
+            "resolutions": [
+              "1280x720",
+              "1920x1080",
+              "2560x1440"
+            ],
+            "categories": [],
+            "gaps": [],
+            "runs": [],
+            "bundle_version": null,
+            "templates": [
+              {
+                "id": "synthetic_a",
+                "identity": "synthetic_a",
+                "label": null,
+                "category_id": "synthetic_a",
+                "role": "recognition",
+                "variant": "runtime",
+                "representation": "normalized_grid",
+                "resolution_id": "1280x720",
+                "dimensions": null,
+                "pixel_sha256": null,
+                "status": {
+                  "kind": "unknown",
+                  "code": "synthetic_unverified",
+                  "text": "합성 예시 · 미검증"
+                },
+                "source": {
+                  "state": "generated",
+                  "kind": "synthetic_template_generator",
+                  "version_id": "synthetic-v1",
+                  "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                  "relative_ref": "synthetic/generator.py"
+                },
+                "recipe": {
+                  "generator_id": "synthetic_generator",
+                  "generator_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                  "spec_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+                  "input_fingerprint": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+                  "background_key": "Synthetic_Pink_Background",
+                  "icon_key": "Synthetic_Icon",
+                  "icon_scale": 1.06,
+                  "offset_units": {
+                    "x": 3.5,
+                    "y": 1.2
+                  },
+                  "alpha": 1.0,
+                  "crop_px": null,
+                  "normalization": null,
+                  "status": {
+                    "kind": "unknown",
+                    "code": "synthetic_unverified",
+                    "text": "합성 예시 · 미검증"
+                  }
+                }
+              }
+            ],
+            "next_cursor": null,
+            "total": 1,
+            "filters": [],
+            "template_categories": [],
+            "preview": null,
+            "resolution_labels": [
+              {
+                "id": "1280x720",
+                "label": "1280 × 720"
+              },
+              {
+                "id": "1920x1080",
+                "label": "1920 × 1080"
+              },
+              {
+                "id": "2560x1440",
+                "label": "2560 × 1440"
+              }
+            ],
+            "summary_truncated": {
+              "gaps": false,
+              "categories": false,
+              "runs": false
+            }
+          },
+          "unavailable_reasons": [
+            "recognition_assets_unavailable"
+          ]
+        }
+      }
+    },
+    {
+      "id": "reason_recognition_coverage_unverified",
+      "method": "recognition.get",
+      "request": {
+        "version": 1,
+        "method": "metadata.manager.recognition.get",
+        "params": {
+          "query": "",
+          "filter_ids": [],
+          "category_ids": [],
+          "cursor": null,
+          "limit": 20,
+          "resolution_id": "1280x720",
+          "preview_id": null,
+          "snapshot_id": null
+        }
+      },
+      "response": {
+        "version": 1,
+        "ok": true,
+        "result": {
+          "schema_version": 1,
+          "availability": "partial",
+          "snapshot_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "state_revision": null,
+          "data": {
+            "resolutions": [
+              "1280x720",
+              "1920x1080",
+              "2560x1440"
+            ],
+            "categories": [],
+            "gaps": [],
+            "runs": [],
+            "bundle_version": null,
+            "templates": [
+              {
+                "id": "synthetic_a",
+                "identity": "synthetic_a",
+                "label": null,
+                "category_id": "synthetic_a",
+                "role": "recognition",
+                "variant": "runtime",
+                "representation": "normalized_grid",
+                "resolution_id": "1280x720",
+                "dimensions": null,
+                "pixel_sha256": null,
+                "status": {
+                  "kind": "unknown",
+                  "code": "synthetic_unverified",
+                  "text": "합성 예시 · 미검증"
+                },
+                "source": {
+                  "state": "generated",
+                  "kind": "synthetic_template_generator",
+                  "version_id": "synthetic-v1",
+                  "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                  "relative_ref": "synthetic/generator.py"
+                },
+                "recipe": {
+                  "generator_id": "synthetic_generator",
+                  "generator_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                  "spec_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+                  "input_fingerprint": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+                  "background_key": "Synthetic_Pink_Background",
+                  "icon_key": "Synthetic_Icon",
+                  "icon_scale": 1.06,
+                  "offset_units": {
+                    "x": 3.5,
+                    "y": 1.2
+                  },
+                  "alpha": 1.0,
+                  "crop_px": null,
+                  "normalization": null,
+                  "status": {
+                    "kind": "unknown",
+                    "code": "synthetic_unverified",
+                    "text": "합성 예시 · 미검증"
+                  }
+                }
+              }
+            ],
+            "next_cursor": null,
+            "total": 1,
+            "filters": [],
+            "template_categories": [],
+            "preview": null,
+            "resolution_labels": [
+              {
+                "id": "1280x720",
+                "label": "1280 × 720"
+              },
+              {
+                "id": "1920x1080",
+                "label": "1920 × 1080"
+              },
+              {
+                "id": "2560x1440",
+                "label": "2560 × 1440"
+              }
+            ],
+            "summary_truncated": {
+              "gaps": false,
+              "categories": false,
+              "runs": false
+            }
+          },
+          "unavailable_reasons": [
+            "recognition_coverage_unverified"
+          ]
+        }
+      }
+    },
+    {
+      "id": "reason_generation_receipt_unavailable",
+      "method": "recognition.get",
+      "request": {
+        "version": 1,
+        "method": "metadata.manager.recognition.get",
+        "params": {
+          "query": "",
+          "filter_ids": [],
+          "category_ids": [],
+          "cursor": null,
+          "limit": 20,
+          "resolution_id": "1280x720",
+          "preview_id": null,
+          "snapshot_id": null
+        }
+      },
+      "response": {
+        "version": 1,
+        "ok": true,
+        "result": {
+          "schema_version": 1,
+          "availability": "partial",
+          "snapshot_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "state_revision": null,
+          "data": {
+            "resolutions": [
+              "1280x720",
+              "1920x1080",
+              "2560x1440"
+            ],
+            "categories": [],
+            "gaps": [],
+            "runs": [],
+            "bundle_version": null,
+            "templates": [
+              {
+                "id": "synthetic_a",
+                "identity": "synthetic_a",
+                "label": null,
+                "category_id": "synthetic_a",
+                "role": "recognition",
+                "variant": "runtime",
+                "representation": "normalized_grid",
+                "resolution_id": "1280x720",
+                "dimensions": null,
+                "pixel_sha256": null,
+                "status": {
+                  "kind": "unknown",
+                  "code": "synthetic_unverified",
+                  "text": "합성 예시 · 미검증"
+                },
+                "source": {
+                  "state": "generated",
+                  "kind": "synthetic_template_generator",
+                  "version_id": "synthetic-v1",
+                  "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                  "relative_ref": "synthetic/generator.py"
+                },
+                "recipe": {
+                  "generator_id": "synthetic_generator",
+                  "generator_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                  "spec_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+                  "input_fingerprint": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+                  "background_key": "Synthetic_Pink_Background",
+                  "icon_key": "Synthetic_Icon",
+                  "icon_scale": 1.06,
+                  "offset_units": {
+                    "x": 3.5,
+                    "y": 1.2
+                  },
+                  "alpha": 1.0,
+                  "crop_px": null,
+                  "normalization": null,
+                  "status": {
+                    "kind": "unknown",
+                    "code": "synthetic_unverified",
+                    "text": "합성 예시 · 미검증"
+                  }
+                }
+              }
+            ],
+            "next_cursor": null,
+            "total": 1,
+            "filters": [],
+            "template_categories": [],
+            "preview": null,
+            "resolution_labels": [
+              {
+                "id": "1280x720",
+                "label": "1280 × 720"
+              },
+              {
+                "id": "1920x1080",
+                "label": "1920 × 1080"
+              },
+              {
+                "id": "2560x1440",
+                "label": "2560 × 1440"
+              }
+            ],
+            "summary_truncated": {
+              "gaps": false,
+              "categories": false,
+              "runs": false
+            }
+          },
+          "unavailable_reasons": [
+            "generation_receipt_unavailable"
+          ]
+        }
+      }
+    },
+    {
+      "id": "reason_baseline_unavailable",
+      "method": "changes.get",
+      "request": {
+        "version": 1,
+        "method": "metadata.manager.changes.get",
+        "params": {
+          "query": "",
+          "filter_ids": [],
+          "category_ids": [],
+          "cursor": null,
+          "limit": 20,
+          "base_id": null
+        }
+      },
+      "response": {
+        "version": 1,
+        "ok": true,
+        "result": {
+          "schema_version": 1,
+          "availability": "partial",
+          "snapshot_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "state_revision": null,
+          "data": {
+            "bases": [],
+            "base_id": null,
+            "changes": [],
+            "next_cursor": null,
+            "total": null,
+            "filters": [],
+            "categories": []
+          },
+          "unavailable_reasons": [
+            "baseline_unavailable"
+          ]
+        }
+      }
+    },
+    {
+      "id": "reason_change_history_unavailable",
+      "method": "students.detail.get",
+      "request": {
+        "version": 1,
+        "method": "metadata.manager.students.detail.get",
+        "params": {
+          "student_id": "synthetic_a"
+        }
+      },
+      "response": {
+        "version": 1,
+        "ok": true,
+        "result": {
+          "schema_version": 1,
+          "availability": "partial",
+          "snapshot_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "state_revision": null,
+          "data": {
+            "student_id": "synthetic_a",
+            "headline": null,
+            "basic": {
+              "student_id": "synthetic_a",
+              "fields": []
+            },
+            "forms": {
+              "group_id": null,
+              "members": [],
+              "shares": []
+            },
+            "assets": [
+              {
+                "label": "합성 예시",
+                "status": {
+                  "kind": "unknown",
+                  "code": "synthetic_unverified",
+                  "text": "합성 예시 · 미검증"
+                },
+                "address_key": null,
+                "note": null,
+                "preview": null
+              }
+            ],
+            "bundles": [],
+            "asset_scope": null,
+            "asset_note": null,
+            "history": []
+          },
+          "unavailable_reasons": [
+            "change_history_unavailable"
+          ]
+        }
+      }
+    },
+    {
+      "id": "reason_update_execution_unavailable",
+      "method": "update.plan.get",
+      "request": {
+        "version": 1,
+        "method": "metadata.manager.update.plan.get",
+        "params": {}
+      },
+      "response": {
+        "version": 1,
+        "ok": true,
+        "result": {
+          "schema_version": 1,
+          "availability": "partial",
+          "snapshot_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "state_revision": null,
+          "data": {
+            "title": "합성 예시",
+            "steps": [
+              {
+                "number": 1,
+                "title": "합성 예시",
+                "state": "locked",
+                "status": {
+                  "kind": "unknown",
+                  "code": "synthetic_unverified",
+                  "text": "합성 예시 · 미검증"
+                },
+                "when": null,
+                "output": null,
+                "sha256": null,
+                "log": [],
+                "facts": [],
+                "executable": false
+              }
+            ],
+            "history": []
+          },
+          "unavailable_reasons": [
+            "update_execution_unavailable"
+          ]
+        }
+      }
+    },
+    {
+      "id": "reason_release_evidence_unavailable",
+      "method": "release.plan.get",
+      "request": {
+        "version": 1,
+        "method": "metadata.manager.release.plan.get",
+        "params": {}
+      },
+      "response": {
+        "version": 1,
+        "ok": true,
+        "result": {
+          "schema_version": 1,
+          "availability": "partial",
+          "snapshot_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "state_revision": null,
+          "data": {
+            "version": null,
+            "data_version": null,
+            "snapshot": [],
+            "first_run": [],
+            "history": [],
+            "bundles": [
+              {
+                "id": "synthetic_a",
+                "label": "합성 예시",
+                "status": {
+                  "kind": "unknown",
+                  "code": "synthetic_unverified",
+                  "text": "합성 예시 · 미검증"
+                },
+                "checked": null
+              }
+            ],
+            "note_title": null,
+            "note_lines": [],
+            "note_acknowledged": [],
+            "planned": [
+              {
+                "label": "합성 예시",
+                "name": null,
+                "size_bytes": null,
+                "sha256": null,
+                "status": {
+                  "kind": "unknown",
+                  "code": "synthetic_unverified",
+                  "text": "합성 예시 · 미검증"
+                }
+              }
+            ],
+            "artifacts": null,
+            "built_at": null
+          },
+          "unavailable_reasons": [
+            "release_evidence_unavailable"
+          ]
+        }
+      }
+    },
+    {
+      "id": "preview_failed_list_available",
+      "method": "recognition.get",
+      "request": {
+        "version": 1,
+        "method": "metadata.manager.recognition.get",
+        "params": {
+          "query": "",
+          "filter_ids": [],
+          "category_ids": [],
+          "cursor": null,
+          "limit": 20,
+          "resolution_id": "1280x720",
+          "preview_id": "synthetic_a",
+          "snapshot_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      },
+      "response": {
+        "version": 1,
+        "ok": true,
+        "result": {
+          "schema_version": 1,
+          "availability": "available",
+          "snapshot_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "state_revision": null,
+          "data": {
+            "resolutions": [
+              "1280x720",
+              "1920x1080",
+              "2560x1440"
+            ],
+            "categories": [],
+            "gaps": [],
+            "runs": [],
+            "bundle_version": null,
+            "templates": [],
+            "next_cursor": null,
+            "total": 1,
+            "filters": [],
+            "template_categories": [],
+            "preview": {
+              "template_id": "synthetic_a",
+              "status": {
+                "kind": "unknown",
+                "code": "synthetic_unverified",
+                "text": "합성 예시 · 미리보기 이미지를 읽지 못했습니다."
+              },
+              "image": null,
+              "snapshot_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "unavailable_reasons": [
+                "template_preview_unavailable"
+              ]
+            },
+            "resolution_labels": [
+              {
+                "id": "1280x720",
+                "label": "1280 × 720"
+              },
+              {
+                "id": "1920x1080",
+                "label": "1920 × 1080"
+              },
+              {
+                "id": "2560x1440",
+                "label": "2560 × 1440"
+              }
+            ],
+            "summary_truncated": {
+              "gaps": false,
+              "categories": false,
+              "runs": false
+            }
+          },
+          "unavailable_reasons": []
+        }
+      }
+    },
+    {
+      "id": "preview_failed_list_partial",
+      "method": "recognition.get",
+      "request": {
+        "version": 1,
+        "method": "metadata.manager.recognition.get",
+        "params": {
+          "query": "",
+          "filter_ids": [],
+          "category_ids": [],
+          "cursor": null,
+          "limit": 20,
+          "resolution_id": "1280x720",
+          "preview_id": "synthetic_a",
+          "snapshot_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      },
+      "response": {
+        "version": 1,
+        "ok": true,
+        "result": {
+          "schema_version": 1,
+          "availability": "partial",
+          "snapshot_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "state_revision": null,
+          "data": {
+            "resolutions": [
+              "1280x720",
+              "1920x1080",
+              "2560x1440"
+            ],
+            "categories": [],
+            "gaps": [],
+            "runs": [],
+            "bundle_version": null,
+            "templates": [],
+            "next_cursor": null,
+            "total": 1,
+            "filters": [],
+            "template_categories": [],
+            "preview": {
+              "template_id": "synthetic_a",
+              "status": {
+                "kind": "unknown",
+                "code": "synthetic_unverified",
+                "text": "합성 예시 · 미리보기 이미지를 읽지 못했습니다."
+              },
+              "image": null,
+              "snapshot_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "unavailable_reasons": [
+                "template_preview_unavailable"
+              ]
+            },
+            "resolution_labels": [
+              {
+                "id": "1280x720",
+                "label": "1280 × 720"
+              },
+              {
+                "id": "1920x1080",
+                "label": "1920 × 1080"
+              },
+              {
+                "id": "2560x1440",
+                "label": "2560 × 1440"
+              }
+            ],
+            "summary_truncated": {
+              "gaps": false,
+              "categories": false,
+              "runs": false
+            }
+          },
+          "unavailable_reasons": [
+            "recognition_coverage_unverified"
+          ]
+        }
+      }
+    },
+    {
+      "id": "gifts_unclassified",
+      "method": "students.gifts.get",
+      "request": {
+        "version": 1,
+        "method": "metadata.manager.students.gifts.get",
+        "params": {
+          "student_id": "synthetic_a"
+        }
+      },
+      "response": {
+        "version": 1,
+        "ok": true,
+        "result": {
+          "schema_version": 1,
+          "availability": "partial",
+          "snapshot_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "state_revision": null,
+          "data": {
+            "student_id": "synthetic_a",
+            "tiers": [
+              {
+                "id": "favorite",
+                "label": "최애",
+                "collapsed": false,
+                "gifts": []
+              },
+              {
+                "id": "liked",
+                "label": "좋아함",
+                "collapsed": false,
+                "gifts": []
+              },
+              {
+                "id": "okay",
+                "label": "괜찮음",
+                "collapsed": false,
+                "gifts": []
+              },
+              {
+                "id": "normal",
+                "label": "보통",
+                "collapsed": true,
+                "gifts": []
+              }
+            ],
+            "source": {
+              "state": "unverified",
+              "kind": null,
+              "version_id": null,
+              "sha256": null,
+              "relative_ref": null
+            },
+            "calc_version": null,
+            "shared_with": null,
+            "group_id": null,
+            "manual_count": null,
+            "unclassified": [
+              {
+                "item_id": "synthetic_a",
+                "name": null,
+                "personal": null,
+                "favor": null,
+                "source": {
+                  "state": "unverified",
+                  "kind": null,
+                  "version_id": null,
+                  "sha256": null,
+                  "relative_ref": null
+                },
+                "icon": null,
+                "liked_by": null,
+                "status": {
+                  "kind": "unknown",
+                  "code": "synthetic_unverified",
+                  "text": "합성 예시 · 선물 등급 근거 미확인"
+                }
+              }
+            ]
+          },
+          "unavailable_reasons": [
+            "gift_tier_unverified"
+          ]
+        }
+      }
+    },
+    {
+      "id": "changes_unknown_empty_bases",
+      "method": "changes.get",
+      "request": {
+        "version": 1,
+        "method": "metadata.manager.changes.get",
+        "params": {
+          "query": "",
+          "filter_ids": [],
+          "category_ids": [],
+          "cursor": null,
+          "limit": 20,
+          "base_id": null
+        }
+      },
+      "response": {
+        "version": 1,
+        "ok": true,
+        "result": {
+          "schema_version": 1,
+          "availability": "partial",
+          "snapshot_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "state_revision": null,
+          "data": {
+            "bases": [],
+            "base_id": null,
+            "changes": [
+              {
+                "id": "synthetic_a",
+                "level": null,
+                "state": "unknown",
+                "kind": "student",
+                "target": "합성 예시",
+                "field": "합성 예시",
+                "source": {
+                  "state": "unverified",
+                  "kind": null,
+                  "version_id": null,
+                  "sha256": null,
+                  "relative_ref": null
+                },
+                "status": {
+                  "kind": "unknown",
+                  "code": "synthetic_unverified",
+                  "text": "합성 예시 · 승인 상태 미확인"
+                },
+                "before": null,
+                "after": null,
+                "deleted": false,
+                "target_mono": false,
+                "subject": null,
+                "reason": null,
+                "note_line": null,
+                "portrait": null,
+                "facts": [],
+                "related": []
+              }
+            ],
+            "next_cursor": null,
+            "total": null,
+            "filters": [],
+            "categories": []
+          },
+          "unavailable_reasons": [
+            "verification_incomplete"
+          ]
+        }
+      }
+    },
+    {
+      "id": "update_step_unknown",
+      "method": "update.plan.get",
+      "request": {
+        "version": 1,
+        "method": "metadata.manager.update.plan.get",
+        "params": {}
+      },
+      "response": {
+        "version": 1,
+        "ok": true,
+        "result": {
+          "schema_version": 1,
+          "availability": "partial",
+          "snapshot_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "state_revision": null,
+          "data": {
+            "title": "합성 예시",
+            "steps": [
+              {
+                "number": 1,
+                "title": "합성 예시",
+                "state": "unknown",
+                "status": {
+                  "kind": "unknown",
+                  "code": "synthetic_unverified",
+                  "text": "합성 예시 · 실행 상태 미확인"
+                },
+                "when": null,
+                "output": null,
+                "sha256": null,
+                "log": [],
+                "facts": [],
+                "executable": false
+              }
+            ],
+            "history": []
+          },
+          "unavailable_reasons": [
+            "verification_incomplete"
+          ]
+        }
+      }
+    },
+    {
+      "id": "student_history_nonempty",
+      "method": "students.detail.get",
+      "request": {
+        "version": 1,
+        "method": "metadata.manager.students.detail.get",
+        "params": {
+          "student_id": "synthetic_a"
+        }
+      },
+      "response": {
+        "version": 1,
+        "ok": true,
+        "result": {
+          "schema_version": 1,
+          "availability": "partial",
+          "snapshot_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "state_revision": null,
+          "data": {
+            "student_id": "synthetic_a",
+            "headline": null,
+            "basic": {
+              "student_id": "synthetic_a",
+              "fields": []
+            },
+            "forms": {
+              "group_id": null,
+              "members": [],
+              "shares": []
+            },
+            "assets": [
+              {
+                "label": "합성 예시",
+                "status": {
+                  "kind": "unknown",
+                  "code": "synthetic_unverified",
+                  "text": "합성 예시 · 미검증"
+                },
+                "address_key": null,
+                "note": null,
+                "preview": null
+              }
+            ],
+            "bundles": [],
+            "asset_scope": null,
+            "asset_note": null,
+            "history": [
+              {
+                "at": "2026-01-01T00:00:00Z",
+                "field": "synthetic_field",
+                "before": "가상 이전",
+                "after": "가상 이후",
+                "source": {
+                  "state": "unverified",
+                  "kind": null,
+                  "version_id": null,
+                  "sha256": null,
+                  "relative_ref": null
+                },
+                "level": null,
+                "state": "unknown",
+                "status": {
+                  "kind": "unknown",
+                  "code": "synthetic_unverified",
+                  "text": "합성 예시 · 기록 출처 미검증"
+                }
+              }
+            ]
+          },
+          "unavailable_reasons": [
+            "verification_incomplete"
+          ]
+        }
+      }
+    },
+    {
+      "id": "recognition_gap_history_nonempty",
+      "method": "recognition.get",
+      "request": {
+        "version": 1,
+        "method": "metadata.manager.recognition.get",
+        "params": {
+          "query": "",
+          "filter_ids": [],
+          "category_ids": [],
+          "cursor": null,
+          "limit": 20,
+          "resolution_id": "1280x720",
+          "preview_id": null,
+          "snapshot_id": null
+        }
+      },
+      "response": {
+        "version": 1,
+        "ok": true,
+        "result": {
+          "schema_version": 1,
+          "availability": "partial",
+          "snapshot_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "state_revision": null,
+          "data": {
+            "resolutions": [
+              "1280x720",
+              "1920x1080",
+              "2560x1440"
+            ],
+            "categories": [
+              {
+                "id": "synthetic_category",
+                "label": "합성 분류",
+                "usage": "계약 예시",
+                "status": {
+                  "kind": "unknown",
+                  "code": "synthetic_unverified",
+                  "text": "합성 예시 · 미검증"
+                },
+                "percent": null,
+                "found": null,
+                "total": null,
+                "by_resolution": [
+                  {
+                    "resolution_id": "1280x720",
+                    "percent": null
+                  },
+                  {
+                    "resolution_id": "1920x1080",
+                    "percent": null
+                  },
+                  {
+                    "resolution_id": "2560x1440",
+                    "percent": null
+                  }
+                ]
+              }
+            ],
+            "gaps": [
+              {
+                "id": "synthetic_gap",
+                "category": "합성 분류",
+                "target": "가상 대상",
+                "template": {
+                  "kind": "unknown",
+                  "code": "synthetic_unverified",
+                  "text": "합성 예시 · 미검증"
+                },
+                "template_count": null,
+                "ui_asset": {
+                  "kind": "unknown",
+                  "code": "synthetic_unverified",
+                  "text": "합성 예시 · 미검증"
+                },
+                "method": null,
+                "status": {
+                  "kind": "unknown",
+                  "code": "synthetic_unverified",
+                  "text": "합성 예시 · 미검증"
+                },
+                "is_new": null,
+                "missing": null,
+                "rebuild": null,
+                "mono": false,
+                "portrait": null,
+                "detail": {
+                  "title": "가상 템플릿",
+                  "ui_asset": {
+                    "kind": "unknown",
+                    "code": "synthetic_unverified",
+                    "text": "합성 예시 · 미검증"
+                  },
+                  "ui_asset_key": null,
+                  "ui_asset_preview": null,
+                  "resolutions": [
+                    {
+                      "resolution_id": "1280x720",
+                      "status": {
+                        "kind": "unknown",
+                        "code": "synthetic_unverified",
+                        "text": "합성 예시 · 미검증"
+                      }
+                    },
+                    {
+                      "resolution_id": "1920x1080",
+                      "status": {
+                        "kind": "unknown",
+                        "code": "synthetic_unverified",
+                        "text": "합성 예시 · 미검증"
+                      }
+                    },
+                    {
+                      "resolution_id": "2560x1440",
+                      "status": {
+                        "kind": "unknown",
+                        "code": "synthetic_unverified",
+                        "text": "합성 예시 · 미검증"
+                      }
+                    }
+                  ],
+                  "paths": [],
+                  "method": null,
+                  "scan_effect": null
+                }
+              }
+            ],
+            "runs": [
+              {
+                "at": "2026-01-01T00:00:00Z",
+                "category": "합성 분류",
+                "count": 1,
+                "resolutions": [
+                  "1280x720"
+                ],
+                "method": "합성 예시",
+                "check": {
+                  "kind": "unknown",
+                  "code": "synthetic_unverified",
+                  "text": "합성 예시 · 생성 기록 미검증"
+                }
+              }
+            ],
+            "bundle_version": null,
+            "templates": [
+              {
+                "id": "synthetic_a",
+                "identity": "synthetic_a",
+                "label": null,
+                "category_id": "synthetic_a",
+                "role": "recognition",
+                "variant": "runtime",
+                "representation": "normalized_grid",
+                "resolution_id": "1280x720",
+                "dimensions": null,
+                "pixel_sha256": null,
+                "status": {
+                  "kind": "unknown",
+                  "code": "synthetic_unverified",
+                  "text": "합성 예시 · 미검증"
+                },
+                "source": {
+                  "state": "generated",
+                  "kind": "synthetic_template_generator",
+                  "version_id": "synthetic-v1",
+                  "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                  "relative_ref": "synthetic/generator.py"
+                },
+                "recipe": {
+                  "generator_id": "synthetic_generator",
+                  "generator_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                  "spec_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+                  "input_fingerprint": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+                  "background_key": "Synthetic_Pink_Background",
+                  "icon_key": "Synthetic_Icon",
+                  "icon_scale": 1.06,
+                  "offset_units": {
+                    "x": 3.5,
+                    "y": 1.2
+                  },
+                  "alpha": 1.0,
+                  "crop_px": null,
+                  "normalization": null,
+                  "status": {
+                    "kind": "unknown",
+                    "code": "synthetic_unverified",
+                    "text": "합성 예시 · 미검증"
+                  }
+                }
+              }
+            ],
+            "next_cursor": null,
+            "total": 1,
+            "filters": [],
+            "template_categories": [],
+            "preview": null,
+            "resolution_labels": [
+              {
+                "id": "1280x720",
+                "label": "1280 × 720"
+              },
+              {
+                "id": "1920x1080",
+                "label": "1920 × 1080"
+              },
+              {
+                "id": "2560x1440",
+                "label": "2560 × 1440"
+              }
+            ],
+            "summary_truncated": {
+              "gaps": true,
+              "categories": false,
+              "runs": false
+            }
+          },
+          "unavailable_reasons": [
+            "verification_incomplete"
+          ]
+        }
+      }
+    }
+  ],
+  "errors": [
+    {
+      "version": 1,
+      "ok": false,
+      "error": {
+        "type": "Busy",
+        "message": "합성 오류 예시"
+      }
+    },
+    {
+      "version": 1,
+      "ok": false,
+      "error": {
+        "type": "Cancelled",
+        "message": "합성 오류 예시"
+      }
+    },
+    {
+      "version": 1,
+      "ok": false,
+      "error": {
+        "type": "IdempotencyConflict",
+        "message": "합성 오류 예시"
+      }
+    },
+    {
+      "version": 1,
+      "ok": false,
+      "error": {
+        "type": "Internal",
+        "message": "합성 오류 예시"
+      }
+    },
+    {
+      "version": 1,
+      "ok": false,
+      "error": {
+        "type": "NotFound",
+        "message": "합성 오류 예시"
+      }
+    },
+    {
+      "version": 1,
+      "ok": false,
+      "error": {
+        "type": "PreviewExpired",
+        "message": "합성 오류 예시"
+      }
+    },
+    {
+      "version": 1,
+      "ok": false,
+      "error": {
+        "type": "RevisionConflict",
+        "message": "합성 오류 예시"
+      }
+    },
+    {
+      "version": 1,
+      "ok": false,
+      "error": {
+        "type": "StaleSnapshot",
+        "message": "합성 오류 예시"
+      }
+    },
+    {
+      "version": 1,
+      "ok": false,
+      "error": {
+        "type": "Unavailable",
+        "message": "합성 오류 예시"
+      }
+    },
+    {
+      "version": 1,
+      "ok": false,
+      "error": {
+        "type": "Validation",
+        "message": "합성 오류 예시"
+      }
+    }
+  ],
+  "contract_revision": 2,
+  "semantics": "Synthetic examples only; not runtime outputs or proof of implementation."
+}

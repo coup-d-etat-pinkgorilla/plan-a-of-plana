@@ -1,0 +1,159 @@
+{
+ "inputs": [
+  {
+   "cleanup": false,
+   "from": "grid_initial",
+   "input": "click",
+   "names": [
+    "eq_filtermenu_button"
+   ],
+   "to": "menu_filter",
+   "x": 0.840429,
+   "y": 0.158334
+  },
+  {
+   "cleanup": false,
+   "from": "menu_filter",
+   "input": "click",
+   "names": [
+    "eq_filter_confirm_button"
+   ],
+   "to": "page0",
+   "x": 0.593945,
+   "y": 0.834028
+  },
+  {
+   "cleanup": false,
+   "from": "page0",
+   "input": "click",
+   "names": [
+    "grid_slots[1]"
+   ],
+   "to": "page0",
+   "unmapped": true,
+   "x": 0.668,
+   "y": 0.2875
+  },
+  {
+   "cleanup": false,
+   "from": "page0",
+   "input": "click",
+   "names": [
+    "grid_slots[1]"
+   ],
+   "to": "page0",
+   "unmapped": true,
+   "x": 0.668,
+   "y": 0.2875
+  },
+  {
+   "cleanup": false,
+   "from": "page0",
+   "input": "click",
+   "names": [
+    "grid_slots[1]"
+   ],
+   "to": "page0",
+   "unmapped": true,
+   "x": 0.668,
+   "y": 0.2875
+  }
+ ],
+ "progress": [
+  [
+   1,
+   null,
+   "scanner.inventory.grid",
+   null
+  ]
+ ],
+ "result": {
+  "candidates": [
+   {
+    "_answer_specimen": {
+     "slot_crops": {
+      "0": {
+       "image": {
+        "mode": "RGB",
+        "sha256": "fe425c0479baf85bd1ae1e597affd1e4cc2f4138978b7ec13a9b6829edbb4c9e",
+        "size": [
+         117,
+         96
+        ]
+       }
+      }
+     },
+     "source_size": [
+      1280,
+      720
+     ]
+    },
+    "evidence": [
+     {
+      "confidence": 0.9761334004073928,
+      "field": "entries[0].item_id",
+      "note": "margin=0.184828",
+      "source": "inventory_detail_template",
+      "status": "ok"
+     },
+     {
+      "confidence": 0.8770543462450184,
+      "field": "entries[0].quantity",
+      "note": "quantity_reader_unavailable",
+      "source": "inventory_detail_count",
+      "status": "uncertain"
+     },
+     {
+      "confidence": 0.0,
+      "field": "slots[1]",
+      "note": "identity unresolved by detail panel;inventory_detail_unconfirmed;original selection restored;input stopped",
+      "source": "inventory_detail_panel",
+      "status": "partial"
+     },
+     {
+      "confidence": 0.0,
+      "field": "scan_coverage",
+      "note": "inventory_detail_unconfirmed",
+      "source": "scan_interrupted",
+      "status": "partial"
+     }
+    ],
+    "payload": {
+     "catalog_revision": "610d6cdbd36a2863d852283701ed5a4c120c8b8c7461be41ac2ef2cb29b6a6b5",
+     "entries": [
+      {
+       "inventory_scan_profile": "equipment",
+       "item_id": "Equipment_Icon_Exp_3",
+       "key": "Equipment_Icon_Exp_3",
+       "name": null,
+       "observed_slot": 0,
+       "profile_id": "equipment",
+       "quantity": "131",
+       "quantity_kind": "numeric_candidate",
+       "recognized_text": "131",
+       "thousands_quantity": null
+      }
+     ],
+     "version": 1
+    },
+    "review_required": true
+   }
+  ],
+  "coverage_complete": false,
+  "error": {
+   "code": "inventory_detail_unconfirmed",
+   "details": {
+    "observed": 0
+   },
+   "message": "selection unresolved after three captures"
+  },
+  "outcome": "failed",
+  "screen_state": "unknown"
+ },
+ "scenario": "inventory_equipment_1280",
+ "screens_captured": [
+  "grid_initial",
+  "menu_filter",
+  "page0"
+ ]
+}

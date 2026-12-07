@@ -1,0 +1,103 @@
+{
+  "synthetic": true,
+  "cases": [
+    {
+      "id": "numeric_confirm",
+      "producer": {
+        "quantity_kind": "numeric_candidate",
+        "recognized_text": "x123",
+        "quantity": "123",
+        "thousands_quantity": null
+      },
+      "approved": {
+        "quantity_kind": "numeric_candidate",
+        "recognized_text": "x123",
+        "quantity": "123",
+        "thousands_quantity": null,
+        "quantity_provenance": "user_confirmed_candidate"
+      }
+    },
+    {
+      "id": "numeric_correct",
+      "producer": {
+        "quantity_kind": "numeric_candidate",
+        "recognized_text": "x143",
+        "quantity": "143",
+        "thousands_quantity": null
+      },
+      "approved": {
+        "quantity_kind": "numeric_candidate",
+        "recognized_text": "x143",
+        "quantity": "123",
+        "thousands_quantity": null,
+        "quantity_provenance": "user_entered_quantity"
+      }
+    },
+    {
+      "id": "k_floor",
+      "producer": {
+        "quantity_kind": "abbreviated",
+        "recognized_text": "x27K",
+        "quantity": null,
+        "thousands_quantity": "27000"
+      },
+      "approved": {
+        "quantity_kind": "abbreviated",
+        "recognized_text": "x27K",
+        "quantity": "27000",
+        "thousands_quantity": "27000",
+        "quantity_provenance": "user_selected_thousands"
+      }
+    },
+    {
+      "id": "k_exact",
+      "producer": {
+        "quantity_kind": "abbreviated",
+        "recognized_text": "x27K",
+        "quantity": null,
+        "thousands_quantity": "27000"
+      },
+      "approved": {
+        "quantity_kind": "abbreviated",
+        "recognized_text": "x27K",
+        "quantity": "27510",
+        "thousands_quantity": "27000",
+        "quantity_provenance": "user_entered_quantity"
+      }
+    },
+    {
+      "id": "unreadable_manual",
+      "producer": {
+        "quantity_kind": "unreadable",
+        "recognized_text": "",
+        "quantity": null,
+        "thousands_quantity": null
+      },
+      "approved": {
+        "quantity_kind": "unreadable",
+        "recognized_text": "",
+        "quantity": "0",
+        "thousands_quantity": null,
+        "quantity_provenance": "user_entered_quantity"
+      }
+    },
+    {
+      "id": "unseen_saved_confirm",
+      "producer": {
+        "quantity_kind": "unseen_saved",
+        "recognized_text": "",
+        "thousands_quantity": null,
+        "quantity": null,
+        "previous_quantity": "37"
+      },
+      "approved": {
+        "quantity_kind": "unseen_saved",
+        "recognized_text": "",
+        "thousands_quantity": null,
+        "quantity": "0",
+        "previous_quantity": "37",
+        "quantity_provenance": "user_confirmed_absence"
+      }
+    }
+  ]
+}

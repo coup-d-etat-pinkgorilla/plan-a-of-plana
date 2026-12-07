@@ -1,0 +1,1916 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ba-planner.local/contracts/developer-tools-metadata-detect-v1.schema.json",
+  "title": "MM JP update detection and addition candidates (wire version 1); CF review 2026-11-23 22:28, CM 2026-11-23 23:12",
+  "$defs": {
+    "error": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "integer",
+          "const": 1
+        },
+        "ok": {
+          "const": false
+        },
+        "error": {
+          "type": "object",
+          "properties": {
+            "type": {
+              "enum": [
+                "Busy",
+                "Cancelled",
+                "IdempotencyConflict",
+                "Internal",
+                "NotFound",
+                "PreviewExpired",
+                "RevisionConflict",
+                "StaleSnapshot",
+                "Unavailable",
+                "Validation"
+              ]
+            },
+            "message": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "message"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "version",
+        "ok",
+        "error"
+      ],
+      "additionalProperties": false
+    },
+    "facet": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "count": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "label",
+        "count"
+      ],
+      "additionalProperties": false
+    },
+    "detect_reason": {
+      "enum": [
+        "hash_time_limit",
+        "install_read_failed",
+        "install_root_unknown",
+        "lock_unavailable",
+        "pin_files_incomplete",
+        "pinned_manifest_unavailable",
+        "store_disconnected"
+      ]
+    },
+    "candidates_reason": {
+      "enum": [
+        "candidate_versions_ambiguous",
+        "catalog_gap_only",
+        "catalog_unavailable",
+        "gift_source_not_extracted",
+        "identity_invalid",
+        "item_table_not_extracted",
+        "lock_unavailable",
+        "no_new_version",
+        "rule_parity_failed",
+        "source_verification_unavailable",
+        "store_disconnected"
+      ]
+    },
+    "source": {
+      "type": "object",
+      "properties": {
+        "state": {
+          "const": "store"
+        },
+        "kind": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^exceldb-json(?:\\.[a-z0-9][a-z0-9._-]*)?$",
+              "maxLength": 128
+            },
+            {
+              "const": "gift-affinity"
+            }
+          ]
+        },
+        "version_id": {
+          "type": "string",
+          "pattern": "^jp-[a-z0-9][a-z0-9._-]{0,125}$"
+        },
+        "sha256": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "relative_ref": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$",
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "state",
+        "kind",
+        "version_id",
+        "sha256",
+        "relative_ref"
+      ],
+      "additionalProperties": false
+    },
+    "detect_file": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "enum": [
+            "GameAssembly.dll",
+            "global-metadata.dat",
+            "ExcelDB.db",
+            "Excel.zip",
+            "LevelSkillDataDBSchema.db",
+            "LogicEffectDataDBSchema.db"
+          ]
+        },
+        "state": {
+          "enum": [
+            "same",
+            "changed",
+            "missing",
+            "ambiguous",
+            "not_hashed"
+          ]
+        },
+        "size": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "pinned_size": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "name",
+        "state",
+        "size",
+        "pinned_size"
+      ],
+      "additionalProperties": false
+    },
+    "detect_stage": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "enum": [
+            "data_not_downloaded",
+            "key_check_needed",
+            "tables_not_registered",
+            "detectable",
+            "done"
+          ]
+        },
+        "tables_of": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^jp-[a-z0-9][a-z0-9._-]{0,125}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "tables_loaded": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "key_file": {
+          "anyOf": [
+            {
+              "enum": [
+                "absent",
+                "older",
+                "newer"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "key_unverified": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "key_checked_at": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "tables_written_at": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "tables_of",
+        "tables_loaded",
+        "key_file",
+        "key_unverified",
+        "key_checked_at",
+        "tables_written_at"
+      ],
+      "additionalProperties": false
+    },
+    "data_update_detect": {
+      "type": "object",
+      "properties": {
+        "server": {
+          "const": "jp"
+        },
+        "mode": {
+          "enum": [
+            "quick",
+            "full"
+          ]
+        },
+        "verdict": {
+          "enum": [
+            "updated",
+            "same",
+            "no_install",
+            "unconfirmed"
+          ]
+        },
+        "root_source": {
+          "enum": [
+            "env",
+            "store_manifest",
+            "none"
+          ]
+        },
+        "pinned": {
+          "type": "object",
+          "properties": {
+            "version_id": {
+              "type": "string",
+              "pattern": "^jp-[a-z0-9][a-z0-9._-]{0,125}$"
+            },
+            "client_version": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 64
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "version_id",
+            "client_version"
+          ],
+          "additionalProperties": false
+        },
+        "installed": {
+          "type": "object",
+          "properties": {
+            "client_version": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[0-9A-Za-z][0-9A-Za-z._-]{0,63}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "version_id": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^jp-[a-z0-9][a-z0-9._-]{0,125}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "registered": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "client_version",
+            "version_id",
+            "registered"
+          ],
+          "additionalProperties": false
+        },
+        "files": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/detect_file"
+          },
+          "maxItems": 6
+        },
+        "stage": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/detect_stage"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "checked_at": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"
+        },
+        "duration_ms": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "server",
+        "mode",
+        "verdict",
+        "root_source",
+        "pinned",
+        "installed",
+        "files",
+        "stage",
+        "checked_at",
+        "duration_ms"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "mode": {
+                "const": "quick"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "verdict": {
+                "not": {
+                  "const": "same"
+                }
+              },
+              "installed": {
+                "properties": {
+                  "version_id": {
+                    "type": "null"
+                  },
+                  "registered": {
+                    "type": "null"
+                  }
+                }
+              },
+              "files": {
+                "items": {
+                  "properties": {
+                    "state": {
+                      "not": {
+                        "const": "same"
+                      }
+                    }
+                  }
+                }
+              },
+              "stage": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "verdict": {
+                "const": "same"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "files": {
+                "minItems": 6,
+                "items": {
+                  "properties": {
+                    "state": {
+                      "const": "same"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "installed": {
+                "properties": {
+                  "version_id": {
+                    "type": "null"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "installed": {
+                "properties": {
+                  "registered": {
+                    "type": "null"
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "filled_fact": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9_]+$"
+        },
+        "label": {
+          "type": "string",
+          "maxLength": 256
+        },
+        "value": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "table": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$",
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "id",
+        "label",
+        "value",
+        "table"
+      ],
+      "additionalProperties": false
+    },
+    "empty_fact": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9_]+$"
+        },
+        "label": {
+          "type": "string",
+          "maxLength": 256
+        },
+        "owner": {
+          "enum": [
+            "human",
+            "xb_pending",
+            "source_missing",
+            "after_approval"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "label",
+        "owner"
+      ],
+      "additionalProperties": false
+    },
+    "candidate": {
+      "type": "object",
+      "properties": {
+        "candidate_id": {
+          "type": "string",
+          "pattern": "^cand\\.(student|item\\.[a-z_]+)\\.-?[0-9]+$",
+          "maxLength": 128
+        },
+        "kind": {
+          "enum": [
+            "student",
+            "item"
+          ]
+        },
+        "level": {
+          "enum": [
+            "L1",
+            "L2"
+          ]
+        },
+        "label": {
+          "type": "string",
+          "maxLength": 256
+        },
+        "character_id": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "dev_name": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 256
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "proposed_student_id": {
+          "type": "null"
+        },
+        "server_state": {
+          "anyOf": [
+            {
+              "const": "jp_only"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "item_key": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_]{0,127}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "category": {
+          "anyOf": [
+            {
+              "enum": [
+                "equipment",
+                "activity_report",
+                "tech_notes",
+                "tactical_bd",
+                "oopart",
+                "workbook",
+                "present"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source_row_id": {
+          "type": "integer"
+        },
+        "filled": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/filled_fact"
+          }
+        },
+        "empty": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/empty_fact"
+          }
+        },
+        "source": {
+          "$ref": "#/$defs/source"
+        }
+      },
+      "required": [
+        "candidate_id",
+        "kind",
+        "level",
+        "label",
+        "character_id",
+        "dev_name",
+        "proposed_student_id",
+        "server_state",
+        "item_key",
+        "category",
+        "source_row_id",
+        "filled",
+        "empty",
+        "source"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "student"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "character_id": {
+                "type": "integer"
+              },
+              "server_state": {
+                "const": "jp_only"
+              },
+              "item_key": {
+                "type": "null"
+              },
+              "category": {
+                "type": "null"
+              },
+              "candidate_id": {
+                "pattern": "^cand\\.student\\."
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "item"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "character_id": {
+                "type": "null"
+              },
+              "dev_name": {
+                "type": "null"
+              },
+              "server_state": {
+                "type": "null"
+              },
+              "category": {
+                "enum": [
+                  "equipment",
+                  "activity_report",
+                  "tech_notes",
+                  "tactical_bd",
+                  "oopart",
+                  "workbook",
+                  "present"
+                ]
+              },
+              "candidate_id": {
+                "pattern": "^cand\\.item\\."
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "student"
+              },
+              "level": {
+                "const": "L1"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "dev_name": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "item"
+              },
+              "item_key": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "level": {
+                "const": "L2"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "rule": {
+      "type": "object",
+      "properties": {
+        "filters": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "S1",
+              "S2",
+              "S3"
+            ]
+          },
+          "minItems": 2,
+          "uniqueItems": true
+        },
+        "s3_fallback": {
+          "type": "boolean"
+        },
+        "parity": {
+          "type": "object",
+          "properties": {
+            "catalog_students": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "covered": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "missing": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "maxLength": 256
+              },
+              "maxItems": 20
+            },
+            "catalog_gap": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "catalog_students",
+            "covered",
+            "missing",
+            "catalog_gap"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "filters",
+        "s3_fallback",
+        "parity"
+      ],
+      "additionalProperties": false
+    },
+    "exclusion": {
+      "enum": [
+        "form_or_variant_row",
+        "not_playable",
+        "npc",
+        "not_released",
+        "not_in_collection",
+        "dummy"
+      ]
+    },
+    "excluded": {
+      "type": "object",
+      "properties": {
+        "counts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "reason": {
+                "$ref": "#/$defs/exclusion"
+              },
+              "count": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "required": [
+              "reason",
+              "count"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "sample": {
+          "type": "array",
+          "maxItems": 20,
+          "items": {
+            "type": "object",
+            "properties": {
+              "character_id": {
+                "type": "integer"
+              },
+              "dev_name": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "maxLength": 256
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "reason": {
+                "$ref": "#/$defs/exclusion"
+              }
+            },
+            "required": [
+              "character_id",
+              "dev_name",
+              "reason"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "counts",
+        "sample"
+      ],
+      "additionalProperties": false
+    },
+    "item_exclusion": {
+      "enum": [
+        "not_released",
+        "icon_shape_unknown",
+        "event",
+        "collectible",
+        "equipment_icon",
+        "material_icon",
+        "other_prefix",
+        "eleph",
+        "untracked_item",
+        "in_catalog"
+      ]
+    },
+    "item_excluded": {
+      "type": "object",
+      "properties": {
+        "counts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "reason": {
+                "$ref": "#/$defs/item_exclusion"
+              },
+              "count": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "required": [
+              "reason",
+              "count"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "sample": {
+          "type": "array",
+          "maxItems": 20,
+          "items": {
+            "type": "object",
+            "properties": {
+              "item_id": {
+                "type": "integer"
+              },
+              "key": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9_]{0,127}$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "reason": {
+                "$ref": "#/$defs/item_exclusion"
+              }
+            },
+            "required": [
+              "item_id",
+              "key",
+              "reason"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "counts",
+        "sample"
+      ],
+      "additionalProperties": false
+    },
+    "item_source": {
+      "type": "object",
+      "properties": {
+        "from": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "pattern": "^exceldb-json(?:\\.[a-z0-9][a-z0-9._-]*)?$",
+                  "maxLength": 128
+                },
+                "verification": {
+                  "enum": [
+                    "lock",
+                    "store_internal"
+                  ]
+                }
+              },
+              "required": [
+                "kind",
+                "verification"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "to": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "pattern": "^exceldb-json(?:\\.[a-z0-9][a-z0-9._-]*)?$",
+                  "maxLength": 128
+                },
+                "verification": {
+                  "const": "store_internal"
+                }
+              },
+              "required": [
+                "kind",
+                "verification"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "from",
+        "to"
+      ],
+      "additionalProperties": false
+    },
+    "data_update_candidates_get": {
+      "type": "object",
+      "properties": {
+        "server": {
+          "const": "jp"
+        },
+        "from": {
+          "type": "object",
+          "properties": {
+            "version_id": {
+              "type": "string",
+              "pattern": "^jp-[a-z0-9][a-z0-9._-]{0,125}$"
+            },
+            "verification": {
+              "const": "lock"
+            }
+          },
+          "required": [
+            "version_id",
+            "verification"
+          ],
+          "additionalProperties": false
+        },
+        "versions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "version_id": {
+                "type": "string",
+                "pattern": "^jp-[a-z0-9][a-z0-9._-]{0,125}$"
+              },
+              "client_version": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "maxLength": 64
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "version_id",
+              "client_version"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "to": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "version_id": {
+                  "type": "string",
+                  "pattern": "^jp-[a-z0-9][a-z0-9._-]{0,125}$"
+                },
+                "verification": {
+                  "const": "store_internal"
+                }
+              },
+              "required": [
+                "version_id",
+                "verification"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "counts": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "students": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "items": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "excluded": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "item_excluded": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "removed": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "students",
+                "items",
+                "excluded",
+                "item_excluded",
+                "removed"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "rule": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/rule"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "excluded": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/excluded"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "removed": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              },
+              "maxItems": 20
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "item_source": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/item_source"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "item_excluded": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/item_excluded"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "candidates": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/candidate"
+          },
+          "maxItems": 200
+        },
+        "next_cursor": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 2048
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "total": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "categories": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/facet"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "checked_at": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"
+        },
+        "duration_ms": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "server",
+        "from",
+        "versions",
+        "to",
+        "counts",
+        "rule",
+        "excluded",
+        "removed",
+        "item_source",
+        "item_excluded",
+        "candidates",
+        "next_cursor",
+        "total",
+        "categories",
+        "checked_at",
+        "duration_ms"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "to": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "counts": {
+                "type": "null"
+              },
+              "rule": {
+                "type": "null"
+              },
+              "excluded": {
+                "type": "null"
+              },
+              "removed": {
+                "type": "null"
+              },
+              "item_source": {
+                "type": "null"
+              },
+              "item_excluded": {
+                "type": "null"
+              },
+              "candidates": {
+                "items": {
+                  "properties": {
+                    "kind": {
+                      "const": "student"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "item_excluded": {
+                "type": "object"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "item_source": {
+                "type": "object",
+                "properties": {
+                  "from": {
+                    "type": "object"
+                  },
+                  "to": {
+                    "type": "object"
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "request_update_detect": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "integer",
+          "const": 1
+        },
+        "method": {
+          "const": "metadata.manager.update.detect"
+        },
+        "params": {
+          "type": "object",
+          "properties": {
+            "mode": {
+              "enum": [
+                "quick",
+                "full"
+              ]
+            }
+          },
+          "required": [
+            "mode"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "version",
+        "method",
+        "params"
+      ],
+      "additionalProperties": false
+    },
+    "page_update_detect": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "schema_version": {
+              "type": "integer",
+              "const": 1
+            },
+            "availability": {
+              "const": "available"
+            },
+            "snapshot_id": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "state_revision": {
+              "type": "null"
+            },
+            "data": {
+              "$ref": "#/$defs/data_update_detect"
+            },
+            "unavailable_reasons": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/detect_reason"
+              },
+              "uniqueItems": true,
+              "maxItems": 0
+            }
+          },
+          "required": [
+            "schema_version",
+            "availability",
+            "snapshot_id",
+            "state_revision",
+            "data",
+            "unavailable_reasons"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "schema_version": {
+              "type": "integer",
+              "const": 1
+            },
+            "availability": {
+              "const": "partial"
+            },
+            "snapshot_id": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "state_revision": {
+              "type": "null"
+            },
+            "data": {
+              "$ref": "#/$defs/data_update_detect"
+            },
+            "unavailable_reasons": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/detect_reason"
+              },
+              "uniqueItems": true,
+              "minItems": 1
+            }
+          },
+          "required": [
+            "schema_version",
+            "availability",
+            "snapshot_id",
+            "state_revision",
+            "data",
+            "unavailable_reasons"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "schema_version": {
+              "type": "integer",
+              "const": 1
+            },
+            "availability": {
+              "const": "unavailable"
+            },
+            "snapshot_id": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "state_revision": {
+              "type": "null"
+            },
+            "data": {
+              "type": "null"
+            },
+            "unavailable_reasons": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/detect_reason"
+              },
+              "uniqueItems": true,
+              "minItems": 1
+            }
+          },
+          "required": [
+            "schema_version",
+            "availability",
+            "snapshot_id",
+            "state_revision",
+            "data",
+            "unavailable_reasons"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "response_update_detect": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "integer",
+          "const": 1
+        },
+        "ok": {
+          "const": true
+        },
+        "result": {
+          "$ref": "#/$defs/page_update_detect"
+        }
+      },
+      "required": [
+        "version",
+        "ok",
+        "result"
+      ],
+      "additionalProperties": false
+    },
+    "request_update_candidates_get": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "integer",
+          "const": 1
+        },
+        "method": {
+          "const": "metadata.manager.update.candidates.get"
+        },
+        "params": {
+          "type": "object",
+          "properties": {
+            "to_version_id": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^jp-[a-z0-9][a-z0-9._-]{0,125}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "kind_ids": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "student",
+                  "item"
+                ]
+              },
+              "uniqueItems": true
+            },
+            "query": {
+              "type": "string",
+              "maxLength": 200
+            },
+            "cursor": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2048
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "limit": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 200
+            },
+            "snapshot_id": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "to_version_id",
+            "kind_ids",
+            "query",
+            "cursor",
+            "limit",
+            "snapshot_id"
+          ],
+          "additionalProperties": false,
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "cursor": {
+                    "type": "string"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "snapshot_id": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "required": [
+        "version",
+        "method",
+        "params"
+      ],
+      "additionalProperties": false
+    },
+    "page_update_candidates_get": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "schema_version": {
+              "type": "integer",
+              "const": 1
+            },
+            "availability": {
+              "const": "available"
+            },
+            "snapshot_id": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "state_revision": {
+              "type": "null"
+            },
+            "data": {
+              "$ref": "#/$defs/data_update_candidates_get"
+            },
+            "unavailable_reasons": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/candidates_reason"
+              },
+              "uniqueItems": true,
+              "maxItems": 0
+            }
+          },
+          "required": [
+            "schema_version",
+            "availability",
+            "snapshot_id",
+            "state_revision",
+            "data",
+            "unavailable_reasons"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "schema_version": {
+              "type": "integer",
+              "const": 1
+            },
+            "availability": {
+              "const": "partial"
+            },
+            "snapshot_id": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "state_revision": {
+              "type": "null"
+            },
+            "data": {
+              "$ref": "#/$defs/data_update_candidates_get"
+            },
+            "unavailable_reasons": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/candidates_reason"
+              },
+              "uniqueItems": true,
+              "minItems": 1
+            }
+          },
+          "required": [
+            "schema_version",
+            "availability",
+            "snapshot_id",
+            "state_revision",
+            "data",
+            "unavailable_reasons"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "schema_version": {
+              "type": "integer",
+              "const": 1
+            },
+            "availability": {
+              "const": "unavailable"
+            },
+            "snapshot_id": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "state_revision": {
+              "type": "null"
+            },
+            "data": {
+              "type": "null"
+            },
+            "unavailable_reasons": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/candidates_reason"
+              },
+              "uniqueItems": true,
+              "minItems": 1
+            }
+          },
+          "required": [
+            "schema_version",
+            "availability",
+            "snapshot_id",
+            "state_revision",
+            "data",
+            "unavailable_reasons"
+          ],
+          "additionalProperties": false
+        }
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "unavailable_reasons": {
+                "contains": {
+                  "const": "catalog_gap_only"
+                }
+              }
+            },
+            "required": [
+              "unavailable_reasons"
+            ]
+          },
+          "then": {
+            "properties": {
+              "unavailable_reasons": {
+                "contains": {
+                  "const": "no_new_version"
+                }
+              },
+              "data": {
+                "type": "object",
+                "properties": {
+                  "to": {
+                    "type": "null"
+                  },
+                  "total": {
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "to"
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "data": {
+                "if": {
+                  "type": "object",
+                  "properties": {
+                    "to": {
+                      "type": "null"
+                    }
+                  },
+                  "required": [
+                    "to"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "candidates": {
+                      "maxItems": 0
+                    },
+                    "total": {
+                      "const": 0
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "response_update_candidates_get": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "integer",
+          "const": 1
+        },
+        "ok": {
+          "const": true
+        },
+        "result": {
+          "$ref": "#/$defs/page_update_candidates_get"
+        }
+      },
+      "required": [
+        "version",
+        "ok",
+        "result"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "anyOf": [
+    {
+      "$ref": "#/$defs/request_update_detect"
+    },
+    {
+      "$ref": "#/$defs/response_update_detect"
+    },
+    {
+      "$ref": "#/$defs/request_update_candidates_get"
+    },
+    {
+      "$ref": "#/$defs/response_update_candidates_get"
+    },
+    {
+      "$ref": "#/$defs/error"
+    }
+  ]
+}

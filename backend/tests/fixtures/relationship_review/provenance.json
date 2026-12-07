@@ -1,0 +1,13 @@
+{
+  "source_reports": [
+    {
+      "report": "report-a-mika.zip",
+      "sha256": "8a05819319a62e04ce46c0e98b63ae756478aad28c38096a2e542106eec37015"
+    },
+    {
+      "report": "report-b-aris.zip",
+      "sha256": "8f16722df3987bfad07706d579acb5f1a5b753883cfb706de755093a46e0367f"
+    }
+  ],
+  "scope": "Payload-only sanitized reports. Alternate ranks are unknown; no inferred answers."
+}

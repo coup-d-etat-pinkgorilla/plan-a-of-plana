@@ -1,0 +1,446 @@
+{
+  "version": 1,
+  "source_version": "student-skill-f6-generated-sheets-v1",
+  "assets": [
+    {
+      "path": "regions/student_skill_regions.json",
+      "scan_kind": "student",
+      "purpose": "student-skill-regions",
+      "required": true,
+      "bytes": 617,
+      "sha256": "be8836412e74fdc72fe05a2632c78b2688151a812762141c6b8644c6adec4b42",
+      "source_path": "../v6/regions/student_skillmenu_regions.json + student_data_regions.json:skill_menu_button",
+      "skill_value": null
+    },
+    {
+      "path": "templates/student_skill/ex_skill/1.png",
+      "scan_kind": "student",
+      "purpose": "student-skill-template",
+      "required": true,
+      "bytes": 1980,
+      "sha256": "00d2e9025390002de2adde3c1d305cc198f538efce6008d8e520fa79f4e65d08",
+      "source_path": "generated:student-skill-menu-v1",
+      "skill_value": "ex_skill:1"
+    },
+    {
+      "path": "templates/student_skill/ex_skill/2.png",
+      "scan_kind": "student",
+      "purpose": "student-skill-template",
+      "required": true,
+      "bytes": 2513,
+      "sha256": "b2924c2d0f22a74ed522972282abd820bce0f0737e4b26078cedfa0c8eb019a8",
+      "source_path": "generated:student-skill-menu-v1",
+      "skill_value": "ex_skill:2"
+    },
+    {
+      "path": "templates/student_skill/ex_skill/3.png",
+      "scan_kind": "student",
+      "purpose": "student-skill-template",
+      "required": true,
+      "bytes": 2732,
+      "sha256": "e01c6e26225d93d869a4dcd8530cba5b3e1b650e7af0be000e72f0e48854a84e",
+      "source_path": "generated:student-skill-menu-v1",
+      "skill_value": "ex_skill:3"
+    },
+    {
+      "path": "templates/student_skill/ex_skill/4.png",
+      "scan_kind": "student",
+      "purpose": "student-skill-template",
+      "required": true,
+      "bytes": 2361,
+      "sha256": "de8856030175a69fef88ab5b2436e6380f2a40232bf9fd564b746d05a6d48e8e",
+      "source_path": "generated:student-skill-menu-v1",
+      "skill_value": "ex_skill:4"
+    },
+    {
+      "path": "templates/student_skill/ex_skill/5.png",
+      "scan_kind": "student",
+      "purpose": "student-skill-template",
+      "required": true,
+      "bytes": 8946,
+      "sha256": "cf027ddfe77cd6a724ea9b1a1e786ac3faa8e43d0d3a3edc8fe1c0570639f5cd",
+      "source_path": "generated:student-skill-menu-v1",
+      "skill_value": "ex_skill:5"
+    },
+    {
+      "path": "templates/student_skill/skill1/1.png",
+      "scan_kind": "student",
+      "purpose": "student-skill-template",
+      "required": true,
+      "bytes": 1949,
+      "sha256": "283d7ed02941884b1ca0342904cf998a3b390a14c3522447818cadf4d5d09c2b",
+      "source_path": "generated:student-skill-menu-v1",
+      "skill_value": "skill1:1"
+    },
+    {
+      "path": "templates/student_skill/skill1/2.png",
+      "scan_kind": "student",
+      "purpose": "student-skill-template",
+      "required": true,
+      "bytes": 2480,
+      "sha256": "6cdade54f4ac545d47d31a32554d951d2fb1587510c97c556d423e1d355b8dad",
+      "source_path": "generated:student-skill-menu-v1",
+      "skill_value": "skill1:2"
+    },
+    {
+      "path": "templates/student_skill/skill1/3.png",
+      "scan_kind": "student",
+      "purpose": "student-skill-template",
+      "required": true,
+      "bytes": 2698,
+      "sha256": "1b3ddbacf64662a4a9b67d94f76d6bdcb8259394a03eadb8f0c515f8da04cdf7",
+      "source_path": "generated:student-skill-menu-v1",
+      "skill_value": "skill1:3"
+    },
+    {
+      "path": "templates/student_skill/skill1/4.png",
+      "scan_kind": "student",
+      "purpose": "student-skill-template",
+      "required": true,
+      "bytes": 2331,
+      "sha256": "9a00d58592f5b23ac27de5759b5a857f6773f0711b28faafebb6ab4dec71f7cf",
+      "source_path": "generated:student-skill-menu-v1",
+      "skill_value": "skill1:4"
+    },
+    {
+      "path": "templates/student_skill/skill1/5.png",
+      "scan_kind": "student",
+      "purpose": "student-skill-template",
+      "required": true,
+      "bytes": 2443,
+      "sha256": "18ac4d61ac88fa2afe3a1a527de21f80dfe03d6075634234ac898eb95c92827f",
+      "source_path": "generated:student-skill-menu-v1",
+      "skill_value": "skill1:5"
+    },
+    {
+      "path": "templates/student_skill/skill1/6.png",
+      "scan_kind": "student",
+      "purpose": "student-skill-template",
+      "required": true,
+      "bytes": 2744,
+      "sha256": "9e009fe81e25c70a260ad9418b725c26dd2b9bc7d98bb901798f85987cb15644",
+      "source_path": "generated:student-skill-menu-v1",
+      "skill_value": "skill1:6"
+    },
+    {
+      "path": "templates/student_skill/skill1/7.png",
+      "scan_kind": "student",
+      "purpose": "student-skill-template",
+      "required": true,
+      "bytes": 2247,
+      "sha256": "1e18d8ea700a85b5130eae4ce9b492c952dea75600675e19a0eda2e316d3c3ed",
+      "source_path": "generated:student-skill-menu-v1",
+      "skill_value": "skill1:7"
+    },
+    {
+      "path": "templates/student_skill/skill1/8.png",
+      "scan_kind": "student",
+      "purpose": "student-skill-template",
+      "required": true,
+      "bytes": 2948,
+      "sha256": "67a7aaf54d4fd55400c0c8c35c8ebb96fd484a314247deac4f9b19c6f331bd29",
+      "source_path": "generated:student-skill-menu-v1",
+      "skill_value": "skill1:8"
+    },
+    {
+      "path": "templates/student_skill/skill1/9.png",
+      "scan_kind": "student",
+      "purpose": "student-skill-template",
+      "required": true,
+      "bytes": 2725,
+      "sha256": "cc7bca56a6b5092b098000d541572026b9cdd43037d407ae921633c51e0799d4",
+      "source_path": "generated:student-skill-menu-v1",
+      "skill_value": "skill1:9"
+    },
+    {
+      "path": "templates/student_skill/skill1/10.png",
+      "scan_kind": "student",
+      "purpose": "student-skill-template",
+      "required": true,
+      "bytes": 9481,
+      "sha256": "2ffcdb83b179d382d5877829fdc3d6f4b9c43af8633d47a1deb4be796e23e070",
+      "source_path": "generated:student-skill-menu-v1",
+      "skill_value": "skill1:10"
+    },
+    {
+      "path": "templates/student_skill/skill2/1.png",
+      "scan_kind": "student",
+      "purpose": "student-skill-template",
+      "required": true,
+      "bytes": 1969,
+      "sha256": "8921e82e150b293a45a0cdbe5bbc96d247d61cef86543b710c2ee0e2d55f2235",
+      "source_path": "generated:student-skill-menu-v1",
+      "skill_value": "skill2:1"
+    },
+    {
+      "path": "templates/student_skill/skill2/2.png",
+      "scan_kind": "student",
+      "purpose": "student-skill-template",
+      "required": true,
+      "bytes": 2496,
+      "sha256": "f02536ed2166d20d29f1140463139d91362f1c7039f1bc0d419240a98a7add34",
+      "source_path": "generated:student-skill-menu-v1",
+      "skill_value": "skill2:2"
+    },
+    {
+      "path": "templates/student_skill/skill2/3.png",
+      "scan_kind": "student",
+      "purpose": "student-skill-template",
+      "required": true,
+      "bytes": 2719,
+      "sha256": "614975befcab3dd612a8e3698c61625cfadbfae0c46859f9a69a8ecbb013961a",
+      "source_path": "generated:student-skill-menu-v1",
+      "skill_value": "skill2:3"
+    },
+    {
+      "path": "templates/student_skill/skill2/4.png",
+      "scan_kind": "student",
+      "purpose": "student-skill-template",
+      "required": true,
+      "bytes": 2352,
+      "sha256": "dfc24879b7d0c5c0163fd0a81f2d7311a02d9f62b17ce7655528115bea330dac",
+      "source_path": "generated:student-skill-menu-v1",
+      "skill_value": "skill2:4"
+    },
+    {
+      "path": "templates/student_skill/skill2/5.png",
+      "scan_kind": "student",
+      "purpose": "student-skill-template",
+      "required": true,
+      "bytes": 2459,
+      "sha256": "d075f1ac7f06f57f2742e133572075cc3310edc1807c6a94a024407145ea7e86",
+      "source_path": "generated:student-skill-menu-v1",
+      "skill_value": "skill2:5"
+    },
+    {
+      "path": "templates/student_skill/skill2/6.png",
+      "scan_kind": "student",
+      "purpose": "student-skill-template",
+      "required": true,
+      "bytes": 2758,
+      "sha256": "4ed4d31e1d74a4c3440e62a8590097a0d5e5026c47f65b87bf1585c87f548245",
+      "source_path": "generated:student-skill-menu-v1",
+      "skill_value": "skill2:6"
+    },
+    {
+      "path": "templates/student_skill/skill2/7.png",
+      "scan_kind": "student",
+      "purpose": "student-skill-template",
+      "required": true,
+      "bytes": 2263,
+      "sha256": "21ad2fc6ec310ee6db4651be790c5a55ac1ea51fcd54e970f915cee2629c970a",
+      "source_path": "generated:student-skill-menu-v1",
+      "skill_value": "skill2:7"
+    },
+    {
+      "path": "templates/student_skill/skill2/8.png",
+      "scan_kind": "student",
+      "purpose": "student-skill-template",
+      "required": true,
+      "bytes": 2975,
+      "sha256": "0ae8e4fd2a7da17f7184fed69a0fd6d99ea9a4013026bc8113ca2441552b8aff",
+      "source_path": "generated:student-skill-menu-v1",
+      "skill_value": "skill2:8"
+    },
+    {
+      "path": "templates/student_skill/skill2/9.png",
+      "scan_kind": "student",
+      "purpose": "student-skill-template",
+      "required": true,
+      "bytes": 2744,
+      "sha256": "26d9281e5fe4848565674a17141f8454f919fba7b917588a68033ac8ae39dd63",
+      "source_path": "generated:student-skill-menu-v1",
+      "skill_value": "skill2:9"
+    },
+    {
+      "path": "templates/student_skill/skill2/10.png",
+      "scan_kind": "student",
+      "purpose": "student-skill-template",
+      "required": true,
+      "bytes": 9441,
+      "sha256": "bc2177874bd6e7929a7b8f6d742a48b60275fa45d577045b8b2e5192de39a68a",
+      "source_path": "generated:student-skill-menu-v1",
+      "skill_value": "skill2:10"
+    },
+    {
+      "path": "templates/student_skill/skill2/locked.png",
+      "scan_kind": "student",
+      "purpose": "student-skill-template",
+      "required": true,
+      "bytes": 4103,
+      "sha256": "9938482e75f696f177fd7284a2c11016c38000cd2698b31c1f156198a94e0966",
+      "source_path": "../v6/templates/Skill2/Skill_2_locked.png",
+      "skill_value": "skill2:locked"
+    },
+    {
+      "path": "templates/student_skill/skill3/1.png",
+      "scan_kind": "student",
+      "purpose": "student-skill-template",
+      "required": true,
+      "bytes": 1922,
+      "sha256": "d5cb7467a6a7b17c293987f0196e45f4cb354495e89581a602427dff6b4cad30",
+      "source_path": "generated:student-skill-menu-v1",
+      "skill_value": "skill3:1"
+    },
+    {
+      "path": "templates/student_skill/skill3/2.png",
+      "scan_kind": "student",
+      "purpose": "student-skill-template",
+      "required": true,
+      "bytes": 2446,
+      "sha256": "7c4684eaff8ccd66ad91d8046daddd84fff0a3bcedf632683ee8df5cbe71a6f0",
+      "source_path": "generated:student-skill-menu-v1",
+      "skill_value": "skill3:2"
+    },
+    {
+      "path": "templates/student_skill/skill3/3.png",
+      "scan_kind": "student",
+      "purpose": "student-skill-template",
+      "required": true,
+      "bytes": 2668,
+      "sha256": "c2109ca84510cc999fdce28da935f5710c7af5f1cf1ad68e5ff3a7520920e5ae",
+      "source_path": "generated:student-skill-menu-v1",
+      "skill_value": "skill3:3"
+    },
+    {
+      "path": "templates/student_skill/skill3/4.png",
+      "scan_kind": "student",
+      "purpose": "student-skill-template",
+      "required": true,
+      "bytes": 2295,
+      "sha256": "e0188f153147d682adeb0586fb806f169eea4298702a27ca69fae867a247978e",
+      "source_path": "generated:student-skill-menu-v1",
+      "skill_value": "skill3:4"
+    },
+    {
+      "path": "templates/student_skill/skill3/5.png",
+      "scan_kind": "student",
+      "purpose": "student-skill-template",
+      "required": true,
+      "bytes": 2404,
+      "sha256": "f1bd469a73a8c221a20e827e08d1d8817ee17dadf09c16fedc51f1914db8b189",
+      "source_path": "generated:student-skill-menu-v1",
+      "skill_value": "skill3:5"
+    },
+    {
+      "path": "templates/student_skill/skill3/6.png",
+      "scan_kind": "student",
+      "purpose": "student-skill-template",
+      "required": true,
+      "bytes": 2712,
+      "sha256": "b343386efc4c1bf1bdefdfa38f55def8d63822c73dd6409b15be726e195cef7e",
+      "source_path": "generated:student-skill-menu-v1",
+      "skill_value": "skill3:6"
+    },
+    {
+      "path": "templates/student_skill/skill3/7.png",
+      "scan_kind": "student",
+      "purpose": "student-skill-template",
+      "required": true,
+      "bytes": 2213,
+      "sha256": "30c0f004973983a8971e797db6f8ebede92ed633b87cf6fdb9598b5010a2aa2d",
+      "source_path": "generated:student-skill-menu-v1",
+      "skill_value": "skill3:7"
+    },
+    {
+      "path": "templates/student_skill/skill3/8.png",
+      "scan_kind": "student",
+      "purpose": "student-skill-template",
+      "required": true,
+      "bytes": 2921,
+      "sha256": "1dc6c58cfa2e6829c2be3fc5c509ee74bb78162b801c1080c6683487aa116554",
+      "source_path": "generated:student-skill-menu-v1",
+      "skill_value": "skill3:8"
+    },
+    {
+      "path": "templates/student_skill/skill3/9.png",
+      "scan_kind": "student",
+      "purpose": "student-skill-template",
+      "required": true,
+      "bytes": 2699,
+      "sha256": "456fa666112e88ea030de63029033ec59b2786401a968bd265f76cc965acac42",
+      "source_path": "generated:student-skill-menu-v1",
+      "skill_value": "skill3:9"
+    },
+    {
+      "path": "templates/student_skill/skill3/10.png",
+      "scan_kind": "student",
+      "purpose": "student-skill-template",
+      "required": true,
+      "bytes": 9373,
+      "sha256": "0bdb6baf174855bf1c06463f1d4845c4f4859da0832220790ae6529496044580",
+      "source_path": "generated:student-skill-menu-v1",
+      "skill_value": "skill3:10"
+    },
+    {
+      "path": "templates/student_skill/skill3/locked.png",
+      "scan_kind": "student",
+      "purpose": "student-skill-template",
+      "required": true,
+      "bytes": 3650,
+      "sha256": "3a62c1e6c5df8ac493ad3d016d65fef3a3a308ec0b3cfb0f7c0763e80f4ff15c",
+      "source_path": "../v6/templates/Skill3/Skill_3_locked.png",
+      "skill_value": "skill3:locked"
+    },
+    {
+      "path": "templates/student_skill/check/true.png",
+      "scan_kind": "student",
+      "purpose": "student-skill-check-template",
+      "required": true,
+      "bytes": 4364,
+      "sha256": "e0874ee72188ad4b6dcf993ba6e121c43fdde7cce1228abdb3cdd5ce0aa5b6db",
+      "source_path": "../v6/templates/skillcheck/true.png",
+      "skill_value": "true"
+    },
+    {
+      "path": "templates/student_skill/check/false.png",
+      "scan_kind": "student",
+      "purpose": "student-skill-check-template",
+      "required": true,
+      "bytes": 1562,
+      "sha256": "cc77a49ba1196dac003b9f041fc445f7f05e2c04c1edac6c3a859dfb5d624861",
+      "source_path": "../v6/templates/skillcheck/false.png",
+      "skill_value": "false"
+    },
+    {
+      "path": "templates/generated/student_skill_menu/ex_skill.png",
+      "scan_kind": "student",
+      "purpose": "student-skill-menu-sheet",
+      "required": true,
+      "bytes": 37469,
+      "sha256": "e18366bd523757429b91102ec7bea8edb4ff9df65bfd7414224c5922fd94e933",
+      "source_path": "generated:student-skill-menu-v1",
+      "skill_value": "ex_skill"
+    },
+    {
+      "path": "templates/generated/student_skill_menu/skill1.png",
+      "scan_kind": "student",
+      "purpose": "student-skill-menu-sheet",
+      "required": true,
+      "bytes": 65013,
+      "sha256": "0e2318526d80f3b27b1de9bbc6e65a71b8558f3bb048636cdc0fe1ecc886e6ca",
+      "source_path": "generated:student-skill-menu-v1",
+      "skill_value": "skill1"
+    },
+    {
+      "path": "templates/generated/student_skill_menu/skill2.png",
+      "scan_kind": "student",
+      "purpose": "student-skill-menu-sheet",
+      "required": true,
+      "bytes": 64966,
+      "sha256": "a344056f15f6b7704fcaa6c2cd4d041134afd0a30afaced88fcb4c967186ed8c",
+      "source_path": "generated:student-skill-menu-v1",
+      "skill_value": "skill2"
+    },
+    {
+      "path": "templates/generated/student_skill_menu/skill3.png",
+      "scan_kind": "student",
+      "purpose": "student-skill-menu-sheet",
+      "required": true,
+      "bytes": 60874,
+      "sha256": "8fb80ec9bb88e1a91d50448279e8527ace1d8e25fbde377611bebdb586073344",
+      "source_path": "generated:student-skill-menu-v1",
+      "skill_value": "skill3"
+    }
+  ]
+}

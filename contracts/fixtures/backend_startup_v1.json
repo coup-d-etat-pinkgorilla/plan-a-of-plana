@@ -1,0 +1,204 @@
+{
+  "version": 1,
+  "boot_id": "12345678-1234-4123-8123-123456789abc",
+  "normal": [
+    {
+      "protocol": 1,
+      "id": "startup:12345678-1234-4123-8123-123456789abc:1",
+      "type": "event",
+      "method": "backend.startup.event",
+      "payload": {
+        "version": 1,
+        "boot_id": "12345678-1234-4123-8123-123456789abc",
+        "sequence": 1,
+        "stage": "loading_services",
+        "completed_units": 0,
+        "total_units": 5,
+        "progress": 0.0
+      }
+    },
+    {
+      "protocol": 1,
+      "id": "startup:12345678-1234-4123-8123-123456789abc:2",
+      "type": "event",
+      "method": "backend.startup.event",
+      "payload": {
+        "version": 1,
+        "boot_id": "12345678-1234-4123-8123-123456789abc",
+        "sequence": 2,
+        "stage": "checking_user_data",
+        "completed_units": 1,
+        "total_units": 5,
+        "progress": 0.2
+      }
+    },
+    {
+      "protocol": 1,
+      "id": "startup:12345678-1234-4123-8123-123456789abc:3",
+      "type": "event",
+      "method": "backend.startup.event",
+      "payload": {
+        "version": 1,
+        "boot_id": "12345678-1234-4123-8123-123456789abc",
+        "sequence": 3,
+        "stage": "loading_metadata",
+        "completed_units": 2,
+        "total_units": 5,
+        "progress": 0.4
+      }
+    },
+    {
+      "protocol": 1,
+      "id": "startup:12345678-1234-4123-8123-123456789abc:4",
+      "type": "event",
+      "method": "backend.startup.event",
+      "payload": {
+        "version": 1,
+        "boot_id": "12345678-1234-4123-8123-123456789abc",
+        "sequence": 4,
+        "stage": "warming_calculations",
+        "completed_units": 3,
+        "total_units": 5,
+        "progress": 0.6
+      }
+    },
+    {
+      "protocol": 1,
+      "id": "startup:12345678-1234-4123-8123-123456789abc:5",
+      "type": "event",
+      "method": "backend.startup.event",
+      "payload": {
+        "version": 1,
+        "boot_id": "12345678-1234-4123-8123-123456789abc",
+        "sequence": 5,
+        "stage": "reading_accounts",
+        "completed_units": 4,
+        "total_units": 5,
+        "progress": 0.8
+      }
+    },
+    {
+      "protocol": 1,
+      "id": "startup:12345678-1234-4123-8123-123456789abc:6",
+      "type": "event",
+      "method": "backend.startup.event",
+      "payload": {
+        "version": 1,
+        "boot_id": "12345678-1234-4123-8123-123456789abc",
+        "sequence": 6,
+        "stage": "ready",
+        "completed_units": 5,
+        "total_units": 5,
+        "progress": 1.0
+      }
+    }
+  ],
+  "failed": [
+    {
+      "protocol": 1,
+      "id": "startup:12345678-1234-4123-8123-123456789abc:1",
+      "type": "event",
+      "method": "backend.startup.event",
+      "payload": {
+        "version": 1,
+        "boot_id": "12345678-1234-4123-8123-123456789abc",
+        "sequence": 1,
+        "stage": "failed",
+        "completed_units": 0,
+        "total_units": 5,
+        "progress": 0.0,
+        "failed_stage": "loading_services",
+        "reason": "initialization_failed"
+      }
+    },
+    {
+      "protocol": 1,
+      "id": "startup:12345678-1234-4123-8123-123456789abc:2",
+      "type": "event",
+      "method": "backend.startup.event",
+      "payload": {
+        "version": 1,
+        "boot_id": "12345678-1234-4123-8123-123456789abc",
+        "sequence": 2,
+        "stage": "failed",
+        "completed_units": 1,
+        "total_units": 5,
+        "progress": 0.2,
+        "failed_stage": "checking_user_data",
+        "reason": "initialization_failed"
+      }
+    },
+    {
+      "protocol": 1,
+      "id": "startup:12345678-1234-4123-8123-123456789abc:3",
+      "type": "event",
+      "method": "backend.startup.event",
+      "payload": {
+        "version": 1,
+        "boot_id": "12345678-1234-4123-8123-123456789abc",
+        "sequence": 3,
+        "stage": "failed",
+        "completed_units": 2,
+        "total_units": 5,
+        "progress": 0.4,
+        "failed_stage": "loading_metadata",
+        "reason": "initialization_failed"
+      }
+    },
+    {
+      "protocol": 1,
+      "id": "startup:12345678-1234-4123-8123-123456789abc:4",
+      "type": "event",
+      "method": "backend.startup.event",
+      "payload": {
+        "version": 1,
+        "boot_id": "12345678-1234-4123-8123-123456789abc",
+        "sequence": 4,
+        "stage": "failed",
+        "completed_units": 3,
+        "total_units": 5,
+        "progress": 0.6,
+        "failed_stage": "warming_calculations",
+        "reason": "initialization_failed"
+      }
+    },
+    {
+      "protocol": 1,
+      "id": "startup:12345678-1234-4123-8123-123456789abc:5",
+      "type": "event",
+      "method": "backend.startup.event",
+      "payload": {
+        "version": 1,
+        "boot_id": "12345678-1234-4123-8123-123456789abc",
+        "sequence": 5,
+        "stage": "failed",
+        "completed_units": 4,
+        "total_units": 5,
+        "progress": 0.8,
+        "failed_stage": "reading_accounts",
+        "reason": "initialization_failed"
+      }
+    }
+  ],
+  "account_success": {
+    "protocol": 1,
+    "id": "startup-accounts",
+    "type": "response",
+    "method": "repository.profile.list",
+    "payload": {
+      "profiles": [],
+      "selected_profile_id": null
+    }
+  },
+  "blocked_reasons": [
+    "user_data_migrating",
+    "user_data_migration_failed",
+    "practice_cleanup_failed"
+  ],
+  "presentation": {
+    "slow_notice_after_ms": 10000,
+    "migration_overlay_precedes_title": true,
+    "before_first_event_progress": null,
+    "elapsed_time_changes_progress": false
+  }
+}

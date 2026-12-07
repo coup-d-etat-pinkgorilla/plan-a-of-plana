@@ -1,0 +1,65 @@
+{
+  "problem_code": {
+    "id_shape": "영어 소문자로 시작하고 소문자 · 숫자 · 밑줄 한 개씩만 씁니다(2~32자).",
+    "id_machine_form": "감지 번호로 만든 id는 쓰지 않습니다. 학생 이름으로 정해 주세요.",
+    "id_taken": "이미 있는 학생 id입니다.",
+    "id_alias": "다른 학생의 별명과 같습니다.",
+    "id_blocked": "옷 이름만으로는 id를 만들 수 없습니다.",
+    "id_costume_only": "옷 이름만으로는 id를 만들 수 없습니다.",
+    "id_batch_duplicate": "이 업데이트의 다른 학생에게 이미 쓴 id입니다.",
+    "id_derived_taken": "같은 이름의 그림 · 아이템이 이미 있습니다.",
+    "id_locked": "승인한 id는 바꾸지 않습니다. 바꾸려면 먼저 보류로 승인을 풉니다.",
+    "name_shape": "표시 이름을 확인해 주세요.",
+    "name_taken": "이미 있는 학생 이름입니다.",
+    "already_installed": "설치된 학생은 바꾸지 않습니다.",
+    "request_shape": "요청 꼴이 맞지 않습니다(화면 오류). 화면을 다시 열어 주세요."
+  },
+  "check_note": {
+    "at_approve": "승인할 때 한 번 더 확인합니다."
+  },
+  "notice_code": {
+    "id_costume_hint": "'{base_id}'({base_name})의 다른 옷으로 보입니다. 묶음은 '{group}'입니다.",
+    "costume_new": "처음 쓰는 옷 이름입니다.",
+    "costume_mismatch": "id의 옷 이름과 표시 이름의 옷이 다릅니다.",
+    "digit_segment": "숫자만인 부분은 지금 카탈로그에 없습니다."
+  },
+  "notice_code_group_null": {
+    "id_costume_hint": "'{base_id}'({base_name})의 다른 옷으로 보입니다."
+  },
+  "phase": {
+    "candidate": "승인 대기 · 고칠 수 있음",
+    "awaiting_install": "재생성 · 설치 대기 · 보류로 풀 수 있음",
+    "installed": "설치됨 · 바꾸지 않음"
+  },
+  "state": {
+    "approved": "승인",
+    "held": "보류"
+  },
+  "reason": {
+    "lock_unavailable": "고정 기록(lock)을 읽지 못했습니다.",
+    "store_disconnected": "자료 저장소가 연결되어 있지 않습니다.",
+    "catalog_unavailable": "카탈로그를 읽지 못했습니다.",
+    "no_new_version": "아직 적재된 새 JP 버전이 없습니다(후보 없음이 아님).",
+    "candidate_versions_ambiguous": "고정되지 않은 JP 버전이 여러 개입니다.",
+    "source_verification_unavailable": "저장소 자료 검증에 실패했습니다.",
+    "records_unavailable": "검토 기록 파일을 읽지 못했습니다(사용자 폴더).",
+    "aliases_unavailable": "별명 색인을 읽지 못해 별명 검사를 하지 못했습니다.",
+    "blocked_standalone_review_pending": "단독 금지 목록이 아직 검토 전입니다."
+  },
+  "counts": {
+    "approved": "승인",
+    "held": "보류",
+    "invalid": "후보가 바뀌어 풀림",
+    "awaiting_install": "설치 대기",
+    "installed": "설치됨"
+  },
+  "input_help": {
+    "student_id": "학생 id는 영어 소문자 · 숫자 · 밑줄로 씁니다(예: hoshino). 다른 옷 학생은 <기본 id>_<옷> 꼴입니다(예: hoshino_swimsuit). 설치된 뒤에는 id를 바꾸지 않습니다.",
+    "display_name": "다른 옷 학생은 '이름(옷)' 꼴로 씁니다(예: 호시노(수영복)). 묶음과 옷은 여기서 나눠 보입니다.",
+    "kr_release": "한국 서버 출시일입니다. 날짜를 모르면 '출시됨', 아직이면 비워 둡니다 — 비우면 'JP 전용'으로 표시됩니다."
+  },
+  "kr_release": {
+    "released": "출시됨(날짜 모름)",
+    "null": "JP 전용(한국 미출시)"
+  }
+}

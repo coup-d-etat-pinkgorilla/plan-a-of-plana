@@ -1,0 +1,1781 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ba-planner.local/contracts/developer-tools-metadata-write-v1.schema.json",
+  "title": "BA Planner developer tools metadata manager writes v1",
+  "$comment": "MMC B1 2026-11-17 (CF 2026-11-17 18:38 accepted the MMC B0 draft (conditions C1-C4); MMC B1 implementation). Same envelope, status, ten error types and Page rules as MM A/B. Every write carries expected_snapshot_id (optimistic lock) and returns the new snapshot_id plus the changed view; changed views reuse the approved read contracts by $ref. Recording writes go to one review-records file in the user folder; alias writes stay off while blocked_standalone is unverified and item names have no manual path (user decisions D1-D4). update.step.dry_run and release.build.dry_run write nothing and start no process; real update/release execution has no method.",
+  "anyOf": [
+    {
+      "$ref": "#/$defs/request_write_capabilities"
+    },
+    {
+      "$ref": "#/$defs/response_write_capabilities"
+    },
+    {
+      "$ref": "#/$defs/request_checks_acknowledge"
+    },
+    {
+      "$ref": "#/$defs/response_checks_acknowledge"
+    },
+    {
+      "$ref": "#/$defs/request_students_aliases_set"
+    },
+    {
+      "$ref": "#/$defs/response_students_aliases_set"
+    },
+    {
+      "$ref": "#/$defs/request_items_name_set"
+    },
+    {
+      "$ref": "#/$defs/response_items_name_set"
+    },
+    {
+      "$ref": "#/$defs/request_changes_approve"
+    },
+    {
+      "$ref": "#/$defs/response_changes_approve"
+    },
+    {
+      "$ref": "#/$defs/request_changes_hold"
+    },
+    {
+      "$ref": "#/$defs/response_changes_hold"
+    },
+    {
+      "$ref": "#/$defs/request_release_bundle_set"
+    },
+    {
+      "$ref": "#/$defs/response_release_bundle_set"
+    },
+    {
+      "$ref": "#/$defs/request_update_step_dry_run"
+    },
+    {
+      "$ref": "#/$defs/response_update_step_dry_run"
+    },
+    {
+      "$ref": "#/$defs/request_release_build_dry_run"
+    },
+    {
+      "$ref": "#/$defs/response_release_build_dry_run"
+    },
+    {
+      "$ref": "#/$defs/error"
+    }
+  ],
+  "$defs": {
+    "sha": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "record_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256,
+      "pattern": "^[a-zA-Z0-9_.:-]+$"
+    },
+    "student_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]{1,128}$"
+    },
+    "line_text": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4096,
+      "pattern": "^[^\\x00-\\x1f\\x7f]+$"
+    },
+    "short_text": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100,
+      "pattern": "^[^\\x00-\\x1f\\x7f]+$"
+    },
+    "relative_path": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512,
+      "pattern": "^(?!\\.{1,2}(?:/|$))[A-Za-z0-9_.-]+(?:/(?!\\.{1,2}(?:/|$))[A-Za-z0-9_.-]+)*$"
+    },
+    "date_time": {
+      "type": "string",
+      "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])T([01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(\\.\\d+)?Z$"
+    },
+    "capability_key": {
+      "enum": [
+        "aliases_edit",
+        "item_names_edit",
+        "installations_edit",
+        "assets_check",
+        "checks_start",
+        "changes_review",
+        "update_execute",
+        "release_build",
+        "forms_edit",
+        "checks_acknowledge",
+        "release_bundle_check",
+        "update_dry_run",
+        "release_dry_run"
+      ]
+    },
+    "storage": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "enum": [
+            "repository",
+            "user_folder",
+            "none"
+          ]
+        },
+        "display": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/relative_path"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "kind",
+        "display"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "none"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "display": {
+                "type": "null"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "display": {
+                "$ref": "#/$defs/relative_path"
+              }
+            }
+          }
+        }
+      ],
+      "description": "Where a write lands. display is relative to the repository root or to the developer-tools user folder; absolute paths, drive letters and user names never appear."
+    },
+    "capability": {
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "disabled_reason": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/line_text"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "storage": {
+          "$ref": "#/$defs/storage"
+        }
+      },
+      "required": [
+        "enabled",
+        "disabled_reason",
+        "storage"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "enabled": {
+                "const": true
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "disabled_reason": {
+                "type": "null"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "disabled_reason": {
+                "$ref": "#/$defs/line_text"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "capability_table": {
+      "type": "object",
+      "properties": {
+        "aliases_edit": {
+          "$ref": "#/$defs/capability"
+        },
+        "item_names_edit": {
+          "$ref": "#/$defs/capability"
+        },
+        "installations_edit": {
+          "$ref": "#/$defs/capability"
+        },
+        "assets_check": {
+          "$ref": "#/$defs/capability"
+        },
+        "checks_start": {
+          "$ref": "#/$defs/capability"
+        },
+        "changes_review": {
+          "$ref": "#/$defs/capability"
+        },
+        "update_execute": {
+          "$ref": "#/$defs/capability"
+        },
+        "release_build": {
+          "$ref": "#/$defs/capability"
+        },
+        "forms_edit": {
+          "$ref": "#/$defs/capability"
+        },
+        "checks_acknowledge": {
+          "$ref": "#/$defs/capability"
+        },
+        "release_bundle_check": {
+          "$ref": "#/$defs/capability"
+        },
+        "update_dry_run": {
+          "$ref": "#/$defs/capability"
+        },
+        "release_dry_run": {
+          "$ref": "#/$defs/capability"
+        }
+      },
+      "required": [
+        "aliases_edit",
+        "item_names_edit",
+        "installations_edit",
+        "assets_check",
+        "checks_start",
+        "changes_review",
+        "update_execute",
+        "release_build",
+        "forms_edit",
+        "checks_acknowledge",
+        "release_bundle_check",
+        "update_dry_run",
+        "release_dry_run"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "properties": {
+            "update_execute": {
+              "properties": {
+                "enabled": {
+                  "const": false
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "release_build": {
+              "properties": {
+                "enabled": {
+                  "const": false
+                }
+              }
+            }
+          }
+        }
+      ],
+      "description": "update_execute and release_build stay false in v1: real update/release runs are user-PC only and need a separate approval."
+    },
+    "receipt_capability": {
+      "enum": [
+        "aliases_edit",
+        "item_names_edit",
+        "changes_review",
+        "checks_acknowledge",
+        "release_bundle_check"
+      ],
+      "description": "Only capabilities that record something can appear in a receipt; dry runs and disabled executions never do."
+    },
+    "receipt": {
+      "type": "object",
+      "properties": {
+        "capability": {
+          "$ref": "#/$defs/receipt_capability"
+        },
+        "storage": {
+          "$ref": "#/$defs/storage"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "recorded_at": {
+          "$ref": "#/$defs/date_time"
+        }
+      },
+      "required": [
+        "capability",
+        "storage",
+        "revision",
+        "recorded_at"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "properties": {
+            "storage": {
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "repository",
+                    "user_folder"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "error": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "integer",
+          "const": 1
+        },
+        "ok": {
+          "const": false
+        },
+        "error": {
+          "type": "object",
+          "properties": {
+            "type": {
+              "enum": [
+                "Busy",
+                "Cancelled",
+                "IdempotencyConflict",
+                "Internal",
+                "NotFound",
+                "PreviewExpired",
+                "RevisionConflict",
+                "StaleSnapshot",
+                "Unavailable",
+                "Validation"
+              ]
+            },
+            "message": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "message"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "version",
+        "ok",
+        "error"
+      ],
+      "additionalProperties": false
+    },
+    "a_reasons": {
+      "type": "array",
+      "items": {
+        "$ref": "https://ba-planner.local/contracts/developer-tools-metadata-read-v1.schema.json#/$defs/unavailable_reason"
+      },
+      "maxItems": 10,
+      "uniqueItems": true
+    },
+    "b_reasons": {
+      "type": "array",
+      "items": {
+        "$ref": "https://ba-planner.local/contracts/developer-tools-metadata-read-b-v1.schema.json#/$defs/b_page_reason"
+      },
+      "maxItems": 23,
+      "uniqueItems": true
+    },
+    "page_rules": {
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "availability": {
+                "const": "available"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "unavailable_reasons": {
+                "maxItems": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "availability": {
+                "const": "partial"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "unavailable_reasons": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    "dry_run_tool": {
+      "type": "object",
+      "properties": {
+        "tool": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "^[A-Za-z0-9_.:/-]+$"
+        },
+        "arguments": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 512,
+            "pattern": "^[^\\x00-\\x1f\\x7f]*$"
+          },
+          "maxItems": 32
+        }
+      },
+      "required": [
+        "tool",
+        "arguments"
+      ],
+      "additionalProperties": false
+    },
+    "dry_run_change": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "enum": [
+            "store",
+            "lock",
+            "repository",
+            "user_folder",
+            "release_output",
+            "none"
+          ]
+        },
+        "target": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/relative_path"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "change": {
+          "enum": [
+            "add",
+            "modify",
+            "replace",
+            "none"
+          ]
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 4096
+        }
+      },
+      "required": [
+        "kind",
+        "target",
+        "change",
+        "note"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "none"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "target": {
+                "type": "null"
+              },
+              "change": {
+                "const": "none"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "target": {
+                "$ref": "#/$defs/relative_path"
+              },
+              "change": {
+                "enum": [
+                  "add",
+                  "modify",
+                  "replace"
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "description": "A change the real step would make. target is relative to the root that kind names (store root, repository root, developer-tools user folder, release output folder); absolute paths never appear. Nothing is written by the dry run."
+    },
+    "dry_run_blockers": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/line_text"
+      },
+      "maxItems": 32
+    },
+    "dry_run_step": {
+      "type": "object",
+      "properties": {
+        "step_number": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 99
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 4096
+        },
+        "ready": {
+          "type": "boolean"
+        },
+        "blocked_by": {
+          "$ref": "#/$defs/dry_run_blockers"
+        },
+        "would_run": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/dry_run_tool"
+          },
+          "maxItems": 16
+        },
+        "expected_changes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/dry_run_change"
+          },
+          "maxItems": 64
+        },
+        "requires_user_pc": {
+          "const": true
+        },
+        "written": {
+          "const": false
+        }
+      },
+      "required": [
+        "step_number",
+        "title",
+        "ready",
+        "blocked_by",
+        "would_run",
+        "expected_changes",
+        "requires_user_pc",
+        "written"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "ready": {
+                "const": true
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "blocked_by": {
+                "maxItems": 0
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "blocked_by": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    "dry_run_artifact": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "^[A-Za-z0-9_.-]+$"
+        },
+        "kind": {
+          "enum": [
+            "executable",
+            "folder",
+            "zip",
+            "manifest",
+            "snapshot",
+            "spec",
+            "changelog",
+            "checksum"
+          ]
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 4096
+        }
+      },
+      "required": [
+        "name",
+        "kind",
+        "note"
+      ],
+      "additionalProperties": false
+    },
+    "dry_run_release": {
+      "type": "object",
+      "properties": {
+        "ready": {
+          "type": "boolean"
+        },
+        "blocked_by": {
+          "$ref": "#/$defs/dry_run_blockers"
+        },
+        "would_run": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/dry_run_tool"
+          },
+          "maxItems": 16
+        },
+        "expected_artifacts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/dry_run_artifact"
+          },
+          "maxItems": 32
+        },
+        "expected_changes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/dry_run_change"
+          },
+          "maxItems": 64
+        },
+        "requires_user_pc": {
+          "const": true
+        },
+        "written": {
+          "const": false
+        }
+      },
+      "required": [
+        "ready",
+        "blocked_by",
+        "would_run",
+        "expected_artifacts",
+        "expected_changes",
+        "requires_user_pc",
+        "written"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "ready": {
+                "const": true
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "blocked_by": {
+                "maxItems": 0
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "blocked_by": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    "request_write_capabilities": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "integer",
+          "const": 1
+        },
+        "method": {
+          "const": "metadata.manager.write.capabilities"
+        },
+        "params": {
+          "type": "object",
+          "properties": {},
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "version",
+        "method",
+        "params"
+      ],
+      "additionalProperties": false
+    },
+    "page_write_capabilities": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "type": "integer",
+          "const": 1
+        },
+        "availability": {
+          "const": "available"
+        },
+        "snapshot_id": {
+          "$ref": "#/$defs/sha"
+        },
+        "state_revision": {
+          "type": "null"
+        },
+        "data": {
+          "$ref": "#/$defs/capability_table"
+        },
+        "unavailable_reasons": {
+          "type": "array",
+          "maxItems": 0
+        }
+      },
+      "required": [
+        "schema_version",
+        "availability",
+        "snapshot_id",
+        "state_revision",
+        "data",
+        "unavailable_reasons"
+      ],
+      "additionalProperties": false
+    },
+    "response_write_capabilities": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "integer",
+          "const": 1
+        },
+        "ok": {
+          "const": true
+        },
+        "result": {
+          "$ref": "#/$defs/page_write_capabilities"
+        }
+      },
+      "required": [
+        "version",
+        "ok",
+        "result"
+      ],
+      "additionalProperties": false
+    },
+    "request_checks_acknowledge": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "integer",
+          "const": 1
+        },
+        "method": {
+          "const": "metadata.manager.checks.acknowledge"
+        },
+        "params": {
+          "type": "object",
+          "properties": {
+            "check_id": {
+              "$ref": "#/$defs/record_id"
+            },
+            "reason": {
+              "$ref": "#/$defs/line_text"
+            },
+            "expected_snapshot_id": {
+              "$ref": "#/$defs/sha"
+            }
+          },
+          "required": [
+            "check_id",
+            "reason",
+            "expected_snapshot_id"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "version",
+        "method",
+        "params"
+      ],
+      "additionalProperties": false
+    },
+    "page_checks_acknowledge": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "type": "integer",
+          "const": 1
+        },
+        "availability": {
+          "enum": [
+            "available",
+            "partial"
+          ]
+        },
+        "snapshot_id": {
+          "$ref": "#/$defs/sha"
+        },
+        "previous_snapshot_id": {
+          "$ref": "#/$defs/sha"
+        },
+        "state_revision": {
+          "type": "null"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "receipt": {
+              "$ref": "#/$defs/receipt"
+            },
+            "view": {
+              "$ref": "https://ba-planner.local/contracts/developer-tools-metadata-read-b-v1.schema.json#/$defs/data_overview_get"
+            }
+          },
+          "required": [
+            "receipt",
+            "view"
+          ],
+          "additionalProperties": false
+        },
+        "unavailable_reasons": {
+          "$ref": "#/$defs/b_reasons"
+        }
+      },
+      "required": [
+        "schema_version",
+        "availability",
+        "snapshot_id",
+        "previous_snapshot_id",
+        "state_revision",
+        "data",
+        "unavailable_reasons"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "$ref": "#/$defs/page_rules"
+        }
+      ]
+    },
+    "response_checks_acknowledge": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "integer",
+          "const": 1
+        },
+        "ok": {
+          "const": true
+        },
+        "result": {
+          "$ref": "#/$defs/page_checks_acknowledge"
+        }
+      },
+      "required": [
+        "version",
+        "ok",
+        "result"
+      ],
+      "additionalProperties": false
+    },
+    "request_students_aliases_set": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "integer",
+          "const": 1
+        },
+        "method": {
+          "const": "metadata.manager.students.aliases.set"
+        },
+        "params": {
+          "type": "object",
+          "properties": {
+            "student_id": {
+              "$ref": "#/$defs/student_id"
+            },
+            "aliases": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/short_text"
+              },
+              "maxItems": 32,
+              "uniqueItems": true
+            },
+            "expected_snapshot_id": {
+              "$ref": "#/$defs/sha"
+            }
+          },
+          "required": [
+            "student_id",
+            "aliases",
+            "expected_snapshot_id"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "version",
+        "method",
+        "params"
+      ],
+      "additionalProperties": false
+    },
+    "page_students_aliases_set": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "type": "integer",
+          "const": 1
+        },
+        "availability": {
+          "enum": [
+            "available",
+            "partial"
+          ]
+        },
+        "snapshot_id": {
+          "$ref": "#/$defs/sha"
+        },
+        "previous_snapshot_id": {
+          "$ref": "#/$defs/sha"
+        },
+        "state_revision": {
+          "type": "null"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "receipt": {
+              "$ref": "#/$defs/receipt"
+            },
+            "view": {
+              "$ref": "https://ba-planner.local/contracts/developer-tools-metadata-read-v1.schema.json#/$defs/data_students_aliases_get"
+            }
+          },
+          "required": [
+            "receipt",
+            "view"
+          ],
+          "additionalProperties": false
+        },
+        "unavailable_reasons": {
+          "$ref": "#/$defs/a_reasons"
+        }
+      },
+      "required": [
+        "schema_version",
+        "availability",
+        "snapshot_id",
+        "previous_snapshot_id",
+        "state_revision",
+        "data",
+        "unavailable_reasons"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "$ref": "#/$defs/page_rules"
+        }
+      ]
+    },
+    "response_students_aliases_set": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "integer",
+          "const": 1
+        },
+        "ok": {
+          "const": true
+        },
+        "result": {
+          "$ref": "#/$defs/page_students_aliases_set"
+        }
+      },
+      "required": [
+        "version",
+        "ok",
+        "result"
+      ],
+      "additionalProperties": false
+    },
+    "request_items_name_set": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "integer",
+          "const": 1
+        },
+        "method": {
+          "const": "metadata.manager.items.name.set"
+        },
+        "params": {
+          "type": "object",
+          "properties": {
+            "item_id": {
+              "$ref": "#/$defs/record_id"
+            },
+            "name": {
+              "$ref": "#/$defs/short_text"
+            },
+            "expected_snapshot_id": {
+              "$ref": "#/$defs/sha"
+            }
+          },
+          "required": [
+            "item_id",
+            "name",
+            "expected_snapshot_id"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "version",
+        "method",
+        "params"
+      ],
+      "additionalProperties": false
+    },
+    "page_items_name_set": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "type": "integer",
+          "const": 1
+        },
+        "availability": {
+          "enum": [
+            "available",
+            "partial"
+          ]
+        },
+        "snapshot_id": {
+          "$ref": "#/$defs/sha"
+        },
+        "previous_snapshot_id": {
+          "$ref": "#/$defs/sha"
+        },
+        "state_revision": {
+          "type": "null"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "receipt": {
+              "$ref": "#/$defs/receipt"
+            },
+            "item": {
+              "$ref": "https://ba-planner.local/contracts/developer-tools-metadata-read-v1.schema.json#/$defs/item"
+            }
+          },
+          "required": [
+            "receipt",
+            "item"
+          ],
+          "additionalProperties": false
+        },
+        "unavailable_reasons": {
+          "$ref": "#/$defs/a_reasons"
+        }
+      },
+      "required": [
+        "schema_version",
+        "availability",
+        "snapshot_id",
+        "previous_snapshot_id",
+        "state_revision",
+        "data",
+        "unavailable_reasons"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "$ref": "#/$defs/page_rules"
+        }
+      ]
+    },
+    "response_items_name_set": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "integer",
+          "const": 1
+        },
+        "ok": {
+          "const": true
+        },
+        "result": {
+          "$ref": "#/$defs/page_items_name_set"
+        }
+      },
+      "required": [
+        "version",
+        "ok",
+        "result"
+      ],
+      "additionalProperties": false
+    },
+    "request_changes_approve": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "integer",
+          "const": 1
+        },
+        "method": {
+          "const": "metadata.manager.changes.approve"
+        },
+        "params": {
+          "type": "object",
+          "properties": {
+            "change_ids": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/record_id"
+              },
+              "minItems": 1,
+              "maxItems": 200,
+              "uniqueItems": true
+            },
+            "reason": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/line_text"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "expected_snapshot_id": {
+              "$ref": "#/$defs/sha"
+            }
+          },
+          "required": [
+            "change_ids",
+            "reason",
+            "expected_snapshot_id"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "version",
+        "method",
+        "params"
+      ],
+      "additionalProperties": false
+    },
+    "page_changes_approve": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "type": "integer",
+          "const": 1
+        },
+        "availability": {
+          "enum": [
+            "available",
+            "partial"
+          ]
+        },
+        "snapshot_id": {
+          "$ref": "#/$defs/sha"
+        },
+        "previous_snapshot_id": {
+          "$ref": "#/$defs/sha"
+        },
+        "state_revision": {
+          "type": "null"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "receipt": {
+              "$ref": "#/$defs/receipt"
+            },
+            "changes": {
+              "type": "array",
+              "items": {
+                "$ref": "https://ba-planner.local/contracts/developer-tools-metadata-read-b-v1.schema.json#/$defs/b_change"
+              },
+              "minItems": 1,
+              "maxItems": 200
+            }
+          },
+          "required": [
+            "receipt",
+            "changes"
+          ],
+          "additionalProperties": false
+        },
+        "unavailable_reasons": {
+          "$ref": "#/$defs/b_reasons"
+        }
+      },
+      "required": [
+        "schema_version",
+        "availability",
+        "snapshot_id",
+        "previous_snapshot_id",
+        "state_revision",
+        "data",
+        "unavailable_reasons"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "$ref": "#/$defs/page_rules"
+        }
+      ]
+    },
+    "response_changes_approve": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "integer",
+          "const": 1
+        },
+        "ok": {
+          "const": true
+        },
+        "result": {
+          "$ref": "#/$defs/page_changes_approve"
+        }
+      },
+      "required": [
+        "version",
+        "ok",
+        "result"
+      ],
+      "additionalProperties": false
+    },
+    "request_changes_hold": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "integer",
+          "const": 1
+        },
+        "method": {
+          "const": "metadata.manager.changes.hold"
+        },
+        "params": {
+          "type": "object",
+          "properties": {
+            "change_id": {
+              "$ref": "#/$defs/record_id"
+            },
+            "reason": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/line_text"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "expected_snapshot_id": {
+              "$ref": "#/$defs/sha"
+            }
+          },
+          "required": [
+            "change_id",
+            "reason",
+            "expected_snapshot_id"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "version",
+        "method",
+        "params"
+      ],
+      "additionalProperties": false
+    },
+    "page_changes_hold": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "type": "integer",
+          "const": 1
+        },
+        "availability": {
+          "enum": [
+            "available",
+            "partial"
+          ]
+        },
+        "snapshot_id": {
+          "$ref": "#/$defs/sha"
+        },
+        "previous_snapshot_id": {
+          "$ref": "#/$defs/sha"
+        },
+        "state_revision": {
+          "type": "null"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "receipt": {
+              "$ref": "#/$defs/receipt"
+            },
+            "change": {
+              "$ref": "https://ba-planner.local/contracts/developer-tools-metadata-read-b-v1.schema.json#/$defs/b_change"
+            }
+          },
+          "required": [
+            "receipt",
+            "change"
+          ],
+          "additionalProperties": false
+        },
+        "unavailable_reasons": {
+          "$ref": "#/$defs/b_reasons"
+        }
+      },
+      "required": [
+        "schema_version",
+        "availability",
+        "snapshot_id",
+        "previous_snapshot_id",
+        "state_revision",
+        "data",
+        "unavailable_reasons"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "$ref": "#/$defs/page_rules"
+        }
+      ]
+    },
+    "response_changes_hold": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "integer",
+          "const": 1
+        },
+        "ok": {
+          "const": true
+        },
+        "result": {
+          "$ref": "#/$defs/page_changes_hold"
+        }
+      },
+      "required": [
+        "version",
+        "ok",
+        "result"
+      ],
+      "additionalProperties": false
+    },
+    "request_release_bundle_set": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "integer",
+          "const": 1
+        },
+        "method": {
+          "const": "metadata.manager.release.bundle.set"
+        },
+        "params": {
+          "type": "object",
+          "properties": {
+            "bundle_id": {
+              "$ref": "#/$defs/record_id"
+            },
+            "checked": {
+              "type": "boolean"
+            },
+            "expected_snapshot_id": {
+              "$ref": "#/$defs/sha"
+            }
+          },
+          "required": [
+            "bundle_id",
+            "checked",
+            "expected_snapshot_id"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "version",
+        "method",
+        "params"
+      ],
+      "additionalProperties": false
+    },
+    "page_release_bundle_set": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "type": "integer",
+          "const": 1
+        },
+        "availability": {
+          "enum": [
+            "available",
+            "partial"
+          ]
+        },
+        "snapshot_id": {
+          "$ref": "#/$defs/sha"
+        },
+        "previous_snapshot_id": {
+          "$ref": "#/$defs/sha"
+        },
+        "state_revision": {
+          "type": "null"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "receipt": {
+              "$ref": "#/$defs/receipt"
+            },
+            "view": {
+              "$ref": "https://ba-planner.local/contracts/developer-tools-metadata-read-b-v1.schema.json#/$defs/data_release_plan_get"
+            }
+          },
+          "required": [
+            "receipt",
+            "view"
+          ],
+          "additionalProperties": false
+        },
+        "unavailable_reasons": {
+          "$ref": "#/$defs/b_reasons"
+        }
+      },
+      "required": [
+        "schema_version",
+        "availability",
+        "snapshot_id",
+        "previous_snapshot_id",
+        "state_revision",
+        "data",
+        "unavailable_reasons"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "$ref": "#/$defs/page_rules"
+        }
+      ]
+    },
+    "response_release_bundle_set": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "integer",
+          "const": 1
+        },
+        "ok": {
+          "const": true
+        },
+        "result": {
+          "$ref": "#/$defs/page_release_bundle_set"
+        }
+      },
+      "required": [
+        "version",
+        "ok",
+        "result"
+      ],
+      "additionalProperties": false
+    },
+    "request_update_step_dry_run": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "integer",
+          "const": 1
+        },
+        "method": {
+          "const": "metadata.manager.update.step.dry_run"
+        },
+        "params": {
+          "type": "object",
+          "properties": {
+            "step_number": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 99
+            },
+            "expected_snapshot_id": {
+              "$ref": "#/$defs/sha"
+            }
+          },
+          "required": [
+            "step_number",
+            "expected_snapshot_id"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "version",
+        "method",
+        "params"
+      ],
+      "additionalProperties": false
+    },
+    "page_update_step_dry_run": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "type": "integer",
+          "const": 1
+        },
+        "availability": {
+          "enum": [
+            "available",
+            "partial"
+          ]
+        },
+        "snapshot_id": {
+          "$ref": "#/$defs/sha"
+        },
+        "previous_snapshot_id": {
+          "$ref": "#/$defs/sha"
+        },
+        "state_revision": {
+          "type": "null"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "plan": {
+              "$ref": "#/$defs/dry_run_step"
+            }
+          },
+          "required": [
+            "plan"
+          ],
+          "additionalProperties": false
+        },
+        "unavailable_reasons": {
+          "$ref": "#/$defs/b_reasons"
+        }
+      },
+      "required": [
+        "schema_version",
+        "availability",
+        "snapshot_id",
+        "previous_snapshot_id",
+        "state_revision",
+        "data",
+        "unavailable_reasons"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "$ref": "#/$defs/page_rules"
+        }
+      ],
+      "description": "Dry run: snapshot_id equals previous_snapshot_id because nothing is written."
+    },
+    "response_update_step_dry_run": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "integer",
+          "const": 1
+        },
+        "ok": {
+          "const": true
+        },
+        "result": {
+          "$ref": "#/$defs/page_update_step_dry_run"
+        }
+      },
+      "required": [
+        "version",
+        "ok",
+        "result"
+      ],
+      "additionalProperties": false
+    },
+    "request_release_build_dry_run": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "integer",
+          "const": 1
+        },
+        "method": {
+          "const": "metadata.manager.release.build.dry_run"
+        },
+        "params": {
+          "type": "object",
+          "properties": {
+            "expected_snapshot_id": {
+              "$ref": "#/$defs/sha"
+            }
+          },
+          "required": [
+            "expected_snapshot_id"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "version",
+        "method",
+        "params"
+      ],
+      "additionalProperties": false
+    },
+    "page_release_build_dry_run": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "type": "integer",
+          "const": 1
+        },
+        "availability": {
+          "enum": [
+            "available",
+            "partial"
+          ]
+        },
+        "snapshot_id": {
+          "$ref": "#/$defs/sha"
+        },
+        "previous_snapshot_id": {
+          "$ref": "#/$defs/sha"
+        },
+        "state_revision": {
+          "type": "null"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "plan": {
+              "$ref": "#/$defs/dry_run_release"
+            }
+          },
+          "required": [
+            "plan"
+          ],
+          "additionalProperties": false
+        },
+        "unavailable_reasons": {
+          "$ref": "#/$defs/b_reasons"
+        }
+      },
+      "required": [
+        "schema_version",
+        "availability",
+        "snapshot_id",
+        "previous_snapshot_id",
+        "state_revision",
+        "data",
+        "unavailable_reasons"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "$ref": "#/$defs/page_rules"
+        }
+      ],
+      "description": "Dry run: snapshot_id equals previous_snapshot_id because nothing is written."
+    },
+    "response_release_build_dry_run": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "integer",
+          "const": 1
+        },
+        "ok": {
+          "const": true
+        },
+        "result": {
+          "$ref": "#/$defs/page_release_build_dry_run"
+        }
+      },
+      "required": [
+        "version",
+        "ok",
+        "result"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

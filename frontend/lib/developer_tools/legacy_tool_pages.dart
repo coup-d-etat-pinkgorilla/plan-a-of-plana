@@ -1,0 +1,1844 @@
+// 기존 개발자 도구 세 화면(학생 메타데이터 편집기 · 학생 템플릿 추출기 · 인벤토리 그리드 매치 검사기).
+//
+// M2(메타데이터 관리자)에서 `developer_tools_main.dart`의 `--tool` 분기를 도구 등록표(`tool_registry.dart`)로 바꾸며
+// 화면 코드를 이 파일로 옮겼다. 화면 동작(읽기 · 편집 · 저장)은 바꾸지 않았다. 바뀐 것은 하나다:
+// [MetadataEditorPage]가 고른 학생이 바뀔 때 [MetadataEditorPage.onSelectedStudentChanged]를 부른다(메타데이터 관리자
+// ① 학생 탭의 "이 값은 어디서 왔나" 패널이 쓴다. 넘기지 않으면 아무 일도 없다).
+// MM1: [MetadataEditorPage.initialStudentId]가 있으면 처음 목록을 읽은 뒤 그 학생을 고른다(② 학생 상세의 "편집기로 열기").
+// 목록에 없으면 아무것도 고르지 않는다. 읽기 · 편집 · 저장 메서드와 경로는 그대로다.
+// R-39 · R-37(CM 2026-11-25): 메타데이터 진단의 'JP 전용 지정' · 'KR로 전환' 단추를 뺐다 — 백엔드가 `metadata.server.set`을
+// 거절한다(서버 구분은 카탈로그에서 정함). 편집기의 'JP 전용 학생' · '서버' 고르기(`metadata.save`의 `jp_only`)는 CM 결정 전이라 그대로다.
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:file_selector/file_selector.dart';
+import 'package:flutter/material.dart';
+
+import '../app/theme.dart';
+import '../ui/kit/game_image.dart';
+import 'tool_backend_client.dart';
+
+/// 메타데이터 진단의 서버 전환 안내(CM R-37 — 서버 전환 단추를 뺀 자리).
+const metadataServerSwitchBlockedText = '서버 전환은 막혔습니다. 서버 구분은 카탈로그에서 정합니다.';
+
+mixin ToolPageState<T extends StatefulWidget> on State<T> {
+  bool busy = false;
+  String? error;
+
+  Future<R?> runTool<R>(Future<R> Function() action) async {
+    setState(() {
+      busy = true;
+      error = null;
+    });
+    try {
+      return await action();
+    } catch (exception) {
+      if (mounted) setState(() => error = exception.toString());
+      return null;
+    } finally {
+      if (mounted) setState(() => busy = false);
+    }
+  }
+
+  Widget statusStrip() => Column(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      if (busy) const LinearProgressIndicator(minHeight: 2),
+      if (error != null)
+        MaterialBanner(
+          content: SelectableText(error!),
+          actions: [
+            TextButton(
+              onPressed: () => setState(() => error = null),
+              child: const Text('닫기'),
+            ),
+          ],
+        ),
+    ],
+  );
+}
+
+class MetadataEditorPage extends StatefulWidget {
+  const MetadataEditorPage({
+    super.key,
+    required this.client,
+    this.onSelectedStudentChanged,
+    this.initialStudentId,
+  });
+  final ToolBackend client;
+
+  /// 처음 고를 저장된 학생 id(MM1 "편집기로 열기"). 목록에 없으면 고르지 않는다.
+  final String? initialStudentId;
+
+  /// 고른 학생(저장된 학생 id, 새 학생 · 복제 초안이면 null)이 바뀌면 부른다(M2 메타데이터 관리자 ① 학생 탭).
+  final ValueChanged<String?>? onSelectedStudentChanged;
+
+  @override
+  State<MetadataEditorPage> createState() => _MetadataEditorPageState();
+}
+
+class _MetadataEditorPageState extends State<MetadataEditorPage>
+    with ToolPageState<MetadataEditorPage> {
+  final search = TextEditingController();
+  final itemInventoryPath = TextEditingController();
+  final itemPlanPath = TextEditingController();
+  final itemSearch = TextEditingController();
+  final debugSearch = TextEditingController();
+  final multiFormController = TextEditingController();
+  List<Map<String, dynamic>> students = [];
+  List<Map<String, dynamic>> fields = [];
+  List<Map<String, dynamic>> itemRows = [];
+  List<Map<String, dynamic>> itemCategories = [];
+  List<Map<String, dynamic>> debugStudents = [];
+  Map<String, dynamic>? debugDetail;
+  Map<String, dynamic> debugCounts = const {'all': 0, 'kr': 0, 'jp': 0};
+  final controllers = <String, TextEditingController>{};
+  String? selectedId;
+  bool jpOnly = false;
+  int metadataSurface = 0;
+  String debugServer = 'all';
+  Map<String, dynamic>? itemSummary;
+  String itemSourceLabel = '';
+  String itemStatusFilter = 'all';
+  String itemSort = 'shortage';
+  String? selectedDebugId;
+  int multiFormCount = 0;
+  String? multiFormMessage;
+  String? debugMessage;
+
+  @override
+  void initState() {
+    super.initState();
+    _refresh().then((_) {
+      final initial = widget.initialStudentId;
+      if (!mounted || initial == null) return;
+      if (students.any((row) => row['student_id'] == initial)) _select(initial);
+    });
+  }
+
+  @override
+  void dispose() {
+    search.dispose();
+    itemInventoryPath.dispose();
+    itemPlanPath.dispose();
+    itemSearch.dispose();
+    debugSearch.dispose();
+    multiFormController.dispose();
+    for (final controller in controllers.values) {
+      controller.dispose();
+    }
+    super.dispose();
+  }
+
+  Future<void> _refresh() async {
+    final result = await runTool(
+      () => widget.client.call('metadata.list', {'query': search.text}),
+    );
+    if (result == null || !mounted) return;
+    setState(() {
+      fields = (result['fields'] as List)
+          .cast<Map>()
+          .map((e) => e.cast<String, dynamic>())
+          .toList();
+      students = (result['students'] as List)
+          .cast<Map>()
+          .map((e) => e.cast<String, dynamic>())
+          .toList();
+    });
+  }
+
+  Future<void> _loadMetadataDebug({String? selectStudentId}) async {
+    final result = await runTool(
+      () => widget.client.call('metadata.debug.list', {
+        'query': debugSearch.text,
+        'server': debugServer,
+      }),
+    );
+    if (result == null || !mounted) return;
+    final rows = (result['rows'] as List)
+        .cast<Map>()
+        .map((row) => row.cast<String, dynamic>())
+        .toList();
+    final counts = (result['counts'] as Map).cast<String, dynamic>();
+    final preferred = selectStudentId ?? selectedDebugId;
+    final nextId = rows.any((row) => row['student_id'] == preferred)
+        ? preferred
+        : rows.isEmpty
+        ? null
+        : rows.first['student_id'] as String;
+    setState(() {
+      debugStudents = rows;
+      debugCounts = counts;
+      selectedDebugId = nextId;
+      if (nextId == null) debugDetail = null;
+    });
+    if (nextId != null) await _selectMetadataDebug(nextId);
+  }
+
+  Future<void> _selectMetadataDebug(String studentId) async {
+    final result = await runTool(
+      () => widget.client.call('metadata.debug.get', {'student_id': studentId}),
+    );
+    if (result == null || !mounted) return;
+    setState(() {
+      selectedDebugId = studentId;
+      debugDetail = result;
+    });
+  }
+
+  Future<void> _select(String studentId) async {
+    final result = await runTool(
+      () => widget.client.call('metadata.get', {'student_id': studentId}),
+    );
+    if (result == null || !mounted) return;
+    final metadata = (result['metadata'] as Map).cast<String, dynamic>();
+    for (final field in fields) {
+      final name = field['name'] as String;
+      final value = name == 'student_id' ? studentId : metadata[name];
+      final text = switch (field['type']) {
+        'list' when value is List => value.join(', '),
+        'json' when value != null => const JsonEncoder.withIndent(
+          '  ',
+        ).convert(value),
+        _ => value?.toString() ?? '',
+      };
+      (controllers[name] ??= TextEditingController()).text = text;
+    }
+    setState(() {
+      selectedId = studentId;
+      jpOnly = result['jp_only'] == true;
+    });
+    widget.onSelectedStudentChanged?.call(studentId);
+    await _loadMultiForms(studentId);
+  }
+
+  void _newStudent() {
+    for (final field in fields) {
+      (controllers[field['name']] ??= TextEditingController()).clear();
+    }
+    setState(() {
+      selectedId = null;
+      jpOnly = false;
+      multiFormCount = 0;
+      multiFormMessage = null;
+    });
+    widget.onSelectedStudentChanged?.call(null);
+    multiFormController.clear();
+  }
+
+  Future<void> _loadMultiForms(String studentId) async {
+    final result = await runTool(
+      () => widget.client.call('metadata.forms.get', {'student_id': studentId}),
+    );
+    if (result == null || !mounted) return;
+    final forms = (result['forms'] as List? ?? const []);
+    multiFormController.text = forms.isEmpty
+        ? ''
+        : const JsonEncoder.withIndent('  ').convert(forms);
+    setState(() {
+      multiFormCount = result['form_count'] as int? ?? forms.length;
+      multiFormMessage = null;
+    });
+  }
+
+  void _seedMultiForms() {
+    final templateName = controllers['template_name']?.text.trim() ?? '';
+    final studentId = controllers['student_id']?.text.trim() ?? '';
+    if (studentId.isEmpty) {
+      setState(() => error = '다중 폼을 만들려면 Student ID가 필요합니다.');
+      return;
+    }
+    final firstTemplate = templateName.isEmpty
+        ? '$studentId.png'
+        : templateName;
+    final dot = firstTemplate.lastIndexOf('.');
+    final secondTemplate = dot > 0
+        ? '${firstTemplate.substring(0, dot)}_1${firstTemplate.substring(dot)}'
+        : '${firstTemplate}_1.png';
+    final forms = [
+      {'label': '1', 'template_name': firstTemplate},
+      {'label': '2', 'template_name': secondTemplate},
+    ];
+    multiFormController.text = const JsonEncoder.withIndent(
+      '  ',
+    ).convert(forms);
+    setState(() => multiFormMessage = '2개 폼 초안을 만들었습니다. 저장 전 내용을 확인하세요.');
+  }
+
+  void _duplicateCurrent() {
+    final currentId = controllers['student_id']?.text.trim() ?? '';
+    if (selectedId == null || currentId.isEmpty) return;
+    (controllers['student_id'] ??= TextEditingController()).text =
+        '${currentId}_copy';
+    final hadMultiForms = multiFormCount > 0;
+    setState(() {
+      selectedId = null;
+      multiFormCount = 0;
+      multiFormMessage = '원본 값을 복제한 새 학생 초안입니다.';
+    });
+    widget.onSelectedStudentChanged?.call(null);
+    if (hadMultiForms) _seedMultiForms();
+  }
+
+  Future<void> _saveMultiForms() async {
+    final studentId = controllers['student_id']?.text.trim() ?? '';
+    if (studentId.isEmpty || selectedId != studentId) {
+      setState(() => error = '먼저 학생 메타데이터를 저장한 뒤 다중 폼을 저장하세요.');
+      return;
+    }
+    late final List<dynamic> forms;
+    try {
+      final text = multiFormController.text.trim();
+      final decoded = text.isEmpty ? <dynamic>[] : jsonDecode(text);
+      if (decoded is! List) {
+        throw const FormatException('최상위 값은 JSON 배열이어야 합니다.');
+      }
+      forms = decoded;
+    } catch (exception) {
+      setState(() => error = '다중 폼 JSON 형식이 올바르지 않습니다: $exception');
+      return;
+    }
+    final result = await runTool(
+      () => widget.client.call('metadata.forms.save', {
+        'student_id': studentId,
+        'forms': forms,
+      }),
+    );
+    if (result == null || !mounted) return;
+    setState(() {
+      multiFormCount = result['form_count'] as int? ?? forms.length;
+      multiFormMessage = multiFormCount == 0
+          ? '다중 폼 오버라이드를 제거했습니다.'
+          : '다중 폼 $multiFormCount개를 저장했습니다.';
+    });
+  }
+
+  dynamic _parseField(Map<String, dynamic> field) {
+    final text = controllers[field['name']]?.text.trim() ?? '';
+    if (text.isEmpty) return null;
+    return switch (field['type']) {
+      'list' =>
+        text
+            .split(',')
+            .map((value) => value.trim())
+            .where((value) => value.isNotEmpty)
+            .toList(),
+      'json' => jsonDecode(text),
+      'integer' => int.parse(text),
+      _ => text,
+    };
+  }
+
+  Future<void> _pickItemJson(TextEditingController controller) async {
+    final file = await openFile(
+      acceptedTypeGroups: const [
+        XTypeGroup(label: 'JSON', extensions: ['json']),
+      ],
+    );
+    if (file == null) return;
+    controller.text = file.path;
+    await _loadItemAnalysis();
+  }
+
+  Future<void> _loadItemAnalysis() async {
+    final result = await runTool(
+      () => widget.client.call('metadata.items.analyze', {
+        'inventory_path': itemInventoryPath.text.trim(),
+        'plan_path': itemPlanPath.text.trim(),
+      }),
+    );
+    if (result == null || !mounted) return;
+    setState(() {
+      itemRows = (result['rows'] as List? ?? const [])
+          .cast<Map>()
+          .map((row) => row.cast<String, dynamic>())
+          .toList();
+      itemCategories = (result['categories'] as List? ?? const [])
+          .cast<Map>()
+          .map((row) => row.cast<String, dynamic>())
+          .toList();
+      itemSummary = (result['summary'] as Map).cast<String, dynamic>();
+      itemSourceLabel = result['source_label'] as String? ?? '';
+    });
+  }
+
+  List<Map<String, dynamic>> get _visibleItemRows {
+    final query = itemSearch.text.trim().toLowerCase();
+    final rows = itemRows.where((row) {
+      final statusMatches =
+          itemStatusFilter == 'all' || row['status'] == itemStatusFilter;
+      final text =
+          '${row['display_name']} ${row['resource_key']} ${row['category']}'
+              .toLowerCase();
+      return statusMatches && (query.isEmpty || text.contains(query));
+    }).toList();
+    int nullableNumber(Map<String, dynamic> row, String key) =>
+        row[key] as int? ?? -1;
+    rows.sort((left, right) {
+      final primary = switch (itemSort) {
+        'adjusted_asc' => nullableNumber(
+          left,
+          'adjusted_qty',
+        ).compareTo(nullableNumber(right, 'adjusted_qty')),
+        'adjusted_desc' => nullableNumber(
+          right,
+          'adjusted_qty',
+        ).compareTo(nullableNumber(left, 'adjusted_qty')),
+        'name' => (left['display_name'] as String).toLowerCase().compareTo(
+          (right['display_name'] as String).toLowerCase(),
+        ),
+        _ => _itemStatusRank(
+          left['status'] as String,
+        ).compareTo(_itemStatusRank(right['status'] as String)),
+      };
+      return primary != 0
+          ? primary
+          : (left['display_name'] as String).toLowerCase().compareTo(
+              (right['display_name'] as String).toLowerCase(),
+            );
+    });
+    return rows;
+  }
+
+  int _itemStatusRank(String status) => switch (status) {
+    'negative' => 0,
+    'zero' => 1,
+    'unknown' => 2,
+    'absent' => 3,
+    _ => 4,
+  };
+
+  Future<void> _save() async {
+    final id = controllers['student_id']?.text.trim() ?? '';
+    final metadata = <String, dynamic>{};
+    try {
+      for (final field in fields.where(
+        (field) => field['name'] != 'student_id',
+      )) {
+        metadata[field['name']] = _parseField(field);
+      }
+    } catch (exception) {
+      setState(() => error = 'JSON 필드 형식이 올바르지 않습니다: $exception');
+      return;
+    }
+    final result = await runTool(
+      () => widget.client.call('metadata.save', {
+        'student_id': id,
+        'metadata': metadata,
+        'jp_only': jpOnly,
+      }),
+    );
+    if (result != null) {
+      await _refresh();
+      await _select(id);
+    }
+  }
+
+  Future<void> _delete() async {
+    if (selectedId == null) return;
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('학생 삭제'),
+        content: Text('$selectedId 메타데이터를 삭제할까요?'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: const Text('취소'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: const Text('삭제'),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true) return;
+    final result = await runTool(
+      () => widget.client.call('metadata.delete', {'student_id': selectedId}),
+    );
+    if (result != null) {
+      _newStudent();
+      await _refresh();
+    }
+  }
+
+  Widget _studentListPane() => Column(
+    children: [
+      Padding(
+        padding: const EdgeInsets.all(12),
+        child: TextField(
+          controller: search,
+          onSubmitted: (_) => _refresh(),
+          decoration: InputDecoration(
+            labelText: '학생 검색',
+            suffixIcon: IconButton(
+              onPressed: busy ? null : _refresh,
+              icon: const Icon(Icons.search),
+            ),
+          ),
+        ),
+      ),
+      Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 12),
+        child: Row(
+          children: [
+            Text('${students.length}명'),
+            const Spacer(),
+            TextButton.icon(
+              onPressed: busy ? null : _newStudent,
+              icon: const Icon(Icons.add),
+              label: const Text('새 학생'),
+            ),
+          ],
+        ),
+      ),
+      Expanded(
+        child: ListView.builder(
+          itemCount: students.length,
+          itemBuilder: (context, index) {
+            final row = students[index];
+            final id = row['student_id'] as String;
+            return ListTile(
+              selected: id == selectedId,
+              title: Text(row['display_name'] as String),
+              subtitle: Text('$id · ${row['group']}'),
+              trailing: row['jp_only'] == true
+                  ? const Chip(label: Text('JP'))
+                  : null,
+              onTap: busy ? null : () => _select(id),
+            );
+          },
+        ),
+      ),
+    ],
+  );
+
+  Widget _multiFormEditor() => Card(
+    child: ExpansionTile(
+      key: ValueKey('multi-forms:$selectedId:$multiFormCount'),
+      initiallyExpanded: multiFormCount > 0,
+      leading: const Icon(Icons.layers_outlined, color: AppColors.primary),
+      title: const Text('다중 폼 오버라이드'),
+      subtitle: Text(
+        multiFormCount == 0 ? '단일 폼' : '$multiFormCount개 폼',
+        style: const TextStyle(color: AppColors.textMuted),
+      ),
+      childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+      children: [
+        const Align(
+          alignment: Alignment.centerLeft,
+          child: Text(
+            '폼별 템플릿과 전투 분류값만 덮어씁니다. 기본 학생 메타데이터는 유지됩니다.',
+            style: TextStyle(color: AppColors.textMuted, fontSize: 12),
+          ),
+        ),
+        const SizedBox(height: 10),
+        TextField(
+          controller: multiFormController,
+          minLines: 5,
+          maxLines: 12,
+          decoration: const InputDecoration(
+            labelText: '폼 오버라이드 JSON 배열',
+            helperText: '각 항목에는 template_name이 필요합니다.',
+            alignLabelWithHint: true,
+          ),
+        ),
+        if (multiFormMessage != null) ...[
+          const SizedBox(height: 8),
+          Align(
+            alignment: Alignment.centerLeft,
+            child: Text(
+              multiFormMessage!,
+              style: const TextStyle(color: AppColors.success, fontSize: 12),
+            ),
+          ),
+        ],
+        const SizedBox(height: 10),
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          alignment: WrapAlignment.end,
+          children: [
+            OutlinedButton.icon(
+              onPressed: busy ? null : _seedMultiForms,
+              icon: const Icon(Icons.auto_awesome_outlined),
+              label: const Text('2개 폼 초안'),
+            ),
+            TextButton.icon(
+              onPressed: busy
+                  ? null
+                  : () {
+                      multiFormController.clear();
+                      setState(
+                        () => multiFormMessage = '빈 배열로 저장하면 오버라이드가 제거됩니다.',
+                      );
+                    },
+              icon: const Icon(Icons.clear_all),
+              label: const Text('편집기 비우기'),
+            ),
+            FilledButton.icon(
+              onPressed: busy ? null : _saveMultiForms,
+              icon: const Icon(Icons.save_outlined),
+              label: const Text('폼 저장'),
+            ),
+          ],
+        ),
+      ],
+    ),
+  );
+
+  Widget _editorPane() => fields.isEmpty
+      ? const Center(child: CircularProgressIndicator())
+      : Column(
+          children: [
+            Expanded(
+              child: ListView(
+                padding: const EdgeInsets.all(16),
+                children: [
+                  SwitchListTile(
+                    value: jpOnly,
+                    onChanged: busy
+                        ? null
+                        : (value) => setState(() => jpOnly = value),
+                    title: const Text('JP 전용 학생'),
+                  ),
+                  _multiFormEditor(),
+                  const SizedBox(height: 12),
+                  ...fields.map(
+                    (field) => Padding(
+                      padding: const EdgeInsets.only(bottom: 12),
+                      child: TextField(
+                        controller: controllers[field['name']] ??=
+                            TextEditingController(),
+                        minLines: field['type'] == 'json' ? 3 : 1,
+                        maxLines: field['type'] == 'json' ? 8 : 1,
+                        readOnly:
+                            field['name'] == 'student_id' && selectedId != null,
+                        decoration: InputDecoration(
+                          labelText: field['label'] as String,
+                          helperText: field['type'] == 'list'
+                              ? '쉼표로 구분'
+                              : field['type'] == 'json'
+                              ? 'JSON 형식'
+                              : null,
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.all(16),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.end,
+                children: [
+                  if (selectedId != null)
+                    TextButton.icon(
+                      onPressed: busy ? null : _duplicateCurrent,
+                      icon: const Icon(Icons.copy_outlined),
+                      label: const Text('복제하여 새 학생'),
+                    ),
+                  if (selectedId != null) const SizedBox(width: 8),
+                  if (selectedId != null)
+                    TextButton.icon(
+                      onPressed: busy ? null : _delete,
+                      icon: const Icon(Icons.delete_outline),
+                      label: const Text('삭제'),
+                    ),
+                  const SizedBox(width: 12),
+                  FilledButton.icon(
+                    onPressed: busy ? null : _save,
+                    icon: const Icon(Icons.save_outlined),
+                    label: const Text('저장'),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        );
+
+  Widget _portrait(String templateName) => Container(
+    width: 88,
+    height: 72,
+    decoration: BoxDecoration(
+      color: AppColors.surfaceRaised,
+      borderRadius: BorderRadius.circular(12),
+    ),
+    clipBehavior: Clip.antiAlias,
+    child: GameImage(
+      'assets/student_portraits/$templateName',
+      fit: BoxFit.cover,
+      alignment: Alignment.topCenter,
+      errorBuilder: (_, _, _) => const Icon(Icons.person_outline, size: 38),
+    ),
+  );
+
+  Widget _debugAssetBadge(
+    IconData icon,
+    String label,
+    bool available, {
+    String? asset,
+  }) => Container(
+    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
+    decoration: BoxDecoration(
+      color: (available ? AppColors.success : AppColors.warning).withValues(
+        alpha: 0.12,
+      ),
+      borderRadius: BorderRadius.circular(8),
+    ),
+    child: Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        if (asset == null)
+          Icon(
+            icon,
+            size: 16,
+            color: available ? AppColors.success : AppColors.warning,
+          )
+        else
+          SizedBox(
+            width: 22,
+            height: 22,
+            child: GameImage(
+              asset,
+              fit: BoxFit.contain,
+              errorBuilder: (_, _, _) => Icon(icon, size: 16),
+            ),
+          ),
+        const SizedBox(width: 5),
+        Text(label, style: const TextStyle(fontSize: 11)),
+      ],
+    ),
+  );
+
+  Widget _debugStudentCard(Map<String, dynamic> row) {
+    final selected = selectedDebugId == row['student_id'];
+    final matchFound = row['match_found'] as int? ?? 0;
+    final matchTotal = row['match_total'] as int? ?? 0;
+    return Card(
+      color: selected ? AppColors.primary.withValues(alpha: 0.12) : null,
+      child: InkWell(
+        borderRadius: BorderRadius.circular(12),
+        onTap: busy
+            ? null
+            : () => _selectMetadataDebug(row['student_id'] as String),
+        child: Padding(
+          padding: const EdgeInsets.all(10),
+          child: Row(
+            children: [
+              _portrait(
+                row['portrait_asset'] == null
+                    ? ''
+                    : (row['portrait_asset'] as String).split('/').last,
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            row['display_name'] as String,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                        ),
+                        Chip(
+                          label: Text(row['server'] as String),
+                          backgroundColor:
+                              (row['server'] == 'JP'
+                                      ? AppColors.warning
+                                      : AppColors.success)
+                                  .withValues(alpha: 0.14),
+                        ),
+                      ],
+                    ),
+                    Text(
+                      '${row['student_id']} · ${row['school']}',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        color: AppColors.textMuted,
+                        fontSize: 11,
+                      ),
+                    ),
+                    const SizedBox(height: 7),
+                    Wrap(
+                      spacing: 5,
+                      runSpacing: 5,
+                      children: [
+                        _debugAssetBadge(
+                          Icons.center_focus_strong,
+                          '인식 $matchFound/$matchTotal',
+                          matchFound == matchTotal,
+                        ),
+                        _debugAssetBadge(
+                          Icons.face_outlined,
+                          '초상',
+                          row['portrait'] == true,
+                        ),
+                        _debugAssetBadge(
+                          Icons.hexagon_outlined,
+                          '엘레프',
+                          row['eleph'] == true,
+                          asset: row['eleph_asset'] as String?,
+                        ),
+                        if ((row['multi_form_count'] as int? ?? 0) > 0)
+                          _debugAssetBadge(
+                            Icons.layers_outlined,
+                            '폼 ${row['multi_form_count']}',
+                            true,
+                          ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _debugDetailPane() {
+    final detail = debugDetail;
+    if (detail == null) {
+      return const Center(
+        child: Text(
+          '조건에 맞는 학생이 없습니다.',
+          style: TextStyle(color: AppColors.textMuted),
+        ),
+      );
+    }
+    final assets = (detail['assets'] as Map).cast<String, dynamic>();
+    final fields = (detail['fields'] as List).cast<Map>();
+    final forms = (detail['forms'] as List? ?? const []).cast<Map>();
+    return ListView(
+      padding: const EdgeInsets.all(14),
+      children: [
+        Card(
+          child: Padding(
+            padding: const EdgeInsets.all(14),
+            child: Row(
+              children: [
+                _portrait(detail['template_name'] as String),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        detail['display_name'] as String,
+                        style: const TextStyle(
+                          fontSize: 20,
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                      Text(
+                        detail['student_id'] as String,
+                        style: const TextStyle(color: AppColors.textMuted),
+                      ),
+                      const SizedBox(height: 8),
+                      Wrap(
+                        spacing: 6,
+                        runSpacing: 6,
+                        children: [
+                          _debugAssetBadge(
+                            Icons.center_focus_strong,
+                            '인식 ${assets['match_found']}/${assets['match_total']}',
+                            assets['match_found'] == assets['match_total'],
+                          ),
+                          _debugAssetBadge(
+                            Icons.face_outlined,
+                            '초상',
+                            assets['portrait'] == true,
+                          ),
+                          _debugAssetBadge(
+                            Icons.hexagon_outlined,
+                            '엘레프',
+                            assets['eleph'] == true,
+                            asset: assets['eleph_asset'] as String?,
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 10),
+                      // CM R-37(2026-11-25): 백엔드가 `metadata.server.set`을 거절한다 — 'JP 전용 지정' · 'KR로 전환' 단추를 뺐다.
+                      const Text(
+                        metadataServerSwitchBlockedText,
+                        key: ValueKey('metadata-debug-server-blocked'),
+                        style: TextStyle(color: AppColors.textMuted),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+        if (forms.isNotEmpty) ...[
+          const Padding(
+            padding: EdgeInsets.fromLTRB(4, 12, 4, 6),
+            child: Text(
+              '다중 폼',
+              style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
+            ),
+          ),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              for (final form in forms)
+                Container(
+                  constraints: const BoxConstraints(minWidth: 180),
+                  padding: const EdgeInsets.all(10),
+                  decoration: BoxDecoration(
+                    color: AppColors.surfaceRaised,
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        '폼 ${form['label']}',
+                        style: const TextStyle(fontWeight: FontWeight.w700),
+                      ),
+                      Text(
+                        '${form['template_name']}',
+                        style: const TextStyle(
+                          color: AppColors.textMuted,
+                          fontSize: 11,
+                        ),
+                      ),
+                      if (form['role'] != null)
+                        Text(
+                          '${form['attack_type'] ?? '—'} · ${form['defense_type'] ?? '—'} · ${form['role']}',
+                        ),
+                    ],
+                  ),
+                ),
+            ],
+          ),
+        ],
+        const Padding(
+          padding: EdgeInsets.fromLTRB(4, 14, 4, 6),
+          child: Text(
+            '전체 메타데이터',
+            style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
+          ),
+        ),
+        Card(
+          child: Column(
+            children: [
+              for (var index = 0; index < fields.length; index++) ...[
+                ListTile(
+                  dense: true,
+                  title: Text(
+                    '${fields[index]['label']}',
+                    style: const TextStyle(
+                      color: AppColors.textMuted,
+                      fontSize: 11,
+                    ),
+                  ),
+                  subtitle: SelectableText(
+                    '${fields[index]['value']}',
+                    style: const TextStyle(fontSize: 13),
+                  ),
+                ),
+                if (index < fields.length - 1) const Divider(height: 1),
+              ],
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _metadataDebugPane() => Column(
+    children: [
+      Padding(
+        padding: const EdgeInsets.fromLTRB(12, 12, 12, 8),
+        child: Row(
+          children: [
+            _SummaryBadge(
+              icon: Icons.people_outline,
+              label: '전체',
+              value: '${debugCounts['all'] ?? 0}',
+            ),
+            const SizedBox(width: 7),
+            _SummaryBadge(
+              icon: Icons.public,
+              label: 'KR',
+              value: '${debugCounts['kr'] ?? 0}',
+              color: AppColors.success,
+            ),
+            const SizedBox(width: 7),
+            _SummaryBadge(
+              icon: Icons.language,
+              label: 'JP',
+              value: '${debugCounts['jp'] ?? 0}',
+              color: AppColors.warning,
+            ),
+            const Spacer(),
+            IconButton(
+              onPressed: busy ? null : _loadMetadataDebug,
+              tooltip: '새로고침',
+              icon: const Icon(Icons.refresh),
+            ),
+          ],
+        ),
+      ),
+      Padding(
+        padding: const EdgeInsets.fromLTRB(12, 0, 12, 10),
+        child: Row(
+          children: [
+            Expanded(
+              child: TextField(
+                controller: debugSearch,
+                onSubmitted: (_) => _loadMetadataDebug(),
+                decoration: const InputDecoration(
+                  prefixIcon: Icon(Icons.search),
+                  labelText: '학생·ID·학교·속성 검색',
+                ),
+              ),
+            ),
+            const SizedBox(width: 10),
+            SizedBox(
+              width: 150,
+              child: DropdownButtonFormField<String>(
+                initialValue: debugServer,
+                decoration: const InputDecoration(labelText: '서버'),
+                items: const [
+                  DropdownMenuItem(value: 'all', child: Text('전체')),
+                  DropdownMenuItem(value: 'kr', child: Text('KR')),
+                  DropdownMenuItem(value: 'jp', child: Text('JP 전용')),
+                ],
+                onChanged: busy
+                    ? null
+                    : (value) {
+                        if (value == null) return;
+                        setState(() => debugServer = value);
+                        _loadMetadataDebug();
+                      },
+              ),
+            ),
+          ],
+        ),
+      ),
+      if (debugMessage != null)
+        Padding(
+          padding: const EdgeInsets.fromLTRB(14, 0, 14, 8),
+          child: Align(
+            alignment: Alignment.centerLeft,
+            child: Text(
+              debugMessage!,
+              style: const TextStyle(color: AppColors.success),
+            ),
+          ),
+        ),
+      Expanded(
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            final list = ListView.builder(
+              padding: const EdgeInsets.fromLTRB(10, 0, 10, 10),
+              itemCount: debugStudents.length,
+              itemBuilder: (_, index) =>
+                  _debugStudentCard(debugStudents[index]),
+            );
+            if (constraints.maxWidth >= 900) {
+              return Row(
+                children: [
+                  SizedBox(width: 520, child: list),
+                  const VerticalDivider(width: 1),
+                  Expanded(child: _debugDetailPane()),
+                ],
+              );
+            }
+            return Column(
+              children: [
+                Flexible(child: list),
+                const Divider(height: 1),
+                Flexible(child: _debugDetailPane()),
+              ],
+            );
+          },
+        ),
+      ),
+    ],
+  );
+
+  String _itemCategoryLabel(String value) => switch (value) {
+    'equipment' => '장비',
+    'activity_report' => '활동 보고서',
+    'tech_notes' => '기술 노트',
+    'tactical_bd' => '전술 교육 BD',
+    'oopart' => '오파츠',
+    'workbook' => '능력 해방 교본',
+    'student_eleph' => '학생 엘레프',
+    'missing_catalog' => '카탈로그 미등록',
+    _ => value,
+  };
+
+  (String, Color, IconData) _itemStatusStyle(String status) => switch (status) {
+    'negative' => ('부족', AppColors.danger, Icons.trending_down),
+    'zero' => ('0', AppColors.warning, Icons.remove_circle_outline),
+    'positive' => ('보유', AppColors.success, Icons.check_circle_outline),
+    'unknown' => ('미확인', AppColors.textMuted, Icons.help_outline),
+    _ => ('스냅샷 없음', AppColors.textMuted, Icons.visibility_off_outlined),
+  };
+
+  Widget _itemKpi(String label, Object value, IconData icon, Color color) =>
+      Container(
+        width: 155,
+        padding: const EdgeInsets.all(11),
+        decoration: BoxDecoration(
+          color: color.withValues(alpha: 0.08),
+          borderRadius: BorderRadius.circular(11),
+          border: Border.all(color: color.withValues(alpha: 0.22)),
+        ),
+        child: Row(
+          children: [
+            Icon(icon, color: color, size: 22),
+            const SizedBox(width: 8),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    '$value',
+                    style: const TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                  Text(
+                    label,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                      fontSize: 11,
+                      color: AppColors.textMuted,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      );
+
+  Widget _itemCategoryCard(Map<String, dynamic> row) {
+    final catalog = row['catalog_count'] as int? ?? 0;
+    final snapshot = row['snapshot_count'] as int? ?? 0;
+    final coverage = catalog == 0 ? 0.0 : snapshot / catalog;
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(11),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              _itemCategoryLabel(row['category'] as String),
+              style: const TextStyle(fontWeight: FontWeight.w700),
+            ),
+            const SizedBox(height: 7),
+            LinearProgressIndicator(
+              value: coverage.clamp(0.0, 1.0),
+              minHeight: 5,
+              borderRadius: BorderRadius.circular(99),
+            ),
+            const SizedBox(height: 7),
+            Text(
+              '스냅샷 $snapshot/$catalog · 확인 ${row['known_count']} · 미확인 ${row['unknown_count']} · 부재 ${row['absent_count']}',
+              style: const TextStyle(fontSize: 11, color: AppColors.textMuted),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _itemAnalysisCard(Map<String, dynamic> row) {
+    final style = _itemStatusStyle(row['status'] as String);
+    final current = row['current_qty'] as int?;
+    final adjusted = row['adjusted_qty'] as int?;
+    final delta = row['plan_delta'] as int? ?? 0;
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(10),
+        child: Row(
+          children: [
+            Container(
+              width: 62,
+              height: 62,
+              padding: const EdgeInsets.all(5),
+              decoration: BoxDecoration(
+                color: AppColors.surfaceRaised,
+                borderRadius: BorderRadius.circular(10),
+                image: switch (GameArtScope.of(
+                  context,
+                ).resolve('assets/item_backgrounds/square.png')) {
+                  final ImageProvider background => DecorationImage(
+                    image: background,
+                    fit: BoxFit.cover,
+                  ),
+                  null => null,
+                },
+              ),
+              child: row['icon_asset'] == null
+                  ? const Icon(
+                      Icons.inventory_2_outlined,
+                      color: AppColors.textMuted,
+                    )
+                  : GameImage(row['icon_asset'] as String, fit: BoxFit.contain),
+            ),
+            const SizedBox(width: 11),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    row['display_name'] as String,
+                    style: const TextStyle(fontWeight: FontWeight.w700),
+                  ),
+                  Text(
+                    '${_itemCategoryLabel(row['category'] as String)} · ${row['resource_key']}',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                      fontSize: 11,
+                      color: AppColors.textMuted,
+                    ),
+                  ),
+                  const SizedBox(height: 5),
+                  Text(
+                    current == null
+                        ? '현재 미확인${delta == 0 ? '' : ' · 계획 ${delta > 0 ? '+' : ''}$delta (계산 보류)'}'
+                        : '현재 $current${delta == 0 ? '' : ' · 계획 ${delta > 0 ? '+' : ''}$delta'} · 결과 $adjusted',
+                    style: const TextStyle(fontSize: 12),
+                  ),
+                ],
+              ),
+            ),
+            Chip(
+              avatar: Icon(style.$3, size: 16, color: style.$2),
+              label: Text(style.$1),
+              backgroundColor: style.$2.withValues(alpha: 0.12),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _itemAnalysisPane() {
+    final summary = itemSummary;
+    if (summary == null) {
+      return Center(
+        child: FilledButton.icon(
+          onPressed: busy ? null : _loadItemAnalysis,
+          icon: const Icon(Icons.analytics_outlined),
+          label: const Text('선택 계정 아이템 통계 불러오기'),
+        ),
+      );
+    }
+    final visible = _visibleItemRows;
+    return Padding(
+      padding: const EdgeInsets.all(12),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              SizedBox(
+                width: 390,
+                child: TextField(
+                  controller: itemInventoryPath,
+                  decoration: InputDecoration(
+                    labelText: '인벤토리 또는 v7 프로필 JSON',
+                    helperText: itemSourceLabel,
+                    suffixIcon: IconButton(
+                      tooltip: 'JSON 선택',
+                      onPressed: busy
+                          ? null
+                          : () => _pickItemJson(itemInventoryPath),
+                      icon: const Icon(Icons.folder_open),
+                    ),
+                  ),
+                ),
+              ),
+              SizedBox(
+                width: 390,
+                child: TextField(
+                  controller: itemPlanPath,
+                  decoration: InputDecoration(
+                    labelText: '계획 증감 JSON (선택)',
+                    helperText: '항목별 delta만 읽으며 원본은 수정하지 않음',
+                    suffixIcon: IconButton(
+                      tooltip: '계획 JSON 선택',
+                      onPressed: busy
+                          ? null
+                          : () => _pickItemJson(itemPlanPath),
+                      icon: const Icon(Icons.folder_open),
+                    ),
+                  ),
+                ),
+              ),
+              FilledButton.icon(
+                onPressed: busy ? null : _loadItemAnalysis,
+                icon: const Icon(Icons.refresh),
+                label: const Text('다시 분석'),
+              ),
+            ],
+          ),
+          const SizedBox(height: 10),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              _itemKpi(
+                '카탈로그',
+                summary['catalog_count']!,
+                Icons.category_outlined,
+                AppColors.primary,
+              ),
+              _itemKpi(
+                '스냅샷',
+                summary['snapshot_count']!,
+                Icons.inventory_2_outlined,
+                AppColors.primary,
+              ),
+              _itemKpi(
+                '수량 확인',
+                summary['known_count']!,
+                Icons.visibility_outlined,
+                AppColors.success,
+              ),
+              _itemKpi(
+                '수량 미확인',
+                summary['unknown_count']!,
+                Icons.help_outline,
+                AppColors.textMuted,
+              ),
+              _itemKpi(
+                '명시적 0',
+                summary['zero_count']!,
+                Icons.remove_circle_outline,
+                AppColors.warning,
+              ),
+              _itemKpi(
+                '계획 반영 부족',
+                summary['negative_count']!,
+                Icons.trending_down,
+                AppColors.danger,
+              ),
+            ],
+          ),
+          const SizedBox(height: 10),
+          Row(
+            children: [
+              Expanded(
+                child: TextField(
+                  controller: itemSearch,
+                  onChanged: (_) => setState(() {}),
+                  decoration: const InputDecoration(
+                    prefixIcon: Icon(Icons.search),
+                    labelText: '아이템 이름·ID·분류 검색',
+                  ),
+                ),
+              ),
+              const SizedBox(width: 8),
+              SizedBox(
+                width: 150,
+                child: DropdownButtonFormField<String>(
+                  isExpanded: true,
+                  initialValue: itemStatusFilter,
+                  decoration: const InputDecoration(labelText: '상태'),
+                  items: const [
+                    DropdownMenuItem(value: 'all', child: Text('전체')),
+                    DropdownMenuItem(value: 'negative', child: Text('부족')),
+                    DropdownMenuItem(value: 'zero', child: Text('0')),
+                    DropdownMenuItem(value: 'positive', child: Text('보유')),
+                    DropdownMenuItem(value: 'unknown', child: Text('미확인')),
+                    DropdownMenuItem(value: 'absent', child: Text('스냅샷 없음')),
+                  ],
+                  onChanged: (value) =>
+                      setState(() => itemStatusFilter = value ?? 'all'),
+                ),
+              ),
+              const SizedBox(width: 8),
+              SizedBox(
+                width: 175,
+                child: DropdownButtonFormField<String>(
+                  isExpanded: true,
+                  initialValue: itemSort,
+                  decoration: const InputDecoration(labelText: '정렬'),
+                  items: const [
+                    DropdownMenuItem(value: 'shortage', child: Text('부족 우선')),
+                    DropdownMenuItem(
+                      value: 'adjusted_asc',
+                      child: Text('결과 오름차순'),
+                    ),
+                    DropdownMenuItem(
+                      value: 'adjusted_desc',
+                      child: Text('결과 내림차순'),
+                    ),
+                    DropdownMenuItem(value: 'name', child: Text('이름순')),
+                  ],
+                  onChanged: (value) =>
+                      setState(() => itemSort = value ?? 'shortage'),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 8),
+          Expanded(
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                final categories = ListView.builder(
+                  scrollDirection: constraints.maxWidth >= 900
+                      ? Axis.vertical
+                      : Axis.horizontal,
+                  itemCount: itemCategories.length,
+                  itemBuilder: (_, index) => SizedBox(
+                    width: constraints.maxWidth >= 900 ? null : 280,
+                    child: _itemCategoryCard(itemCategories[index]),
+                  ),
+                );
+                final items = visible.isEmpty
+                    ? const Center(child: Text('조건에 맞는 아이템이 없습니다.'))
+                    : ListView.builder(
+                        itemCount: visible.length,
+                        itemBuilder: (_, index) =>
+                            _itemAnalysisCard(visible[index]),
+                      );
+                if (constraints.maxWidth >= 900) {
+                  return Row(
+                    children: [
+                      SizedBox(width: 310, child: categories),
+                      const VerticalDivider(width: 12),
+                      Expanded(child: items),
+                    ],
+                  );
+                }
+                return Column(
+                  children: [
+                    SizedBox(height: 125, child: categories),
+                    const Divider(height: 10),
+                    Expanded(child: items),
+                  ],
+                );
+              },
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) => Column(
+    children: [
+      statusStrip(),
+      Padding(
+        padding: const EdgeInsets.fromLTRB(12, 10, 12, 0),
+        child: SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          child: SegmentedButton<int>(
+            segments: const [
+              ButtonSegment(
+                value: 0,
+                icon: Icon(Icons.edit_note),
+                label: Text('보유 메타데이터'),
+              ),
+              ButtonSegment(
+                value: 1,
+                icon: Icon(Icons.fact_check_outlined),
+                label: Text('메타데이터 진단'),
+              ),
+              ButtonSegment(
+                value: 2,
+                icon: Icon(Icons.analytics_outlined),
+                label: Text('아이템 통계'),
+              ),
+            ],
+            selected: {metadataSurface},
+            onSelectionChanged: busy
+                ? null
+                : (value) {
+                    final next = value.first;
+                    setState(() => metadataSurface = next);
+                    if (next == 1 && debugStudents.isEmpty) {
+                      _loadMetadataDebug();
+                    }
+                    if (next == 2 && itemSummary == null) _loadItemAnalysis();
+                  },
+          ),
+        ),
+      ),
+      Expanded(
+        child: switch (metadataSurface) {
+          1 => _metadataDebugPane(),
+          2 => _itemAnalysisPane(),
+          _ => LayoutBuilder(
+            builder: (context, constraints) {
+              if (constraints.maxWidth >= 900) {
+                return Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    SizedBox(width: 390, child: _studentListPane()),
+                    const VerticalDivider(width: 1),
+                    Expanded(child: _editorPane()),
+                  ],
+                );
+              }
+              return Column(
+                children: [
+                  Flexible(flex: 2, child: _studentListPane()),
+                  const Divider(height: 1),
+                  Expanded(flex: 3, child: _editorPane()),
+                ],
+              );
+            },
+          ),
+        },
+      ),
+    ],
+  );
+}
+
+class _SummaryBadge extends StatelessWidget {
+  const _SummaryBadge({
+    required this.icon,
+    required this.label,
+    required this.value,
+    this.color = AppColors.primary,
+  });
+  final IconData icon;
+  final String label;
+  final String value;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+    decoration: BoxDecoration(
+      color: color.withValues(alpha: 0.12),
+      border: Border.all(color: color.withValues(alpha: 0.45)),
+      borderRadius: BorderRadius.circular(10),
+    ),
+    child: Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Icon(icon, size: 18, color: color),
+        const SizedBox(width: 7),
+        Text('$label ', style: const TextStyle(color: AppColors.textMuted)),
+        Text(
+          value,
+          style: TextStyle(color: color, fontWeight: FontWeight.w800),
+        ),
+      ],
+    ),
+  );
+}
+
+class TemplateExtractorPage extends StatefulWidget {
+  const TemplateExtractorPage({super.key, required this.client});
+  final ToolBackend client;
+
+  @override
+  State<TemplateExtractorPage> createState() => _TemplateExtractorPageState();
+}
+
+class _TemplateExtractorPageState extends State<TemplateExtractorPage>
+    with ToolPageState<TemplateExtractorPage> {
+  final studentId = TextEditingController();
+  final crop = List.generate(4, (_) => TextEditingController());
+  String? imagePath;
+  String? previewPath;
+  String? savedMessage;
+  bool overwrite = false;
+
+  @override
+  void dispose() {
+    studentId.dispose();
+    for (final controller in crop) {
+      controller.dispose();
+    }
+    super.dispose();
+  }
+
+  Future<void> _open() async {
+    final file = await openFile(
+      acceptedTypeGroups: const [
+        XTypeGroup(label: 'Images', extensions: ['png', 'jpg', 'jpeg', 'webp']),
+      ],
+    );
+    if (file == null) return;
+    final result = await runTool(
+      () => widget.client.call('template.preview', {'image_path': file.path}),
+    );
+    if (result == null || !mounted) return;
+    final values = (result['crop'] as List)
+        .map((value) => value.toString())
+        .toList();
+    for (var index = 0; index < 4; index++) {
+      crop[index].text = values[index];
+    }
+    setState(() {
+      imagePath = file.path;
+      previewPath = result['preview_path'] as String;
+      savedMessage = null;
+      studentId.text = file.name
+          .replaceFirst(
+            RegExp(r'\.(png|jpe?g|webp)$', caseSensitive: false),
+            '',
+          )
+          .replaceAll(RegExp(r'[^a-zA-Z0-9_]+'), '_')
+          .toLowerCase();
+    });
+  }
+
+  Future<void> _save() async {
+    if (imagePath == null) return;
+    final box = crop
+        .map((controller) => int.tryParse(controller.text))
+        .toList();
+    if (box.any((value) => value == null)) {
+      setState(() => error = '크롭 좌표는 정수여야 합니다.');
+      return;
+    }
+    final result = await runTool(
+      () => widget.client.call('template.save', {
+        'image_path': imagePath,
+        'student_id': studentId.text.trim(),
+        'crop': box,
+        'overwrite': overwrite,
+      }),
+    );
+    if (result != null && mounted) {
+      setState(
+        () => savedMessage =
+            '저장: ${result['output_path']}\n메타데이터: ${result['metadata_path']}',
+      );
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) => Column(
+    children: [
+      statusStrip(),
+      Padding(
+        padding: const EdgeInsets.all(16),
+        child: Wrap(
+          spacing: 12,
+          runSpacing: 12,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          children: [
+            OutlinedButton.icon(
+              onPressed: busy ? null : _open,
+              icon: const Icon(Icons.image_outlined),
+              label: const Text('스크린샷 열기'),
+            ),
+            SizedBox(
+              width: 220,
+              child: TextField(
+                controller: studentId,
+                decoration: const InputDecoration(labelText: 'Student ID'),
+              ),
+            ),
+            for (var index = 0; index < 4; index++)
+              SizedBox(
+                width: 105,
+                child: TextField(
+                  controller: crop[index],
+                  keyboardType: TextInputType.number,
+                  decoration: InputDecoration(
+                    labelText: const ['Left', 'Top', 'Right', 'Bottom'][index],
+                  ),
+                ),
+              ),
+            FilterChip(
+              label: const Text('덮어쓰기'),
+              selected: overwrite,
+              onSelected: (value) => setState(() => overwrite = value),
+            ),
+            FilledButton.icon(
+              onPressed: busy || imagePath == null ? null : _save,
+              icon: const Icon(Icons.content_cut),
+              label: const Text('템플릿 저장'),
+            ),
+          ],
+        ),
+      ),
+      if (savedMessage != null)
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: SelectableText(savedMessage!),
+        ),
+      Expanded(
+        child: previewPath == null
+            ? const Center(child: Text('학생 상세 화면 스크린샷을 선택하세요.'))
+            : InteractiveViewer(
+                minScale: 0.1,
+                maxScale: 6,
+                child: Image.file(
+                  File(previewPath!),
+                  fit: BoxFit.contain,
+                  gaplessPlayback: true,
+                ),
+              ),
+      ),
+    ],
+  );
+}
+
+class GridInspectorPage extends StatefulWidget {
+  const GridInspectorPage({super.key, required this.client});
+  final ToolBackend client;
+
+  @override
+  State<GridInspectorPage> createState() => _GridInspectorPageState();
+}
+
+class _GridInspectorPageState extends State<GridInspectorPage>
+    with ToolPageState<GridInspectorPage> {
+  final threshold = TextEditingController(text: '0.80');
+  final margin = TextEditingController(text: '0.03');
+  String? imagePath;
+  List<Map<String, dynamic>> slots = [];
+  int templateCount = 0;
+
+  @override
+  void dispose() {
+    threshold.dispose();
+    margin.dispose();
+    super.dispose();
+  }
+
+  Future<void> _open() async {
+    final file = await openFile(
+      acceptedTypeGroups: const [
+        XTypeGroup(label: 'Images', extensions: ['png', 'jpg', 'jpeg', 'webp']),
+      ],
+    );
+    if (file == null) return;
+    setState(() => imagePath = file.path);
+    await _inspect();
+  }
+
+  Future<void> _inspect() async {
+    if (imagePath == null) return;
+    final result = await runTool(
+      () => widget.client.call('inspector.inspect', {
+        'image_path': imagePath,
+        'threshold': double.tryParse(threshold.text) ?? 0.80,
+        'margin': double.tryParse(margin.text) ?? 0.03,
+      }),
+    );
+    if (result == null || !mounted) return;
+    setState(() {
+      templateCount = result['template_count'] as int;
+      slots = (result['slots'] as List)
+          .cast<Map>()
+          .map((e) => e.cast<String, dynamic>())
+          .toList();
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) => Column(
+    children: [
+      statusStrip(),
+      Padding(
+        padding: const EdgeInsets.all(16),
+        child: Row(
+          children: [
+            OutlinedButton.icon(
+              onPressed: busy ? null : _open,
+              icon: const Icon(Icons.image_search),
+              label: const Text('캡처 열기'),
+            ),
+            SizedBox(
+              width: 130,
+              child: TextField(
+                controller: threshold,
+                decoration: const InputDecoration(labelText: 'Score 기준'),
+              ),
+            ),
+            SizedBox(
+              width: 130,
+              child: TextField(
+                controller: margin,
+                decoration: const InputDecoration(labelText: 'Margin 기준'),
+              ),
+            ),
+            FilledButton.icon(
+              onPressed: busy || imagePath == null ? null : _inspect,
+              icon: const Icon(Icons.refresh),
+              label: const Text('다시 검사'),
+            ),
+            Text('템플릿 $templateCount개 · 슬롯 ${slots.length}개'),
+          ],
+        ),
+      ),
+      Expanded(
+        child: Row(
+          children: [
+            Expanded(
+              flex: 3,
+              child: imagePath == null
+                  ? const Center(child: Text('인벤토리 캡처 이미지를 선택하세요.'))
+                  : InteractiveViewer(
+                      child: Image.file(File(imagePath!), fit: BoxFit.contain),
+                    ),
+            ),
+            const VerticalDivider(width: 1),
+            Expanded(
+              flex: 2,
+              child: ListView.separated(
+                padding: const EdgeInsets.all(12),
+                itemCount: slots.length,
+                separatorBuilder: (_, _) => const Divider(height: 1),
+                itemBuilder: (context, index) {
+                  final row = slots[index];
+                  final empty = row['empty'] == true;
+                  final confident = row['confident'] == true;
+                  return ListTile(
+                    leading: CircleAvatar(child: Text('${row['slot']}')),
+                    title: Text(empty ? '빈 슬롯' : row['item_id'] as String),
+                    subtitle: empty
+                        ? null
+                        : Text(
+                            'score ${(row['score'] as num).toStringAsFixed(4)} · margin ${(row['margin'] as num).toStringAsFixed(4)}',
+                          ),
+                    trailing: empty
+                        ? null
+                        : Icon(
+                            confident
+                                ? Icons.check_circle
+                                : Icons.warning_amber,
+                            color: confident ? Colors.green : Colors.orange,
+                          ),
+                  );
+                },
+              ),
+            ),
+          ],
+        ),
+      ),
+    ],
+  );
+}

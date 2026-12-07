@@ -1,0 +1,55 @@
+{
+  "capabilities": {
+    "aliases_edit": "별명 저장",
+    "item_names_edit": "항목 이름 저장",
+    "installations_edit": "설치 연결 편집",
+    "assets_check": "자산 확인 실행",
+    "checks_start": "점검 실행",
+    "changes_review": "변경 승인 · 보류",
+    "update_execute": "갱신 단계 실제 실행",
+    "release_build": "릴리스 실제 빌드",
+    "forms_edit": "폼 편집",
+    "checks_acknowledge": "경고 확인",
+    "release_bundle_check": "동봉물 확인",
+    "update_dry_run": "갱신 단계 미리보기 실행",
+    "release_dry_run": "릴리스 빌드 미리보기 실행"
+  },
+  "disabled_reasons": {
+    "user_pc_only": "사용자 PC 실행 전용 · 별도 승인",
+    "out_of_scope": "이번 쓰기 범위에 없습니다.",
+    "aliases_unverified": "별명 단독 금지 목록 검토(CM) 완료 전에는 별명을 쓰지 않습니다.",
+    "item_names_no_path": "항목 이름을 수동으로 저장할 경로가 아직 없습니다.",
+    "user_folder_missing": "앱을 한 번 실행해 사용자 폴더를 만든 뒤 쓸 수 있습니다.",
+    "storage_link": "저장 위치에 연결(링크) 폴더가 있어 쓰지 않습니다.",
+    "storage_invalid": "저장 파일 형식이 맞지 않아 덮어쓰지 않습니다."
+  },
+  "storage_kinds": {
+    "repository": "저장소 파일",
+    "user_folder": "사용자 폴더",
+    "none": "쓰지 않음"
+  },
+  "confirm": {
+    "what": "무엇을",
+    "where": "어디에",
+    "save": "저장",
+    "cancel": "취소",
+    "dry_run_button": "미리보기 실행",
+    "dry_run_notice": "미리보기는 아무것도 쓰지 않습니다. 실제 실행은 사용자 PC에서 따로 승인한 뒤에만 합니다.",
+    "dry_run_ready": "실행 준비됨(미리보기)",
+    "dry_run_blocked": "아직 실행할 수 없음",
+    "expected_changes": "실제 실행 때 바뀌는 것",
+    "would_run": "실제 실행 때 쓰는 도구"
+  },
+  "validation_messages": {
+    "no_change": "바뀐 내용이 없습니다.",
+    "reason_required": "확인 사유 한 줄이 필요합니다.",
+    "warn_only": "경고만 확인할 수 있습니다.",
+    "batch_l1_only": "일괄 승인은 L1만 할 수 있습니다.",
+    "reason_required_l3": "L3 승인은 사유 한 줄이 필요합니다.",
+    "reason_required_unleveled": "단계가 정해지지 않은 변경은 사유 한 줄이 필요합니다.",
+    "alias_blocked_standalone": "단독으로 쓸 수 없는 이름입니다.",
+    "alias_digits_symbols": "숫자 · 기호만인 별명은 쓸 수 없습니다.",
+    "item_name_blank": "한글명이 비어 있습니다."
+  },
+  "batch_reason": "일괄"
+}

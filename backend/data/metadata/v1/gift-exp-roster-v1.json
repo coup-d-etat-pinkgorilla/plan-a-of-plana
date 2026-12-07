@@ -1,0 +1,1081 @@
+{
+  "baseModelSha256": "85b88f878f8bcc6b7005f655ba558a763ddaa0c93f13d75069cb04f3a6a98e27",
+  "schemaVersion": 1,
+  "source": {
+    "giftSourceSha256": "2918b00d1e7f2f3961734bf7a64365dde3ea8a2f842e301a69cc2c7e232b0cba",
+    "server": "jp",
+    "versionId": "jp-1.73.0-e2baf70e"
+  },
+  "students": {
+    "chiaki_swimsuit": {
+      "academyRowSha256": "477d7406ee8521b3ef1f290ccfa49bcc736067ce5b1385bb1cb26a5e8e1a0d64",
+      "affinities": {
+        "5000": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5001": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5002": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5003": {
+          "expOne": 40,
+          "multiplier": 2
+        },
+        "5004": {
+          "expOne": 40,
+          "multiplier": 2
+        },
+        "5005": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5006": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5007": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5008": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5009": {
+          "expOne": 40,
+          "multiplier": 2
+        },
+        "5010": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5011": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5012": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5013": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5014": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5015": {
+          "expOne": 40,
+          "multiplier": 2
+        },
+        "5016": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5017": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5018": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5019": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5020": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5021": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5022": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5023": {
+          "expOne": 60,
+          "multiplier": 3
+        },
+        "5024": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5025": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5026": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5027": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5028": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5029": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5030": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5031": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5032": {
+          "expOne": 40,
+          "multiplier": 2
+        },
+        "5033": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5034": {
+          "expOne": 60,
+          "multiplier": 3
+        },
+        "5100": {
+          "expOne": 120,
+          "multiplier": 2
+        },
+        "5101": {
+          "expOne": 180,
+          "multiplier": 3
+        },
+        "5102": {
+          "expOne": 120,
+          "multiplier": 2
+        },
+        "5103": {
+          "expOne": 120,
+          "multiplier": 2
+        },
+        "5104": {
+          "expOne": 120,
+          "multiplier": 2
+        },
+        "5105": {
+          "expOne": 240,
+          "multiplier": 4
+        },
+        "5106": {
+          "expOne": 120,
+          "multiplier": 2
+        },
+        "5107": {
+          "expOne": 120,
+          "multiplier": 2
+        },
+        "5108": {
+          "expOne": 120,
+          "multiplier": 2
+        },
+        "5109": {
+          "expOne": 120,
+          "multiplier": 2
+        },
+        "5110": {
+          "expOne": 120,
+          "multiplier": 2
+        },
+        "5111": {
+          "expOne": 120,
+          "multiplier": 2
+        },
+        "5112": {
+          "expOne": 120,
+          "multiplier": 2
+        },
+        "5996": {
+          "expOne": 240,
+          "multiplier": 4
+        },
+        "5997": {
+          "expOne": 240,
+          "multiplier": 4
+        },
+        "5998": {
+          "expOne": 60,
+          "multiplier": 3
+        },
+        "5999": {
+          "expOne": 60,
+          "multiplier": 3
+        }
+      },
+      "characterId": 26016
+    },
+    "ibuki_swimsuit": {
+      "academyRowSha256": "4fc0fc2bfa51f1bbe4f17e2b8e928acd7f8152af0310ecd9db822ecb72548894",
+      "affinities": {
+        "5000": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5001": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5002": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5003": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5004": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5005": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5006": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5007": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5008": {
+          "expOne": 40,
+          "multiplier": 2
+        },
+        "5009": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5010": {
+          "expOne": 40,
+          "multiplier": 2
+        },
+        "5011": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5012": {
+          "expOne": 40,
+          "multiplier": 2
+        },
+        "5013": {
+          "expOne": 40,
+          "multiplier": 2
+        },
+        "5014": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5015": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5016": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5017": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5018": {
+          "expOne": 40,
+          "multiplier": 2
+        },
+        "5019": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5020": {
+          "expOne": 40,
+          "multiplier": 2
+        },
+        "5021": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5022": {
+          "expOne": 60,
+          "multiplier": 3
+        },
+        "5023": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5024": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5025": {
+          "expOne": 40,
+          "multiplier": 2
+        },
+        "5026": {
+          "expOne": 40,
+          "multiplier": 2
+        },
+        "5027": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5028": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5029": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5030": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5031": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5032": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5033": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5034": {
+          "expOne": 60,
+          "multiplier": 3
+        },
+        "5100": {
+          "expOne": 120,
+          "multiplier": 2
+        },
+        "5101": {
+          "expOne": 120,
+          "multiplier": 2
+        },
+        "5102": {
+          "expOne": 120,
+          "multiplier": 2
+        },
+        "5103": {
+          "expOne": 120,
+          "multiplier": 2
+        },
+        "5104": {
+          "expOne": 180,
+          "multiplier": 3
+        },
+        "5105": {
+          "expOne": 120,
+          "multiplier": 2
+        },
+        "5106": {
+          "expOne": 120,
+          "multiplier": 2
+        },
+        "5107": {
+          "expOne": 120,
+          "multiplier": 2
+        },
+        "5108": {
+          "expOne": 120,
+          "multiplier": 2
+        },
+        "5109": {
+          "expOne": 120,
+          "multiplier": 2
+        },
+        "5110": {
+          "expOne": 120,
+          "multiplier": 2
+        },
+        "5111": {
+          "expOne": 120,
+          "multiplier": 2
+        },
+        "5112": {
+          "expOne": 240,
+          "multiplier": 4
+        },
+        "5996": {
+          "expOne": 240,
+          "multiplier": 4
+        },
+        "5997": {
+          "expOne": 240,
+          "multiplier": 4
+        },
+        "5998": {
+          "expOne": 60,
+          "multiplier": 3
+        },
+        "5999": {
+          "expOne": 60,
+          "multiplier": 3
+        }
+      },
+      "characterId": 20060
+    },
+    "iroha_swimsuit": {
+      "academyRowSha256": "27ade74deb58fe681a081971c5425eb0da06ff480bb163468a069bd1d08ed685",
+      "affinities": {
+        "5000": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5001": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5002": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5003": {
+          "expOne": 40,
+          "multiplier": 2
+        },
+        "5004": {
+          "expOne": 40,
+          "multiplier": 2
+        },
+        "5005": {
+          "expOne": 40,
+          "multiplier": 2
+        },
+        "5006": {
+          "expOne": 40,
+          "multiplier": 2
+        },
+        "5007": {
+          "expOne": 40,
+          "multiplier": 2
+        },
+        "5008": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5009": {
+          "expOne": 40,
+          "multiplier": 2
+        },
+        "5010": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5011": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5012": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5013": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5014": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5015": {
+          "expOne": 40,
+          "multiplier": 2
+        },
+        "5016": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5017": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5018": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5019": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5020": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5021": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5022": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5023": {
+          "expOne": 40,
+          "multiplier": 2
+        },
+        "5024": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5025": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5026": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5027": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5028": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5029": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5030": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5031": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5032": {
+          "expOne": 40,
+          "multiplier": 2
+        },
+        "5033": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5034": {
+          "expOne": 60,
+          "multiplier": 3
+        },
+        "5100": {
+          "expOne": 120,
+          "multiplier": 2
+        },
+        "5101": {
+          "expOne": 240,
+          "multiplier": 4
+        },
+        "5102": {
+          "expOne": 180,
+          "multiplier": 3
+        },
+        "5103": {
+          "expOne": 120,
+          "multiplier": 2
+        },
+        "5104": {
+          "expOne": 120,
+          "multiplier": 2
+        },
+        "5105": {
+          "expOne": 120,
+          "multiplier": 2
+        },
+        "5106": {
+          "expOne": 120,
+          "multiplier": 2
+        },
+        "5107": {
+          "expOne": 120,
+          "multiplier": 2
+        },
+        "5108": {
+          "expOne": 120,
+          "multiplier": 2
+        },
+        "5109": {
+          "expOne": 120,
+          "multiplier": 2
+        },
+        "5110": {
+          "expOne": 120,
+          "multiplier": 2
+        },
+        "5111": {
+          "expOne": 120,
+          "multiplier": 2
+        },
+        "5112": {
+          "expOne": 120,
+          "multiplier": 2
+        },
+        "5996": {
+          "expOne": 240,
+          "multiplier": 4
+        },
+        "5997": {
+          "expOne": 240,
+          "multiplier": 4
+        },
+        "5998": {
+          "expOne": 60,
+          "multiplier": 3
+        },
+        "5999": {
+          "expOne": 60,
+          "multiplier": 3
+        }
+      },
+      "characterId": 10148
+    },
+    "makoto_swimsuit": {
+      "academyRowSha256": "01082656e547a142b668a2b6c3441be63ff4491e12391a0d07badd2404dd3970",
+      "affinities": {
+        "5000": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5001": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5002": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5003": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5004": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5005": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5006": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5007": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5008": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5009": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5010": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5011": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5012": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5013": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5014": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5015": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5016": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5017": {
+          "expOne": 60,
+          "multiplier": 3
+        },
+        "5018": {
+          "expOne": 40,
+          "multiplier": 2
+        },
+        "5019": {
+          "expOne": 40,
+          "multiplier": 2
+        },
+        "5020": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5021": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5022": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5023": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5024": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5025": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5026": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5027": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5028": {
+          "expOne": 40,
+          "multiplier": 2
+        },
+        "5029": {
+          "expOne": 60,
+          "multiplier": 3
+        },
+        "5030": {
+          "expOne": 40,
+          "multiplier": 2
+        },
+        "5031": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5032": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5033": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5034": {
+          "expOne": 60,
+          "multiplier": 3
+        },
+        "5100": {
+          "expOne": 120,
+          "multiplier": 2
+        },
+        "5101": {
+          "expOne": 120,
+          "multiplier": 2
+        },
+        "5102": {
+          "expOne": 120,
+          "multiplier": 2
+        },
+        "5103": {
+          "expOne": 180,
+          "multiplier": 3
+        },
+        "5104": {
+          "expOne": 120,
+          "multiplier": 2
+        },
+        "5105": {
+          "expOne": 120,
+          "multiplier": 2
+        },
+        "5106": {
+          "expOne": 240,
+          "multiplier": 4
+        },
+        "5107": {
+          "expOne": 120,
+          "multiplier": 2
+        },
+        "5108": {
+          "expOne": 120,
+          "multiplier": 2
+        },
+        "5109": {
+          "expOne": 120,
+          "multiplier": 2
+        },
+        "5110": {
+          "expOne": 120,
+          "multiplier": 2
+        },
+        "5111": {
+          "expOne": 120,
+          "multiplier": 2
+        },
+        "5112": {
+          "expOne": 120,
+          "multiplier": 2
+        },
+        "5996": {
+          "expOne": 240,
+          "multiplier": 4
+        },
+        "5997": {
+          "expOne": 240,
+          "multiplier": 4
+        },
+        "5998": {
+          "expOne": 60,
+          "multiplier": 3
+        },
+        "5999": {
+          "expOne": 60,
+          "multiplier": 3
+        }
+      },
+      "characterId": 10146
+    },
+    "satsuki_swimsuit": {
+      "academyRowSha256": "09e02e09138ead31642ea745428cb364918caa43a55400f59a68070b55c2ada1",
+      "affinities": {
+        "5000": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5001": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5002": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5003": {
+          "expOne": 40,
+          "multiplier": 2
+        },
+        "5004": {
+          "expOne": 40,
+          "multiplier": 2
+        },
+        "5005": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5006": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5007": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5008": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5009": {
+          "expOne": 40,
+          "multiplier": 2
+        },
+        "5010": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5011": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5012": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5013": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5014": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5015": {
+          "expOne": 40,
+          "multiplier": 2
+        },
+        "5016": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5017": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5018": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5019": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5020": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5021": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5022": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5023": {
+          "expOne": 40,
+          "multiplier": 2
+        },
+        "5024": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5025": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5026": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5027": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5028": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5029": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5030": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5031": {
+          "expOne": 20,
+          "multiplier": 1
+        },
+        "5032": {
+          "expOne": 60,
+          "multiplier": 3
+        },
+        "5033": {
+          "expOne": 40,
+          "multiplier": 2
+        },
+        "5034": {
+          "expOne": 60,
+          "multiplier": 3
+        },
+        "5100": {
+          "expOne": 120,
+          "multiplier": 2
+        },
+        "5101": {
+          "expOne": 180,
+          "multiplier": 3
+        },
+        "5102": {
+          "expOne": 120,
+          "multiplier": 2
+        },
+        "5103": {
+          "expOne": 240,
+          "multiplier": 4
+        },
+        "5104": {
+          "expOne": 120,
+          "multiplier": 2
+        },
+        "5105": {
+          "expOne": 120,
+          "multiplier": 2
+        },
+        "5106": {
+          "expOne": 120,
+          "multiplier": 2
+        },
+        "5107": {
+          "expOne": 120,
+          "multiplier": 2
+        },
+        "5108": {
+          "expOne": 120,
+          "multiplier": 2
+        },
+        "5109": {
+          "expOne": 120,
+          "multiplier": 2
+        },
+        "5110": {
+          "expOne": 120,
+          "multiplier": 2
+        },
+        "5111": {
+          "expOne": 120,
+          "multiplier": 2
+        },
+        "5112": {
+          "expOne": 120,
+          "multiplier": 2
+        },
+        "5996": {
+          "expOne": 240,
+          "multiplier": 4
+        },
+        "5997": {
+          "expOne": 240,
+          "multiplier": 4
+        },
+        "5998": {
+          "expOne": 60,
+          "multiplier": 3
+        },
+        "5999": {
+          "expOne": 60,
+          "multiplier": 3
+        }
+      },
+      "characterId": 10147
+    }
+  }
+}

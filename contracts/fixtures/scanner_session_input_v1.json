@@ -1,0 +1,256 @@
+{
+  "valid": [
+    {
+      "protocol": 1,
+      "type": "request",
+      "method": "scanner.session.start",
+      "payload": {
+        "scan_kind": "student",
+        "target_id": "synthetic-window",
+        "input_policy": "session_input_v1",
+        "resume_effect_version": 1
+      },
+      "id": "r42"
+    },
+    {
+      "protocol": 1,
+      "type": "request",
+      "method": "scanner.session.start",
+      "payload": {
+        "scan_kind": "inventory",
+        "target_id": "synthetic-window",
+        "input_policy": "session_input_v1",
+        "resume_effect_version": 1
+      },
+      "id": "r42"
+    },
+    {
+      "protocol": 1,
+      "type": "event",
+      "method": "scanner.session.event",
+      "payload": {
+        "session_id": "synthetic-r42",
+        "generation": 1,
+        "scan_kind": "student",
+        "sequence": 1,
+        "event_kind": "paused",
+        "reason": "game_input_detected",
+        "resume_effect": "continue"
+      }
+    },
+    {
+      "protocol": 1,
+      "type": "event",
+      "method": "scanner.session.event",
+      "payload": {
+        "session_id": "synthetic-r42",
+        "generation": 1,
+        "scan_kind": "student",
+        "sequence": 2,
+        "event_kind": "resumed",
+        "reason": "game_input_idle"
+      }
+    },
+    {
+      "protocol": 1,
+      "type": "response",
+      "method": "scanner.session.snapshot",
+      "payload": {
+        "session_id": "synthetic-r42",
+        "generation": 1,
+        "scan_kind": "student",
+        "last_sequence": 2,
+        "events": [
+          {
+            "protocol": 1,
+            "type": "event",
+            "method": "scanner.session.event",
+            "payload": {
+              "session_id": "synthetic-r42",
+              "generation": 1,
+              "scan_kind": "student",
+              "sequence": 1,
+              "event_kind": "paused",
+              "reason": "game_input_detected",
+              "resume_effect": "continue"
+            }
+          },
+          {
+            "protocol": 1,
+            "type": "event",
+            "method": "scanner.session.event",
+            "payload": {
+              "session_id": "synthetic-r42",
+              "generation": 1,
+              "scan_kind": "student",
+              "sequence": 2,
+              "event_kind": "resumed",
+              "reason": "game_input_idle"
+            }
+          }
+        ],
+        "terminal": null,
+        "control_state": "running",
+        "reason": null,
+        "candidates": [],
+        "input_policy": "session_input_v1",
+        "input_section": null,
+        "resume_effect_version": 1,
+        "input_control_diagnostics": {
+          "input_guard_available": true,
+          "approval_requests": 0,
+          "approval_expirations": 0,
+          "pauses": 1,
+          "resumes": 1,
+          "pause_reasons": {
+            "game_input_detected": 1
+          },
+          "resume_reasons": {
+            "game_input_idle": 1
+          }
+        }
+      },
+      "id": "r42"
+    },
+    {
+      "protocol": 1,
+      "type": "event",
+      "method": "scanner.session.event",
+      "payload": {
+        "session_id": "synthetic-r42",
+        "generation": 1,
+        "scan_kind": "student",
+        "sequence": 2,
+        "event_kind": "paused",
+        "reason": "user",
+        "resume_effect": "continue"
+      }
+    },
+    {
+      "protocol": 1,
+      "type": "response",
+      "method": "scanner.session.pause",
+      "payload": {
+        "accepted": true,
+        "control_state": "paused",
+        "reason": "user",
+        "terminal": null,
+        "resume_effect": "continue"
+      },
+      "id": "r42"
+    },
+    {
+      "protocol": 1,
+      "type": "response",
+      "method": "scanner.session.snapshot",
+      "payload": {
+        "session_id": "synthetic-r42",
+        "generation": 1,
+        "scan_kind": "student",
+        "last_sequence": 2,
+        "events": [
+          {
+            "protocol": 1,
+            "type": "event",
+            "method": "scanner.session.event",
+            "payload": {
+              "session_id": "synthetic-r42",
+              "generation": 1,
+              "scan_kind": "student",
+              "sequence": 1,
+              "event_kind": "paused",
+              "reason": "input_focus_changed",
+              "resume_effect": "continue"
+            }
+          },
+          {
+            "protocol": 1,
+            "type": "event",
+            "method": "scanner.session.event",
+            "payload": {
+              "session_id": "synthetic-r42",
+              "generation": 1,
+              "scan_kind": "student",
+              "sequence": 2,
+              "event_kind": "resumed",
+              "reason": "game_focus_restored"
+            }
+          }
+        ],
+        "terminal": null,
+        "control_state": "running",
+        "reason": null,
+        "candidates": [],
+        "input_policy": "session_input_v1",
+        "input_section": null,
+        "resume_effect_version": 1,
+        "input_control_diagnostics": {
+          "input_guard_available": true,
+          "approval_requests": 0,
+          "approval_expirations": 0,
+          "pauses": 1,
+          "resumes": 1,
+          "pause_reasons": {
+            "input_focus_changed": 1
+          },
+          "resume_reasons": {
+            "game_focus_restored": 1
+          }
+        }
+      },
+      "id": "r42"
+    }
+  ],
+  "invalid": [
+    {
+      "protocol": 1,
+      "type": "request",
+      "method": "scanner.session.start",
+      "payload": {
+        "scan_kind": "tactical_lobby",
+        "target_id": "synthetic-window",
+        "input_policy": "session_input_v1",
+        "resume_effect_version": 1
+      },
+      "id": "r42"
+    },
+    {
+      "protocol": 1,
+      "type": "request",
+      "method": "scanner.session.start",
+      "payload": {
+        "scan_kind": "inventory",
+        "target_id": "synthetic",
+        "input_policy": "session_input_v1"
+      },
+      "id": "r42"
+    },
+    {
+      "protocol": 1,
+      "type": "event",
+      "method": "scanner.session.event",
+      "payload": {
+        "session_id": "synthetic-r42",
+        "generation": 1,
+        "scan_kind": "student",
+        "sequence": 1,
+        "event_kind": "paused",
+        "reason": "game_input_idle",
+        "resume_effect": "continue"
+      }
+    },
+    {
+      "protocol": 1,
+      "type": "event",
+      "method": "scanner.session.event",
+      "payload": {
+        "session_id": "synthetic-r42",
+        "generation": 1,
+        "scan_kind": "student",
+        "sequence": 2,
+        "event_kind": "resumed",
+        "reason": "game_input_detected"
+      }
+    }
+  ]
+}

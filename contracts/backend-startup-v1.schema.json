@@ -1,0 +1,341 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://baplanner.local/contracts/backend-startup-v1.schema.json",
+  "title": "Backend startup progress v1 (contract only)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "protocol",
+    "id",
+    "type",
+    "method",
+    "payload"
+  ],
+  "properties": {
+    "protocol": {
+      "type": "integer",
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^startup:[0-9a-f-]{36}:[1-9][0-9]*$"
+    },
+    "type": {
+      "const": "event"
+    },
+    "method": {
+      "const": "backend.startup.event"
+    },
+    "payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "version",
+        "boot_id",
+        "sequence",
+        "stage",
+        "completed_units",
+        "total_units",
+        "progress"
+      ],
+      "properties": {
+        "version": {
+          "type": "integer",
+          "const": 1
+        },
+        "boot_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "sequence": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "stage": {
+          "enum": [
+            "loading_services",
+            "checking_user_data",
+            "loading_metadata",
+            "warming_calculations",
+            "reading_accounts",
+            "ready",
+            "failed"
+          ]
+        },
+        "completed_units": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "total_units": {
+          "type": "integer",
+          "const": 5
+        },
+        "progress": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "failed_stage": {
+          "enum": [
+            "loading_services",
+            "checking_user_data",
+            "loading_metadata",
+            "warming_calculations",
+            "reading_accounts"
+          ]
+        },
+        "reason": {
+          "enum": [
+            "initialization_failed",
+            "user_data_migration_failed",
+            "practice_cleanup_failed",
+            "account_query_failed"
+          ]
+        }
+      },
+      "oneOf": [
+        {
+          "properties": {
+            "stage": {
+              "const": "loading_services"
+            },
+            "completed_units": {
+              "const": 0
+            },
+            "progress": {
+              "const": 0.0
+            }
+          },
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "failed_stage"
+                ]
+              },
+              {
+                "required": [
+                  "reason"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "stage": {
+              "const": "checking_user_data"
+            },
+            "completed_units": {
+              "const": 1
+            },
+            "progress": {
+              "const": 0.2
+            }
+          },
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "failed_stage"
+                ]
+              },
+              {
+                "required": [
+                  "reason"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "stage": {
+              "const": "loading_metadata"
+            },
+            "completed_units": {
+              "const": 2
+            },
+            "progress": {
+              "const": 0.4
+            }
+          },
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "failed_stage"
+                ]
+              },
+              {
+                "required": [
+                  "reason"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "stage": {
+              "const": "warming_calculations"
+            },
+            "completed_units": {
+              "const": 3
+            },
+            "progress": {
+              "const": 0.6
+            }
+          },
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "failed_stage"
+                ]
+              },
+              {
+                "required": [
+                  "reason"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "stage": {
+              "const": "reading_accounts"
+            },
+            "completed_units": {
+              "const": 4
+            },
+            "progress": {
+              "const": 0.8
+            }
+          },
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "failed_stage"
+                ]
+              },
+              {
+                "required": [
+                  "reason"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "stage": {
+              "const": "ready"
+            },
+            "completed_units": {
+              "const": 5
+            },
+            "progress": {
+              "const": 1.0
+            }
+          },
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "failed_stage"
+                ]
+              },
+              {
+                "required": [
+                  "reason"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "stage": {
+              "const": "failed"
+            }
+          },
+          "required": [
+            "failed_stage",
+            "reason"
+          ],
+          "oneOf": [
+            {
+              "properties": {
+                "failed_stage": {
+                  "const": "loading_services"
+                },
+                "completed_units": {
+                  "const": 0
+                },
+                "progress": {
+                  "const": 0.0
+                }
+              }
+            },
+            {
+              "properties": {
+                "failed_stage": {
+                  "const": "checking_user_data"
+                },
+                "completed_units": {
+                  "const": 1
+                },
+                "progress": {
+                  "const": 0.2
+                }
+              }
+            },
+            {
+              "properties": {
+                "failed_stage": {
+                  "const": "loading_metadata"
+                },
+                "completed_units": {
+                  "const": 2
+                },
+                "progress": {
+                  "const": 0.4
+                }
+              }
+            },
+            {
+              "properties": {
+                "failed_stage": {
+                  "const": "warming_calculations"
+                },
+                "completed_units": {
+                  "const": 3
+                },
+                "progress": {
+                  "const": 0.6
+                }
+              }
+            },
+            {
+              "properties": {
+                "failed_stage": {
+                  "const": "reading_accounts"
+                },
+                "completed_units": {
+                  "const": 4
+                },
+                "progress": {
+                  "const": 0.8
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

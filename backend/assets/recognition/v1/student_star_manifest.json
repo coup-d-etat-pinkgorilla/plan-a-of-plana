@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "source_version": "student-star-slots-v1",
+  "assets": [
+    {
+      "path": "regions/student_star_regions.json",
+      "scan_kind": "student",
+      "purpose": "student-star-regions",
+      "required": true,
+      "bytes": 112,
+      "sha256": "7b58d4aa17cd4d84057668e59c7a90252f5bea19cb099988760402f4fd6d01f6",
+      "source_path": "v7:regions/student_star_regions.json",
+      "star_value": null
+    },
+    {
+      "path": "templates/generated/student_stars/grade_1.png",
+      "scan_kind": "student",
+      "purpose": "student-star-template",
+      "required": true,
+      "bytes": 43275,
+      "sha256": "4fd940c6010a1e1b83ac9cb978b586f896cdf7f77b09b29403ee31d8280ed13b",
+      "source_path": "generated:student-star-slots-v1",
+      "star_value": "1"
+    },
+    {
+      "path": "templates/generated/student_stars/grade_2.png",
+      "scan_kind": "student",
+      "purpose": "student-star-template",
+      "required": true,
+      "bytes": 25313,
+      "sha256": "b1755bbb40aebfbedb0e9ff180d87c132ea6d775a8eb98524a46e9426ed7ebb1",
+      "source_path": "generated:student-star-slots-v1",
+      "star_value": "2"
+    },
+    {
+      "path": "templates/generated/student_stars/grade_3.png",
+      "scan_kind": "student",
+      "purpose": "student-star-template",
+      "required": true,
+      "bytes": 27430,
+      "sha256": "73505839b5b9e2bef817f2c6201ae23ab4654a041c17b44fc4be07609eeac5cc",
+      "source_path": "generated:student-star-slots-v1",
+      "star_value": "3"
+    },
+    {
+      "path": "templates/generated/student_stars/grade_4.png",
+      "scan_kind": "student",
+      "purpose": "student-star-template",
+      "required": true,
+      "bytes": 29111,
+      "sha256": "c9c8a458a44c8293376855336278681bf61a26bd602dfa7899839bcdb7380582",
+      "source_path": "generated:student-star-slots-v1",
+      "star_value": "4"
+    },
+    {
+      "path": "templates/generated/student_stars/grade_5.png",
+      "scan_kind": "student",
+      "purpose": "student-star-template",
+      "required": true,
+      "bytes": 30264,
+      "sha256": "bd3bac33248f9838742b37a0026f61b56b6119f1fb57be5c3196069987b5327a",
+      "source_path": "generated:student-star-slots-v1",
+      "star_value": "5"
+    }
+  ]
+}

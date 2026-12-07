@@ -1,0 +1,329 @@
+{
+  "version": 1,
+  "valid": [
+    {
+      "name": "legacy",
+      "failure": {
+        "version": 1,
+        "generation": 1,
+        "visit_index": 2,
+        "completed_visits": 1,
+        "stage": "weapon_detail",
+        "attempt": 1,
+        "student_id": "aris",
+        "error_kind": "unknown",
+        "error_code": "unknown"
+      }
+    },
+    {
+      "name": "student_changed",
+      "failure": {
+        "version": 1,
+        "generation": 1,
+        "visit_index": 2,
+        "completed_visits": 1,
+        "stage": "weapon_detail",
+        "attempt": 1,
+        "student_id": "aris",
+        "error_kind": "unknown",
+        "error_code": "panel_restore_failed",
+        "recovery": {
+          "version": 1,
+          "causes": [
+            {
+              "kind": "scanner",
+              "code": "panel_student_changed"
+            }
+          ],
+          "truncated": false
+        }
+      }
+    },
+    {
+      "name": "section_stopped",
+      "failure": {
+        "version": 1,
+        "generation": 1,
+        "visit_index": 2,
+        "completed_visits": 1,
+        "stage": "weapon_detail",
+        "attempt": 1,
+        "student_id": "aris",
+        "error_kind": "unknown",
+        "error_code": "panel_restore_failed",
+        "recovery": {
+          "version": 1,
+          "causes": [
+            {
+              "kind": "control",
+              "code": "section_stopped"
+            }
+          ],
+          "truncated": false
+        }
+      }
+    },
+    {
+      "name": "budget_exhausted",
+      "failure": {
+        "version": 1,
+        "generation": 1,
+        "visit_index": 2,
+        "completed_visits": 1,
+        "stage": "weapon_detail",
+        "attempt": 1,
+        "student_id": "aris",
+        "error_kind": "unknown",
+        "error_code": "panel_restore_failed",
+        "recovery": {
+          "version": 1,
+          "causes": [
+            {
+              "kind": "scanner",
+              "code": "panel_restore_failed"
+            }
+          ],
+          "truncated": false
+        }
+      }
+    },
+    {
+      "name": "unknown_sanitized",
+      "failure": {
+        "version": 1,
+        "generation": 1,
+        "visit_index": 2,
+        "completed_visits": 1,
+        "stage": "weapon_detail",
+        "attempt": 1,
+        "student_id": "aris",
+        "error_kind": "unknown",
+        "error_code": "panel_restore_failed",
+        "recovery": {
+          "version": 1,
+          "causes": [
+            {
+              "kind": "unknown",
+              "code": "unknown"
+            }
+          ],
+          "truncated": false
+        }
+      }
+    },
+    {
+      "name": "bounded_chain",
+      "failure": {
+        "version": 1,
+        "generation": 1,
+        "visit_index": 2,
+        "completed_visits": 1,
+        "stage": "weapon_detail",
+        "attempt": 1,
+        "student_id": "aris",
+        "error_kind": "unknown",
+        "error_code": "panel_restore_failed",
+        "recovery": {
+          "version": 1,
+          "causes": [
+            {
+              "kind": "scanner",
+              "code": "panel_open_failed"
+            },
+            {
+              "kind": "scanner",
+              "code": "panel_open_failed"
+            },
+            {
+              "kind": "scanner",
+              "code": "panel_open_failed"
+            },
+            {
+              "kind": "scanner",
+              "code": "panel_open_failed"
+            }
+          ],
+          "truncated": true
+        }
+      }
+    }
+  ],
+  "invalid": [
+    {
+      "name": "raw_message",
+      "failure": {
+        "version": 1,
+        "generation": 1,
+        "visit_index": 2,
+        "completed_visits": 1,
+        "stage": "weapon_detail",
+        "attempt": 1,
+        "student_id": "aris",
+        "error_kind": "unknown",
+        "error_code": "panel_restore_failed",
+        "recovery": {
+          "version": 1,
+          "causes": [
+            {
+              "kind": "scanner",
+              "code": "panel_student_changed"
+            }
+          ],
+          "truncated": false,
+          "message": "synthetic raw"
+        }
+      }
+    },
+    {
+      "name": "unknown_code",
+      "failure": {
+        "version": 1,
+        "generation": 1,
+        "visit_index": 2,
+        "completed_visits": 1,
+        "stage": "weapon_detail",
+        "attempt": 1,
+        "student_id": "aris",
+        "error_kind": "unknown",
+        "error_code": "panel_restore_failed",
+        "recovery": {
+          "version": 1,
+          "causes": [
+            {
+              "kind": "scanner",
+              "code": "arbitrary"
+            }
+          ],
+          "truncated": false
+        }
+      }
+    },
+    {
+      "name": "wrong_pair",
+      "failure": {
+        "version": 1,
+        "generation": 1,
+        "visit_index": 2,
+        "completed_visits": 1,
+        "stage": "weapon_detail",
+        "attempt": 1,
+        "student_id": "aris",
+        "error_kind": "unknown",
+        "error_code": "panel_restore_failed",
+        "recovery": {
+          "version": 1,
+          "causes": [
+            {
+              "kind": "control",
+              "code": "panel_student_changed"
+            }
+          ],
+          "truncated": false
+        }
+      }
+    },
+    {
+      "name": "too_many",
+      "failure": {
+        "version": 1,
+        "generation": 1,
+        "visit_index": 2,
+        "completed_visits": 1,
+        "stage": "weapon_detail",
+        "attempt": 1,
+        "student_id": "aris",
+        "error_kind": "unknown",
+        "error_code": "panel_restore_failed",
+        "recovery": {
+          "version": 1,
+          "causes": [
+            {
+              "kind": "scanner",
+              "code": "panel_student_changed"
+            },
+            {
+              "kind": "scanner",
+              "code": "panel_student_changed"
+            },
+            {
+              "kind": "scanner",
+              "code": "panel_student_changed"
+            },
+            {
+              "kind": "scanner",
+              "code": "panel_student_changed"
+            },
+            {
+              "kind": "scanner",
+              "code": "panel_student_changed"
+            }
+          ],
+          "truncated": false
+        }
+      }
+    },
+    {
+      "name": "null",
+      "failure": {
+        "version": 1,
+        "generation": 1,
+        "visit_index": 2,
+        "completed_visits": 1,
+        "stage": "weapon_detail",
+        "attempt": 1,
+        "student_id": "aris",
+        "error_kind": "unknown",
+        "error_code": "panel_restore_failed",
+        "recovery": null
+      }
+    },
+    {
+      "name": "bool_version",
+      "failure": {
+        "version": 1,
+        "generation": 1,
+        "visit_index": 2,
+        "completed_visits": 1,
+        "stage": "weapon_detail",
+        "attempt": 1,
+        "student_id": "aris",
+        "error_kind": "unknown",
+        "error_code": "panel_restore_failed",
+        "recovery": {
+          "version": true,
+          "causes": [
+            {
+              "kind": "scanner",
+              "code": "panel_student_changed"
+            }
+          ],
+          "truncated": false
+        }
+      }
+    },
+    {
+      "name": "unrelated_outer",
+      "failure": {
+        "version": 1,
+        "generation": 1,
+        "visit_index": 2,
+        "completed_visits": 1,
+        "stage": "weapon_detail",
+        "attempt": 1,
+        "student_id": "aris",
+        "error_kind": "unknown",
+        "error_code": "capture_failed",
+        "recovery": {
+          "version": 1,
+          "causes": [
+            {
+              "kind": "scanner",
+              "code": "panel_student_changed"
+            }
+          ],
+          "truncated": false
+        }
+      }
+    }
+  ]
+}

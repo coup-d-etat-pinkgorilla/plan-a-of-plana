@@ -1,0 +1,459 @@
+{
+ "inputs": [],
+ "progress": [
+  [
+   0,
+   4,
+   "scanner.student.capture",
+   null
+  ],
+  [
+   1,
+   4,
+   "scanner.student.identify",
+   null
+  ],
+  [
+   2,
+   4,
+   "scanner.student.basic_fields",
+   null
+  ],
+  [
+   3,
+   4,
+   "scanner.student.equipment_fields",
+   null
+  ],
+  [
+   4,
+   4,
+   "scanner.student.matched",
+   null
+  ]
+ ],
+ "result": [
+  {
+   "_answer_specimen": {
+    "numeric_groups": {
+     "basic_equipment_1_level_studio_cells": [
+      {
+       "image": {
+        "mode": "RGBA",
+        "sha256": "7fb0590adcb9b42de621e37d856858ecd8926c14cb1000f21f22798f69cfdbcc",
+        "size": [
+         13,
+         13
+        ]
+       }
+      },
+      {
+       "image": {
+        "mode": "RGBA",
+        "sha256": "df98bdf4259f3da84e91f5b255e2027d9e7eaab2d8a9344674e011fc62a8f119",
+        "size": [
+         13,
+         13
+        ]
+       }
+      }
+     ],
+     "basic_equipment_2_level_studio_cells": [
+      {
+       "image": {
+        "mode": "RGBA",
+        "sha256": "f36c1d901b6d2db5a6437036fc5f0cbf0882c6c6b707b7158bb1b35fa14fc1c7",
+        "size": [
+         13,
+         13
+        ]
+       }
+      },
+      {
+       "image": {
+        "mode": "RGBA",
+        "sha256": "cf1654e5f2f5e44df8dd3eb4d0bd3490c5e2d27451f2aea94842b75694239fc9",
+        "size": [
+         13,
+         13
+        ]
+       }
+      }
+     ],
+     "basic_equipment_3_level_studio_cells": [
+      {
+       "image": {
+        "mode": "RGBA",
+        "sha256": "4cc82b9701e85a3531461ef21232cc7a537d4a726a6f48e2609f669fe9ae8fd3",
+        "size": [
+         13,
+         13
+        ]
+       }
+      },
+      {
+       "image": {
+        "mode": "RGBA",
+        "sha256": "c548d64bf4fa031a91c7cefbc6f905d312b839ce1cf5998c07b03ebd7c7a1723",
+        "size": [
+         13,
+         13
+        ]
+       }
+      }
+     ],
+     "basic_relationship_rank_studio_1_cells": [
+      {
+       "image": {
+        "mode": "RGBA",
+        "sha256": "4bf6966495a1270a3b44597327d3d6f0bb5f5f8a3bf2a06a73ec5de7b15cef27",
+        "size": [
+         9,
+         14
+        ]
+       }
+      }
+     ],
+     "basic_relationship_rank_studio_2_cells": [
+      {
+       "image": {
+        "mode": "RGBA",
+        "sha256": "06ce1ecbaa6fdd7cf81a2f2dcdb5b6f99682f502fe374d81e4daa0e3f65b417a",
+        "size": [
+         9,
+         14
+        ]
+       }
+      },
+      {
+       "image": {
+        "mode": "RGBA",
+        "sha256": "2d95159bfb9b24e88c60e85ffbae72379aa7c7e037a621d04d48c464cb6b0f9e",
+        "size": [
+         9,
+         14
+        ]
+       }
+      }
+     ],
+     "basic_relationship_rank_studio_3_cells": [
+      {
+       "image": {
+        "mode": "RGBA",
+        "sha256": "fc90b4d9808d024c4679d0966c7d6c906978f930e3687cdb4a532a3895d81743",
+        "size": [
+         9,
+         14
+        ]
+       }
+      },
+      {
+       "image": {
+        "mode": "RGBA",
+        "sha256": "4bf6966495a1270a3b44597327d3d6f0bb5f5f8a3bf2a06a73ec5de7b15cef27",
+        "size": [
+         9,
+         14
+        ]
+       }
+      },
+      {
+       "image": {
+        "mode": "RGBA",
+        "sha256": "5635c070924c3a189aac29960c12be0d2cae63919a3fbe8e97f13f19edffb0e2",
+        "size": [
+         9,
+         14
+        ]
+       }
+      }
+     ],
+     "basic_student_level_studio_cells": [
+      {
+       "image": {
+        "mode": "RGBA",
+        "sha256": "4aa2e215167db13b6ca90030bd05e05312d63a9e341f9d9e6610c316046c2bf2",
+        "size": [
+         13,
+         14
+        ]
+       }
+      },
+      {
+       "image": {
+        "mode": "RGBA",
+        "sha256": "255e1405387f7d154411ba73a457c1fe0cb24350291f05629c138e7b0e4c7d89",
+        "size": [
+         13,
+         14
+        ]
+       }
+      }
+     ],
+     "basic_weapon_level_studio_cells": [
+      {
+       "image": {
+        "mode": "RGBA",
+        "sha256": "7feb2c84b3185eea2ba85f2f8e2a815a3c84ecd48fd82c88456802bc6c75851e",
+        "size": [
+         16,
+         17
+        ]
+       }
+      },
+      {
+       "image": {
+        "mode": "RGBA",
+        "sha256": "bff61cef205008a4b165ad251f862a8f080d17ce0174b48b1da7ae988a7f6560",
+        "size": [
+         16,
+         17
+        ]
+       }
+      }
+     ]
+    },
+    "source_size": [
+     1280,
+     720
+    ]
+   },
+   "evidence": [
+    {
+     "confidence": 0.9878141737018882,
+     "field": "student_id",
+     "note": "margin=0.074520;form_ref=miyu",
+     "source": "student_texture_template",
+     "status": "ok"
+    },
+    {
+     "confidence": 0.76,
+     "field": "level",
+     "note": "value=1;labels=['1'];margin=0.220317;shifts=[(0, 0)]",
+     "source": "student_level_studio_position_bank",
+     "status": "ok"
+    },
+    {
+     "confidence": 0.8035714285714286,
+     "field": "bond_rank",
+     "note": "value=2;labels=['2'];margin=0.214286;shifts=[(0, 0)]",
+     "source": "relationship_rank_studio_position_bank",
+     "status": "ok"
+    },
+    {
+     "confidence": 0.9276672694394222,
+     "field": "student_star",
+     "note": "raw=3.025316",
+     "source": "basic_star_color",
+     "status": "ok"
+    },
+    {
+     "confidence": 0.942433277240929,
+     "field": "ex_skill",
+     "note": "group=ex;label=1;margin=0.074816;number=confirmed",
+     "source": "basic_skill_combined",
+     "status": "ok"
+    },
+    {
+     "confidence": 0.9006062675384353,
+     "field": "skill1",
+     "note": "group=normal;label=1;margin=0.092415;number=confirmed",
+     "source": "basic_skill_combined",
+     "status": "ok"
+    },
+    {
+     "confidence": 0.900061901202618,
+     "field": "skill2",
+     "note": "group=normal;label=1;margin=0.067767;number=confirmed",
+     "source": "basic_skill_combined",
+     "status": "ok"
+    },
+    {
+     "confidence": 0.8887711016462772,
+     "field": "skill3",
+     "note": "group=normal;label=1;margin=0.083803;number=confirmed",
+     "source": "basic_skill_combined",
+     "status": "ok"
+    },
+    {
+     "confidence": 1.0,
+     "field": "weapon_level",
+     "note": "state=no_weapon_system",
+     "source": "basic_weapon_state_template",
+     "status": "skipped"
+    },
+    {
+     "confidence": 1.0,
+     "field": "weapon_star",
+     "note": "state=no_weapon_system",
+     "source": "basic_weapon_state_template",
+     "status": "skipped"
+    },
+    {
+     "confidence": 0.6518218623481782,
+     "field": "combat_hp",
+     "note": "group=hp;margin=0.058673;stop=EMPTY",
+     "source": "basic_combat_digit",
+     "status": "ok"
+    },
+    {
+     "confidence": 0.7597765363128491,
+     "field": "combat_atk",
+     "note": "group=atk;margin=0.129259;stop=EMPTY",
+     "source": "basic_combat_digit",
+     "status": "ok"
+    },
+    {
+     "confidence": 0.7189542483660131,
+     "field": "combat_def",
+     "note": "group=def;margin=0.055655;stop=EMPTY",
+     "source": "basic_combat_digit",
+     "status": "ok"
+    },
+    {
+     "confidence": 0.7119565217391305,
+     "field": "combat_heal",
+     "note": "group=heal;margin=0.180835;stop=EMPTY",
+     "source": "basic_combat_digit",
+     "status": "ok"
+    },
+    {
+     "confidence": 1.0,
+     "field": "weapon_state",
+     "note": "student_star=3",
+     "source": "student_star_gate",
+     "status": "inferred"
+    },
+    {
+     "confidence": 1,
+     "field": "stat_hp",
+     "note": "locked",
+     "source": "potential_gate",
+     "status": "inferred"
+    },
+    {
+     "confidence": 1,
+     "field": "stat_atk",
+     "note": "locked",
+     "source": "potential_gate",
+     "status": "inferred"
+    },
+    {
+     "confidence": 1,
+     "field": "stat_heal",
+     "note": "locked",
+     "source": "potential_gate",
+     "status": "inferred"
+    },
+    {
+     "confidence": 1.0,
+     "field": "equip1",
+     "note": "orange dot present",
+     "source": "equipment_empty_dot",
+     "status": "inferred"
+    },
+    {
+     "confidence": 1.0,
+     "field": "equip1_level",
+     "note": "slot empty",
+     "source": "equipment_empty_dot",
+     "status": "skipped"
+    },
+    {
+     "confidence": 1.0,
+     "field": "equip2",
+     "note": "student_level=1;unlock=10",
+     "source": "student_level_unlock_rule",
+     "status": "inferred"
+    },
+    {
+     "confidence": 1.0,
+     "field": "equip2_level",
+     "note": "slot locked",
+     "source": "student_level_unlock_rule",
+     "status": "skipped"
+    },
+    {
+     "confidence": 1.0,
+     "field": "equip3",
+     "note": "student_level=1;unlock=20",
+     "source": "student_level_unlock_rule",
+     "status": "inferred"
+    },
+    {
+     "confidence": 1.0,
+     "field": "equip3_level",
+     "note": "slot locked",
+     "source": "student_level_unlock_rule",
+     "status": "skipped"
+    },
+    {
+     "confidence": 1.0,
+     "field": "equip4",
+     "note": "growth action inactive",
+     "source": "favorite_growth_lock",
+     "status": "inferred"
+    },
+    {
+     "confidence": 0.9878141737018882,
+     "field": "student_id",
+     "note": "{\"after_count\": 2, \"after_refs\": [\"kotori\", \"miyu\"], \"after_set_sha256\": \"193048c6f2ced194209d97dc96a8f58b0d8026f78c823530726e0979427788b5\", \"attribute_observations\": {\"attack_type\": {\"accepted\": true, \"application_reason\": \"candidate_intersection\", \"confidence\": 0.991818977744007, \"confidence_kind\": \"weighted_template_similarity\", \"exclusion_applied\": true, \"initial_application_reason\": \"candidate_intersection\", \"initial_exclusion_applied\": true, \"margin\": 0.24773678247637188, \"reason\": \"accepted\", \"roi_geometry\": {\"x1\": 0.1672, \"x2\": 0.2098, \"y1\": 0.872, \"y2\": 0.914}, \"roi_id\": \"basic_attribute_attack_type\", \"score\": 0.991818977744007, \"top_value\": \"piercing\", \"value\": \"piercing\"}, \"combat_class\": {\"accepted\": true, \"application_reason\": \"candidate_intersection\", \"confidence\": 0.9804644626596026, \"confidence_kind\": \"weighted_template_similarity\", \"exclusion_applied\": true, \"initial_application_reason\": \"candidate_intersection\", \"initial_exclusion_applied\": true, \"margin\": 0.4179459334044948, \"reason\": \"accepted\", \"roi_geometry\": {\"x1\": 0.2703, \"x2\": 0.3198, \"y1\": 0.7874, \"y2\": 0.81795}, \"roi_id\": \"basic_attribute_combat_class\", \"score\": 0.9804644626596026, \"top_value\": \"striker\", \"value\": \"striker\"}, \"defense_type\": {\"accepted\": true, \"application_reason\": \"candidate_intersection\", \"confidence\": 0.9859965806446926, \"confidence_kind\": \"weighted_template_similarity\", \"exclusion_applied\": true, \"initial_application_reason\": \"candidate_intersection\", \"initial_exclusion_applied\": true, \"margin\": 0.13340105031273897, \"reason\": \"accepted\", \"roi_geometry\": {\"x1\": 0.153, \"x2\": 0.2027, \"y1\": 0.922, \"y2\": 0.965}, \"roi_id\": \"basic_attribute_defense_type\", \"score\": 0.9859965806446926, \"top_value\": \"light\", \"value\": \"light\"}, \"position\": {\"accepted\": true, \"application_reason\": \"candidate_intersection\", \"confidence\": 0.939190649894108, \"confidence_kind\": \"weighted_template_similarity\", \"exclusion_applied\": true, \"initial_application_reason\": \"candidate_intersection\", \"initial_exclusion_applied\": true, \"margin\": 0.3506984963483799, \"reason\": \"accepted\", \"roi_geometry\": {\"x1\": 0.0366, \"x2\": 0.1134, \"y1\": 0.922, \"y2\": 0.965}, \"roi_id\": \"basic_attribute_position\", \"score\": 0.939190649894108, \"top_value\": \"back\", \"value\": \"back\"}, \"role\": {\"accepted\": true, \"application_reason\": \"candidate_intersection\", \"confidence\": 0.9793356350683764, \"confidence_kind\": \"weighted_template_similarity\", \"exclusion_applied\": true, \"initial_application_reason\": \"candidate_intersection\", \"initial_exclusion_applied\": true, \"margin\": 0.4821514801160354, \"reason\": \"accepted\", \"roi_geometry\": {\"x1\": 0.052, \"x2\": 0.1195, \"y1\": 0.8741, \"y2\": 0.9119}, \"roi_id\": \"basic_attribute_role\", \"score\": 0.9793356350683764, \"top_value\": \"supporter\", \"value\": \"supporter\"}}, \"authoritative_ref\": \"miyu\", \"authority\": \"full_catalog_illustration\", \"axis_candidates\": {\"attack_type\": {\"candidate_count\": 69, \"candidate_refs\": [\"akane\", \"aru_dress\", \"aru_new_year\", \"ayane\", \"ayane_swimsuit\", \"cherino\", \"chiaki_swimsuit\", \"chihiro\", \"chinatsu\", \"fubuki\", \"fuuka_new_year\", \"hanako\", \"hasumi\", \"hasumi_swimsuit\", \"hifumi\", \"hifumi_swimsuit\", \"himari\", \"himari_battle\", \"hiyori_swimsuit\", \"hoshino\", \"iori\", \"junko\", \"kanna\", \"karin\", \"kayoko_dress\", \"kazusa\", \"kokona\", \"kotama_camping\", \"kotori\", \"maki\", \"makoto\", \"marina\", \"marina_qipao\", \"meru\", \"midori\", \"mika\", \"misaka_mikoto\", \"miyako\", \"miyu\", \"moe\", \"momoi\", \"neru\", \"neru_school_uniform\", \"noa_pajama\", \"nonomi\", \"pina\", \"reisa\", \"saki\", \"saten_ruiko\", \"saya_casual\", \"seia\", \"seia_swimsuit\", \"serika_new_year\", \"serina_christmas\", \"shigure_hot_springs\", \"sumire\", \"sumire_part_timer\", \"toki_battle\", \"tomoe\", \"tsubaki\", \"tsubaki_guide\", \"tsukuyo_dress\", \"tsurugi\", \"ui_swimsuit\", \"utaha\", \"wakamo_swimsuit\", \"yoshimi\", \"yukari_swimsuit\", \"yuzu\"], \"candidate_set_sha256\": \"689d971eed8eb218bfde606f8a3bf4633a2e78e8a5355746a449112d8c6b3456\", \"observed_value\": \"piercing\", \"rule\": \"match_or_unknown_metadata\", \"used\": true}, \"combat_class\": {\"candidate_count\": 185, \"candidate_refs\": [\"airi_band\", \"akane\", \"akari\", \"ako_dress\", \"aoba\", \"aris\", \"aris_battle\", \"aris_maid\", \"aru\", \"aru_dress\", \"aru_new_year\", \"asuna\", \"asuna_bunny_girl\", \"asuna_school_uniform\", \"atsuko\", \"azusa\", \"azusa_swimsuit\", \"cherino\", \"chiaki\", \"chinatsu_hot_springs\", \"chise\", \"chise_swimsuit\", \"eimi\", \"eimi_battle\", \"eri\", \"fubuki\", \"fuyu\", \"hanako_swimsuit\", \"hare_camping\", \"haruka\", \"haruka_dress\", \"haruna\", \"haruna_new_year\", \"hasumi\", \"hasumi_sportswear\", \"hasumi_swimsuit\", \"hibiki_cheerleader\", \"hifumi\", \"hikari\", \"hina\", \"hina_dress\", \"hina_swimsuit\", \"hinata\", \"hiyori_swimsuit\", \"hoshino\", \"hoshino_battle\", \"hoshino_battle#2\", \"hoshino_swimsuit\", \"ibuki\", \"ichika\", \"iori\", \"iori_swimsuit\", \"iroha_swimsuit\", \"izumi\", \"izumi_swimsuit\", \"izuna\", \"izuna_swimsuit\", \"junko\", \"junko_new_year\", \"juri_part_timer\", \"kaho\", \"kanna_swimsuit\", \"kanoe\", \"karin_bunny_girl\", \"kasumi\", \"kayoko\", \"kayoko_dress\", \"kayoko_new_year\", \"kazusa\", \"kazusa_band\", \"kei\", \"kikyou\", \"kirara\", \"kirino\", \"kisaki_swimsuit\", \"koharu\", \"koharu_swimsuit\", \"kokona\", \"konoka\", \"kotama_camping\", \"kotori\", \"kotori_cheerleader\", \"koyuki\", \"kurumi\", \"maki\", \"makoto_swimsuit\", \"mari_idol\", \"mari_sportswear\", \"marina\", \"marina_qipao\", \"megu\", \"meru\", \"michiru\", \"midori\", \"midori_maid\", \"mika\", \"mika_swimsuit\", \"mimori\", \"mina\", \"mine\", \"mine_idol\", \"misaka_mikoto\", \"misaki\", \"miyako\", \"miyako_swimsuit\", \"miyo\", \"miyu\", \"moe_swimsuit\", \"momiji\", \"momoi\", \"momoi_maid\", \"mutsuki\", \"mutsuki_new_year\", \"nagusa\", \"nagusa_swimsuit\", \"natsu\", \"natsu_band\", \"neru\", \"neru_bunny_girl\", \"neru_school_uniform\", \"niko\", \"noa\", \"noa_pajama\", \"nonomi\", \"nonomi_swimsuit\", \"nozomi\", \"otogi\", \"pina\", \"rabu\", \"rei\", \"reijo\", \"reisa\", \"rena\", \"renge\", \"renge_swimsuit\", \"rio_battle\", \"rumi\", \"saki_swimsuit\", \"sakurako\", \"sakurako_idol\", \"saori\", \"saori_dress\", \"saori_swimsuit\", \"satsuki_swimsuit\", \"seia\", \"seia_swimsuit\", \"sena_casual\", \"serika\", \"serina_christmas\", \"shigure\", \"shiroko\", \"shiroko_riding\", \"shiroko_terror\", \"shoukouhou_misaki\", \"shun\", \"shun_kid\", \"shun_swimsuit\", \"shun_swimsuit#2\", \"subaru\", \"sumire\", \"suzumi\", \"suzumi_magical\", \"takane\", \"toki\", \"toki_battle\", \"toki_bunny_girl\", \"tomoe\", \"tsubaki\", \"tsukuyo\", \"tsukuyo_dress\", \"tsurugi\", \"tsurugi_swimsuit\", \"ui\", \"ui_swimsuit\", \"umika\", \"utaha_cheerleader\", \"wakamo\", \"wakamo_swimsuit\", \"yoshimi_band\", \"yukari\", \"yukari_swimsuit\", \"yuuka\", \"yuuka_pajama\", \"yuuka_sportswear\", \"yuzu\"], \"candidate_set_sha256\": \"744da4ca0a6a7d6fa0020aaa00b1218e4dc25dc1afc699f94df42dec6c5a6cfb\", \"observed_value\": \"striker\", \"rule\": \"match_or_unknown_metadata\", \"used\": true}, \"defense_type\": {\"candidate_count\": 93, \"candidate_refs\": [\"airi\", \"akane\", \"akane_school_uniform\", \"aoba\", \"aris_maid\", \"aru\", \"asuna\", \"asuna_bunny_girl\", \"ayane\", \"ayane_swimsuit\", \"azusa_swimsuit\", \"cherino\", \"chinatsu\", \"chinatsu_hot_springs\", \"chise_swimsuit\", \"eimi\", \"eimi_battle\", \"erika\", \"hare\", \"hare_camping\", \"haruka\", \"haruka_dress\", \"haruka_new_year\", \"haruna_new_year\", \"hasumi_swimsuit\", \"hatsune_miku\", \"hibiki_cheerleader\", \"hifumi\", \"hikari\", \"himari\", \"hinata_swimsuit\", \"hiyori\", \"izumi\", \"izumi_new_year\", \"izumi_swimsuit\", \"izuna\", \"junko\", \"juri\", \"juri_part_timer\", \"kanna_swimsuit\", \"kayoko_dress\", \"kirara\", \"konoka\", \"kotama\", \"kotori\", \"koyuki_pajama\", \"kurumi\", \"maki\", \"marina\", \"mashiro_swimsuit\", \"meru\", \"michiru\", \"michiru_dress\", \"midori\", \"midori_maid\", \"mika\", \"mimori\", \"mine\", \"miyu\", \"miyu_swimsuit\", \"moe\", \"momoi\", \"momoi_maid\", \"mutsuki\", \"neru\", \"noa_pajama\", \"nonomi\", \"nozomi\", \"pina\", \"rei\", \"rena\", \"saori_dress\", \"saya\", \"sena\", \"serika\", \"serina\", \"shimiko\", \"shiroko\", \"shiroko_swimsuit\", \"shun\", \"shun_kid\", \"shun_swimsuit\", \"shun_swimsuit#2\", \"sumire_part_timer\", \"takane\", \"toki_battle\", \"toki_bunny_girl\", \"tsukuyo\", \"tsukuyo_dress\", \"ui\", \"wakamo\", \"yakumo\", \"yukari_swimsuit\"], \"candidate_set_sha256\": \"2064c8f3b031a120fe0276d67a845f448dd5f19b120c269e96e511fe2638c1bf\", \"observed_value\": \"light\", \"rule\": \"match_or_unknown_metadata\", \"used\": true}, \"position\": {\"candidate_count\": 150, \"candidate_refs\": [\"airi\", \"akane_bunny_girl\", \"akane_school_uniform\", \"akari_new_year\", \"ako\", \"aris\", \"aris_maid\", \"aru\", \"aru_dress\", \"aru_new_year\", \"atsuko_swimsuit\", \"ayane\", \"ayane_swimsuit\", \"cherino_hot_springs\", \"chiaki_swimsuit\", \"chihiro\", \"chinatsu\", \"eimi_battle\", \"eimi_swimsuit\", \"eri\", \"erika\", \"fubuki\", \"fubuki_swimsuit\", \"fuuka\", \"fuuka_new_year\", \"hanae\", \"hanae_christmas\", \"hanako\", \"hare\", \"haruka_new_year\", \"haruna\", \"haruna_new_year\", \"haruna_sportswear\", \"hasumi\", \"hasumi_sportswear\", \"hasumi_swimsuit\", \"hatsune_miku\", \"hibiki\", \"hibiki_cheerleader\", \"hifumi_swimsuit\", \"himari\", \"himari_battle\", \"hina\", \"hina_dress\", \"hina_swimsuit\", \"hinata_swimsuit\", \"hiyori\", \"hiyori_swimsuit\", \"ibuki_swimsuit\", \"ichika_swimsuit\", \"iori\", \"iori_swimsuit\", \"iroha\", \"izumi\", \"izumi_new_year\", \"izumi_swimsuit\", \"juri\", \"kaede\", \"kanna\", \"karin\", \"karin_bunny_girl\", \"karin_school_uniform\", \"kazusa\", \"kazusa_band\", \"kei\", \"kikyou\", \"kikyou_swimsuit\", \"kirino_swimsuit\", \"kisaki\", \"koharu\", \"koharu_swimsuit\", \"kotama\", \"kotori\", \"kotori_cheerleader\", \"koyuki\", \"koyuki_pajama\", \"maki\", \"maki_camping\", \"makoto\", \"makoto_swimsuit\", \"mari\", \"mashiro\", \"mashiro_swimsuit\", \"michiru_dress\", \"midori\", \"midori_maid\", \"mimori_swimsuit\", \"minori\", \"misaki\", \"misaki_swimsuit\", \"miyo\", \"miyu\", \"miyu_swimsuit\", \"moe\", \"momiji\", \"mutsuki\", \"mutsuki_dress\", \"mutsuki_new_year\", \"nagisa\", \"nagisa_swimsuit\", \"nagusa\", \"nagusa_swimsuit\", \"niya\", \"nodoka\", \"nodoka_hot_springs\", \"nonomi\", \"nonomi_swimsuit\", \"otogi\", \"pina\", \"pina_guide\", \"rei\", \"reisa_magical\", \"renge\", \"renge_swimsuit\", \"rio\", \"ritsu\", \"saki\", \"saki_swimsuit\", \"saten_ruiko\", \"satsuki\", \"saya\", \"saya_casual\", \"sena\", \"serika_new_year\", \"serika_swimsuit\", \"serina\", \"shigure_hot_springs\", \"shimiko\", \"shiroko_swimsuit\", \"shizuko\", \"shizuko_swimsuit\", \"shun\", \"shun_kid\", \"shun_swimsuit\", \"shun_swimsuit#2\", \"sumire_part_timer\", \"tomoe\", \"tomoe_qipao\", \"tsubaki_guide\", \"ui\", \"ui_swimsuit\", \"utaha\", \"wakamo\", \"wakamo_swimsuit\", \"yakumo\", \"yoshimi\", \"yukari\", \"yukari_swimsuit\", \"yuzu_battle\", \"yuzu_maid\"], \"candidate_set_sha256\": \"98b589b7601a2c041c72e31022623b9ef7c27a381abfc85a87901d6e92810ef9\", \"observed_value\": \"back\", \"rule\": \"match_or_unknown_metadata\", \"used\": true}, \"role\": {\"candidate_count\": 79, \"candidate_refs\": [\"airi\", \"akane\", \"ako\", \"ako_dress\", \"aru_dress\", \"asuna_bunny_girl\", \"asuna_school_uniform\", \"chinatsu_hot_springs\", \"chise_swimsuit\", \"eimi_swimsuit\", \"erika\", \"fuuka_new_year\", \"fuyu\", \"hare\", \"hare_camping\", \"haruka_new_year\", \"hatsune_miku\", \"hifumi\", \"hikari\", \"himari\", \"hiyori\", \"hoshino_swimsuit\", \"ibuki\", \"ibuki_swimsuit\", \"ichika_swimsuit\", \"izumi_new_year\", \"izumi_swimsuit\", \"juri\", \"kaede\", \"kanna_swimsuit\", \"kayoko\", \"kayoko_new_year\", \"kei\", \"kikyou\", \"kikyou_swimsuit\", \"kirino\", \"kirino_swimsuit\", \"kisaki\", \"kisaki_swimsuit\", \"kotama\", \"kotama_camping\", \"kotori\", \"koyuki_pajama\", \"mari\", \"mimori\", \"mimori_swimsuit\", \"mina\", \"miyo\", \"miyu\", \"nagisa_swimsuit\", \"nagusa_swimsuit\", \"niko\", \"noa\", \"nodoka\", \"reijo\", \"rena\", \"rio\", \"ritsu\", \"saki_swimsuit\", \"sakurako_idol\", \"seia\", \"seia_swimsuit\", \"serika_new_year\", \"serina_christmas\", \"shimiko\", \"shizuko\", \"shizuko_swimsuit\", \"shoukouhou_misaki\", \"sumire_part_timer\", \"suzumi\", \"suzumi_magical\", \"toki_battle\", \"tomoe\", \"tomoe_qipao\", \"tsubaki_guide\", \"ui\", \"ui_swimsuit\", \"yakumo\", \"yuzu_battle\"], \"candidate_set_sha256\": \"1914f4d41067c5181588da57eee01aff1544872d3b5be1fd140be34a36a4591b\", \"observed_value\": \"supporter\", \"rule\": \"match_or_unknown_metadata\", \"used\": true}}, \"axis_intersection_refs\": [\"kotori\", \"miyu\"], \"axis_intersection_set_sha256\": \"193048c6f2ced194209d97dc96a8f58b0d8026f78c823530726e0979427788b5\", \"before_count\": 272, \"before_refs\": [\"airi\", \"airi_band\", \"akane\", \"akane_bunny_girl\", \"akane_school_uniform\", \"akari\", \"akari_new_year\", \"ako\", \"ako_dress\", \"aoba\", \"aris\", \"aris_battle\", \"aris_maid\", \"aru\", \"aru_dress\", \"aru_new_year\", \"asuna\", \"asuna_bunny_girl\", \"asuna_school_uniform\", \"atsuko\", \"atsuko_swimsuit\", \"ayane\", \"ayane_swimsuit\", \"azusa\", \"azusa_swimsuit\", \"cherino\", \"cherino_hot_springs\", \"chiaki\", \"chiaki_swimsuit\", \"chihiro\", \"chinatsu\", \"chinatsu_hot_springs\", \"chise\", \"chise_swimsuit\", \"eimi\", \"eimi_battle\", \"eimi_swimsuit\", \"eri\", \"erika\", \"fubuki\", \"fubuki_swimsuit\", \"fuuka\", \"fuuka_new_year\", \"fuyu\", \"hanae\", \"hanae_christmas\", \"hanako\", \"hanako_swimsuit\", \"hare\", \"hare_camping\", \"haruka\", \"haruka_dress\", \"haruka_new_year\", \"haruna\", \"haruna_new_year\", \"haruna_sportswear\", \"hasumi\", \"hasumi_sportswear\", \"hasumi_swimsuit\", \"hatsune_miku\", \"hibiki\", \"hibiki_cheerleader\", \"hifumi\", \"hifumi_swimsuit\", \"hikari\", \"himari\", \"himari_battle\", \"hina\", \"hina_dress\", \"hina_swimsuit\", \"hinata\", \"hinata_swimsuit\", \"hiyori\", \"hiyori_swimsuit\", \"hoshino\", \"hoshino_battle\", \"hoshino_battle#2\", \"hoshino_swimsuit\", \"ibuki\", \"ibuki_swimsuit\", \"ichika\", \"ichika_swimsuit\", \"iori\", \"iori_swimsuit\", \"iroha\", \"iroha_swimsuit\", \"izumi\", \"izumi_new_year\", \"izumi_swimsuit\", \"izuna\", \"izuna_swimsuit\", \"junko\", \"junko_new_year\", \"juri\", \"juri_part_timer\", \"kaede\", \"kaho\", \"kanna\", \"kanna_swimsuit\", \"kanoe\", \"karin\", \"karin_bunny_girl\", \"karin_school_uniform\", \"kasumi\", \"kayoko\", \"kayoko_dress\", \"kayoko_new_year\", \"kazusa\", \"kazusa_band\", \"kei\", \"kikyou\", \"kikyou_swimsuit\", \"kirara\", \"kirino\", \"kirino_swimsuit\", \"kisaki\", \"kisaki_swimsuit\", \"koharu\", \"koharu_swimsuit\", \"kokona\", \"konoka\", \"kotama\", \"kotama_camping\", \"kotori\", \"kotori_cheerleader\", \"koyuki\", \"koyuki_pajama\", \"kurumi\", \"maki\", \"maki_camping\", \"makoto\", \"makoto_swimsuit\", \"mari\", \"mari_idol\", \"mari_sportswear\", \"marina\", \"marina_qipao\", \"mashiro\", \"mashiro_swimsuit\", \"megu\", \"meru\", \"michiru\", \"michiru_dress\", \"midori\", \"midori_maid\", \"mika\", \"mika_swimsuit\", \"mimori\", \"mimori_swimsuit\", \"mina\", \"mine\", \"mine_idol\", \"minori\", \"misaka_mikoto\", \"misaki\", \"misaki_swimsuit\", \"miyako\", \"miyako_swimsuit\", \"miyo\", \"miyu\", \"miyu_swimsuit\", \"moe\", \"moe_swimsuit\", \"momiji\", \"momoi\", \"momoi_maid\", \"mutsuki\", \"mutsuki_dress\", \"mutsuki_new_year\", \"nagisa\", \"nagisa_swimsuit\", \"nagusa\", \"nagusa_swimsuit\", \"natsu\", \"natsu_band\", \"neru\", \"neru_bunny_girl\", \"neru_school_uniform\", \"niko\", \"niya\", \"noa\", \"noa_pajama\", \"nodoka\", \"nodoka_hot_springs\", \"nonomi\", \"nonomi_swimsuit\", \"nozomi\", \"otogi\", \"pina\", \"pina_guide\", \"rabu\", \"rei\", \"reijo\", \"reisa\", \"reisa_magical\", \"rena\", \"renge\", \"renge_swimsuit\", \"rio\", \"rio_battle\", \"ritsu\", \"rumi\", \"saki\", \"saki_swimsuit\", \"sakurako\", \"sakurako_idol\", \"saori\", \"saori_dress\", \"saori_swimsuit\", \"saten_ruiko\", \"satsuki\", \"satsuki_swimsuit\", \"saya\", \"saya_casual\", \"seia\", \"seia_swimsuit\", \"sena\", \"sena_casual\", \"serika\", \"serika_new_year\", \"serika_swimsuit\", \"serina\", \"serina_christmas\", \"shigure\", \"shigure_hot_springs\", \"shimiko\", \"shiroko\", \"shiroko_riding\", \"shiroko_swimsuit\", \"shiroko_terror\", \"shizuko\", \"shizuko_swimsuit\", \"shoukouhou_misaki\", \"shun\", \"shun_kid\", \"shun_swimsuit\", \"shun_swimsuit#2\", \"subaru\", \"sumire\", \"sumire_part_timer\", \"suzumi\", \"suzumi_magical\", \"takane\", \"toki\", \"toki_battle\", \"toki_bunny_girl\", \"tomoe\", \"tomoe_qipao\", \"tsubaki\", \"tsubaki_guide\", \"tsukuyo\", \"tsukuyo_dress\", \"tsurugi\", \"tsurugi_swimsuit\", \"ui\", \"ui_swimsuit\", \"umika\", \"utaha\", \"utaha_cheerleader\", \"wakamo\", \"wakamo_swimsuit\", \"yakumo\", \"yoshimi\", \"yoshimi_band\", \"yukari\", \"yukari_swimsuit\", \"yuuka\", \"yuuka_pajama\", \"yuuka_sportswear\", \"yuzu\", \"yuzu_battle\", \"yuzu_maid\"], \"before_set_sha256\": \"5e3a414a8b7025799a51d914c38b25b8074134c78bf1e26432f6d35a638ee39a\", \"capture_attempts\": [{\"after_count\": 2, \"after_refs\": [\"kotori\", \"miyu\"], \"after_set_sha256\": \"193048c6f2ced194209d97dc96a8f58b0d8026f78c823530726e0979427788b5\", \"attribute_observations\": {\"attack_type\": {\"accepted\": true, \"application_reason\": \"candidate_intersection\", \"confidence\": 0.991818977744007, \"confidence_kind\": \"weighted_template_similarity\", \"exclusion_applied\": true, \"initial_application_reason\": \"candidate_intersection\", \"initial_exclusion_applied\": true, \"margin\": 0.24773678247637188, \"reason\": \"accepted\", \"roi_geometry\": {\"x1\": 0.1672, \"x2\": 0.2098, \"y1\": 0.872, \"y2\": 0.914}, \"roi_id\": \"basic_attribute_attack_type\", \"score\": 0.991818977744007, \"top_value\": \"piercing\", \"value\": \"piercing\"}, \"combat_class\": {\"accepted\": true, \"application_reason\": \"candidate_intersection\", \"confidence\": 0.9804644626596026, \"confidence_kind\": \"weighted_template_similarity\", \"exclusion_applied\": true, \"initial_application_reason\": \"candidate_intersection\", \"initial_exclusion_applied\": true, \"margin\": 0.4179459334044948, \"reason\": \"accepted\", \"roi_geometry\": {\"x1\": 0.2703, \"x2\": 0.3198, \"y1\": 0.7874, \"y2\": 0.81795}, \"roi_id\": \"basic_attribute_combat_class\", \"score\": 0.9804644626596026, \"top_value\": \"striker\", \"value\": \"striker\"}, \"defense_type\": {\"accepted\": true, \"application_reason\": \"candidate_intersection\", \"confidence\": 0.9859965806446926, \"confidence_kind\": \"weighted_template_similarity\", \"exclusion_applied\": true, \"initial_application_reason\": \"candidate_intersection\", \"initial_exclusion_applied\": true, \"margin\": 0.13340105031273897, \"reason\": \"accepted\", \"roi_geometry\": {\"x1\": 0.153, \"x2\": 0.2027, \"y1\": 0.922, \"y2\": 0.965}, \"roi_id\": \"basic_attribute_defense_type\", \"score\": 0.9859965806446926, \"top_value\": \"light\", \"value\": \"light\"}, \"position\": {\"accepted\": true, \"application_reason\": \"candidate_intersection\", \"confidence\": 0.939190649894108, \"confidence_kind\": \"weighted_template_similarity\", \"exclusion_applied\": true, \"initial_application_reason\": \"candidate_intersection\", \"initial_exclusion_applied\": true, \"margin\": 0.3506984963483799, \"reason\": \"accepted\", \"roi_geometry\": {\"x1\": 0.0366, \"x2\": 0.1134, \"y1\": 0.922, \"y2\": 0.965}, \"roi_id\": \"basic_attribute_position\", \"score\": 0.939190649894108, \"top_value\": \"back\", \"value\": \"back\"}, \"role\": {\"accepted\": true, \"application_reason\": \"candidate_intersection\", \"confidence\": 0.9793356350683764, \"confidence_kind\": \"weighted_template_similarity\", \"exclusion_applied\": true, \"initial_application_reason\": \"candidate_intersection\", \"initial_exclusion_applied\": true, \"margin\": 0.4821514801160354, \"reason\": \"accepted\", \"roi_geometry\": {\"x1\": 0.052, \"x2\": 0.1195, \"y1\": 0.8741, \"y2\": 0.9119}, \"roi_id\": \"basic_attribute_role\", \"score\": 0.9793356350683764, \"top_value\": \"supporter\", \"value\": \"supporter\"}}, \"authoritative_ref\": \"miyu\", \"authority\": \"full_catalog_illustration\", \"axis_candidates\": {\"attack_type\": {\"candidate_count\": 69, \"candidate_refs\": [\"akane\", \"aru_dress\", \"aru_new_year\", \"ayane\", \"ayane_swimsuit\", \"cherino\", \"chiaki_swimsuit\", \"chihiro\", \"chinatsu\", \"fubuki\", \"fuuka_new_year\", \"hanako\", \"hasumi\", \"hasumi_swimsuit\", \"hifumi\", \"hifumi_swimsuit\", \"himari\", \"himari_battle\", \"hiyori_swimsuit\", \"hoshino\", \"iori\", \"junko\", \"kanna\", \"karin\", \"kayoko_dress\", \"kazusa\", \"kokona\", \"kotama_camping\", \"kotori\", \"maki\", \"makoto\", \"marina\", \"marina_qipao\", \"meru\", \"midori\", \"mika\", \"misaka_mikoto\", \"miyako\", \"miyu\", \"moe\", \"momoi\", \"neru\", \"neru_school_uniform\", \"noa_pajama\", \"nonomi\", \"pina\", \"reisa\", \"saki\", \"saten_ruiko\", \"saya_casual\", \"seia\", \"seia_swimsuit\", \"serika_new_year\", \"serina_christmas\", \"shigure_hot_springs\", \"sumire\", \"sumire_part_timer\", \"toki_battle\", \"tomoe\", \"tsubaki\", \"tsubaki_guide\", \"tsukuyo_dress\", \"tsurugi\", \"ui_swimsuit\", \"utaha\", \"wakamo_swimsuit\", \"yoshimi\", \"yukari_swimsuit\", \"yuzu\"], \"candidate_set_sha256\": \"689d971eed8eb218bfde606f8a3bf4633a2e78e8a5355746a449112d8c6b3456\", \"observed_value\": \"piercing\", \"rule\": \"match_or_unknown_metadata\", \"used\": true}, \"combat_class\": {\"candidate_count\": 185, \"candidate_refs\": [\"airi_band\", \"akane\", \"akari\", \"ako_dress\", \"aoba\", \"aris\", \"aris_battle\", \"aris_maid\", \"aru\", \"aru_dress\", \"aru_new_year\", \"asuna\", \"asuna_bunny_girl\", \"asuna_school_uniform\", \"atsuko\", \"azusa\", \"azusa_swimsuit\", \"cherino\", \"chiaki\", \"chinatsu_hot_springs\", \"chise\", \"chise_swimsuit\", \"eimi\", \"eimi_battle\", \"eri\", \"fubuki\", \"fuyu\", \"hanako_swimsuit\", \"hare_camping\", \"haruka\", \"haruka_dress\", \"haruna\", \"haruna_new_year\", \"hasumi\", \"hasumi_sportswear\", \"hasumi_swimsuit\", \"hibiki_cheerleader\", \"hifumi\", \"hikari\", \"hina\", \"hina_dress\", \"hina_swimsuit\", \"hinata\", \"hiyori_swimsuit\", \"hoshino\", \"hoshino_battle\", \"hoshino_battle#2\", \"hoshino_swimsuit\", \"ibuki\", \"ichika\", \"iori\", \"iori_swimsuit\", \"iroha_swimsuit\", \"izumi\", \"izumi_swimsuit\", \"izuna\", \"izuna_swimsuit\", \"junko\", \"junko_new_year\", \"juri_part_timer\", \"kaho\", \"kanna_swimsuit\", \"kanoe\", \"karin_bunny_girl\", \"kasumi\", \"kayoko\", \"kayoko_dress\", \"kayoko_new_year\", \"kazusa\", \"kazusa_band\", \"kei\", \"kikyou\", \"kirara\", \"kirino\", \"kisaki_swimsuit\", \"koharu\", \"koharu_swimsuit\", \"kokona\", \"konoka\", \"kotama_camping\", \"kotori\", \"kotori_cheerleader\", \"koyuki\", \"kurumi\", \"maki\", \"makoto_swimsuit\", \"mari_idol\", \"mari_sportswear\", \"marina\", \"marina_qipao\", \"megu\", \"meru\", \"michiru\", \"midori\", \"midori_maid\", \"mika\", \"mika_swimsuit\", \"mimori\", \"mina\", \"mine\", \"mine_idol\", \"misaka_mikoto\", \"misaki\", \"miyako\", \"miyako_swimsuit\", \"miyo\", \"miyu\", \"moe_swimsuit\", \"momiji\", \"momoi\", \"momoi_maid\", \"mutsuki\", \"mutsuki_new_year\", \"nagusa\", \"nagusa_swimsuit\", \"natsu\", \"natsu_band\", \"neru\", \"neru_bunny_girl\", \"neru_school_uniform\", \"niko\", \"noa\", \"noa_pajama\", \"nonomi\", \"nonomi_swimsuit\", \"nozomi\", \"otogi\", \"pina\", \"rabu\", \"rei\", \"reijo\", \"reisa\", \"rena\", \"renge\", \"renge_swimsuit\", \"rio_battle\", \"rumi\", \"saki_swimsuit\", \"sakurako\", \"sakurako_idol\", \"saori\", \"saori_dress\", \"saori_swimsuit\", \"satsuki_swimsuit\", \"seia\", \"seia_swimsuit\", \"sena_casual\", \"serika\", \"serina_christmas\", \"shigure\", \"shiroko\", \"shiroko_riding\", \"shiroko_terror\", \"shoukouhou_misaki\", \"shun\", \"shun_kid\", \"shun_swimsuit\", \"shun_swimsuit#2\", \"subaru\", \"sumire\", \"suzumi\", \"suzumi_magical\", \"takane\", \"toki\", \"toki_battle\", \"toki_bunny_girl\", \"tomoe\", \"tsubaki\", \"tsukuyo\", \"tsukuyo_dress\", \"tsurugi\", \"tsurugi_swimsuit\", \"ui\", \"ui_swimsuit\", \"umika\", \"utaha_cheerleader\", \"wakamo\", \"wakamo_swimsuit\", \"yoshimi_band\", \"yukari\", \"yukari_swimsuit\", \"yuuka\", \"yuuka_pajama\", \"yuuka_sportswear\", \"yuzu\"], \"candidate_set_sha256\": \"744da4ca0a6a7d6fa0020aaa00b1218e4dc25dc1afc699f94df42dec6c5a6cfb\", \"observed_value\": \"striker\", \"rule\": \"match_or_unknown_metadata\", \"used\": true}, \"defense_type\": {\"candidate_count\": 93, \"candidate_refs\": [\"airi\", \"akane\", \"akane_school_uniform\", \"aoba\", \"aris_maid\", \"aru\", \"asuna\", \"asuna_bunny_girl\", \"ayane\", \"ayane_swimsuit\", \"azusa_swimsuit\", \"cherino\", \"chinatsu\", \"chinatsu_hot_springs\", \"chise_swimsuit\", \"eimi\", \"eimi_battle\", \"erika\", \"hare\", \"hare_camping\", \"haruka\", \"haruka_dress\", \"haruka_new_year\", \"haruna_new_year\", \"hasumi_swimsuit\", \"hatsune_miku\", \"hibiki_cheerleader\", \"hifumi\", \"hikari\", \"himari\", \"hinata_swimsuit\", \"hiyori\", \"izumi\", \"izumi_new_year\", \"izumi_swimsuit\", \"izuna\", \"junko\", \"juri\", \"juri_part_timer\", \"kanna_swimsuit\", \"kayoko_dress\", \"kirara\", \"konoka\", \"kotama\", \"kotori\", \"koyuki_pajama\", \"kurumi\", \"maki\", \"marina\", \"mashiro_swimsuit\", \"meru\", \"michiru\", \"michiru_dress\", \"midori\", \"midori_maid\", \"mika\", \"mimori\", \"mine\", \"miyu\", \"miyu_swimsuit\", \"moe\", \"momoi\", \"momoi_maid\", \"mutsuki\", \"neru\", \"noa_pajama\", \"nonomi\", \"nozomi\", \"pina\", \"rei\", \"rena\", \"saori_dress\", \"saya\", \"sena\", \"serika\", \"serina\", \"shimiko\", \"shiroko\", \"shiroko_swimsuit\", \"shun\", \"shun_kid\", \"shun_swimsuit\", \"shun_swimsuit#2\", \"sumire_part_timer\", \"takane\", \"toki_battle\", \"toki_bunny_girl\", \"tsukuyo\", \"tsukuyo_dress\", \"ui\", \"wakamo\", \"yakumo\", \"yukari_swimsuit\"], \"candidate_set_sha256\": \"2064c8f3b031a120fe0276d67a845f448dd5f19b120c269e96e511fe2638c1bf\", \"observed_value\": \"light\", \"rule\": \"match_or_unknown_metadata\", \"used\": true}, \"position\": {\"candidate_count\": 150, \"candidate_refs\": [\"airi\", \"akane_bunny_girl\", \"akane_school_uniform\", \"akari_new_year\", \"ako\", \"aris\", \"aris_maid\", \"aru\", \"aru_dress\", \"aru_new_year\", \"atsuko_swimsuit\", \"ayane\", \"ayane_swimsuit\", \"cherino_hot_springs\", \"chiaki_swimsuit\", \"chihiro\", \"chinatsu\", \"eimi_battle\", \"eimi_swimsuit\", \"eri\", \"erika\", \"fubuki\", \"fubuki_swimsuit\", \"fuuka\", \"fuuka_new_year\", \"hanae\", \"hanae_christmas\", \"hanako\", \"hare\", \"haruka_new_year\", \"haruna\", \"haruna_new_year\", \"haruna_sportswear\", \"hasumi\", \"hasumi_sportswear\", \"hasumi_swimsuit\", \"hatsune_miku\", \"hibiki\", \"hibiki_cheerleader\", \"hifumi_swimsuit\", \"himari\", \"himari_battle\", \"hina\", \"hina_dress\", \"hina_swimsuit\", \"hinata_swimsuit\", \"hiyori\", \"hiyori_swimsuit\", \"ibuki_swimsuit\", \"ichika_swimsuit\", \"iori\", \"iori_swimsuit\", \"iroha\", \"izumi\", \"izumi_new_year\", \"izumi_swimsuit\", \"juri\", \"kaede\", \"kanna\", \"karin\", \"karin_bunny_girl\", \"karin_school_uniform\", \"kazusa\", \"kazusa_band\", \"kei\", \"kikyou\", \"kikyou_swimsuit\", \"kirino_swimsuit\", \"kisaki\", \"koharu\", \"koharu_swimsuit\", \"kotama\", \"kotori\", \"kotori_cheerleader\", \"koyuki\", \"koyuki_pajama\", \"maki\", \"maki_camping\", \"makoto\", \"makoto_swimsuit\", \"mari\", \"mashiro\", \"mashiro_swimsuit\", \"michiru_dress\", \"midori\", \"midori_maid\", \"mimori_swimsuit\", \"minori\", \"misaki\", \"misaki_swimsuit\", \"miyo\", \"miyu\", \"miyu_swimsuit\", \"moe\", \"momiji\", \"mutsuki\", \"mutsuki_dress\", \"mutsuki_new_year\", \"nagisa\", \"nagisa_swimsuit\", \"nagusa\", \"nagusa_swimsuit\", \"niya\", \"nodoka\", \"nodoka_hot_springs\", \"nonomi\", \"nonomi_swimsuit\", \"otogi\", \"pina\", \"pina_guide\", \"rei\", \"reisa_magical\", \"renge\", \"renge_swimsuit\", \"rio\", \"ritsu\", \"saki\", \"saki_swimsuit\", \"saten_ruiko\", \"satsuki\", \"saya\", \"saya_casual\", \"sena\", \"serika_new_year\", \"serika_swimsuit\", \"serina\", \"shigure_hot_springs\", \"shimiko\", \"shiroko_swimsuit\", \"shizuko\", \"shizuko_swimsuit\", \"shun\", \"shun_kid\", \"shun_swimsuit\", \"shun_swimsuit#2\", \"sumire_part_timer\", \"tomoe\", \"tomoe_qipao\", \"tsubaki_guide\", \"ui\", \"ui_swimsuit\", \"utaha\", \"wakamo\", \"wakamo_swimsuit\", \"yakumo\", \"yoshimi\", \"yukari\", \"yukari_swimsuit\", \"yuzu_battle\", \"yuzu_maid\"], \"candidate_set_sha256\": \"98b589b7601a2c041c72e31022623b9ef7c27a381abfc85a87901d6e92810ef9\", \"observed_value\": \"back\", \"rule\": \"match_or_unknown_metadata\", \"used\": true}, \"role\": {\"candidate_count\": 79, \"candidate_refs\": [\"airi\", \"akane\", \"ako\", \"ako_dress\", \"aru_dress\", \"asuna_bunny_girl\", \"asuna_school_uniform\", \"chinatsu_hot_springs\", \"chise_swimsuit\", \"eimi_swimsuit\", \"erika\", \"fuuka_new_year\", \"fuyu\", \"hare\", \"hare_camping\", \"haruka_new_year\", \"hatsune_miku\", \"hifumi\", \"hikari\", \"himari\", \"hiyori\", \"hoshino_swimsuit\", \"ibuki\", \"ibuki_swimsuit\", \"ichika_swimsuit\", \"izumi_new_year\", \"izumi_swimsuit\", \"juri\", \"kaede\", \"kanna_swimsuit\", \"kayoko\", \"kayoko_new_year\", \"kei\", \"kikyou\", \"kikyou_swimsuit\", \"kirino\", \"kirino_swimsuit\", \"kisaki\", \"kisaki_swimsuit\", \"kotama\", \"kotama_camping\", \"kotori\", \"koyuki_pajama\", \"mari\", \"mimori\", \"mimori_swimsuit\", \"mina\", \"miyo\", \"miyu\", \"nagisa_swimsuit\", \"nagusa_swimsuit\", \"niko\", \"noa\", \"nodoka\", \"reijo\", \"rena\", \"rio\", \"ritsu\", \"saki_swimsuit\", \"sakurako_idol\", \"seia\", \"seia_swimsuit\", \"serika_new_year\", \"serina_christmas\", \"shimiko\", \"shizuko\", \"shizuko_swimsuit\", \"shoukouhou_misaki\", \"sumire_part_timer\", \"suzumi\", \"suzumi_magical\", \"toki_battle\", \"tomoe\", \"tomoe_qipao\", \"tsubaki_guide\", \"ui\", \"ui_swimsuit\", \"yakumo\", \"yuzu_battle\"], \"candidate_set_sha256\": \"1914f4d41067c5181588da57eee01aff1544872d3b5be1fd140be34a36a4591b\", \"observed_value\": \"supporter\", \"rule\": \"match_or_unknown_metadata\", \"used\": true}}, \"axis_intersection_refs\": [\"kotori\", \"miyu\"], \"axis_intersection_set_sha256\": \"193048c6f2ced194209d97dc96a8f58b0d8026f78c823530726e0979427788b5\", \"before_count\": 272, \"before_refs\": [\"airi\", \"airi_band\", \"akane\", \"akane_bunny_girl\", \"akane_school_uniform\", \"akari\", \"akari_new_year\", \"ako\", \"ako_dress\", \"aoba\", \"aris\", \"aris_battle\", \"aris_maid\", \"aru\", \"aru_dress\", \"aru_new_year\", \"asuna\", \"asuna_bunny_girl\", \"asuna_school_uniform\", \"atsuko\", \"atsuko_swimsuit\", \"ayane\", \"ayane_swimsuit\", \"azusa\", \"azusa_swimsuit\", \"cherino\", \"cherino_hot_springs\", \"chiaki\", \"chiaki_swimsuit\", \"chihiro\", \"chinatsu\", \"chinatsu_hot_springs\", \"chise\", \"chise_swimsuit\", \"eimi\", \"eimi_battle\", \"eimi_swimsuit\", \"eri\", \"erika\", \"fubuki\", \"fubuki_swimsuit\", \"fuuka\", \"fuuka_new_year\", \"fuyu\", \"hanae\", \"hanae_christmas\", \"hanako\", \"hanako_swimsuit\", \"hare\", \"hare_camping\", \"haruka\", \"haruka_dress\", \"haruka_new_year\", \"haruna\", \"haruna_new_year\", \"haruna_sportswear\", \"hasumi\", \"hasumi_sportswear\", \"hasumi_swimsuit\", \"hatsune_miku\", \"hibiki\", \"hibiki_cheerleader\", \"hifumi\", \"hifumi_swimsuit\", \"hikari\", \"himari\", \"himari_battle\", \"hina\", \"hina_dress\", \"hina_swimsuit\", \"hinata\", \"hinata_swimsuit\", \"hiyori\", \"hiyori_swimsuit\", \"hoshino\", \"hoshino_battle\", \"hoshino_battle#2\", \"hoshino_swimsuit\", \"ibuki\", \"ibuki_swimsuit\", \"ichika\", \"ichika_swimsuit\", \"iori\", \"iori_swimsuit\", \"iroha\", \"iroha_swimsuit\", \"izumi\", \"izumi_new_year\", \"izumi_swimsuit\", \"izuna\", \"izuna_swimsuit\", \"junko\", \"junko_new_year\", \"juri\", \"juri_part_timer\", \"kaede\", \"kaho\", \"kanna\", \"kanna_swimsuit\", \"kanoe\", \"karin\", \"karin_bunny_girl\", \"karin_school_uniform\", \"kasumi\", \"kayoko\", \"kayoko_dress\", \"kayoko_new_year\", \"kazusa\", \"kazusa_band\", \"kei\", \"kikyou\", \"kikyou_swimsuit\", \"kirara\", \"kirino\", \"kirino_swimsuit\", \"kisaki\", \"kisaki_swimsuit\", \"koharu\", \"koharu_swimsuit\", \"kokona\", \"konoka\", \"kotama\", \"kotama_camping\", \"kotori\", \"kotori_cheerleader\", \"koyuki\", \"koyuki_pajama\", \"kurumi\", \"maki\", \"maki_camping\", \"makoto\", \"makoto_swimsuit\", \"mari\", \"mari_idol\", \"mari_sportswear\", \"marina\", \"marina_qipao\", \"mashiro\", \"mashiro_swimsuit\", \"megu\", \"meru\", \"michiru\", \"michiru_dress\", \"midori\", \"midori_maid\", \"mika\", \"mika_swimsuit\", \"mimori\", \"mimori_swimsuit\", \"mina\", \"mine\", \"mine_idol\", \"minori\", \"misaka_mikoto\", \"misaki\", \"misaki_swimsuit\", \"miyako\", \"miyako_swimsuit\", \"miyo\", \"miyu\", \"miyu_swimsuit\", \"moe\", \"moe_swimsuit\", \"momiji\", \"momoi\", \"momoi_maid\", \"mutsuki\", \"mutsuki_dress\", \"mutsuki_new_year\", \"nagisa\", \"nagisa_swimsuit\", \"nagusa\", \"nagusa_swimsuit\", \"natsu\", \"natsu_band\", \"neru\", \"neru_bunny_girl\", \"neru_school_uniform\", \"niko\", \"niya\", \"noa\", \"noa_pajama\", \"nodoka\", \"nodoka_hot_springs\", \"nonomi\", \"nonomi_swimsuit\", \"nozomi\", \"otogi\", \"pina\", \"pina_guide\", \"rabu\", \"rei\", \"reijo\", \"reisa\", \"reisa_magical\", \"rena\", \"renge\", \"renge_swimsuit\", \"rio\", \"rio_battle\", \"ritsu\", \"rumi\", \"saki\", \"saki_swimsuit\", \"sakurako\", \"sakurako_idol\", \"saori\", \"saori_dress\", \"saori_swimsuit\", \"saten_ruiko\", \"satsuki\", \"satsuki_swimsuit\", \"saya\", \"saya_casual\", \"seia\", \"seia_swimsuit\", \"sena\", \"sena_casual\", \"serika\", \"serika_new_year\", \"serika_swimsuit\", \"serina\", \"serina_christmas\", \"shigure\", \"shigure_hot_springs\", \"shimiko\", \"shiroko\", \"shiroko_riding\", \"shiroko_swimsuit\", \"shiroko_terror\", \"shizuko\", \"shizuko_swimsuit\", \"shoukouhou_misaki\", \"shun\", \"shun_kid\", \"shun_swimsuit\", \"shun_swimsuit#2\", \"subaru\", \"sumire\", \"sumire_part_timer\", \"suzumi\", \"suzumi_magical\", \"takane\", \"toki\", \"toki_battle\", \"toki_bunny_girl\", \"tomoe\", \"tomoe_qipao\", \"tsubaki\", \"tsubaki_guide\", \"tsukuyo\", \"tsukuyo_dress\", \"tsurugi\", \"tsurugi_swimsuit\", \"ui\", \"ui_swimsuit\", \"umika\", \"utaha\", \"utaha_cheerleader\", \"wakamo\", \"wakamo_swimsuit\", \"yakumo\", \"yoshimi\", \"yoshimi_band\", \"yukari\", \"yukari_swimsuit\", \"yuuka\", \"yuuka_pajama\", \"yuuka_sportswear\", \"yuzu\", \"yuzu_battle\", \"yuzu_maid\"], \"before_set_sha256\": \"5e3a414a8b7025799a51d914c38b25b8074134c78bf1e26432f6d35a638ee39a\", \"conditional_match\": {\"margin\": 0.27947998933369644, \"runner_exists\": true, \"runner_margin\": 0.27947998933369644, \"score\": 0.9878141737018882, \"student_ref\": \"miyu\"}, \"conservative_override_refs\": [], \"conservative_retained_refs\": [], \"contract\": \"student-attribute-prefilter-v1\", \"effective_after_count\": 2, \"effective_name_scope\": \"attribute_conditioned\", \"effective_refs\": [\"kotori\", \"miyu\"], \"effective_set_sha256\": \"193048c6f2ced194209d97dc96a8f58b0d8026f78c823530726e0979427788b5\", \"evidence_schema_version\": 2, \"fallback\": false, \"fallback_history\": [], \"fallback_reason\": null, \"final_candidate_filter_applied\": true, \"final_fallback_reason\": null, \"global_match\": {\"margin\": 0.07451987450072628, \"runner_exists\": true, \"runner_margin\": 0.07451987450072628, \"score\": 0.9878141737018882, \"student_ref\": \"miyu\"}, \"initial_candidate_filter_applied\": true, \"initial_fallback_reason\": null, \"margin_scope\": \"attribute_conditioned\", \"metadata_issues\": [], \"metadata_sha256\": \"21034b5b5715b208d93e663b20e85ed3019661c3981222073371e9bc1ea842d2\", \"narrowed\": true, \"portrait_after_count\": 2, \"portrait_before_count\": 272, \"portrait_filter_applied\": true, \"portrait_singleton_handling\": \"not_singleton\", \"proposed_after_count\": 2, \"proposed_refs\": [\"kotori\", \"miyu\"], \"proposed_set_sha256\": \"193048c6f2ced194209d97dc96a8f58b0d8026f78c823530726e0979427788b5\", \"singleton_handling\": \"not_singleton\", \"used_attributes\": {\"attack_type\": \"piercing\", \"combat_class\": \"striker\", \"defense_type\": \"light\", \"position\": \"back\", \"role\": \"supporter\"}, \"version\": 1}], \"conditional_match\": {\"margin\": 0.27947998933369644, \"runner_exists\": true, \"runner_margin\": 0.27947998933369644, \"score\": 0.9878141737018882, \"student_ref\": \"miyu\"}, \"conservative_override_refs\": [], \"conservative_retained_refs\": [], \"contract\": \"student-attribute-prefilter-v1\", \"effective_after_count\": 2, \"effective_name_scope\": \"attribute_conditioned\", \"effective_refs\": [\"kotori\", \"miyu\"], \"effective_set_sha256\": \"193048c6f2ced194209d97dc96a8f58b0d8026f78c823530726e0979427788b5\", \"evidence_schema_version\": 2, \"fallback\": false, \"fallback_history\": [], \"fallback_reason\": null, \"final_candidate_filter_applied\": true, \"final_fallback_reason\": null, \"global_match\": {\"margin\": 0.07451987450072628, \"runner_exists\": true, \"runner_margin\": 0.07451987450072628, \"score\": 0.9878141737018882, \"student_ref\": \"miyu\"}, \"initial_candidate_filter_applied\": true, \"initial_fallback_reason\": null, \"margin_scope\": \"attribute_conditioned\", \"metadata_issues\": [], \"metadata_sha256\": \"21034b5b5715b208d93e663b20e85ed3019661c3981222073371e9bc1ea842d2\", \"narrowed\": true, \"portrait_after_count\": 2, \"portrait_before_count\": 272, \"portrait_filter_applied\": true, \"portrait_singleton_handling\": \"not_singleton\", \"proposed_after_count\": 2, \"proposed_refs\": [\"kotori\", \"miyu\"], \"proposed_set_sha256\": \"193048c6f2ced194209d97dc96a8f58b0d8026f78c823530726e0979427788b5\", \"singleton_handling\": \"not_singleton\", \"used_attributes\": {\"attack_type\": \"piercing\", \"combat_class\": \"striker\", \"defense_type\": \"light\", \"position\": \"back\", \"role\": \"supporter\"}, \"version\": 1}",
+     "source": "student_attribute_prefilter",
+     "status": "ok"
+    }
+   ],
+   "payload": {
+    "provenance": {
+     "bond_rank": "relationship_rank_studio_position_bank",
+     "combat_atk": "basic_combat_digit",
+     "combat_def": "basic_combat_digit",
+     "combat_heal": "basic_combat_digit",
+     "combat_hp": "basic_combat_digit",
+     "equip1": "equipment_empty_dot",
+     "equip2": "student_level_unlock_rule",
+     "equip3": "student_level_unlock_rule",
+     "equip4": "favorite_growth_lock",
+     "ex_skill": "basic_skill_combined",
+     "level": "student_level_studio_position_bank",
+     "skill1": "basic_skill_combined",
+     "skill2": "basic_skill_combined",
+     "skill3": "basic_skill_combined",
+     "stat_atk": "potential_gate",
+     "stat_heal": "potential_gate",
+     "stat_hp": "potential_gate",
+     "student_id": "student_texture_template",
+     "student_star": "basic_star_color",
+     "weapon_state": "student_star_gate"
+    },
+    "student_id": "miyu",
+    "values": {
+     "bond_rank": 2,
+     "combat_atk": 407,
+     "combat_def": 18,
+     "combat_heal": 1734,
+     "combat_hp": 3051,
+     "equip1": "empty",
+     "equip2": "level_locked",
+     "equip3": "level_locked",
+     "equip4": "love_locked",
+     "ex_skill": 1,
+     "level": 1,
+     "skill1": 1,
+     "skill2": 1,
+     "skill3": 1,
+     "stat_atk": 0,
+     "stat_heal": 0,
+     "stat_hp": 0,
+     "student_star": 3,
+     "weapon_state": "no_weapon_system"
+    },
+    "version": 1
+   },
+   "review_required": false
+  }
+ ],
+ "scenario": "student_single_miyu_1280",
+ "screens_captured": [
+  "basic"
+ ]
+}

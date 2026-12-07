@@ -1,0 +1,42 @@
+# Tutorial replay PNGs must retain their binary signature and payload.
+contracts/fixtures/tutorial_practice/*.png binary
+
+# Preserve the audited X4 JSON bytes across checkout newline settings.
+# Historical tutorial inputs are immutable, byte-pinned handoff fixtures.
+# Allow their original CRLF while retaining the normal whitespace checks.
+backend/data/tutorial/v1/*.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+contracts/fixtures/tutorial_practice/*.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+contracts/fixtures/startup_user_data_v1_examples.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+contracts/protocol-error-v1.schema.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+contracts/repository-protocol-v1.schema.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+contracts/startup-practice-v1.schema.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+
+# X8 synthetic lock images and their exact-byte recognition inventories.
+backend/assets/recognition/v1/templates/student_weapon/lock/*.png binary
+backend/tests/fixtures/student_weapon_unlock_x8/*.png binary
+backend/assets/recognition/v1/regions/student_weapon_regions.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+backend/assets/recognition/v1/student_weapon_manifest.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+backend/tests/fixtures/student_weapon_unlock_x8/manifest.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+
+# F9 generated detail regions are verified against the exact published bytes.
+backend/assets/recognition/v1/regions/inventory_detail_f9_regions.json -text
+backend/assets/recognition/v1/inventory_detail_f9_manifest.json -text
+
+# The F3 geometry uses its original registered CRLF bytes, the generated manifest uses LF.
+backend/assets/recognition/v1/regions/student_potential_regions.json text eol=crlf
+backend/assets/recognition/v1/student_potential_manifest.json text eol=lf
+
+# Recognition assets and the metadata bound to the student portrait pack are byte-pinned.
+backend/assets/recognition/v1/regions/student_identity_regions.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+backend/assets/recognition/v1/regions/tactical_lobby_regions.json text eol=lf
+backend/assets/recognition/v1/templates/generated/student_static/v1/manifest.json text eol=lf
+backend/assets/recognition/v1/templates/generated/student_static/v1/manifest.sha256 text eol=lf
+backend/assets/recognition/v1/templates/student_equipment/basic_tier_inner_rois.json text eol=lf
+backend/data/metadata/v1/student_catalog.json text eol=lf
+
+# R-48: the converter provenance record keeps the exact bytes OW-L published (CRLF).
+docs/plana-converter/sources.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+
+# Public tree (CF 12-07): recognition assets keep the exact bytes their manifests pin, whatever the
+# receiver's core.autocrlf is. This line comes last so it overrides the text/eol lines above.
+backend/assets/recognition/** -text

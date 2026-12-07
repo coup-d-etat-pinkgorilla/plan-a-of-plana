@@ -1,0 +1,1501 @@
+{
+  "version": 1,
+  "resume_effect_version": 1,
+  "cases": [
+    {
+      "name": "continue",
+      "scan_kind": "student",
+      "opted_in": true,
+      "timeline": [
+        {
+          "protocol": 1,
+          "type": "request",
+          "method": "scanner.session.start",
+          "payload": {
+            "scan_kind": "student",
+            "target_id": "synthetic-target",
+            "input_policy": "cooperative_sections_v1",
+            "resume_effect_version": 1
+          },
+          "id": "sf1r"
+        },
+        {
+          "protocol": 1,
+          "type": "response",
+          "method": "scanner.session.start",
+          "payload": {
+            "session_id": "synthetic-sf1r-continue",
+            "generation": 1,
+            "scan_kind": "student",
+            "input_policy": "cooperative_sections_v1",
+            "student_scan_mode": "single",
+            "resume_effect_version": 1
+          },
+          "id": "sf1r"
+        },
+        {
+          "protocol": 1,
+          "type": "response",
+          "method": "scanner.session.pause",
+          "payload": {
+            "accepted": true,
+            "control_state": "pause_requested",
+            "reason": "user",
+            "terminal": null,
+            "resume_effect": "unknown"
+          },
+          "id": "sf1r"
+        },
+        {
+          "protocol": 1,
+          "type": "response",
+          "method": "scanner.session.snapshot",
+          "payload": {
+            "session_id": "synthetic-sf1r-continue",
+            "generation": 1,
+            "scan_kind": "student",
+            "last_sequence": 0,
+            "events": [],
+            "candidates": [],
+            "input_policy": "cooperative_sections_v1",
+            "input_section": null,
+            "control_state": "pause_requested",
+            "reason": "user",
+            "terminal": null,
+            "resume_effect_version": 1,
+            "resume_effect": "unknown"
+          },
+          "id": "sf1r"
+        },
+        {
+          "protocol": 1,
+          "type": "event",
+          "method": "scanner.session.event",
+          "payload": {
+            "session_id": "synthetic-sf1r-continue",
+            "generation": 1,
+            "sequence": 1,
+            "scan_kind": "student",
+            "event_kind": "paused",
+            "reason": "user",
+            "resume_effect": "continue"
+          }
+        },
+        {
+          "protocol": 1,
+          "type": "response",
+          "method": "scanner.session.pause",
+          "payload": {
+            "accepted": false,
+            "control_state": "paused",
+            "reason": "user",
+            "terminal": null,
+            "resume_effect": "continue"
+          },
+          "id": "sf1r"
+        },
+        {
+          "protocol": 1,
+          "type": "response",
+          "method": "scanner.session.snapshot",
+          "payload": {
+            "session_id": "synthetic-sf1r-continue",
+            "generation": 1,
+            "scan_kind": "student",
+            "last_sequence": 1,
+            "events": [
+              {
+                "protocol": 1,
+                "type": "event",
+                "method": "scanner.session.event",
+                "payload": {
+                  "session_id": "synthetic-sf1r-continue",
+                  "generation": 1,
+                  "sequence": 1,
+                  "scan_kind": "student",
+                  "event_kind": "paused",
+                  "reason": "user",
+                  "resume_effect": "continue"
+                }
+              }
+            ],
+            "candidates": [],
+            "input_policy": "cooperative_sections_v1",
+            "input_section": null,
+            "control_state": "paused",
+            "reason": "user",
+            "terminal": null,
+            "resume_effect_version": 1,
+            "resume_effect": "continue"
+          },
+          "id": "sf1r"
+        },
+        {
+          "protocol": 1,
+          "type": "response",
+          "method": "scanner.session.resume",
+          "payload": {
+            "accepted": false,
+            "control_state": "paused",
+            "reason": "target_minimized",
+            "terminal": null,
+            "resume_effect": "continue"
+          },
+          "id": "sf1r"
+        },
+        {
+          "protocol": 1,
+          "type": "response",
+          "method": "scanner.session.snapshot",
+          "payload": {
+            "session_id": "synthetic-sf1r-continue",
+            "generation": 1,
+            "scan_kind": "student",
+            "last_sequence": 1,
+            "events": [
+              {
+                "protocol": 1,
+                "type": "event",
+                "method": "scanner.session.event",
+                "payload": {
+                  "session_id": "synthetic-sf1r-continue",
+                  "generation": 1,
+                  "sequence": 1,
+                  "scan_kind": "student",
+                  "event_kind": "paused",
+                  "reason": "user",
+                  "resume_effect": "continue"
+                }
+              }
+            ],
+            "candidates": [],
+            "input_policy": "cooperative_sections_v1",
+            "input_section": null,
+            "control_state": "paused",
+            "reason": "target_minimized",
+            "terminal": null,
+            "resume_effect_version": 1,
+            "resume_effect": "continue"
+          },
+          "id": "sf1r"
+        },
+        {
+          "protocol": 1,
+          "type": "event",
+          "method": "scanner.session.event",
+          "payload": {
+            "session_id": "synthetic-sf1r-continue",
+            "generation": 1,
+            "sequence": 2,
+            "scan_kind": "student",
+            "event_kind": "resumed",
+            "reason": null
+          }
+        },
+        {
+          "protocol": 1,
+          "type": "response",
+          "method": "scanner.session.resume",
+          "payload": {
+            "accepted": true,
+            "control_state": "running",
+            "reason": null,
+            "terminal": null
+          },
+          "id": "sf1r"
+        },
+        {
+          "protocol": 1,
+          "type": "response",
+          "method": "scanner.session.snapshot",
+          "payload": {
+            "session_id": "synthetic-sf1r-continue",
+            "generation": 1,
+            "scan_kind": "student",
+            "last_sequence": 2,
+            "events": [
+              {
+                "protocol": 1,
+                "type": "event",
+                "method": "scanner.session.event",
+                "payload": {
+                  "session_id": "synthetic-sf1r-continue",
+                  "generation": 1,
+                  "sequence": 1,
+                  "scan_kind": "student",
+                  "event_kind": "paused",
+                  "reason": "user",
+                  "resume_effect": "continue"
+                }
+              },
+              {
+                "protocol": 1,
+                "type": "event",
+                "method": "scanner.session.event",
+                "payload": {
+                  "session_id": "synthetic-sf1r-continue",
+                  "generation": 1,
+                  "sequence": 2,
+                  "scan_kind": "student",
+                  "event_kind": "resumed",
+                  "reason": null
+                }
+              }
+            ],
+            "candidates": [],
+            "input_policy": "cooperative_sections_v1",
+            "input_section": null,
+            "control_state": "running",
+            "reason": null,
+            "terminal": null,
+            "resume_effect_version": 1
+          },
+          "id": "sf1r"
+        }
+      ]
+    },
+    {
+      "name": "reapprove",
+      "scan_kind": "student",
+      "opted_in": true,
+      "timeline": [
+        {
+          "protocol": 1,
+          "type": "request",
+          "method": "scanner.session.start",
+          "payload": {
+            "scan_kind": "student",
+            "target_id": "synthetic-target",
+            "input_policy": "cooperative_sections_v1",
+            "resume_effect_version": 1
+          },
+          "id": "sf1r"
+        },
+        {
+          "protocol": 1,
+          "type": "response",
+          "method": "scanner.session.start",
+          "payload": {
+            "session_id": "synthetic-sf1r-reapprove",
+            "generation": 1,
+            "scan_kind": "student",
+            "input_policy": "cooperative_sections_v1",
+            "student_scan_mode": "single",
+            "resume_effect_version": 1
+          },
+          "id": "sf1r"
+        },
+        {
+          "protocol": 1,
+          "type": "response",
+          "method": "scanner.session.pause",
+          "payload": {
+            "accepted": true,
+            "control_state": "pause_requested",
+            "reason": "input_section_expired",
+            "terminal": null,
+            "resume_effect": "unknown"
+          },
+          "id": "sf1r"
+        },
+        {
+          "protocol": 1,
+          "type": "response",
+          "method": "scanner.session.snapshot",
+          "payload": {
+            "session_id": "synthetic-sf1r-reapprove",
+            "generation": 1,
+            "scan_kind": "student",
+            "last_sequence": 0,
+            "events": [],
+            "candidates": [],
+            "input_policy": "cooperative_sections_v1",
+            "input_section": null,
+            "control_state": "pause_requested",
+            "reason": "input_section_expired",
+            "terminal": null,
+            "resume_effect_version": 1,
+            "resume_effect": "unknown"
+          },
+          "id": "sf1r"
+        },
+        {
+          "protocol": 1,
+          "type": "event",
+          "method": "scanner.session.event",
+          "payload": {
+            "session_id": "synthetic-sf1r-reapprove",
+            "generation": 1,
+            "sequence": 1,
+            "scan_kind": "student",
+            "event_kind": "paused",
+            "reason": "input_section_expired",
+            "resume_effect": "reapprove"
+          }
+        },
+        {
+          "protocol": 1,
+          "type": "response",
+          "method": "scanner.session.pause",
+          "payload": {
+            "accepted": false,
+            "control_state": "paused",
+            "reason": "input_section_expired",
+            "terminal": null,
+            "resume_effect": "reapprove"
+          },
+          "id": "sf1r"
+        },
+        {
+          "protocol": 1,
+          "type": "response",
+          "method": "scanner.session.snapshot",
+          "payload": {
+            "session_id": "synthetic-sf1r-reapprove",
+            "generation": 1,
+            "scan_kind": "student",
+            "last_sequence": 1,
+            "events": [
+              {
+                "protocol": 1,
+                "type": "event",
+                "method": "scanner.session.event",
+                "payload": {
+                  "session_id": "synthetic-sf1r-reapprove",
+                  "generation": 1,
+                  "sequence": 1,
+                  "scan_kind": "student",
+                  "event_kind": "paused",
+                  "reason": "input_section_expired",
+                  "resume_effect": "reapprove"
+                }
+              }
+            ],
+            "candidates": [],
+            "input_policy": "cooperative_sections_v1",
+            "input_section": null,
+            "control_state": "paused",
+            "reason": "input_section_expired",
+            "terminal": null,
+            "resume_effect_version": 1,
+            "resume_effect": "reapprove"
+          },
+          "id": "sf1r"
+        },
+        {
+          "protocol": 1,
+          "type": "response",
+          "method": "scanner.session.resume",
+          "payload": {
+            "accepted": false,
+            "control_state": "paused",
+            "reason": "target_minimized",
+            "terminal": null,
+            "resume_effect": "reapprove"
+          },
+          "id": "sf1r"
+        },
+        {
+          "protocol": 1,
+          "type": "response",
+          "method": "scanner.session.snapshot",
+          "payload": {
+            "session_id": "synthetic-sf1r-reapprove",
+            "generation": 1,
+            "scan_kind": "student",
+            "last_sequence": 1,
+            "events": [
+              {
+                "protocol": 1,
+                "type": "event",
+                "method": "scanner.session.event",
+                "payload": {
+                  "session_id": "synthetic-sf1r-reapprove",
+                  "generation": 1,
+                  "sequence": 1,
+                  "scan_kind": "student",
+                  "event_kind": "paused",
+                  "reason": "input_section_expired",
+                  "resume_effect": "reapprove"
+                }
+              }
+            ],
+            "candidates": [],
+            "input_policy": "cooperative_sections_v1",
+            "input_section": null,
+            "control_state": "paused",
+            "reason": "target_minimized",
+            "terminal": null,
+            "resume_effect_version": 1,
+            "resume_effect": "reapprove"
+          },
+          "id": "sf1r"
+        },
+        {
+          "protocol": 1,
+          "type": "event",
+          "method": "scanner.session.event",
+          "payload": {
+            "session_id": "synthetic-sf1r-reapprove",
+            "generation": 1,
+            "sequence": 2,
+            "scan_kind": "student",
+            "event_kind": "resumed",
+            "reason": null
+          }
+        },
+        {
+          "protocol": 1,
+          "type": "response",
+          "method": "scanner.session.resume",
+          "payload": {
+            "accepted": true,
+            "control_state": "running",
+            "reason": null,
+            "terminal": null
+          },
+          "id": "sf1r"
+        },
+        {
+          "protocol": 1,
+          "type": "response",
+          "method": "scanner.session.snapshot",
+          "payload": {
+            "session_id": "synthetic-sf1r-reapprove",
+            "generation": 1,
+            "scan_kind": "student",
+            "last_sequence": 2,
+            "events": [
+              {
+                "protocol": 1,
+                "type": "event",
+                "method": "scanner.session.event",
+                "payload": {
+                  "session_id": "synthetic-sf1r-reapprove",
+                  "generation": 1,
+                  "sequence": 1,
+                  "scan_kind": "student",
+                  "event_kind": "paused",
+                  "reason": "input_section_expired",
+                  "resume_effect": "reapprove"
+                }
+              },
+              {
+                "protocol": 1,
+                "type": "event",
+                "method": "scanner.session.event",
+                "payload": {
+                  "session_id": "synthetic-sf1r-reapprove",
+                  "generation": 1,
+                  "sequence": 2,
+                  "scan_kind": "student",
+                  "event_kind": "resumed",
+                  "reason": null
+                }
+              }
+            ],
+            "candidates": [],
+            "input_policy": "cooperative_sections_v1",
+            "input_section": null,
+            "control_state": "running",
+            "reason": null,
+            "terminal": null,
+            "resume_effect_version": 1
+          },
+          "id": "sf1r"
+        }
+      ]
+    },
+    {
+      "name": "terminal",
+      "scan_kind": "student",
+      "opted_in": true,
+      "timeline": [
+        {
+          "protocol": 1,
+          "type": "request",
+          "method": "scanner.session.start",
+          "payload": {
+            "scan_kind": "student",
+            "target_id": "synthetic-target",
+            "input_policy": "cooperative_sections_v1",
+            "resume_effect_version": 1
+          },
+          "id": "sf1r"
+        },
+        {
+          "protocol": 1,
+          "type": "response",
+          "method": "scanner.session.start",
+          "payload": {
+            "session_id": "synthetic-sf1r-terminal",
+            "generation": 1,
+            "scan_kind": "student",
+            "input_policy": "cooperative_sections_v1",
+            "student_scan_mode": "single",
+            "resume_effect_version": 1
+          },
+          "id": "sf1r"
+        },
+        {
+          "protocol": 1,
+          "type": "response",
+          "method": "scanner.session.pause",
+          "payload": {
+            "accepted": true,
+            "control_state": "pause_requested",
+            "reason": "input_focus_changed",
+            "terminal": null,
+            "resume_effect": "unknown"
+          },
+          "id": "sf1r"
+        },
+        {
+          "protocol": 1,
+          "type": "response",
+          "method": "scanner.session.snapshot",
+          "payload": {
+            "session_id": "synthetic-sf1r-terminal",
+            "generation": 1,
+            "scan_kind": "student",
+            "last_sequence": 0,
+            "events": [],
+            "candidates": [],
+            "input_policy": "cooperative_sections_v1",
+            "input_section": null,
+            "control_state": "pause_requested",
+            "reason": "input_focus_changed",
+            "terminal": null,
+            "resume_effect_version": 1,
+            "resume_effect": "unknown"
+          },
+          "id": "sf1r"
+        },
+        {
+          "protocol": 1,
+          "type": "event",
+          "method": "scanner.session.event",
+          "payload": {
+            "session_id": "synthetic-sf1r-terminal",
+            "generation": 1,
+            "sequence": 1,
+            "scan_kind": "student",
+            "event_kind": "paused",
+            "reason": "input_focus_changed",
+            "resume_effect": "terminal"
+          }
+        },
+        {
+          "protocol": 1,
+          "type": "response",
+          "method": "scanner.session.pause",
+          "payload": {
+            "accepted": false,
+            "control_state": "paused",
+            "reason": "input_focus_changed",
+            "terminal": null,
+            "resume_effect": "terminal"
+          },
+          "id": "sf1r"
+        },
+        {
+          "protocol": 1,
+          "type": "response",
+          "method": "scanner.session.snapshot",
+          "payload": {
+            "session_id": "synthetic-sf1r-terminal",
+            "generation": 1,
+            "scan_kind": "student",
+            "last_sequence": 1,
+            "events": [
+              {
+                "protocol": 1,
+                "type": "event",
+                "method": "scanner.session.event",
+                "payload": {
+                  "session_id": "synthetic-sf1r-terminal",
+                  "generation": 1,
+                  "sequence": 1,
+                  "scan_kind": "student",
+                  "event_kind": "paused",
+                  "reason": "input_focus_changed",
+                  "resume_effect": "terminal"
+                }
+              }
+            ],
+            "candidates": [],
+            "input_policy": "cooperative_sections_v1",
+            "input_section": null,
+            "control_state": "paused",
+            "reason": "input_focus_changed",
+            "terminal": null,
+            "resume_effect_version": 1,
+            "resume_effect": "terminal"
+          },
+          "id": "sf1r"
+        },
+        {
+          "protocol": 1,
+          "type": "response",
+          "method": "scanner.session.resume",
+          "payload": {
+            "accepted": false,
+            "control_state": "paused",
+            "reason": "target_minimized",
+            "terminal": null,
+            "resume_effect": "terminal"
+          },
+          "id": "sf1r"
+        },
+        {
+          "protocol": 1,
+          "type": "response",
+          "method": "scanner.session.snapshot",
+          "payload": {
+            "session_id": "synthetic-sf1r-terminal",
+            "generation": 1,
+            "scan_kind": "student",
+            "last_sequence": 1,
+            "events": [
+              {
+                "protocol": 1,
+                "type": "event",
+                "method": "scanner.session.event",
+                "payload": {
+                  "session_id": "synthetic-sf1r-terminal",
+                  "generation": 1,
+                  "sequence": 1,
+                  "scan_kind": "student",
+                  "event_kind": "paused",
+                  "reason": "input_focus_changed",
+                  "resume_effect": "terminal"
+                }
+              }
+            ],
+            "candidates": [],
+            "input_policy": "cooperative_sections_v1",
+            "input_section": null,
+            "control_state": "paused",
+            "reason": "target_minimized",
+            "terminal": null,
+            "resume_effect_version": 1,
+            "resume_effect": "terminal"
+          },
+          "id": "sf1r"
+        },
+        {
+          "protocol": 1,
+          "type": "event",
+          "method": "scanner.session.event",
+          "payload": {
+            "session_id": "synthetic-sf1r-terminal",
+            "generation": 1,
+            "sequence": 2,
+            "scan_kind": "student",
+            "event_kind": "resumed",
+            "reason": null
+          }
+        },
+        {
+          "protocol": 1,
+          "type": "response",
+          "method": "scanner.session.resume",
+          "payload": {
+            "accepted": true,
+            "control_state": "running",
+            "reason": null,
+            "terminal": null
+          },
+          "id": "sf1r"
+        },
+        {
+          "protocol": 1,
+          "type": "response",
+          "method": "scanner.session.snapshot",
+          "payload": {
+            "session_id": "synthetic-sf1r-terminal",
+            "generation": 1,
+            "scan_kind": "student",
+            "last_sequence": 2,
+            "events": [
+              {
+                "protocol": 1,
+                "type": "event",
+                "method": "scanner.session.event",
+                "payload": {
+                  "session_id": "synthetic-sf1r-terminal",
+                  "generation": 1,
+                  "sequence": 1,
+                  "scan_kind": "student",
+                  "event_kind": "paused",
+                  "reason": "input_focus_changed",
+                  "resume_effect": "terminal"
+                }
+              },
+              {
+                "protocol": 1,
+                "type": "event",
+                "method": "scanner.session.event",
+                "payload": {
+                  "session_id": "synthetic-sf1r-terminal",
+                  "generation": 1,
+                  "sequence": 2,
+                  "scan_kind": "student",
+                  "event_kind": "resumed",
+                  "reason": null
+                }
+              }
+            ],
+            "candidates": [],
+            "input_policy": "cooperative_sections_v1",
+            "input_section": null,
+            "control_state": "running",
+            "reason": null,
+            "terminal": null,
+            "resume_effect_version": 1
+          },
+          "id": "sf1r"
+        }
+      ]
+    },
+    {
+      "name": "unknown",
+      "scan_kind": "student",
+      "opted_in": true,
+      "timeline": [
+        {
+          "protocol": 1,
+          "type": "request",
+          "method": "scanner.session.start",
+          "payload": {
+            "scan_kind": "student",
+            "target_id": "synthetic-target",
+            "input_policy": "cooperative_sections_v1",
+            "resume_effect_version": 1
+          },
+          "id": "sf1r"
+        },
+        {
+          "protocol": 1,
+          "type": "response",
+          "method": "scanner.session.start",
+          "payload": {
+            "session_id": "synthetic-sf1r-unknown",
+            "generation": 1,
+            "scan_kind": "student",
+            "input_policy": "cooperative_sections_v1",
+            "student_scan_mode": "single",
+            "resume_effect_version": 1
+          },
+          "id": "sf1r"
+        },
+        {
+          "protocol": 1,
+          "type": "response",
+          "method": "scanner.session.pause",
+          "payload": {
+            "accepted": true,
+            "control_state": "pause_requested",
+            "reason": "user",
+            "terminal": null,
+            "resume_effect": "unknown"
+          },
+          "id": "sf1r"
+        },
+        {
+          "protocol": 1,
+          "type": "response",
+          "method": "scanner.session.snapshot",
+          "payload": {
+            "session_id": "synthetic-sf1r-unknown",
+            "generation": 1,
+            "scan_kind": "student",
+            "last_sequence": 0,
+            "events": [],
+            "candidates": [],
+            "input_policy": "cooperative_sections_v1",
+            "input_section": null,
+            "control_state": "pause_requested",
+            "reason": "user",
+            "terminal": null,
+            "resume_effect_version": 1,
+            "resume_effect": "unknown"
+          },
+          "id": "sf1r"
+        },
+        {
+          "protocol": 1,
+          "type": "event",
+          "method": "scanner.session.event",
+          "payload": {
+            "session_id": "synthetic-sf1r-unknown",
+            "generation": 1,
+            "sequence": 1,
+            "scan_kind": "student",
+            "event_kind": "paused",
+            "reason": "user",
+            "resume_effect": "unknown"
+          }
+        },
+        {
+          "protocol": 1,
+          "type": "response",
+          "method": "scanner.session.pause",
+          "payload": {
+            "accepted": false,
+            "control_state": "paused",
+            "reason": "user",
+            "terminal": null,
+            "resume_effect": "unknown"
+          },
+          "id": "sf1r"
+        },
+        {
+          "protocol": 1,
+          "type": "response",
+          "method": "scanner.session.snapshot",
+          "payload": {
+            "session_id": "synthetic-sf1r-unknown",
+            "generation": 1,
+            "scan_kind": "student",
+            "last_sequence": 1,
+            "events": [
+              {
+                "protocol": 1,
+                "type": "event",
+                "method": "scanner.session.event",
+                "payload": {
+                  "session_id": "synthetic-sf1r-unknown",
+                  "generation": 1,
+                  "sequence": 1,
+                  "scan_kind": "student",
+                  "event_kind": "paused",
+                  "reason": "user",
+                  "resume_effect": "unknown"
+                }
+              }
+            ],
+            "candidates": [],
+            "input_policy": "cooperative_sections_v1",
+            "input_section": null,
+            "control_state": "paused",
+            "reason": "user",
+            "terminal": null,
+            "resume_effect_version": 1,
+            "resume_effect": "unknown"
+          },
+          "id": "sf1r"
+        },
+        {
+          "protocol": 1,
+          "type": "response",
+          "method": "scanner.session.resume",
+          "payload": {
+            "accepted": false,
+            "control_state": "paused",
+            "reason": "target_minimized",
+            "terminal": null,
+            "resume_effect": "unknown"
+          },
+          "id": "sf1r"
+        },
+        {
+          "protocol": 1,
+          "type": "response",
+          "method": "scanner.session.snapshot",
+          "payload": {
+            "session_id": "synthetic-sf1r-unknown",
+            "generation": 1,
+            "scan_kind": "student",
+            "last_sequence": 1,
+            "events": [
+              {
+                "protocol": 1,
+                "type": "event",
+                "method": "scanner.session.event",
+                "payload": {
+                  "session_id": "synthetic-sf1r-unknown",
+                  "generation": 1,
+                  "sequence": 1,
+                  "scan_kind": "student",
+                  "event_kind": "paused",
+                  "reason": "user",
+                  "resume_effect": "unknown"
+                }
+              }
+            ],
+            "candidates": [],
+            "input_policy": "cooperative_sections_v1",
+            "input_section": null,
+            "control_state": "paused",
+            "reason": "target_minimized",
+            "terminal": null,
+            "resume_effect_version": 1,
+            "resume_effect": "unknown"
+          },
+          "id": "sf1r"
+        },
+        {
+          "protocol": 1,
+          "type": "event",
+          "method": "scanner.session.event",
+          "payload": {
+            "session_id": "synthetic-sf1r-unknown",
+            "generation": 1,
+            "sequence": 2,
+            "scan_kind": "student",
+            "event_kind": "resumed",
+            "reason": null
+          }
+        },
+        {
+          "protocol": 1,
+          "type": "response",
+          "method": "scanner.session.resume",
+          "payload": {
+            "accepted": true,
+            "control_state": "running",
+            "reason": null,
+            "terminal": null
+          },
+          "id": "sf1r"
+        },
+        {
+          "protocol": 1,
+          "type": "response",
+          "method": "scanner.session.snapshot",
+          "payload": {
+            "session_id": "synthetic-sf1r-unknown",
+            "generation": 1,
+            "scan_kind": "student",
+            "last_sequence": 2,
+            "events": [
+              {
+                "protocol": 1,
+                "type": "event",
+                "method": "scanner.session.event",
+                "payload": {
+                  "session_id": "synthetic-sf1r-unknown",
+                  "generation": 1,
+                  "sequence": 1,
+                  "scan_kind": "student",
+                  "event_kind": "paused",
+                  "reason": "user",
+                  "resume_effect": "unknown"
+                }
+              },
+              {
+                "protocol": 1,
+                "type": "event",
+                "method": "scanner.session.event",
+                "payload": {
+                  "session_id": "synthetic-sf1r-unknown",
+                  "generation": 1,
+                  "sequence": 2,
+                  "scan_kind": "student",
+                  "event_kind": "resumed",
+                  "reason": null
+                }
+              }
+            ],
+            "candidates": [],
+            "input_policy": "cooperative_sections_v1",
+            "input_section": null,
+            "control_state": "running",
+            "reason": null,
+            "terminal": null,
+            "resume_effect_version": 1
+          },
+          "id": "sf1r"
+        }
+      ]
+    },
+    {
+      "name": "legacy_no_new_keys",
+      "scan_kind": "student",
+      "opted_in": false,
+      "timeline": [
+        {
+          "protocol": 1,
+          "type": "request",
+          "method": "scanner.session.start",
+          "payload": {
+            "scan_kind": "student",
+            "target_id": "synthetic-target",
+            "input_policy": "cooperative_sections_v1"
+          },
+          "id": "sf1r"
+        },
+        {
+          "protocol": 1,
+          "type": "response",
+          "method": "scanner.session.start",
+          "payload": {
+            "session_id": "synthetic-sf1r-unknown-legacy",
+            "generation": 1,
+            "scan_kind": "student",
+            "input_policy": "cooperative_sections_v1",
+            "student_scan_mode": "single"
+          },
+          "id": "sf1r"
+        },
+        {
+          "protocol": 1,
+          "type": "response",
+          "method": "scanner.session.pause",
+          "payload": {
+            "accepted": true,
+            "control_state": "pause_requested",
+            "reason": "user",
+            "terminal": null
+          },
+          "id": "sf1r"
+        },
+        {
+          "protocol": 1,
+          "type": "response",
+          "method": "scanner.session.snapshot",
+          "payload": {
+            "session_id": "synthetic-sf1r-unknown-legacy",
+            "generation": 1,
+            "scan_kind": "student",
+            "last_sequence": 0,
+            "events": [],
+            "candidates": [],
+            "input_policy": "cooperative_sections_v1",
+            "input_section": null,
+            "control_state": "pause_requested",
+            "reason": "user",
+            "terminal": null
+          },
+          "id": "sf1r"
+        },
+        {
+          "protocol": 1,
+          "type": "event",
+          "method": "scanner.session.event",
+          "payload": {
+            "session_id": "synthetic-sf1r-unknown-legacy",
+            "generation": 1,
+            "sequence": 1,
+            "scan_kind": "student",
+            "event_kind": "paused",
+            "reason": "user"
+          }
+        },
+        {
+          "protocol": 1,
+          "type": "response",
+          "method": "scanner.session.pause",
+          "payload": {
+            "accepted": false,
+            "control_state": "paused",
+            "reason": "user",
+            "terminal": null
+          },
+          "id": "sf1r"
+        },
+        {
+          "protocol": 1,
+          "type": "response",
+          "method": "scanner.session.snapshot",
+          "payload": {
+            "session_id": "synthetic-sf1r-unknown-legacy",
+            "generation": 1,
+            "scan_kind": "student",
+            "last_sequence": 1,
+            "events": [
+              {
+                "protocol": 1,
+                "type": "event",
+                "method": "scanner.session.event",
+                "payload": {
+                  "session_id": "synthetic-sf1r-unknown-legacy",
+                  "generation": 1,
+                  "sequence": 1,
+                  "scan_kind": "student",
+                  "event_kind": "paused",
+                  "reason": "user"
+                }
+              }
+            ],
+            "candidates": [],
+            "input_policy": "cooperative_sections_v1",
+            "input_section": null,
+            "control_state": "paused",
+            "reason": "user",
+            "terminal": null
+          },
+          "id": "sf1r"
+        },
+        {
+          "protocol": 1,
+          "type": "response",
+          "method": "scanner.session.resume",
+          "payload": {
+            "accepted": false,
+            "control_state": "paused",
+            "reason": "target_minimized",
+            "terminal": null
+          },
+          "id": "sf1r"
+        },
+        {
+          "protocol": 1,
+          "type": "response",
+          "method": "scanner.session.snapshot",
+          "payload": {
+            "session_id": "synthetic-sf1r-unknown-legacy",
+            "generation": 1,
+            "scan_kind": "student",
+            "last_sequence": 1,
+            "events": [
+              {
+                "protocol": 1,
+                "type": "event",
+                "method": "scanner.session.event",
+                "payload": {
+                  "session_id": "synthetic-sf1r-unknown-legacy",
+                  "generation": 1,
+                  "sequence": 1,
+                  "scan_kind": "student",
+                  "event_kind": "paused",
+                  "reason": "user"
+                }
+              }
+            ],
+            "candidates": [],
+            "input_policy": "cooperative_sections_v1",
+            "input_section": null,
+            "control_state": "paused",
+            "reason": "target_minimized",
+            "terminal": null
+          },
+          "id": "sf1r"
+        },
+        {
+          "protocol": 1,
+          "type": "event",
+          "method": "scanner.session.event",
+          "payload": {
+            "session_id": "synthetic-sf1r-unknown-legacy",
+            "generation": 1,
+            "sequence": 2,
+            "scan_kind": "student",
+            "event_kind": "resumed",
+            "reason": null
+          }
+        },
+        {
+          "protocol": 1,
+          "type": "response",
+          "method": "scanner.session.resume",
+          "payload": {
+            "accepted": true,
+            "control_state": "running",
+            "reason": null,
+            "terminal": null
+          },
+          "id": "sf1r"
+        },
+        {
+          "protocol": 1,
+          "type": "response",
+          "method": "scanner.session.snapshot",
+          "payload": {
+            "session_id": "synthetic-sf1r-unknown-legacy",
+            "generation": 1,
+            "scan_kind": "student",
+            "last_sequence": 2,
+            "events": [
+              {
+                "protocol": 1,
+                "type": "event",
+                "method": "scanner.session.event",
+                "payload": {
+                  "session_id": "synthetic-sf1r-unknown-legacy",
+                  "generation": 1,
+                  "sequence": 1,
+                  "scan_kind": "student",
+                  "event_kind": "paused",
+                  "reason": "user"
+                }
+              },
+              {
+                "protocol": 1,
+                "type": "event",
+                "method": "scanner.session.event",
+                "payload": {
+                  "session_id": "synthetic-sf1r-unknown-legacy",
+                  "generation": 1,
+                  "sequence": 2,
+                  "scan_kind": "student",
+                  "event_kind": "resumed",
+                  "reason": null
+                }
+              }
+            ],
+            "candidates": [],
+            "input_policy": "cooperative_sections_v1",
+            "input_section": null,
+            "control_state": "running",
+            "reason": null,
+            "terminal": null
+          },
+          "id": "sf1r"
+        }
+      ]
+    },
+    {
+      "name": "inventory_opt_in",
+      "scan_kind": "inventory",
+      "opted_in": true,
+      "timeline": [
+        {
+          "protocol": 1,
+          "type": "request",
+          "method": "scanner.session.start",
+          "payload": {
+            "scan_kind": "inventory",
+            "target_id": "synthetic-target",
+            "input_policy": "cooperative_sections_v1",
+            "resume_effect_version": 1
+          },
+          "id": "sf1r"
+        },
+        {
+          "protocol": 1,
+          "type": "response",
+          "method": "scanner.session.start",
+          "payload": {
+            "session_id": "synthetic-sf1r-reapprove",
+            "generation": 1,
+            "scan_kind": "inventory",
+            "input_policy": "cooperative_sections_v1",
+            "resume_effect_version": 1
+          },
+          "id": "sf1r"
+        },
+        {
+          "protocol": 1,
+          "type": "response",
+          "method": "scanner.session.pause",
+          "payload": {
+            "accepted": true,
+            "control_state": "pause_requested",
+            "reason": "input_section_expired",
+            "terminal": null,
+            "resume_effect": "unknown"
+          },
+          "id": "sf1r"
+        },
+        {
+          "protocol": 1,
+          "type": "response",
+          "method": "scanner.session.snapshot",
+          "payload": {
+            "session_id": "synthetic-sf1r-reapprove",
+            "generation": 1,
+            "scan_kind": "inventory",
+            "last_sequence": 0,
+            "events": [],
+            "candidates": [],
+            "input_policy": "cooperative_sections_v1",
+            "input_section": null,
+            "control_state": "pause_requested",
+            "reason": "input_section_expired",
+            "terminal": null,
+            "resume_effect_version": 1,
+            "resume_effect": "unknown"
+          },
+          "id": "sf1r"
+        },
+        {
+          "protocol": 1,
+          "type": "event",
+          "method": "scanner.session.event",
+          "payload": {
+            "session_id": "synthetic-sf1r-reapprove",
+            "generation": 1,
+            "sequence": 1,
+            "scan_kind": "inventory",
+            "event_kind": "paused",
+            "reason": "input_section_expired",
+            "resume_effect": "reapprove"
+          }
+        },
+        {
+          "protocol": 1,
+          "type": "response",
+          "method": "scanner.session.pause",
+          "payload": {
+            "accepted": false,
+            "control_state": "paused",
+            "reason": "input_section_expired",
+            "terminal": null,
+            "resume_effect": "reapprove"
+          },
+          "id": "sf1r"
+        },
+        {
+          "protocol": 1,
+          "type": "response",
+          "method": "scanner.session.snapshot",
+          "payload": {
+            "session_id": "synthetic-sf1r-reapprove",
+            "generation": 1,
+            "scan_kind": "inventory",
+            "last_sequence": 1,
+            "events": [
+              {
+                "protocol": 1,
+                "type": "event",
+                "method": "scanner.session.event",
+                "payload": {
+                  "session_id": "synthetic-sf1r-reapprove",
+                  "generation": 1,
+                  "sequence": 1,
+                  "scan_kind": "inventory",
+                  "event_kind": "paused",
+                  "reason": "input_section_expired",
+                  "resume_effect": "reapprove"
+                }
+              }
+            ],
+            "candidates": [],
+            "input_policy": "cooperative_sections_v1",
+            "input_section": null,
+            "control_state": "paused",
+            "reason": "input_section_expired",
+            "terminal": null,
+            "resume_effect_version": 1,
+            "resume_effect": "reapprove"
+          },
+          "id": "sf1r"
+        },
+        {
+          "protocol": 1,
+          "type": "response",
+          "method": "scanner.session.resume",
+          "payload": {
+            "accepted": false,
+            "control_state": "paused",
+            "reason": "target_minimized",
+            "terminal": null,
+            "resume_effect": "reapprove"
+          },
+          "id": "sf1r"
+        },
+        {
+          "protocol": 1,
+          "type": "response",
+          "method": "scanner.session.snapshot",
+          "payload": {
+            "session_id": "synthetic-sf1r-reapprove",
+            "generation": 1,
+            "scan_kind": "inventory",
+            "last_sequence": 1,
+            "events": [
+              {
+                "protocol": 1,
+                "type": "event",
+                "method": "scanner.session.event",
+                "payload": {
+                  "session_id": "synthetic-sf1r-reapprove",
+                  "generation": 1,
+                  "sequence": 1,
+                  "scan_kind": "inventory",
+                  "event_kind": "paused",
+                  "reason": "input_section_expired",
+                  "resume_effect": "reapprove"
+                }
+              }
+            ],
+            "candidates": [],
+            "input_policy": "cooperative_sections_v1",
+            "input_section": null,
+            "control_state": "paused",
+            "reason": "target_minimized",
+            "terminal": null,
+            "resume_effect_version": 1,
+            "resume_effect": "reapprove"
+          },
+          "id": "sf1r"
+        },
+        {
+          "protocol": 1,
+          "type": "event",
+          "method": "scanner.session.event",
+          "payload": {
+            "session_id": "synthetic-sf1r-reapprove",
+            "generation": 1,
+            "sequence": 2,
+            "scan_kind": "inventory",
+            "event_kind": "resumed",
+            "reason": null
+          }
+        },
+        {
+          "protocol": 1,
+          "type": "response",
+          "method": "scanner.session.resume",
+          "payload": {
+            "accepted": true,
+            "control_state": "running",
+            "reason": null,
+            "terminal": null
+          },
+          "id": "sf1r"
+        },
+        {
+          "protocol": 1,
+          "type": "response",
+          "method": "scanner.session.snapshot",
+          "payload": {
+            "session_id": "synthetic-sf1r-reapprove",
+            "generation": 1,
+            "scan_kind": "inventory",
+            "last_sequence": 2,
+            "events": [
+              {
+                "protocol": 1,
+                "type": "event",
+                "method": "scanner.session.event",
+                "payload": {
+                  "session_id": "synthetic-sf1r-reapprove",
+                  "generation": 1,
+                  "sequence": 1,
+                  "scan_kind": "inventory",
+                  "event_kind": "paused",
+                  "reason": "input_section_expired",
+                  "resume_effect": "reapprove"
+                }
+              },
+              {
+                "protocol": 1,
+                "type": "event",
+                "method": "scanner.session.event",
+                "payload": {
+                  "session_id": "synthetic-sf1r-reapprove",
+                  "generation": 1,
+                  "sequence": 2,
+                  "scan_kind": "inventory",
+                  "event_kind": "resumed",
+                  "reason": null
+                }
+              }
+            ],
+            "candidates": [],
+            "input_policy": "cooperative_sections_v1",
+            "input_section": null,
+            "control_state": "running",
+            "reason": null,
+            "terminal": null,
+            "resume_effect_version": 1
+          },
+          "id": "sf1r"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,523 @@
+{
+  "version": 1,
+  "source": "Existing JP client ItemExcel.Icon -> LocalizeEtcId -> LocalizeEtcExcel.name_kr; public localization cross-check only",
+  "source_files": [
+    {
+      "path": "data/extracted/jp-json/ItemExcel.json",
+      "sha256": "8bae2aa370f9b59fc71afbe7a13914f4bb122bc14a3ea3f48e3cb20c3c77862d",
+      "bytes": 1762091
+    },
+    {
+      "path": "data/extracted/jp-json/LocalizeEtcExcel.json",
+      "sha256": "1f1a8e6177df69673b7573da90c7245dafdc86b0a1db4db1d184cb28a94333be",
+      "bytes": 1994317
+    },
+    {
+      "path": "data/extracted/public-json/LocalizeEtcExcel.json",
+      "sha256": "8ab5fb4ab65f25d179b3668fc0d29126cdbe4442b722ec007ec8ccae9e9b721a",
+      "bytes": 2201414
+    }
+  ],
+  "names": {
+    "Item_Icon_Material_Nebra_0": "네브라 디스크 조각",
+    "Item_Icon_Material_Nebra_1": "파손된 네브라 디스크",
+    "Item_Icon_Material_Nebra_2": "마모된 네브라 디스크",
+    "Item_Icon_Material_Nebra_3": "온전한 네브라 디스크",
+    "Item_Icon_Material_Phaistos_0": "파에스토스 원반 조각",
+    "Item_Icon_Material_Phaistos_1": "파손된 파에스토스 원반",
+    "Item_Icon_Material_Phaistos_2": "마모된 파에스토스 원반",
+    "Item_Icon_Material_Phaistos_3": "온전한 파에스토스 원반",
+    "Item_Icon_Material_Wolfsegg_0": "볼프세크 철광석",
+    "Item_Icon_Material_Wolfsegg_1": "볼프세크 철조각",
+    "Item_Icon_Material_Wolfsegg_2": "저순도 볼프세크 강철",
+    "Item_Icon_Material_Wolfsegg_3": "고순도 볼프세크 강철",
+    "Item_Icon_Material_Nimrud_0": "님루드 렌즈 조각",
+    "Item_Icon_Material_Nimrud_1": "파손된 님루드 렌즈",
+    "Item_Icon_Material_Nimrud_2": "마모된 님루드 렌즈",
+    "Item_Icon_Material_Nimrud_3": "온전한 님루드 렌즈",
+    "Item_Icon_Material_Mandragora_0": "만드라고라 씨앗",
+    "Item_Icon_Material_Mandragora_1": "만드라고라 새싹",
+    "Item_Icon_Material_Mandragora_2": "만드라고라 주스",
+    "Item_Icon_Material_Mandragora_3": "만드라고라 농축액",
+    "Item_Icon_Material_Rohonc_0": "로혼치 사본 페이지",
+    "Item_Icon_Material_Rohonc_1": "훼손된 로혼치 사본",
+    "Item_Icon_Material_Rohonc_2": "편집된 로혼치 사본",
+    "Item_Icon_Material_Rohonc_3": "온전한 로혼치 사본",
+    "Item_Icon_Material_Ether_0": "에테르 가루",
+    "Item_Icon_Material_Ether_1": "에테르 조각",
+    "Item_Icon_Material_Ether_2": "에테르 결정",
+    "Item_Icon_Material_Ether_3": "에테르 정수",
+    "Item_Icon_Material_Antikythera_0": "안티키테라 장치 조각",
+    "Item_Icon_Material_Antikythera_1": "파손된 안티키테라 장치",
+    "Item_Icon_Material_Antikythera_2": "마모된 안티키테라 장치",
+    "Item_Icon_Material_Antikythera_3": "온전한 안티키테라 장치",
+    "Item_Icon_Material_Voynich_0": "보이니치 사본 페이지",
+    "Item_Icon_Material_Voynich_1": "훼손된 보이니치 사본",
+    "Item_Icon_Material_Voynich_2": "편집된 보이니치 사본",
+    "Item_Icon_Material_Voynich_3": "온전한 보이니치 사본",
+    "Item_Icon_Material_CrystalHaniwa_0": "수정 하니와 파편",
+    "Item_Icon_Material_CrystalHaniwa_1": "파손된 수정 하니와",
+    "Item_Icon_Material_CrystalHaniwa_2": "수리된 수정 하니와",
+    "Item_Icon_Material_CrystalHaniwa_3": "온전한 수정 하니와",
+    "Item_Icon_Material_TotemPole_0": "토템폴 조각",
+    "Item_Icon_Material_TotemPole_1": "파손된 토템폴",
+    "Item_Icon_Material_TotemPole_2": "수리된 토템폴",
+    "Item_Icon_Material_TotemPole_3": "온전한 토템폴",
+    "Item_Icon_Material_Baghdad_0": "고대 전지 조각",
+    "Item_Icon_Material_Baghdad_1": "파손된 고대 전지",
+    "Item_Icon_Material_Baghdad_2": "마모된 고대 전지",
+    "Item_Icon_Material_Baghdad_3": "온전한 고대 전지",
+    "Item_Icon_Material_GoldenFleece_0": "황금 양털",
+    "Item_Icon_Material_GoldenFleece_1": "황금 털실",
+    "Item_Icon_Material_GoldenFleece_2": "황금 양모",
+    "Item_Icon_Material_GoldenFleece_3": "황금 드레스",
+    "Item_Icon_Material_Kikuko_0": "머리가 자라는 인형 조각",
+    "Item_Icon_Material_Kikuko_1": "파손된 머리가 자라는 인형",
+    "Item_Icon_Material_Kikuko_2": "수리된 머리가 자라는 인형",
+    "Item_Icon_Material_Kikuko_3": "온전한 머리가 자라는 인형",
+    "Item_Icon_Material_DiscoColgante_0": "디스코 콜간테 조각",
+    "Item_Icon_Material_DiscoColgante_1": "파손된 디스코 콜간테",
+    "Item_Icon_Material_DiscoColgante_2": "수리된 디스코 콜간테",
+    "Item_Icon_Material_DiscoColgante_3": "온전한 디스코 콜간테",
+    "Item_Icon_Material_AtlantisMedal_0": "아틀란티스 메달 조각",
+    "Item_Icon_Material_AtlantisMedal_1": "파손된 아틀란티스 메달",
+    "Item_Icon_Material_AtlantisMedal_2": "마모된 아틀란티스 메달",
+    "Item_Icon_Material_AtlantisMedal_3": "온전한 아틀란티스 메달",
+    "Item_Icon_Material_RomanDice_0": "로마 12면체 조각",
+    "Item_Icon_Material_RomanDice_1": "파손된 로마 12면체",
+    "Item_Icon_Material_RomanDice_2": "수리된 로마 12면체",
+    "Item_Icon_Material_RomanDice_3": "온전한 로마 12면체",
+    "Item_Icon_Material_Quimbaya_0": "킴바야 유물 조각",
+    "Item_Icon_Material_Quimbaya_1": "파손된 킴바야 유물",
+    "Item_Icon_Material_Quimbaya_2": "수리된 킴바야 유물",
+    "Item_Icon_Material_Quimbaya_3": "온전한 킴바야 유물",
+    "Item_Icon_Material_Rocket_0": "이스탄불 로켓 조각",
+    "Item_Icon_Material_Rocket_1": "파손된 이스탄불 로켓",
+    "Item_Icon_Material_Rocket_2": "수리된 이스탄불 로켓",
+    "Item_Icon_Material_Rocket_3": "온전한 이스탄불 로켓",
+    "Item_Icon_Material_WinniStone_0": "위니페소키 스톤 조각",
+    "Item_Icon_Material_WinniStone_1": "파손된 위니페소키 스톤",
+    "Item_Icon_Material_WinniStone_2": "마모된 위니페소키 스톤",
+    "Item_Icon_Material_WinniStone_3": "온전한 위니페소키 스톤",
+    "Item_Icon_WorkBook_PotentialMaxHP": "교양 체육 WB",
+    "Item_Icon_WorkBook_PotentialAttack": "교양 사격 WB",
+    "Item_Icon_WorkBook_PotentialHealPower": "교양 위생 WB"
+  },
+  "bindings": [
+    {
+      "item_id": "Item_Icon_Material_Nebra_0",
+      "excel_id": 100,
+      "localize_etc_id": 3541905306
+    },
+    {
+      "item_id": "Item_Icon_Material_Nebra_1",
+      "excel_id": 101,
+      "localize_etc_id": 2136120808
+    },
+    {
+      "item_id": "Item_Icon_Material_Nebra_2",
+      "excel_id": 102,
+      "localize_etc_id": 788318352
+    },
+    {
+      "item_id": "Item_Icon_Material_Nebra_3",
+      "excel_id": 103,
+      "localize_etc_id": 2893958235
+    },
+    {
+      "item_id": "Item_Icon_Material_Phaistos_0",
+      "excel_id": 110,
+      "localize_etc_id": 1851017565
+    },
+    {
+      "item_id": "Item_Icon_Material_Phaistos_1",
+      "excel_id": 111,
+      "localize_etc_id": 2924463254
+    },
+    {
+      "item_id": "Item_Icon_Material_Phaistos_2",
+      "excel_id": 112,
+      "localize_etc_id": 1217397088
+    },
+    {
+      "item_id": "Item_Icon_Material_Phaistos_3",
+      "excel_id": 113,
+      "localize_etc_id": 3029916055
+    },
+    {
+      "item_id": "Item_Icon_Material_Wolfsegg_0",
+      "excel_id": 120,
+      "localize_etc_id": 890047783
+    },
+    {
+      "item_id": "Item_Icon_Material_Wolfsegg_1",
+      "excel_id": 121,
+      "localize_etc_id": 2160888131
+    },
+    {
+      "item_id": "Item_Icon_Material_Wolfsegg_2",
+      "excel_id": 122,
+      "localize_etc_id": 4072420418
+    },
+    {
+      "item_id": "Item_Icon_Material_Wolfsegg_3",
+      "excel_id": 123,
+      "localize_etc_id": 3540869938
+    },
+    {
+      "item_id": "Item_Icon_Material_Nimrud_0",
+      "excel_id": 130,
+      "localize_etc_id": 428637820
+    },
+    {
+      "item_id": "Item_Icon_Material_Nimrud_1",
+      "excel_id": 131,
+      "localize_etc_id": 1195979536
+    },
+    {
+      "item_id": "Item_Icon_Material_Nimrud_2",
+      "excel_id": 132,
+      "localize_etc_id": 759961142
+    },
+    {
+      "item_id": "Item_Icon_Material_Nimrud_3",
+      "excel_id": 133,
+      "localize_etc_id": 3964922517
+    },
+    {
+      "item_id": "Item_Icon_Material_Mandragora_0",
+      "excel_id": 140,
+      "localize_etc_id": 4008312686
+    },
+    {
+      "item_id": "Item_Icon_Material_Mandragora_1",
+      "excel_id": 141,
+      "localize_etc_id": 2742210412
+    },
+    {
+      "item_id": "Item_Icon_Material_Mandragora_2",
+      "excel_id": 142,
+      "localize_etc_id": 2742161069
+    },
+    {
+      "item_id": "Item_Icon_Material_Mandragora_3",
+      "excel_id": 143,
+      "localize_etc_id": 933585740
+    },
+    {
+      "item_id": "Item_Icon_Material_Rohonc_0",
+      "excel_id": 150,
+      "localize_etc_id": 1929578153
+    },
+    {
+      "item_id": "Item_Icon_Material_Rohonc_1",
+      "excel_id": 151,
+      "localize_etc_id": 782923374
+    },
+    {
+      "item_id": "Item_Icon_Material_Rohonc_2",
+      "excel_id": 152,
+      "localize_etc_id": 2904876962
+    },
+    {
+      "item_id": "Item_Icon_Material_Rohonc_3",
+      "excel_id": 153,
+      "localize_etc_id": 1999113412
+    },
+    {
+      "item_id": "Item_Icon_Material_Ether_0",
+      "excel_id": 160,
+      "localize_etc_id": 1059601629
+    },
+    {
+      "item_id": "Item_Icon_Material_Ether_1",
+      "excel_id": 161,
+      "localize_etc_id": 2792603792
+    },
+    {
+      "item_id": "Item_Icon_Material_Ether_2",
+      "excel_id": 162,
+      "localize_etc_id": 2746570331
+    },
+    {
+      "item_id": "Item_Icon_Material_Ether_3",
+      "excel_id": 163,
+      "localize_etc_id": 3158158648
+    },
+    {
+      "item_id": "Item_Icon_Material_Antikythera_0",
+      "excel_id": 170,
+      "localize_etc_id": 1770235474
+    },
+    {
+      "item_id": "Item_Icon_Material_Antikythera_1",
+      "excel_id": 171,
+      "localize_etc_id": 2335488326
+    },
+    {
+      "item_id": "Item_Icon_Material_Antikythera_2",
+      "excel_id": 172,
+      "localize_etc_id": 1872991591
+    },
+    {
+      "item_id": "Item_Icon_Material_Antikythera_3",
+      "excel_id": 173,
+      "localize_etc_id": 2649485585
+    },
+    {
+      "item_id": "Item_Icon_Material_Voynich_0",
+      "excel_id": 180,
+      "localize_etc_id": 1066886482
+    },
+    {
+      "item_id": "Item_Icon_Material_Voynich_1",
+      "excel_id": 181,
+      "localize_etc_id": 4263181528
+    },
+    {
+      "item_id": "Item_Icon_Material_Voynich_2",
+      "excel_id": 182,
+      "localize_etc_id": 1731163637
+    },
+    {
+      "item_id": "Item_Icon_Material_Voynich_3",
+      "excel_id": 183,
+      "localize_etc_id": 2042390877
+    },
+    {
+      "item_id": "Item_Icon_Material_CrystalHaniwa_0",
+      "excel_id": 190,
+      "localize_etc_id": 4282203720
+    },
+    {
+      "item_id": "Item_Icon_Material_CrystalHaniwa_1",
+      "excel_id": 191,
+      "localize_etc_id": 1767055059
+    },
+    {
+      "item_id": "Item_Icon_Material_CrystalHaniwa_2",
+      "excel_id": 192,
+      "localize_etc_id": 2751697296
+    },
+    {
+      "item_id": "Item_Icon_Material_CrystalHaniwa_3",
+      "excel_id": 193,
+      "localize_etc_id": 2344279089
+    },
+    {
+      "item_id": "Item_Icon_Material_TotemPole_0",
+      "excel_id": 200,
+      "localize_etc_id": 3399341924
+    },
+    {
+      "item_id": "Item_Icon_Material_TotemPole_1",
+      "excel_id": 201,
+      "localize_etc_id": 3885013922
+    },
+    {
+      "item_id": "Item_Icon_Material_TotemPole_2",
+      "excel_id": 202,
+      "localize_etc_id": 4223626783
+    },
+    {
+      "item_id": "Item_Icon_Material_TotemPole_3",
+      "excel_id": 203,
+      "localize_etc_id": 1991681492
+    },
+    {
+      "item_id": "Item_Icon_Material_Baghdad_0",
+      "excel_id": 210,
+      "localize_etc_id": 1475262601
+    },
+    {
+      "item_id": "Item_Icon_Material_Baghdad_1",
+      "excel_id": 211,
+      "localize_etc_id": 3050372668
+    },
+    {
+      "item_id": "Item_Icon_Material_Baghdad_2",
+      "excel_id": 212,
+      "localize_etc_id": 3846626706
+    },
+    {
+      "item_id": "Item_Icon_Material_Baghdad_3",
+      "excel_id": 213,
+      "localize_etc_id": 675535925
+    },
+    {
+      "item_id": "Item_Icon_Material_GoldenFleece_0",
+      "excel_id": 220,
+      "localize_etc_id": 2203771245
+    },
+    {
+      "item_id": "Item_Icon_Material_GoldenFleece_1",
+      "excel_id": 221,
+      "localize_etc_id": 1712573168
+    },
+    {
+      "item_id": "Item_Icon_Material_GoldenFleece_2",
+      "excel_id": 222,
+      "localize_etc_id": 1575525577
+    },
+    {
+      "item_id": "Item_Icon_Material_GoldenFleece_3",
+      "excel_id": 223,
+      "localize_etc_id": 1453501240
+    },
+    {
+      "item_id": "Item_Icon_Material_Kikuko_0",
+      "excel_id": 230,
+      "localize_etc_id": 1790524054
+    },
+    {
+      "item_id": "Item_Icon_Material_Kikuko_1",
+      "excel_id": 231,
+      "localize_etc_id": 1835718573
+    },
+    {
+      "item_id": "Item_Icon_Material_Kikuko_2",
+      "excel_id": 232,
+      "localize_etc_id": 1545254610
+    },
+    {
+      "item_id": "Item_Icon_Material_Kikuko_3",
+      "excel_id": 233,
+      "localize_etc_id": 647237127
+    },
+    {
+      "item_id": "Item_Icon_Material_DiscoColgante_0",
+      "excel_id": 240,
+      "localize_etc_id": 1157572539
+    },
+    {
+      "item_id": "Item_Icon_Material_DiscoColgante_1",
+      "excel_id": 241,
+      "localize_etc_id": 3035593625
+    },
+    {
+      "item_id": "Item_Icon_Material_DiscoColgante_2",
+      "excel_id": 242,
+      "localize_etc_id": 1608213624
+    },
+    {
+      "item_id": "Item_Icon_Material_DiscoColgante_3",
+      "excel_id": 243,
+      "localize_etc_id": 2689897740
+    },
+    {
+      "item_id": "Item_Icon_Material_AtlantisMedal_0",
+      "excel_id": 250,
+      "localize_etc_id": 3466491002
+    },
+    {
+      "item_id": "Item_Icon_Material_AtlantisMedal_1",
+      "excel_id": 251,
+      "localize_etc_id": 475372320
+    },
+    {
+      "item_id": "Item_Icon_Material_AtlantisMedal_2",
+      "excel_id": 252,
+      "localize_etc_id": 2758475541
+    },
+    {
+      "item_id": "Item_Icon_Material_AtlantisMedal_3",
+      "excel_id": 253,
+      "localize_etc_id": 1124115812
+    },
+    {
+      "item_id": "Item_Icon_Material_RomanDice_0",
+      "excel_id": 260,
+      "localize_etc_id": 3972928778
+    },
+    {
+      "item_id": "Item_Icon_Material_RomanDice_1",
+      "excel_id": 261,
+      "localize_etc_id": 2952689594
+    },
+    {
+      "item_id": "Item_Icon_Material_RomanDice_2",
+      "excel_id": 262,
+      "localize_etc_id": 3987555098
+    },
+    {
+      "item_id": "Item_Icon_Material_RomanDice_3",
+      "excel_id": 263,
+      "localize_etc_id": 1945896763
+    },
+    {
+      "item_id": "Item_Icon_Material_Quimbaya_0",
+      "excel_id": 270,
+      "localize_etc_id": 2132990527
+    },
+    {
+      "item_id": "Item_Icon_Material_Quimbaya_1",
+      "excel_id": 271,
+      "localize_etc_id": 556996813
+    },
+    {
+      "item_id": "Item_Icon_Material_Quimbaya_2",
+      "excel_id": 272,
+      "localize_etc_id": 3225872208
+    },
+    {
+      "item_id": "Item_Icon_Material_Quimbaya_3",
+      "excel_id": 273,
+      "localize_etc_id": 3469069355
+    },
+    {
+      "item_id": "Item_Icon_Material_Rocket_0",
+      "excel_id": 280,
+      "localize_etc_id": 3803220014
+    },
+    {
+      "item_id": "Item_Icon_Material_Rocket_1",
+      "excel_id": 281,
+      "localize_etc_id": 3630776315
+    },
+    {
+      "item_id": "Item_Icon_Material_Rocket_2",
+      "excel_id": 282,
+      "localize_etc_id": 763848750
+    },
+    {
+      "item_id": "Item_Icon_Material_Rocket_3",
+      "excel_id": 283,
+      "localize_etc_id": 3445659969
+    },
+    {
+      "item_id": "Item_Icon_Material_WinniStone_0",
+      "excel_id": 290,
+      "localize_etc_id": 481204051
+    },
+    {
+      "item_id": "Item_Icon_Material_WinniStone_1",
+      "excel_id": 291,
+      "localize_etc_id": 2995021343
+    },
+    {
+      "item_id": "Item_Icon_Material_WinniStone_2",
+      "excel_id": 292,
+      "localize_etc_id": 2163708171
+    },
+    {
+      "item_id": "Item_Icon_Material_WinniStone_3",
+      "excel_id": 293,
+      "localize_etc_id": 4215214925
+    },
+    {
+      "item_id": "Item_Icon_WorkBook_PotentialMaxHP",
+      "excel_id": 2000,
+      "localize_etc_id": 3821935965
+    },
+    {
+      "item_id": "Item_Icon_WorkBook_PotentialAttack",
+      "excel_id": 2001,
+      "localize_etc_id": 2843714273
+    },
+    {
+      "item_id": "Item_Icon_WorkBook_PotentialHealPower",
+      "excel_id": 2002,
+      "localize_etc_id": 4148561598
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "$id": "https://ba-planner.local/contracts/ui-manifest-v1.schema.json",
+  "type": "object",
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "catalog_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "maxLength": 64
+    },
+    "bundle_revision": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "recipe_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "maxLength": 64
+    },
+    "entries": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "type": "string",
+        "maxLength": 250,
+        "pattern": "^assets/(?:(?:student_portraits|student_elephs|equipment_icons)/|item_icons/[A-Za-z0-9_-]+/)[A-Za-z0-9_-]+\\.png$"
+      },
+      "additionalProperties": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "status": {
+                "const": "available"
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$",
+                "maxLength": 64
+              },
+              "bytes": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "required": [
+              "status",
+              "sha256",
+              "bytes"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "status": {
+                "const": "failed"
+              },
+              "reason": {
+                "enum": [
+                  "source_missing",
+                  "source_ambiguous",
+                  "recipe_missing",
+                  "decode_failed",
+                  "integrity_failed"
+                ]
+              }
+            },
+            "required": [
+              "status",
+              "reason"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      }
+    }
+  },
+  "required": [
+    "version",
+    "catalog_sha256",
+    "bundle_revision",
+    "recipe_sha256",
+    "entries"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

@@ -1,0 +1,758 @@
+{
+  "version": 1,
+  "scale": 0.4327783842344542,
+  "font_sha256": "f490194d9bf161f70076d01c9fb0a24d0019a324102de46c5fef579188ee96e6",
+  "array_sha256": "56c2e99f638b7e50067853589e414d630ef60ab0ae1deddb8370451c65779e8c",
+  "source_font_size": 44,
+  "source_spacing_x": -1,
+  "source_pivot": 5,
+  "provenance": "JP count layout + pinned KR Bold / GDI Italic approximation; not Unity raster parity",
+  "crop_left_117": 22,
+  "crop_top_95": 62,
+  "chars": [
+    {
+      "char": "x",
+      "size": [
+        20,
+        15
+      ],
+      "ink_box": [
+        3,
+        3,
+        17,
+        13
+      ],
+      "advance_pixels": 11.252237990095809,
+      "source_metrics": {
+        "char": "x",
+        "minX": 1,
+        "maxX": 33,
+        "minY": 0,
+        "maxY": 22,
+        "advance": 27,
+        "effective_style": 2,
+        "approximation": "GDI TextOut bitmap ink bounds and single-character extent; not Unity CharacterInfo"
+      },
+      "layout": {
+        "widget_size": [
+          26,
+          44
+        ],
+        "calculated_size": [
+          26,
+          44
+        ],
+        "baseline": 35.0,
+        "alignment_shift": 0.0,
+        "glyph_boxes_ui_y_up": [
+          {
+            "character": "x",
+            "bounds": [
+              -25.0,
+              -13.0,
+              7.0,
+              9.0
+            ]
+          }
+        ],
+        "label_offset": [
+          -26.0,
+          22.0
+        ],
+        "font_size": 44,
+        "spacing_x": -1,
+        "spacing_y": 0,
+        "serialized_style": 2,
+        "effective_style": 0
+      },
+      "projected_bounds": [
+        -14,
+        -7,
+        6,
+        8
+      ]
+    },
+    {
+      "char": "0",
+      "size": [
+        17,
+        20
+      ],
+      "ink_box": [
+        2,
+        2,
+        15,
+        17
+      ],
+      "advance_pixels": 10.819459605861354,
+      "source_metrics": {
+        "char": "0",
+        "minX": 5,
+        "maxX": 32,
+        "minY": -1,
+        "maxY": 32,
+        "advance": 26,
+        "effective_style": 2,
+        "approximation": "GDI TextOut bitmap ink bounds and single-character extent; not Unity CharacterInfo"
+      },
+      "layout": {
+        "widget_size": [
+          26,
+          44
+        ],
+        "calculated_size": [
+          25,
+          44
+        ],
+        "baseline": 35.0,
+        "alignment_shift": 0.0,
+        "glyph_boxes_ui_y_up": [
+          {
+            "character": "0",
+            "bounds": [
+              -21.0,
+              -14.0,
+              6.0,
+              19.0
+            ]
+          }
+        ],
+        "label_offset": [
+          -26.0,
+          22.0
+        ],
+        "font_size": 44,
+        "spacing_x": -1,
+        "spacing_y": 0,
+        "serialized_style": 2,
+        "effective_style": 0
+      },
+      "projected_bounds": [
+        -12,
+        -11,
+        5,
+        9
+      ]
+    },
+    {
+      "char": "1",
+      "size": [
+        16,
+        19
+      ],
+      "ink_box": [
+        3,
+        2,
+        13,
+        17
+      ],
+      "advance_pixels": 10.819459605861354,
+      "source_metrics": {
+        "char": "1",
+        "minX": 3,
+        "maxX": 26,
+        "minY": 0,
+        "maxY": 32,
+        "advance": 26,
+        "effective_style": 2,
+        "approximation": "GDI TextOut bitmap ink bounds and single-character extent; not Unity CharacterInfo"
+      },
+      "layout": {
+        "widget_size": [
+          26,
+          44
+        ],
+        "calculated_size": [
+          25,
+          44
+        ],
+        "baseline": 35.0,
+        "alignment_shift": 0.0,
+        "glyph_boxes_ui_y_up": [
+          {
+            "character": "1",
+            "bounds": [
+              -23.0,
+              -13.0,
+              0.0,
+              19.0
+            ]
+          }
+        ],
+        "label_offset": [
+          -26.0,
+          22.0
+        ],
+        "font_size": 44,
+        "spacing_x": -1,
+        "spacing_y": 0,
+        "serialized_style": 2,
+        "effective_style": 0
+      },
+      "projected_bounds": [
+        -13,
+        -11,
+        3,
+        8
+      ]
+    },
+    {
+      "char": "2",
+      "size": [
+        18,
+        19
+      ],
+      "ink_box": [
+        2,
+        2,
+        16,
+        17
+      ],
+      "advance_pixels": 10.819459605861354,
+      "source_metrics": {
+        "char": "2",
+        "minX": 2,
+        "maxX": 32,
+        "minY": 0,
+        "maxY": 32,
+        "advance": 26,
+        "effective_style": 2,
+        "approximation": "GDI TextOut bitmap ink bounds and single-character extent; not Unity CharacterInfo"
+      },
+      "layout": {
+        "widget_size": [
+          26,
+          44
+        ],
+        "calculated_size": [
+          25,
+          44
+        ],
+        "baseline": 35.0,
+        "alignment_shift": 0.0,
+        "glyph_boxes_ui_y_up": [
+          {
+            "character": "2",
+            "bounds": [
+              -24.0,
+              -13.0,
+              6.0,
+              19.0
+            ]
+          }
+        ],
+        "label_offset": [
+          -26.0,
+          22.0
+        ],
+        "font_size": 44,
+        "spacing_x": -1,
+        "spacing_y": 0,
+        "serialized_style": 2,
+        "effective_style": 0
+      },
+      "projected_bounds": [
+        -13,
+        -11,
+        5,
+        8
+      ]
+    },
+    {
+      "char": "3",
+      "size": [
+        18,
+        20
+      ],
+      "ink_box": [
+        3,
+        2,
+        16,
+        17
+      ],
+      "advance_pixels": 10.819459605861354,
+      "source_metrics": {
+        "char": "3",
+        "minX": 3,
+        "maxX": 32,
+        "minY": -1,
+        "maxY": 32,
+        "advance": 26,
+        "effective_style": 2,
+        "approximation": "GDI TextOut bitmap ink bounds and single-character extent; not Unity CharacterInfo"
+      },
+      "layout": {
+        "widget_size": [
+          26,
+          44
+        ],
+        "calculated_size": [
+          25,
+          44
+        ],
+        "baseline": 35.0,
+        "alignment_shift": 0.0,
+        "glyph_boxes_ui_y_up": [
+          {
+            "character": "3",
+            "bounds": [
+              -23.0,
+              -14.0,
+              6.0,
+              19.0
+            ]
+          }
+        ],
+        "label_offset": [
+          -26.0,
+          22.0
+        ],
+        "font_size": 44,
+        "spacing_x": -1,
+        "spacing_y": 0,
+        "serialized_style": 2,
+        "effective_style": 0
+      },
+      "projected_bounds": [
+        -13,
+        -11,
+        5,
+        9
+      ]
+    },
+    {
+      "char": "4",
+      "size": [
+        18,
+        19
+      ],
+      "ink_box": [
+        3,
+        2,
+        16,
+        17
+      ],
+      "advance_pixels": 10.819459605861354,
+      "source_metrics": {
+        "char": "4",
+        "minX": 3,
+        "maxX": 32,
+        "minY": 0,
+        "maxY": 32,
+        "advance": 26,
+        "effective_style": 2,
+        "approximation": "GDI TextOut bitmap ink bounds and single-character extent; not Unity CharacterInfo"
+      },
+      "layout": {
+        "widget_size": [
+          26,
+          44
+        ],
+        "calculated_size": [
+          25,
+          44
+        ],
+        "baseline": 35.0,
+        "alignment_shift": 0.0,
+        "glyph_boxes_ui_y_up": [
+          {
+            "character": "4",
+            "bounds": [
+              -23.0,
+              -13.0,
+              6.0,
+              19.0
+            ]
+          }
+        ],
+        "label_offset": [
+          -26.0,
+          22.0
+        ],
+        "font_size": 44,
+        "spacing_x": -1,
+        "spacing_y": 0,
+        "serialized_style": 2,
+        "effective_style": 0
+      },
+      "projected_bounds": [
+        -13,
+        -11,
+        5,
+        8
+      ]
+    },
+    {
+      "char": "5",
+      "size": [
+        19,
+        20
+      ],
+      "ink_box": [
+        3,
+        2,
+        16,
+        17
+      ],
+      "advance_pixels": 10.819459605861354,
+      "source_metrics": {
+        "char": "5",
+        "minX": 3,
+        "maxX": 33,
+        "minY": -1,
+        "maxY": 32,
+        "advance": 26,
+        "effective_style": 2,
+        "approximation": "GDI TextOut bitmap ink bounds and single-character extent; not Unity CharacterInfo"
+      },
+      "layout": {
+        "widget_size": [
+          26,
+          44
+        ],
+        "calculated_size": [
+          25,
+          44
+        ],
+        "baseline": 35.0,
+        "alignment_shift": 0.0,
+        "glyph_boxes_ui_y_up": [
+          {
+            "character": "5",
+            "bounds": [
+              -23.0,
+              -14.0,
+              7.0,
+              19.0
+            ]
+          }
+        ],
+        "label_offset": [
+          -26.0,
+          22.0
+        ],
+        "font_size": 44,
+        "spacing_x": -1,
+        "spacing_y": 0,
+        "serialized_style": 2,
+        "effective_style": 0
+      },
+      "projected_bounds": [
+        -13,
+        -11,
+        6,
+        9
+      ]
+    },
+    {
+      "char": "6",
+      "size": [
+        18,
+        20
+      ],
+      "ink_box": [
+        2,
+        2,
+        15,
+        17
+      ],
+      "advance_pixels": 10.819459605861354,
+      "source_metrics": {
+        "char": "6",
+        "minX": 4,
+        "maxX": 33,
+        "minY": -1,
+        "maxY": 32,
+        "advance": 26,
+        "effective_style": 2,
+        "approximation": "GDI TextOut bitmap ink bounds and single-character extent; not Unity CharacterInfo"
+      },
+      "layout": {
+        "widget_size": [
+          26,
+          44
+        ],
+        "calculated_size": [
+          25,
+          44
+        ],
+        "baseline": 35.0,
+        "alignment_shift": 0.0,
+        "glyph_boxes_ui_y_up": [
+          {
+            "character": "6",
+            "bounds": [
+              -22.0,
+              -14.0,
+              7.0,
+              19.0
+            ]
+          }
+        ],
+        "label_offset": [
+          -26.0,
+          22.0
+        ],
+        "font_size": 44,
+        "spacing_x": -1,
+        "spacing_y": 0,
+        "serialized_style": 2,
+        "effective_style": 0
+      },
+      "projected_bounds": [
+        -12,
+        -11,
+        6,
+        9
+      ]
+    },
+    {
+      "char": "7",
+      "size": [
+        18,
+        19
+      ],
+      "ink_box": [
+        3,
+        2,
+        16,
+        17
+      ],
+      "advance_pixels": 10.819459605861354,
+      "source_metrics": {
+        "char": "7",
+        "minX": 5,
+        "maxX": 34,
+        "minY": 0,
+        "maxY": 32,
+        "advance": 26,
+        "effective_style": 2,
+        "approximation": "GDI TextOut bitmap ink bounds and single-character extent; not Unity CharacterInfo"
+      },
+      "layout": {
+        "widget_size": [
+          26,
+          44
+        ],
+        "calculated_size": [
+          25,
+          44
+        ],
+        "baseline": 35.0,
+        "alignment_shift": 0.0,
+        "glyph_boxes_ui_y_up": [
+          {
+            "character": "7",
+            "bounds": [
+              -21.0,
+              -13.0,
+              8.0,
+              19.0
+            ]
+          }
+        ],
+        "label_offset": [
+          -26.0,
+          22.0
+        ],
+        "font_size": 44,
+        "spacing_x": -1,
+        "spacing_y": 0,
+        "serialized_style": 2,
+        "effective_style": 0
+      },
+      "projected_bounds": [
+        -12,
+        -11,
+        6,
+        8
+      ]
+    },
+    {
+      "char": "8",
+      "size": [
+        19,
+        20
+      ],
+      "ink_box": [
+        3,
+        2,
+        16,
+        17
+      ],
+      "advance_pixels": 10.819459605861354,
+      "source_metrics": {
+        "char": "8",
+        "minX": 3,
+        "maxX": 33,
+        "minY": -1,
+        "maxY": 32,
+        "advance": 26,
+        "effective_style": 2,
+        "approximation": "GDI TextOut bitmap ink bounds and single-character extent; not Unity CharacterInfo"
+      },
+      "layout": {
+        "widget_size": [
+          26,
+          44
+        ],
+        "calculated_size": [
+          25,
+          44
+        ],
+        "baseline": 35.0,
+        "alignment_shift": 0.0,
+        "glyph_boxes_ui_y_up": [
+          {
+            "character": "8",
+            "bounds": [
+              -23.0,
+              -14.0,
+              7.0,
+              19.0
+            ]
+          }
+        ],
+        "label_offset": [
+          -26.0,
+          22.0
+        ],
+        "font_size": 44,
+        "spacing_x": -1,
+        "spacing_y": 0,
+        "serialized_style": 2,
+        "effective_style": 0
+      },
+      "projected_bounds": [
+        -13,
+        -11,
+        6,
+        9
+      ]
+    },
+    {
+      "char": "9",
+      "size": [
+        17,
+        20
+      ],
+      "ink_box": [
+        2,
+        2,
+        15,
+        17
+      ],
+      "advance_pixels": 10.819459605861354,
+      "source_metrics": {
+        "char": "9",
+        "minX": 4,
+        "maxX": 32,
+        "minY": -1,
+        "maxY": 32,
+        "advance": 26,
+        "effective_style": 2,
+        "approximation": "GDI TextOut bitmap ink bounds and single-character extent; not Unity CharacterInfo"
+      },
+      "layout": {
+        "widget_size": [
+          26,
+          44
+        ],
+        "calculated_size": [
+          25,
+          44
+        ],
+        "baseline": 35.0,
+        "alignment_shift": 0.0,
+        "glyph_boxes_ui_y_up": [
+          {
+            "character": "9",
+            "bounds": [
+              -22.0,
+              -14.0,
+              6.0,
+              19.0
+            ]
+          }
+        ],
+        "label_offset": [
+          -26.0,
+          22.0
+        ],
+        "font_size": 44,
+        "spacing_x": -1,
+        "spacing_y": 0,
+        "serialized_style": 2,
+        "effective_style": 0
+      },
+      "projected_bounds": [
+        -12,
+        -11,
+        5,
+        9
+      ]
+    },
+    {
+      "char": "K",
+      "size": [
+        20,
+        19
+      ],
+      "ink_box": [
+        2,
+        2,
+        18,
+        17
+      ],
+      "advance_pixels": 12.550573142799172,
+      "source_metrics": {
+        "char": "K",
+        "minX": 3,
+        "maxX": 38,
+        "minY": 0,
+        "maxY": 32,
+        "advance": 30,
+        "effective_style": 2,
+        "approximation": "GDI TextOut bitmap ink bounds and single-character extent; not Unity CharacterInfo"
+      },
+      "layout": {
+        "widget_size": [
+          30,
+          44
+        ],
+        "calculated_size": [
+          29,
+          44
+        ],
+        "baseline": 35.0,
+        "alignment_shift": 0.0,
+        "glyph_boxes_ui_y_up": [
+          {
+            "character": "K",
+            "bounds": [
+              -27.0,
+              -13.0,
+              8.0,
+              19.0
+            ]
+          }
+        ],
+        "label_offset": [
+          -30.0,
+          22.0
+        ],
+        "font_size": 44,
+        "spacing_x": -1,
+        "spacing_y": 0,
+        "serialized_style": 2,
+        "effective_style": 0
+      },
+      "projected_bounds": [
+        -14,
+        -11,
+        6,
+        8
+      ]
+    }
+  ]
+}

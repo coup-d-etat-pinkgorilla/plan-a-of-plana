@@ -1,0 +1,1440 @@
+{
+  "schema_version": 1,
+  "synthetic": true,
+  "cases": [
+    {
+      "method": "capabilities",
+      "request": {
+        "version": 1,
+        "method": "metadata.manager.capabilities",
+        "params": {}
+      },
+      "response": {
+        "version": 1,
+        "ok": true,
+        "result": {
+          "schema_version": 1,
+          "availability": "available",
+          "snapshot_id": "8e0037d2c2a898ef1fed6ba8eeddbc38cedfddcb594882061bddf282350b060d",
+          "state_revision": null,
+          "data": {
+            "aliases_edit": {
+              "enabled": false,
+              "disabled_reason": "읽기 전용 단계입니다."
+            },
+            "item_names_edit": {
+              "enabled": false,
+              "disabled_reason": "읽기 전용 단계입니다."
+            },
+            "installations_edit": {
+              "enabled": false,
+              "disabled_reason": "읽기 전용 단계입니다."
+            },
+            "assets_check": {
+              "enabled": false,
+              "disabled_reason": "읽기 전용 단계입니다."
+            },
+            "checks_start": {
+              "enabled": false,
+              "disabled_reason": "읽기 전용 단계입니다."
+            },
+            "changes_review": {
+              "enabled": false,
+              "disabled_reason": "읽기 전용 단계입니다."
+            },
+            "update_execute": {
+              "enabled": false,
+              "disabled_reason": "읽기 전용 단계입니다."
+            },
+            "release_build": {
+              "enabled": false,
+              "disabled_reason": "읽기 전용 단계입니다."
+            },
+            "forms_edit": {
+              "enabled": false,
+              "disabled_reason": "읽기 전용 단계입니다."
+            }
+          },
+          "unavailable_reasons": []
+        }
+      }
+    },
+    {
+      "method": "items.list",
+      "request": {
+        "version": 1,
+        "method": "metadata.manager.items.list",
+        "params": {
+          "query": "",
+          "filter_ids": [],
+          "category_ids": [],
+          "cursor": null,
+          "limit": 200
+        }
+      },
+      "response": {
+        "version": 1,
+        "ok": true,
+        "result": {
+          "schema_version": 1,
+          "availability": "partial",
+          "snapshot_id": "8e0037d2c2a898ef1fed6ba8eeddbc38cedfddcb594882061bddf282350b060d",
+          "state_revision": null,
+          "data": {
+            "rows": [
+              {
+                "item_id": "gift_b",
+                "category": "gift",
+                "name": "Gift B",
+                "name_state": "english",
+                "icon_state": "missing",
+                "scan_state": "unknown",
+                "source": {
+                  "state": "unverified",
+                  "kind": "inventory_catalog",
+                  "version_id": null,
+                  "sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+                  "relative_ref": "backend/core/inventory_catalog.py"
+                },
+                "used_by": null,
+                "is_new": null,
+                "manual": false,
+                "category_note": null,
+                "usage": null,
+                "address_key": null,
+                "jp_name": null,
+                "kr_note": null,
+                "line_label": null,
+                "line": [],
+                "previews": [],
+                "icon": null
+              },
+              {
+                "item_id": "gift_a",
+                "category": "gift",
+                "name": "선물 가",
+                "name_state": "korean",
+                "icon_state": "present",
+                "scan_state": "unknown",
+                "source": {
+                  "state": "unverified",
+                  "kind": "inventory_catalog",
+                  "version_id": null,
+                  "sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+                  "relative_ref": "backend/core/inventory_catalog.py"
+                },
+                "used_by": null,
+                "is_new": null,
+                "manual": false,
+                "category_note": null,
+                "usage": null,
+                "address_key": null,
+                "jp_name": null,
+                "kr_note": null,
+                "line_label": null,
+                "line": [],
+                "previews": [],
+                "icon": {
+                  "id": "assets/item_icons/gift/Gift_A.png",
+                  "role": "ui",
+                  "relative_path": "assets/item_icons/gift/Gift_A.png",
+                  "availability": "present"
+                }
+              },
+              {
+                "item_id": "eligma",
+                "category": "currency",
+                "name": "엘리그마",
+                "name_state": "korean",
+                "icon_state": "missing",
+                "scan_state": "unknown",
+                "source": {
+                  "state": "unverified",
+                  "kind": "inventory_catalog",
+                  "version_id": null,
+                  "sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+                  "relative_ref": "backend/core/inventory_catalog.py"
+                },
+                "used_by": null,
+                "is_new": null,
+                "manual": false,
+                "category_note": null,
+                "usage": null,
+                "address_key": null,
+                "jp_name": null,
+                "kr_note": null,
+                "line_label": null,
+                "line": [],
+                "previews": [],
+                "icon": null
+              },
+              {
+                "item_id": "credits",
+                "category": "currency",
+                "name": "크레딧",
+                "name_state": "korean",
+                "icon_state": "present",
+                "scan_state": "unknown",
+                "source": {
+                  "state": "unverified",
+                  "kind": "inventory_catalog",
+                  "version_id": null,
+                  "sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+                  "relative_ref": "backend/core/inventory_catalog.py"
+                },
+                "used_by": null,
+                "is_new": null,
+                "manual": false,
+                "category_note": null,
+                "usage": null,
+                "address_key": null,
+                "jp_name": null,
+                "kr_note": null,
+                "line_label": null,
+                "line": [],
+                "previews": [],
+                "icon": {
+                  "id": "assets/item_icons/currency/Currency_Icon_Gold.png",
+                  "role": "ui",
+                  "relative_path": "assets/item_icons/currency/Currency_Icon_Gold.png",
+                  "availability": "present"
+                }
+              }
+            ],
+            "next_cursor": null,
+            "total": 4,
+            "filters": [
+              {
+                "id": "missing_icon",
+                "label": "아이콘 없음",
+                "count": 2
+              },
+              {
+                "id": "unknown",
+                "label": "미검증",
+                "count": 4
+              },
+              {
+                "id": "non_korean",
+                "label": "한글명 없음",
+                "count": 1
+              }
+            ],
+            "categories": [
+              {
+                "id": "equipment",
+                "label": "장비",
+                "count": 0
+              },
+              {
+                "id": "material",
+                "label": "재료",
+                "count": 0
+              },
+              {
+                "id": "blueprint",
+                "label": "설계도",
+                "count": 0
+              },
+              {
+                "id": "report",
+                "label": "보고서",
+                "count": 0
+              },
+              {
+                "id": "note",
+                "label": "노트",
+                "count": 0
+              },
+              {
+                "id": "bd",
+                "label": "BD",
+                "count": 0
+              },
+              {
+                "id": "ooparts",
+                "label": "오파츠",
+                "count": 0
+              },
+              {
+                "id": "workbook",
+                "label": "워크북",
+                "count": 0
+              },
+              {
+                "id": "gift",
+                "label": "선물",
+                "count": 2
+              },
+              {
+                "id": "eleph",
+                "label": "엘레프",
+                "count": 0
+              },
+              {
+                "id": "currency",
+                "label": "재화",
+                "count": 2
+              }
+            ],
+            "new_count": null
+          },
+          "unavailable_reasons": [
+            "verification_incomplete"
+          ]
+        }
+      }
+    },
+    {
+      "method": "sources.get",
+      "request": {
+        "version": 1,
+        "method": "metadata.manager.sources.get",
+        "params": {}
+      },
+      "response": {
+        "version": 1,
+        "ok": true,
+        "result": {
+          "schema_version": 1,
+          "availability": "partial",
+          "snapshot_id": "8e0037d2c2a898ef1fed6ba8eeddbc38cedfddcb594882061bddf282350b060d",
+          "state_revision": null,
+          "data": {
+            "store_path_display": null,
+            "path_redacted": true,
+            "locked": [],
+            "latest": null,
+            "behind_count": null,
+            "key_present": null,
+            "kinds": [],
+            "checked_snapshot_id": null,
+            "checks": [
+              {
+                "id": "source_verification",
+                "label": "출처 검증",
+                "value": null,
+                "status": {
+                  "kind": "unknown",
+                  "code": "not_verified",
+                  "text": "아직 검증되지 않았습니다."
+                },
+                "source": null
+              }
+            ],
+            "generated": [
+              {
+                "id": "catalog",
+                "label": "학생 카탈로그 생성 영수증",
+                "value": null,
+                "status": {
+                  "kind": "unknown",
+                  "code": "not_verified",
+                  "text": "아직 검증되지 않았습니다."
+                },
+                "source": {
+                  "state": "unverified",
+                  "kind": "catalog",
+                  "version_id": null,
+                  "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                  "relative_ref": null
+                }
+              },
+              {
+                "id": "stats",
+                "label": "스탯 카탈로그 생성 영수증",
+                "value": null,
+                "status": {
+                  "kind": "unknown",
+                  "code": "not_verified",
+                  "text": "아직 검증되지 않았습니다."
+                },
+                "source": {
+                  "state": "unverified",
+                  "kind": "stats",
+                  "version_id": null,
+                  "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+                  "relative_ref": null
+                }
+              },
+              {
+                "id": "formula",
+                "label": "계산 공식 생성 영수증",
+                "value": null,
+                "status": {
+                  "kind": "unknown",
+                  "code": "not_verified",
+                  "text": "아직 검증되지 않았습니다."
+                },
+                "source": {
+                  "state": "unverified",
+                  "kind": "formula",
+                  "version_id": null,
+                  "sha256": null,
+                  "relative_ref": null
+                }
+              }
+            ]
+          },
+          "unavailable_reasons": [
+            "source_verification_unavailable"
+          ]
+        }
+      }
+    },
+    {
+      "method": "status",
+      "request": {
+        "version": 1,
+        "method": "metadata.manager.status",
+        "params": {}
+      },
+      "response": {
+        "version": 1,
+        "ok": true,
+        "result": {
+          "schema_version": 1,
+          "availability": "partial",
+          "snapshot_id": "8e0037d2c2a898ef1fed6ba8eeddbc38cedfddcb594882061bddf282350b060d",
+          "state_revision": null,
+          "data": {
+            "store_connected": false,
+            "lock_versions": [],
+            "install_jp": "unknown",
+            "install_steam": "unknown",
+            "last_checked_at": null,
+            "release_readiness": {
+              "kind": "unknown",
+              "code": "not_verified",
+              "text": "아직 검증되지 않았습니다."
+            },
+            "rail_badges": [
+              {
+                "tab_id": 1,
+                "status": {
+                  "kind": "unknown",
+                  "code": "not_verified",
+                  "text": "아직 검증되지 않았습니다."
+                },
+                "count": null,
+                "completed": null,
+                "total": null
+              },
+              {
+                "tab_id": 2,
+                "status": {
+                  "kind": "unknown",
+                  "code": "not_verified",
+                  "text": "아직 검증되지 않았습니다."
+                },
+                "count": null,
+                "completed": null,
+                "total": null
+              },
+              {
+                "tab_id": 3,
+                "status": {
+                  "kind": "unknown",
+                  "code": "not_verified",
+                  "text": "아직 검증되지 않았습니다."
+                },
+                "count": null,
+                "completed": null,
+                "total": null
+              },
+              {
+                "tab_id": 4,
+                "status": {
+                  "kind": "unknown",
+                  "code": "not_verified",
+                  "text": "아직 검증되지 않았습니다."
+                },
+                "count": null,
+                "completed": null,
+                "total": null
+              },
+              {
+                "tab_id": 5,
+                "status": {
+                  "kind": "unknown",
+                  "code": "not_verified",
+                  "text": "아직 검증되지 않았습니다."
+                },
+                "count": null,
+                "completed": null,
+                "total": null
+              },
+              {
+                "tab_id": 6,
+                "status": {
+                  "kind": "unknown",
+                  "code": "not_verified",
+                  "text": "아직 검증되지 않았습니다."
+                },
+                "count": null,
+                "completed": null,
+                "total": null
+              },
+              {
+                "tab_id": 7,
+                "status": {
+                  "kind": "unknown",
+                  "code": "not_verified",
+                  "text": "아직 검증되지 않았습니다."
+                },
+                "count": null,
+                "completed": null,
+                "total": null
+              },
+              {
+                "tab_id": 8,
+                "status": {
+                  "kind": "unknown",
+                  "code": "not_verified",
+                  "text": "아직 검증되지 않았습니다."
+                },
+                "count": null,
+                "completed": null,
+                "total": null
+              },
+              {
+                "tab_id": 9,
+                "status": {
+                  "kind": "unknown",
+                  "code": "not_verified",
+                  "text": "아직 검증되지 않았습니다."
+                },
+                "count": null,
+                "completed": null,
+                "total": null
+              }
+            ],
+            "capabilities": {
+              "aliases_edit": {
+                "enabled": false,
+                "disabled_reason": "읽기 전용 단계입니다."
+              },
+              "item_names_edit": {
+                "enabled": false,
+                "disabled_reason": "읽기 전용 단계입니다."
+              },
+              "installations_edit": {
+                "enabled": false,
+                "disabled_reason": "읽기 전용 단계입니다."
+              },
+              "assets_check": {
+                "enabled": false,
+                "disabled_reason": "읽기 전용 단계입니다."
+              },
+              "checks_start": {
+                "enabled": false,
+                "disabled_reason": "읽기 전용 단계입니다."
+              },
+              "changes_review": {
+                "enabled": false,
+                "disabled_reason": "읽기 전용 단계입니다."
+              },
+              "update_execute": {
+                "enabled": false,
+                "disabled_reason": "읽기 전용 단계입니다."
+              },
+              "release_build": {
+                "enabled": false,
+                "disabled_reason": "읽기 전용 단계입니다."
+              },
+              "forms_edit": {
+                "enabled": false,
+                "disabled_reason": "읽기 전용 단계입니다."
+              }
+            }
+          },
+          "unavailable_reasons": [
+            "checks_not_implemented"
+          ]
+        }
+      }
+    },
+    {
+      "method": "students.aliases.get",
+      "request": {
+        "version": 1,
+        "method": "metadata.manager.students.aliases.get",
+        "params": {
+          "student_id": "test_a"
+        }
+      },
+      "response": {
+        "version": 1,
+        "ok": true,
+        "result": {
+          "schema_version": 1,
+          "availability": "available",
+          "snapshot_id": "8e0037d2c2a898ef1fed6ba8eeddbc38cedfddcb594882061bddf282350b060d",
+          "state_revision": null,
+          "data": {
+            "student_id": "test_a",
+            "aliases": [
+              "Same NAME",
+              "가"
+            ],
+            "revision": 7,
+            "schema_version": 1,
+            "storage_ref": "backend/data/metadata/v1/overrides/student-aliases.json",
+            "shared_with": [
+              {
+                "alias": "Same NAME",
+                "student_ids": [
+                  "test_a",
+                  "test_b"
+                ]
+              }
+            ],
+            "source": {
+              "state": "manual",
+              "kind": "alias_override",
+              "version_id": null,
+              "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+              "relative_ref": "backend/data/metadata/v1/overrides/student-aliases.json"
+            }
+          },
+          "unavailable_reasons": []
+        }
+      }
+    },
+    {
+      "method": "students.aliases.index",
+      "request": {
+        "version": 1,
+        "method": "metadata.manager.students.aliases.index",
+        "params": {}
+      },
+      "response": {
+        "version": 1,
+        "ok": true,
+        "result": {
+          "schema_version": 1,
+          "availability": "partial",
+          "snapshot_id": "8e0037d2c2a898ef1fed6ba8eeddbc38cedfddcb594882061bddf282350b060d",
+          "state_revision": null,
+          "data": {
+            "by_student": [
+              {
+                "student_id": "test_a",
+                "name": "가상 가",
+                "aliases": [
+                  "Same NAME",
+                  "가"
+                ]
+              },
+              {
+                "student_id": "test_b",
+                "name": "가상 나",
+                "aliases": [
+                  "same name"
+                ]
+              },
+              {
+                "student_id": "test_c",
+                "name": "가상 다",
+                "aliases": []
+              }
+            ],
+            "by_alias": [
+              {
+                "normalized": "same name",
+                "student_ids": [
+                  "test_a",
+                  "test_b"
+                ]
+              },
+              {
+                "normalized": "가",
+                "student_ids": [
+                  "test_a"
+                ]
+              }
+            ],
+            "blocked_standalone": [
+              "가상 복장"
+            ],
+            "revision": 7,
+            "blocked_standalone_source": {
+              "state": "unverified",
+              "kind": "canonical_catalog",
+              "version_id": null,
+              "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "relative_ref": "backend/data/metadata/v1/student_catalog.json"
+            },
+            "blocked_standalone_verified": false
+          },
+          "unavailable_reasons": [
+            "blocked_standalone_review_pending"
+          ]
+        }
+      }
+    },
+    {
+      "method": "students.basic.get",
+      "request": {
+        "version": 1,
+        "method": "metadata.manager.students.basic.get",
+        "params": {
+          "student_id": "test_a"
+        }
+      },
+      "response": {
+        "version": 1,
+        "ok": true,
+        "result": {
+          "schema_version": 1,
+          "availability": "partial",
+          "snapshot_id": "8e0037d2c2a898ef1fed6ba8eeddbc38cedfddcb594882061bddf282350b060d",
+          "state_revision": null,
+          "data": {
+            "student_id": "test_a",
+            "fields": [
+              {
+                "id": "display_name",
+                "label": "이름",
+                "field": {
+                  "value": "가상 가",
+                  "value_state": "present",
+                  "source": {
+                    "state": "unverified",
+                    "kind": "canonical_catalog",
+                    "version_id": null,
+                    "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                    "relative_ref": "backend/data/metadata/v1/student_catalog.json"
+                  },
+                  "note": null
+                },
+                "badge": null,
+                "attributes": null,
+                "mono": false,
+                "origin": [],
+                "comparisons": []
+              },
+              {
+                "id": "school",
+                "label": "학교",
+                "field": {
+                  "value": "TEST",
+                  "value_state": "present",
+                  "source": {
+                    "state": "unverified",
+                    "kind": "canonical_catalog",
+                    "version_id": null,
+                    "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                    "relative_ref": "backend/data/metadata/v1/student_catalog.json"
+                  },
+                  "note": null
+                },
+                "badge": null,
+                "attributes": null,
+                "mono": false,
+                "origin": [],
+                "comparisons": []
+              },
+              {
+                "id": "template_name",
+                "label": "초상화 파일",
+                "field": {
+                  "value": "test_a.png",
+                  "value_state": "present",
+                  "source": {
+                    "state": "unverified",
+                    "kind": "canonical_catalog",
+                    "version_id": null,
+                    "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                    "relative_ref": "backend/data/metadata/v1/student_catalog.json"
+                  },
+                  "note": null
+                },
+                "badge": null,
+                "attributes": null,
+                "mono": false,
+                "origin": [],
+                "comparisons": []
+              },
+              {
+                "id": "variant",
+                "label": "복장",
+                "field": {
+                  "value": null,
+                  "value_state": "unknown",
+                  "source": {
+                    "state": "unverified",
+                    "kind": "canonical_catalog",
+                    "version_id": null,
+                    "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                    "relative_ref": "backend/data/metadata/v1/student_catalog.json"
+                  },
+                  "note": null
+                },
+                "badge": null,
+                "attributes": null,
+                "mono": false,
+                "origin": [],
+                "comparisons": []
+              }
+            ]
+          },
+          "unavailable_reasons": [
+            "field_provenance_unverified"
+          ]
+        }
+      }
+    },
+    {
+      "method": "students.forms.get",
+      "request": {
+        "version": 1,
+        "method": "metadata.manager.students.forms.get",
+        "params": {
+          "student_id": "test_a"
+        }
+      },
+      "response": {
+        "version": 1,
+        "ok": true,
+        "result": {
+          "schema_version": 1,
+          "availability": "partial",
+          "snapshot_id": "8e0037d2c2a898ef1fed6ba8eeddbc38cedfddcb594882061bddf282350b060d",
+          "state_revision": null,
+          "data": {
+            "group_id": "bond:1",
+            "members": [
+              {
+                "student_id": "test_a",
+                "form_id": "test_a#1",
+                "name": "가상 가",
+                "form_label": null,
+                "attack": null,
+                "defense": null,
+                "kr": "released",
+                "status": {
+                  "kind": "unknown",
+                  "code": "not_verified",
+                  "text": "아직 검증되지 않았습니다."
+                },
+                "tag": null
+              },
+              {
+                "student_id": "test_b",
+                "form_id": "test_b#1",
+                "name": "가상 나",
+                "form_label": "가상 폼",
+                "attack": null,
+                "defense": null,
+                "kr": "unreleased",
+                "status": {
+                  "kind": "unknown",
+                  "code": "not_verified",
+                  "text": "아직 검증되지 않았습니다."
+                },
+                "tag": null
+              }
+            ],
+            "shares": [
+              {
+                "kind": "bond",
+                "shared": true,
+                "source": {
+                  "state": "unverified",
+                  "kind": "stat_relationship",
+                  "version_id": null,
+                  "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+                  "relative_ref": null
+                },
+                "note": "계산 카탈로그의 다른 복장 인연 연결"
+              },
+              {
+                "kind": "gift_preference",
+                "shared": null,
+                "source": {
+                  "state": "unverified",
+                  "kind": null,
+                  "version_id": null,
+                  "sha256": null,
+                  "relative_ref": null
+                },
+                "note": null
+              },
+              {
+                "kind": "favorite_gear",
+                "shared": null,
+                "source": {
+                  "state": "unverified",
+                  "kind": null,
+                  "version_id": null,
+                  "sha256": null,
+                  "relative_ref": null
+                },
+                "note": null
+              },
+              {
+                "kind": "eleph",
+                "shared": null,
+                "source": {
+                  "state": "unverified",
+                  "kind": null,
+                  "version_id": null,
+                  "sha256": null,
+                  "relative_ref": null
+                },
+                "note": null
+              }
+            ]
+          },
+          "unavailable_reasons": [
+            "shared_relations_unverified"
+          ]
+        }
+      }
+    },
+    {
+      "method": "students.list",
+      "request": {
+        "version": 1,
+        "method": "metadata.manager.students.list",
+        "params": {
+          "query": "",
+          "filter_ids": [],
+          "category_ids": [],
+          "cursor": null,
+          "limit": 200,
+          "server": "all"
+        }
+      },
+      "response": {
+        "version": 1,
+        "ok": true,
+        "result": {
+          "schema_version": 1,
+          "availability": "partial",
+          "snapshot_id": "8e0037d2c2a898ef1fed6ba8eeddbc38cedfddcb594882061bddf282350b060d",
+          "state_revision": null,
+          "data": {
+            "rows": [
+              {
+                "student_id": "test_a",
+                "name": "가상 가",
+                "tag": null,
+                "school": "TEST",
+                "aliases": [
+                  "Same NAME",
+                  "가"
+                ],
+                "attack": null,
+                "defense": null,
+                "form_count": 1,
+                "kr": "released",
+                "jp": "unknown",
+                "completeness": [
+                  {
+                    "slot": "stats",
+                    "status": {
+                      "kind": "ok",
+                      "code": "catalog_association_valid",
+                      "text": "정적 스탯 연결을 확인했습니다."
+                    }
+                  },
+                  {
+                    "slot": "gifts",
+                    "status": {
+                      "kind": "unknown",
+                      "code": "not_verified",
+                      "text": "아직 검증되지 않았습니다."
+                    }
+                  },
+                  {
+                    "slot": "growth",
+                    "status": {
+                      "kind": "unknown",
+                      "code": "not_verified",
+                      "text": "아직 검증되지 않았습니다."
+                    }
+                  },
+                  {
+                    "slot": "portrait",
+                    "status": {
+                      "kind": "unknown",
+                      "code": "local_present_mapping_unverified",
+                      "text": "로컬 UI 파일 있음 · 원본 매핑 미검증"
+                    }
+                  },
+                  {
+                    "slot": "eleph",
+                    "status": {
+                      "kind": "warn",
+                      "code": "ui_file_missing",
+                      "text": "UI 자산 파일이 없습니다."
+                    }
+                  },
+                  {
+                    "slot": "recognition",
+                    "status": {
+                      "kind": "unknown",
+                      "code": "not_verified",
+                      "text": "아직 검증되지 않았습니다."
+                    }
+                  }
+                ],
+                "last_change_at": null,
+                "last_change_fields": null,
+                "status": {
+                  "kind": "warn",
+                  "code": "not_verified",
+                  "text": "아직 검증되지 않았습니다."
+                },
+                "portrait": {
+                  "id": "assets/student_portraits/test_a.png",
+                  "role": "ui",
+                  "relative_path": "assets/student_portraits/test_a.png",
+                  "availability": "present"
+                },
+                "group_label": null,
+                "source": {
+                  "state": "unverified",
+                  "kind": "canonical_catalog",
+                  "version_id": null,
+                  "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                  "relative_ref": "backend/data/metadata/v1/student_catalog.json"
+                },
+                "flags": [
+                  "gifts",
+                  "growth",
+                  "portrait",
+                  "eleph",
+                  "recognition"
+                ],
+                "problems": [
+                  {
+                    "id": "gifts",
+                    "status": {
+                      "kind": "unknown",
+                      "code": "not_verified",
+                      "text": "아직 검증되지 않았습니다."
+                    },
+                    "text": "아직 검증되지 않았습니다.",
+                    "target_tab_id": 2,
+                    "target_id": "test_a"
+                  },
+                  {
+                    "id": "growth",
+                    "status": {
+                      "kind": "unknown",
+                      "code": "not_verified",
+                      "text": "아직 검증되지 않았습니다."
+                    },
+                    "text": "아직 검증되지 않았습니다.",
+                    "target_tab_id": 2,
+                    "target_id": "test_a"
+                  },
+                  {
+                    "id": "portrait",
+                    "status": {
+                      "kind": "unknown",
+                      "code": "local_present_mapping_unverified",
+                      "text": "로컬 UI 파일 있음 · 원본 매핑 미검증"
+                    },
+                    "text": "로컬 UI 파일 있음 · 원본 매핑 미검증",
+                    "target_tab_id": 2,
+                    "target_id": "test_a"
+                  },
+                  {
+                    "id": "eleph",
+                    "status": {
+                      "kind": "warn",
+                      "code": "ui_file_missing",
+                      "text": "UI 자산 파일이 없습니다."
+                    },
+                    "text": "UI 자산 파일이 없습니다.",
+                    "target_tab_id": 2,
+                    "target_id": "test_a"
+                  },
+                  {
+                    "id": "recognition",
+                    "status": {
+                      "kind": "unknown",
+                      "code": "not_verified",
+                      "text": "아직 검증되지 않았습니다."
+                    },
+                    "text": "아직 검증되지 않았습니다.",
+                    "target_tab_id": 2,
+                    "target_id": "test_a"
+                  }
+                ]
+              },
+              {
+                "student_id": "test_b",
+                "name": "가상 나",
+                "tag": null,
+                "school": "TEST",
+                "aliases": [
+                  "same name"
+                ],
+                "attack": null,
+                "defense": null,
+                "form_count": 1,
+                "kr": "unreleased",
+                "jp": "released",
+                "completeness": [
+                  {
+                    "slot": "stats",
+                    "status": {
+                      "kind": "ok",
+                      "code": "catalog_association_valid",
+                      "text": "정적 스탯 연결을 확인했습니다."
+                    }
+                  },
+                  {
+                    "slot": "gifts",
+                    "status": {
+                      "kind": "unknown",
+                      "code": "not_verified",
+                      "text": "아직 검증되지 않았습니다."
+                    }
+                  },
+                  {
+                    "slot": "growth",
+                    "status": {
+                      "kind": "unknown",
+                      "code": "not_verified",
+                      "text": "아직 검증되지 않았습니다."
+                    }
+                  },
+                  {
+                    "slot": "portrait",
+                    "status": {
+                      "kind": "warn",
+                      "code": "ui_file_missing",
+                      "text": "UI 자산 파일이 없습니다."
+                    }
+                  },
+                  {
+                    "slot": "eleph",
+                    "status": {
+                      "kind": "warn",
+                      "code": "ui_file_missing",
+                      "text": "UI 자산 파일이 없습니다."
+                    }
+                  },
+                  {
+                    "slot": "recognition",
+                    "status": {
+                      "kind": "unknown",
+                      "code": "not_verified",
+                      "text": "아직 검증되지 않았습니다."
+                    }
+                  }
+                ],
+                "last_change_at": null,
+                "last_change_fields": null,
+                "status": {
+                  "kind": "warn",
+                  "code": "not_verified",
+                  "text": "아직 검증되지 않았습니다."
+                },
+                "portrait": {
+                  "id": "assets/student_portraits/test_b.png",
+                  "role": "ui",
+                  "relative_path": "assets/student_portraits/test_b.png",
+                  "availability": "missing"
+                },
+                "group_label": null,
+                "source": {
+                  "state": "unverified",
+                  "kind": "canonical_catalog",
+                  "version_id": null,
+                  "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                  "relative_ref": "backend/data/metadata/v1/student_catalog.json"
+                },
+                "flags": [
+                  "gifts",
+                  "growth",
+                  "portrait",
+                  "eleph",
+                  "recognition"
+                ],
+                "problems": [
+                  {
+                    "id": "gifts",
+                    "status": {
+                      "kind": "unknown",
+                      "code": "not_verified",
+                      "text": "아직 검증되지 않았습니다."
+                    },
+                    "text": "아직 검증되지 않았습니다.",
+                    "target_tab_id": 2,
+                    "target_id": "test_b"
+                  },
+                  {
+                    "id": "growth",
+                    "status": {
+                      "kind": "unknown",
+                      "code": "not_verified",
+                      "text": "아직 검증되지 않았습니다."
+                    },
+                    "text": "아직 검증되지 않았습니다.",
+                    "target_tab_id": 2,
+                    "target_id": "test_b"
+                  },
+                  {
+                    "id": "portrait",
+                    "status": {
+                      "kind": "warn",
+                      "code": "ui_file_missing",
+                      "text": "UI 자산 파일이 없습니다."
+                    },
+                    "text": "UI 자산 파일이 없습니다.",
+                    "target_tab_id": 2,
+                    "target_id": "test_b"
+                  },
+                  {
+                    "id": "eleph",
+                    "status": {
+                      "kind": "warn",
+                      "code": "ui_file_missing",
+                      "text": "UI 자산 파일이 없습니다."
+                    },
+                    "text": "UI 자산 파일이 없습니다.",
+                    "target_tab_id": 2,
+                    "target_id": "test_b"
+                  },
+                  {
+                    "id": "recognition",
+                    "status": {
+                      "kind": "unknown",
+                      "code": "not_verified",
+                      "text": "아직 검증되지 않았습니다."
+                    },
+                    "text": "아직 검증되지 않았습니다.",
+                    "target_tab_id": 2,
+                    "target_id": "test_b"
+                  }
+                ]
+              },
+              {
+                "student_id": "test_c",
+                "name": "가상 다",
+                "tag": null,
+                "school": null,
+                "aliases": [],
+                "attack": null,
+                "defense": null,
+                "form_count": 1,
+                "kr": "released",
+                "jp": "unknown",
+                "completeness": [
+                  {
+                    "slot": "stats",
+                    "status": {
+                      "kind": "unknown",
+                      "code": "not_verified",
+                      "text": "아직 검증되지 않았습니다."
+                    }
+                  },
+                  {
+                    "slot": "gifts",
+                    "status": {
+                      "kind": "unknown",
+                      "code": "not_verified",
+                      "text": "아직 검증되지 않았습니다."
+                    }
+                  },
+                  {
+                    "slot": "growth",
+                    "status": {
+                      "kind": "unknown",
+                      "code": "not_verified",
+                      "text": "아직 검증되지 않았습니다."
+                    }
+                  },
+                  {
+                    "slot": "portrait",
+                    "status": {
+                      "kind": "unknown",
+                      "code": "not_verified",
+                      "text": "아직 검증되지 않았습니다."
+                    }
+                  },
+                  {
+                    "slot": "eleph",
+                    "status": {
+                      "kind": "warn",
+                      "code": "ui_file_missing",
+                      "text": "UI 자산 파일이 없습니다."
+                    }
+                  },
+                  {
+                    "slot": "recognition",
+                    "status": {
+                      "kind": "unknown",
+                      "code": "not_verified",
+                      "text": "아직 검증되지 않았습니다."
+                    }
+                  }
+                ],
+                "last_change_at": null,
+                "last_change_fields": null,
+                "status": {
+                  "kind": "warn",
+                  "code": "not_verified",
+                  "text": "아직 검증되지 않았습니다."
+                },
+                "portrait": null,
+                "group_label": null,
+                "source": {
+                  "state": "unverified",
+                  "kind": "canonical_catalog",
+                  "version_id": null,
+                  "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                  "relative_ref": "backend/data/metadata/v1/student_catalog.json"
+                },
+                "flags": [
+                  "stats",
+                  "gifts",
+                  "growth",
+                  "portrait",
+                  "eleph",
+                  "recognition"
+                ],
+                "problems": [
+                  {
+                    "id": "stats",
+                    "status": {
+                      "kind": "unknown",
+                      "code": "not_verified",
+                      "text": "아직 검증되지 않았습니다."
+                    },
+                    "text": "아직 검증되지 않았습니다.",
+                    "target_tab_id": 2,
+                    "target_id": "test_c"
+                  },
+                  {
+                    "id": "gifts",
+                    "status": {
+                      "kind": "unknown",
+                      "code": "not_verified",
+                      "text": "아직 검증되지 않았습니다."
+                    },
+                    "text": "아직 검증되지 않았습니다.",
+                    "target_tab_id": 2,
+                    "target_id": "test_c"
+                  },
+                  {
+                    "id": "growth",
+                    "status": {
+                      "kind": "unknown",
+                      "code": "not_verified",
+                      "text": "아직 검증되지 않았습니다."
+                    },
+                    "text": "아직 검증되지 않았습니다.",
+                    "target_tab_id": 2,
+                    "target_id": "test_c"
+                  },
+                  {
+                    "id": "portrait",
+                    "status": {
+                      "kind": "unknown",
+                      "code": "not_verified",
+                      "text": "아직 검증되지 않았습니다."
+                    },
+                    "text": "아직 검증되지 않았습니다.",
+                    "target_tab_id": 2,
+                    "target_id": "test_c"
+                  },
+                  {
+                    "id": "eleph",
+                    "status": {
+                      "kind": "warn",
+                      "code": "ui_file_missing",
+                      "text": "UI 자산 파일이 없습니다."
+                    },
+                    "text": "UI 자산 파일이 없습니다.",
+                    "target_tab_id": 2,
+                    "target_id": "test_c"
+                  },
+                  {
+                    "id": "recognition",
+                    "status": {
+                      "kind": "unknown",
+                      "code": "not_verified",
+                      "text": "아직 검증되지 않았습니다."
+                    },
+                    "text": "아직 검증되지 않았습니다.",
+                    "target_tab_id": 2,
+                    "target_id": "test_c"
+                  }
+                ]
+              }
+            ],
+            "next_cursor": null,
+            "total": 3,
+            "filters": [
+              {
+                "id": "needs_review",
+                "label": "검토 필요",
+                "count": 3
+              },
+              {
+                "id": "missing_ui",
+                "label": "UI 자산 없음",
+                "count": 3
+              },
+              {
+                "id": "has_alias",
+                "label": "별명 있음",
+                "count": 2
+              }
+            ],
+            "categories": []
+          },
+          "unavailable_reasons": [
+            "verification_incomplete"
+          ]
+        }
+      }
+    }
+  ],
+  "errors": [
+    {
+      "case": "validation",
+      "request": {
+        "version": 1,
+        "method": "metadata.manager.status",
+        "params": {
+          "extra": 1
+        }
+      },
+      "response": {
+        "version": 1,
+        "ok": false,
+        "error": {
+          "type": "Validation",
+          "message": "요청 형식이 올바르지 않습니다."
+        }
+      }
+    },
+    {
+      "case": "not_found",
+      "request": {
+        "version": 1,
+        "method": "metadata.manager.students.basic.get",
+        "params": {
+          "student_id": "absent"
+        }
+      },
+      "response": {
+        "version": 1,
+        "ok": false,
+        "error": {
+          "type": "NotFound",
+          "message": "학생을 찾을 수 없습니다."
+        }
+      }
+    }
+  ]
+}

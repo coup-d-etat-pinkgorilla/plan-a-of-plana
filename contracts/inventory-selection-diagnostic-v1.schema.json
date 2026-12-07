@@ -1,0 +1,233 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ba-planner.local/contracts/inventory-selection-diagnostic-v1.schema.json",
+  "title": "ISD1/ISD2 ZIP-only inventory selection diagnostic v1",
+  "description": "Optional diagnostic.json.inventory_selection only. Canonical UTF-8 JSON <= 65536 bytes. Python validator additionally enforces increasing sequence, total_events = dropped_events + len(events), and truncated iff dropped_events > 0.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "profile",
+    "total_events",
+    "dropped_events",
+    "truncated",
+    "events"
+  ],
+  "properties": {
+    "version": {
+      "const": 1,
+      "type": "integer"
+    },
+    "profile": {
+      "enum": [
+        "activity_reports",
+        "equipment",
+        "ooparts",
+        "presents",
+        "student_elephs",
+        "tactical_bd",
+        "tech_notes",
+        "unknown"
+      ]
+    },
+    "total_events": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 2147483647
+    },
+    "dropped_events": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 2147483647
+    },
+    "truncated": {
+      "type": "boolean"
+    },
+    "events": {
+      "type": "array",
+      "maxItems": 128,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "sequence",
+          "page",
+          "slot",
+          "previous",
+          "expected",
+          "observed",
+          "click_attempt",
+          "observation_attempt",
+          "cleanup",
+          "performed",
+          "phase",
+          "outcome"
+        ],
+        "properties": {
+          "sequence": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647
+          },
+          "page": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1,
+            "maximum": 2147483647
+          },
+          "slot": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 255
+          },
+          "previous": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 255
+          },
+          "expected": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 255
+          },
+          "observed": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 255
+          },
+          "click_attempt": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1,
+            "maximum": 3
+          },
+          "observation_attempt": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1,
+            "maximum": 3
+          },
+          "cleanup": {
+            "type": "boolean"
+          },
+          "performed": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "phase": {
+            "enum": [
+              "click",
+              "control",
+              "failure",
+              "observe",
+              "page",
+              "read",
+              "restore"
+            ]
+          },
+          "outcome": {
+            "enum": [
+              "cancelled",
+              "capture_failed",
+              "capture_timeout",
+              "input_busy",
+              "input_failed",
+              "input_focus_changed",
+              "input_geometry_changed",
+              "input_partial",
+              "inventory_detail_unconfirmed",
+              "inventory_page_changed",
+              "inventory_restore_failed",
+              "inventory_selection_unknown",
+              "kept",
+              "matched",
+              "mismatch",
+              "other",
+              "pause_requested",
+              "paused",
+              "ready",
+              "restored",
+              "resumed",
+              "returned",
+              "started"
+            ]
+          },
+          "native": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "foreground_result",
+              "methods_attempted"
+            ],
+            "properties": {
+              "foreground_result": {
+                "enum": [
+                  "acquired",
+                  "refused",
+                  "not_attempted",
+                  null
+                ]
+              },
+              "methods_attempted": {
+                "enum": [
+                  [],
+                  [
+                    "send_input"
+                  ],
+                  [
+                    "post_message"
+                  ],
+                  [
+                    "send_input",
+                    "post_message"
+                  ]
+                ]
+              }
+            }
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "required": [
+                "native"
+              ]
+            },
+            "then": {
+              "properties": {
+                "phase": {
+                  "const": "click"
+                },
+                "outcome": {
+                  "not": {
+                    "const": "started"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

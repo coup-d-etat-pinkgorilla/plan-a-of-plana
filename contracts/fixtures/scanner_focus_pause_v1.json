@@ -1,0 +1,1209 @@
+{
+  "version": 1,
+  "synthetic": true,
+  "cases": [
+    {
+      "name": "student_input_focus_changed",
+      "input_policy": "cooperative_sections_v1",
+      "timeline": [
+        {
+          "protocol": 1,
+          "type": "response",
+          "id": "pause-observation",
+          "method": "scanner.session.pause",
+          "payload": {
+            "accepted": false,
+            "control_state": "pause_requested",
+            "reason": "input_focus_changed",
+            "terminal": null
+          }
+        },
+        {
+          "protocol": 1,
+          "type": "event",
+          "method": "scanner.session.event",
+          "payload": {
+            "session_id": "synthetic-sf1a-student",
+            "generation": 1,
+            "scan_kind": "student",
+            "sequence": 1,
+            "event_kind": "paused",
+            "reason": "input_focus_changed"
+          }
+        },
+        {
+          "protocol": 1,
+          "type": "response",
+          "id": "paused-snapshot",
+          "method": "scanner.session.snapshot",
+          "payload": {
+            "session_id": "synthetic-sf1a-student",
+            "generation": 1,
+            "scan_kind": "student",
+            "control_state": "paused",
+            "reason": "input_focus_changed",
+            "terminal": null,
+            "last_sequence": 1,
+            "events": [
+              {
+                "protocol": 1,
+                "type": "event",
+                "method": "scanner.session.event",
+                "payload": {
+                  "session_id": "synthetic-sf1a-student",
+                  "generation": 1,
+                  "scan_kind": "student",
+                  "sequence": 1,
+                  "event_kind": "paused",
+                  "reason": "input_focus_changed"
+                }
+              }
+            ],
+            "candidates": [],
+            "input_policy": "cooperative_sections_v1",
+            "input_section": null
+          }
+        },
+        {
+          "protocol": 1,
+          "type": "response",
+          "id": "resume",
+          "method": "scanner.session.resume",
+          "payload": {
+            "accepted": true,
+            "control_state": "running",
+            "reason": null,
+            "terminal": null
+          }
+        },
+        {
+          "protocol": 1,
+          "type": "event",
+          "method": "scanner.session.event",
+          "payload": {
+            "session_id": "synthetic-sf1a-student",
+            "generation": 1,
+            "scan_kind": "student",
+            "sequence": 2,
+            "event_kind": "resumed",
+            "reason": null
+          }
+        },
+        {
+          "protocol": 1,
+          "type": "event",
+          "method": "scanner.session.event",
+          "payload": {
+            "session_id": "synthetic-sf1a-student",
+            "generation": 1,
+            "scan_kind": "student",
+            "sequence": 3,
+            "event_kind": "terminal",
+            "outcome": "failed",
+            "error": {
+              "code": "input_focus_changed",
+              "message": "input target changed"
+            },
+            "input_failure": {
+              "version": 2,
+              "action": "click",
+              "stage": "focus",
+              "target_class": "unity",
+              "foreground": {
+                "same_process": false,
+                "same_root": false,
+                "window_class": "other"
+              },
+              "hit": null
+            }
+          }
+        },
+        {
+          "protocol": 1,
+          "type": "response",
+          "id": "final-snapshot",
+          "method": "scanner.session.snapshot",
+          "payload": {
+            "session_id": "synthetic-sf1a-student",
+            "generation": 1,
+            "scan_kind": "student",
+            "control_state": "terminal",
+            "reason": null,
+            "terminal": "failed",
+            "last_sequence": 3,
+            "events": [
+              {
+                "protocol": 1,
+                "type": "event",
+                "method": "scanner.session.event",
+                "payload": {
+                  "session_id": "synthetic-sf1a-student",
+                  "generation": 1,
+                  "scan_kind": "student",
+                  "sequence": 1,
+                  "event_kind": "paused",
+                  "reason": "input_focus_changed"
+                }
+              },
+              {
+                "protocol": 1,
+                "type": "event",
+                "method": "scanner.session.event",
+                "payload": {
+                  "session_id": "synthetic-sf1a-student",
+                  "generation": 1,
+                  "scan_kind": "student",
+                  "sequence": 2,
+                  "event_kind": "resumed",
+                  "reason": null
+                }
+              },
+              {
+                "protocol": 1,
+                "type": "event",
+                "method": "scanner.session.event",
+                "payload": {
+                  "session_id": "synthetic-sf1a-student",
+                  "generation": 1,
+                  "scan_kind": "student",
+                  "sequence": 3,
+                  "event_kind": "terminal",
+                  "outcome": "failed",
+                  "error": {
+                    "code": "input_focus_changed",
+                    "message": "input target changed"
+                  },
+                  "input_failure": {
+                    "version": 2,
+                    "action": "click",
+                    "stage": "focus",
+                    "target_class": "unity",
+                    "foreground": {
+                      "same_process": false,
+                      "same_root": false,
+                      "window_class": "other"
+                    },
+                    "hit": null
+                  }
+                }
+              }
+            ],
+            "candidates": [],
+            "input_policy": "cooperative_sections_v1",
+            "input_section": null,
+            "input_failure": {
+              "version": 2,
+              "action": "click",
+              "stage": "focus",
+              "target_class": "unity",
+              "foreground": {
+                "same_process": false,
+                "same_root": false,
+                "window_class": "other"
+              },
+              "hit": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "student_input_geometry_changed",
+      "input_policy": "cooperative_sections_v1",
+      "timeline": [
+        {
+          "protocol": 1,
+          "type": "response",
+          "id": "pause-observation",
+          "method": "scanner.session.pause",
+          "payload": {
+            "accepted": false,
+            "control_state": "pause_requested",
+            "reason": "input_geometry_changed",
+            "terminal": null
+          }
+        },
+        {
+          "protocol": 1,
+          "type": "event",
+          "method": "scanner.session.event",
+          "payload": {
+            "session_id": "synthetic-sf1a-student",
+            "generation": 1,
+            "scan_kind": "student",
+            "sequence": 1,
+            "event_kind": "paused",
+            "reason": "input_geometry_changed"
+          }
+        },
+        {
+          "protocol": 1,
+          "type": "response",
+          "id": "paused-snapshot",
+          "method": "scanner.session.snapshot",
+          "payload": {
+            "session_id": "synthetic-sf1a-student",
+            "generation": 1,
+            "scan_kind": "student",
+            "control_state": "paused",
+            "reason": "input_geometry_changed",
+            "terminal": null,
+            "last_sequence": 1,
+            "events": [
+              {
+                "protocol": 1,
+                "type": "event",
+                "method": "scanner.session.event",
+                "payload": {
+                  "session_id": "synthetic-sf1a-student",
+                  "generation": 1,
+                  "scan_kind": "student",
+                  "sequence": 1,
+                  "event_kind": "paused",
+                  "reason": "input_geometry_changed"
+                }
+              }
+            ],
+            "candidates": [],
+            "input_policy": "cooperative_sections_v1",
+            "input_section": null
+          }
+        },
+        {
+          "protocol": 1,
+          "type": "response",
+          "id": "resume",
+          "method": "scanner.session.resume",
+          "payload": {
+            "accepted": true,
+            "control_state": "running",
+            "reason": null,
+            "terminal": null
+          }
+        },
+        {
+          "protocol": 1,
+          "type": "event",
+          "method": "scanner.session.event",
+          "payload": {
+            "session_id": "synthetic-sf1a-student",
+            "generation": 1,
+            "scan_kind": "student",
+            "sequence": 2,
+            "event_kind": "resumed",
+            "reason": null
+          }
+        },
+        {
+          "protocol": 1,
+          "type": "event",
+          "method": "scanner.session.event",
+          "payload": {
+            "session_id": "synthetic-sf1a-student",
+            "generation": 1,
+            "scan_kind": "student",
+            "sequence": 3,
+            "event_kind": "terminal",
+            "outcome": "failed",
+            "error": {
+              "code": "input_geometry_changed",
+              "message": "input target changed"
+            },
+            "input_failure": {
+              "version": 2,
+              "action": "click",
+              "stage": "geometry",
+              "target_class": "unity",
+              "foreground": null,
+              "hit": null
+            }
+          }
+        },
+        {
+          "protocol": 1,
+          "type": "response",
+          "id": "final-snapshot",
+          "method": "scanner.session.snapshot",
+          "payload": {
+            "session_id": "synthetic-sf1a-student",
+            "generation": 1,
+            "scan_kind": "student",
+            "control_state": "terminal",
+            "reason": null,
+            "terminal": "failed",
+            "last_sequence": 3,
+            "events": [
+              {
+                "protocol": 1,
+                "type": "event",
+                "method": "scanner.session.event",
+                "payload": {
+                  "session_id": "synthetic-sf1a-student",
+                  "generation": 1,
+                  "scan_kind": "student",
+                  "sequence": 1,
+                  "event_kind": "paused",
+                  "reason": "input_geometry_changed"
+                }
+              },
+              {
+                "protocol": 1,
+                "type": "event",
+                "method": "scanner.session.event",
+                "payload": {
+                  "session_id": "synthetic-sf1a-student",
+                  "generation": 1,
+                  "scan_kind": "student",
+                  "sequence": 2,
+                  "event_kind": "resumed",
+                  "reason": null
+                }
+              },
+              {
+                "protocol": 1,
+                "type": "event",
+                "method": "scanner.session.event",
+                "payload": {
+                  "session_id": "synthetic-sf1a-student",
+                  "generation": 1,
+                  "scan_kind": "student",
+                  "sequence": 3,
+                  "event_kind": "terminal",
+                  "outcome": "failed",
+                  "error": {
+                    "code": "input_geometry_changed",
+                    "message": "input target changed"
+                  },
+                  "input_failure": {
+                    "version": 2,
+                    "action": "click",
+                    "stage": "geometry",
+                    "target_class": "unity",
+                    "foreground": null,
+                    "hit": null
+                  }
+                }
+              }
+            ],
+            "candidates": [],
+            "input_policy": "cooperative_sections_v1",
+            "input_section": null,
+            "input_failure": {
+              "version": 2,
+              "action": "click",
+              "stage": "geometry",
+              "target_class": "unity",
+              "foreground": null,
+              "hit": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "inventory_input_focus_changed",
+      "input_policy": "cooperative_sections_v1",
+      "timeline": [
+        {
+          "protocol": 1,
+          "type": "response",
+          "id": "pause-observation",
+          "method": "scanner.session.pause",
+          "payload": {
+            "accepted": false,
+            "control_state": "pause_requested",
+            "reason": "input_focus_changed",
+            "terminal": null
+          }
+        },
+        {
+          "protocol": 1,
+          "type": "event",
+          "method": "scanner.session.event",
+          "payload": {
+            "session_id": "synthetic-sf1a-inventory",
+            "generation": 1,
+            "scan_kind": "inventory",
+            "sequence": 1,
+            "event_kind": "paused",
+            "reason": "input_focus_changed"
+          }
+        },
+        {
+          "protocol": 1,
+          "type": "response",
+          "id": "paused-snapshot",
+          "method": "scanner.session.snapshot",
+          "payload": {
+            "session_id": "synthetic-sf1a-inventory",
+            "generation": 1,
+            "scan_kind": "inventory",
+            "control_state": "paused",
+            "reason": "input_focus_changed",
+            "terminal": null,
+            "last_sequence": 1,
+            "events": [
+              {
+                "protocol": 1,
+                "type": "event",
+                "method": "scanner.session.event",
+                "payload": {
+                  "session_id": "synthetic-sf1a-inventory",
+                  "generation": 1,
+                  "scan_kind": "inventory",
+                  "sequence": 1,
+                  "event_kind": "paused",
+                  "reason": "input_focus_changed"
+                }
+              }
+            ],
+            "candidates": [],
+            "input_policy": "cooperative_sections_v1",
+            "input_section": null
+          }
+        },
+        {
+          "protocol": 1,
+          "type": "response",
+          "id": "resume",
+          "method": "scanner.session.resume",
+          "payload": {
+            "accepted": true,
+            "control_state": "running",
+            "reason": null,
+            "terminal": null
+          }
+        },
+        {
+          "protocol": 1,
+          "type": "event",
+          "method": "scanner.session.event",
+          "payload": {
+            "session_id": "synthetic-sf1a-inventory",
+            "generation": 1,
+            "scan_kind": "inventory",
+            "sequence": 2,
+            "event_kind": "resumed",
+            "reason": null
+          }
+        },
+        {
+          "protocol": 1,
+          "type": "event",
+          "method": "scanner.session.event",
+          "payload": {
+            "session_id": "synthetic-sf1a-inventory",
+            "generation": 1,
+            "scan_kind": "inventory",
+            "sequence": 3,
+            "event_kind": "terminal",
+            "outcome": "failed",
+            "error": {
+              "code": "input_focus_changed",
+              "message": "input target changed"
+            },
+            "input_failure": {
+              "version": 2,
+              "action": "click",
+              "stage": "focus",
+              "target_class": "unity",
+              "foreground": {
+                "same_process": false,
+                "same_root": false,
+                "window_class": "other"
+              },
+              "hit": null
+            }
+          }
+        },
+        {
+          "protocol": 1,
+          "type": "response",
+          "id": "final-snapshot",
+          "method": "scanner.session.snapshot",
+          "payload": {
+            "session_id": "synthetic-sf1a-inventory",
+            "generation": 1,
+            "scan_kind": "inventory",
+            "control_state": "terminal",
+            "reason": null,
+            "terminal": "failed",
+            "last_sequence": 3,
+            "events": [
+              {
+                "protocol": 1,
+                "type": "event",
+                "method": "scanner.session.event",
+                "payload": {
+                  "session_id": "synthetic-sf1a-inventory",
+                  "generation": 1,
+                  "scan_kind": "inventory",
+                  "sequence": 1,
+                  "event_kind": "paused",
+                  "reason": "input_focus_changed"
+                }
+              },
+              {
+                "protocol": 1,
+                "type": "event",
+                "method": "scanner.session.event",
+                "payload": {
+                  "session_id": "synthetic-sf1a-inventory",
+                  "generation": 1,
+                  "scan_kind": "inventory",
+                  "sequence": 2,
+                  "event_kind": "resumed",
+                  "reason": null
+                }
+              },
+              {
+                "protocol": 1,
+                "type": "event",
+                "method": "scanner.session.event",
+                "payload": {
+                  "session_id": "synthetic-sf1a-inventory",
+                  "generation": 1,
+                  "scan_kind": "inventory",
+                  "sequence": 3,
+                  "event_kind": "terminal",
+                  "outcome": "failed",
+                  "error": {
+                    "code": "input_focus_changed",
+                    "message": "input target changed"
+                  },
+                  "input_failure": {
+                    "version": 2,
+                    "action": "click",
+                    "stage": "focus",
+                    "target_class": "unity",
+                    "foreground": {
+                      "same_process": false,
+                      "same_root": false,
+                      "window_class": "other"
+                    },
+                    "hit": null
+                  }
+                }
+              }
+            ],
+            "candidates": [],
+            "input_policy": "cooperative_sections_v1",
+            "input_section": null,
+            "input_failure": {
+              "version": 2,
+              "action": "click",
+              "stage": "focus",
+              "target_class": "unity",
+              "foreground": {
+                "same_process": false,
+                "same_root": false,
+                "window_class": "other"
+              },
+              "hit": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "inventory_input_geometry_changed",
+      "input_policy": "cooperative_sections_v1",
+      "timeline": [
+        {
+          "protocol": 1,
+          "type": "response",
+          "id": "pause-observation",
+          "method": "scanner.session.pause",
+          "payload": {
+            "accepted": false,
+            "control_state": "pause_requested",
+            "reason": "input_geometry_changed",
+            "terminal": null
+          }
+        },
+        {
+          "protocol": 1,
+          "type": "event",
+          "method": "scanner.session.event",
+          "payload": {
+            "session_id": "synthetic-sf1a-inventory",
+            "generation": 1,
+            "scan_kind": "inventory",
+            "sequence": 1,
+            "event_kind": "paused",
+            "reason": "input_geometry_changed"
+          }
+        },
+        {
+          "protocol": 1,
+          "type": "response",
+          "id": "paused-snapshot",
+          "method": "scanner.session.snapshot",
+          "payload": {
+            "session_id": "synthetic-sf1a-inventory",
+            "generation": 1,
+            "scan_kind": "inventory",
+            "control_state": "paused",
+            "reason": "input_geometry_changed",
+            "terminal": null,
+            "last_sequence": 1,
+            "events": [
+              {
+                "protocol": 1,
+                "type": "event",
+                "method": "scanner.session.event",
+                "payload": {
+                  "session_id": "synthetic-sf1a-inventory",
+                  "generation": 1,
+                  "scan_kind": "inventory",
+                  "sequence": 1,
+                  "event_kind": "paused",
+                  "reason": "input_geometry_changed"
+                }
+              }
+            ],
+            "candidates": [],
+            "input_policy": "cooperative_sections_v1",
+            "input_section": null
+          }
+        },
+        {
+          "protocol": 1,
+          "type": "response",
+          "id": "resume",
+          "method": "scanner.session.resume",
+          "payload": {
+            "accepted": true,
+            "control_state": "running",
+            "reason": null,
+            "terminal": null
+          }
+        },
+        {
+          "protocol": 1,
+          "type": "event",
+          "method": "scanner.session.event",
+          "payload": {
+            "session_id": "synthetic-sf1a-inventory",
+            "generation": 1,
+            "scan_kind": "inventory",
+            "sequence": 2,
+            "event_kind": "resumed",
+            "reason": null
+          }
+        },
+        {
+          "protocol": 1,
+          "type": "event",
+          "method": "scanner.session.event",
+          "payload": {
+            "session_id": "synthetic-sf1a-inventory",
+            "generation": 1,
+            "scan_kind": "inventory",
+            "sequence": 3,
+            "event_kind": "terminal",
+            "outcome": "failed",
+            "error": {
+              "code": "input_geometry_changed",
+              "message": "input target changed"
+            },
+            "input_failure": {
+              "version": 2,
+              "action": "click",
+              "stage": "geometry",
+              "target_class": "unity",
+              "foreground": null,
+              "hit": null
+            }
+          }
+        },
+        {
+          "protocol": 1,
+          "type": "response",
+          "id": "final-snapshot",
+          "method": "scanner.session.snapshot",
+          "payload": {
+            "session_id": "synthetic-sf1a-inventory",
+            "generation": 1,
+            "scan_kind": "inventory",
+            "control_state": "terminal",
+            "reason": null,
+            "terminal": "failed",
+            "last_sequence": 3,
+            "events": [
+              {
+                "protocol": 1,
+                "type": "event",
+                "method": "scanner.session.event",
+                "payload": {
+                  "session_id": "synthetic-sf1a-inventory",
+                  "generation": 1,
+                  "scan_kind": "inventory",
+                  "sequence": 1,
+                  "event_kind": "paused",
+                  "reason": "input_geometry_changed"
+                }
+              },
+              {
+                "protocol": 1,
+                "type": "event",
+                "method": "scanner.session.event",
+                "payload": {
+                  "session_id": "synthetic-sf1a-inventory",
+                  "generation": 1,
+                  "scan_kind": "inventory",
+                  "sequence": 2,
+                  "event_kind": "resumed",
+                  "reason": null
+                }
+              },
+              {
+                "protocol": 1,
+                "type": "event",
+                "method": "scanner.session.event",
+                "payload": {
+                  "session_id": "synthetic-sf1a-inventory",
+                  "generation": 1,
+                  "scan_kind": "inventory",
+                  "sequence": 3,
+                  "event_kind": "terminal",
+                  "outcome": "failed",
+                  "error": {
+                    "code": "input_geometry_changed",
+                    "message": "input target changed"
+                  },
+                  "input_failure": {
+                    "version": 2,
+                    "action": "click",
+                    "stage": "geometry",
+                    "target_class": "unity",
+                    "foreground": null,
+                    "hit": null
+                  }
+                }
+              }
+            ],
+            "candidates": [],
+            "input_policy": "cooperative_sections_v1",
+            "input_section": null,
+            "input_failure": {
+              "version": 2,
+              "action": "click",
+              "stage": "geometry",
+              "target_class": "unity",
+              "foreground": null,
+              "hit": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "tactical_lobby_input_focus_changed",
+      "input_policy": "cooperative_sections_v1",
+      "timeline": [
+        {
+          "protocol": 1,
+          "type": "response",
+          "id": "pause-observation",
+          "method": "scanner.session.pause",
+          "payload": {
+            "accepted": false,
+            "control_state": "pause_requested",
+            "reason": "input_focus_changed",
+            "terminal": null
+          }
+        },
+        {
+          "protocol": 1,
+          "type": "event",
+          "method": "scanner.session.event",
+          "payload": {
+            "session_id": "synthetic-sf1a-tactical_lobby",
+            "generation": 1,
+            "scan_kind": "tactical_lobby",
+            "sequence": 1,
+            "event_kind": "paused",
+            "reason": "input_focus_changed"
+          }
+        },
+        {
+          "protocol": 1,
+          "type": "response",
+          "id": "paused-snapshot",
+          "method": "scanner.session.snapshot",
+          "payload": {
+            "session_id": "synthetic-sf1a-tactical_lobby",
+            "generation": 1,
+            "scan_kind": "tactical_lobby",
+            "control_state": "paused",
+            "reason": "input_focus_changed",
+            "terminal": null,
+            "last_sequence": 1,
+            "events": [
+              {
+                "protocol": 1,
+                "type": "event",
+                "method": "scanner.session.event",
+                "payload": {
+                  "session_id": "synthetic-sf1a-tactical_lobby",
+                  "generation": 1,
+                  "scan_kind": "tactical_lobby",
+                  "sequence": 1,
+                  "event_kind": "paused",
+                  "reason": "input_focus_changed"
+                }
+              }
+            ],
+            "candidates": [],
+            "input_policy": "cooperative_sections_v1",
+            "input_section": null
+          }
+        },
+        {
+          "protocol": 1,
+          "type": "response",
+          "id": "resume",
+          "method": "scanner.session.resume",
+          "payload": {
+            "accepted": true,
+            "control_state": "running",
+            "reason": null,
+            "terminal": null
+          }
+        },
+        {
+          "protocol": 1,
+          "type": "event",
+          "method": "scanner.session.event",
+          "payload": {
+            "session_id": "synthetic-sf1a-tactical_lobby",
+            "generation": 1,
+            "scan_kind": "tactical_lobby",
+            "sequence": 2,
+            "event_kind": "resumed",
+            "reason": null
+          }
+        },
+        {
+          "protocol": 1,
+          "type": "event",
+          "method": "scanner.session.event",
+          "payload": {
+            "session_id": "synthetic-sf1a-tactical_lobby",
+            "generation": 1,
+            "scan_kind": "tactical_lobby",
+            "sequence": 3,
+            "event_kind": "terminal",
+            "outcome": "failed",
+            "error": {
+              "code": "input_focus_changed",
+              "message": "input target changed"
+            },
+            "input_failure": {
+              "version": 2,
+              "action": "click",
+              "stage": "focus",
+              "target_class": "unity",
+              "foreground": {
+                "same_process": false,
+                "same_root": false,
+                "window_class": "other"
+              },
+              "hit": null
+            }
+          }
+        },
+        {
+          "protocol": 1,
+          "type": "response",
+          "id": "final-snapshot",
+          "method": "scanner.session.snapshot",
+          "payload": {
+            "session_id": "synthetic-sf1a-tactical_lobby",
+            "generation": 1,
+            "scan_kind": "tactical_lobby",
+            "control_state": "terminal",
+            "reason": null,
+            "terminal": "failed",
+            "last_sequence": 3,
+            "events": [
+              {
+                "protocol": 1,
+                "type": "event",
+                "method": "scanner.session.event",
+                "payload": {
+                  "session_id": "synthetic-sf1a-tactical_lobby",
+                  "generation": 1,
+                  "scan_kind": "tactical_lobby",
+                  "sequence": 1,
+                  "event_kind": "paused",
+                  "reason": "input_focus_changed"
+                }
+              },
+              {
+                "protocol": 1,
+                "type": "event",
+                "method": "scanner.session.event",
+                "payload": {
+                  "session_id": "synthetic-sf1a-tactical_lobby",
+                  "generation": 1,
+                  "scan_kind": "tactical_lobby",
+                  "sequence": 2,
+                  "event_kind": "resumed",
+                  "reason": null
+                }
+              },
+              {
+                "protocol": 1,
+                "type": "event",
+                "method": "scanner.session.event",
+                "payload": {
+                  "session_id": "synthetic-sf1a-tactical_lobby",
+                  "generation": 1,
+                  "scan_kind": "tactical_lobby",
+                  "sequence": 3,
+                  "event_kind": "terminal",
+                  "outcome": "failed",
+                  "error": {
+                    "code": "input_focus_changed",
+                    "message": "input target changed"
+                  },
+                  "input_failure": {
+                    "version": 2,
+                    "action": "click",
+                    "stage": "focus",
+                    "target_class": "unity",
+                    "foreground": {
+                      "same_process": false,
+                      "same_root": false,
+                      "window_class": "other"
+                    },
+                    "hit": null
+                  }
+                }
+              }
+            ],
+            "candidates": [],
+            "input_policy": "cooperative_sections_v1",
+            "input_section": null,
+            "input_failure": {
+              "version": 2,
+              "action": "click",
+              "stage": "focus",
+              "target_class": "unity",
+              "foreground": {
+                "same_process": false,
+                "same_root": false,
+                "window_class": "other"
+              },
+              "hit": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "tactical_lobby_input_geometry_changed",
+      "input_policy": "cooperative_sections_v1",
+      "timeline": [
+        {
+          "protocol": 1,
+          "type": "response",
+          "id": "pause-observation",
+          "method": "scanner.session.pause",
+          "payload": {
+            "accepted": false,
+            "control_state": "pause_requested",
+            "reason": "input_geometry_changed",
+            "terminal": null
+          }
+        },
+        {
+          "protocol": 1,
+          "type": "event",
+          "method": "scanner.session.event",
+          "payload": {
+            "session_id": "synthetic-sf1a-tactical_lobby",
+            "generation": 1,
+            "scan_kind": "tactical_lobby",
+            "sequence": 1,
+            "event_kind": "paused",
+            "reason": "input_geometry_changed"
+          }
+        },
+        {
+          "protocol": 1,
+          "type": "response",
+          "id": "paused-snapshot",
+          "method": "scanner.session.snapshot",
+          "payload": {
+            "session_id": "synthetic-sf1a-tactical_lobby",
+            "generation": 1,
+            "scan_kind": "tactical_lobby",
+            "control_state": "paused",
+            "reason": "input_geometry_changed",
+            "terminal": null,
+            "last_sequence": 1,
+            "events": [
+              {
+                "protocol": 1,
+                "type": "event",
+                "method": "scanner.session.event",
+                "payload": {
+                  "session_id": "synthetic-sf1a-tactical_lobby",
+                  "generation": 1,
+                  "scan_kind": "tactical_lobby",
+                  "sequence": 1,
+                  "event_kind": "paused",
+                  "reason": "input_geometry_changed"
+                }
+              }
+            ],
+            "candidates": [],
+            "input_policy": "cooperative_sections_v1",
+            "input_section": null
+          }
+        },
+        {
+          "protocol": 1,
+          "type": "response",
+          "id": "resume",
+          "method": "scanner.session.resume",
+          "payload": {
+            "accepted": true,
+            "control_state": "running",
+            "reason": null,
+            "terminal": null
+          }
+        },
+        {
+          "protocol": 1,
+          "type": "event",
+          "method": "scanner.session.event",
+          "payload": {
+            "session_id": "synthetic-sf1a-tactical_lobby",
+            "generation": 1,
+            "scan_kind": "tactical_lobby",
+            "sequence": 2,
+            "event_kind": "resumed",
+            "reason": null
+          }
+        },
+        {
+          "protocol": 1,
+          "type": "event",
+          "method": "scanner.session.event",
+          "payload": {
+            "session_id": "synthetic-sf1a-tactical_lobby",
+            "generation": 1,
+            "scan_kind": "tactical_lobby",
+            "sequence": 3,
+            "event_kind": "terminal",
+            "outcome": "failed",
+            "error": {
+              "code": "input_geometry_changed",
+              "message": "input target changed"
+            },
+            "input_failure": {
+              "version": 2,
+              "action": "click",
+              "stage": "geometry",
+              "target_class": "unity",
+              "foreground": null,
+              "hit": null
+            }
+          }
+        },
+        {
+          "protocol": 1,
+          "type": "response",
+          "id": "final-snapshot",
+          "method": "scanner.session.snapshot",
+          "payload": {
+            "session_id": "synthetic-sf1a-tactical_lobby",
+            "generation": 1,
+            "scan_kind": "tactical_lobby",
+            "control_state": "terminal",
+            "reason": null,
+            "terminal": "failed",
+            "last_sequence": 3,
+            "events": [
+              {
+                "protocol": 1,
+                "type": "event",
+                "method": "scanner.session.event",
+                "payload": {
+                  "session_id": "synthetic-sf1a-tactical_lobby",
+                  "generation": 1,
+                  "scan_kind": "tactical_lobby",
+                  "sequence": 1,
+                  "event_kind": "paused",
+                  "reason": "input_geometry_changed"
+                }
+              },
+              {
+                "protocol": 1,
+                "type": "event",
+                "method": "scanner.session.event",
+                "payload": {
+                  "session_id": "synthetic-sf1a-tactical_lobby",
+                  "generation": 1,
+                  "scan_kind": "tactical_lobby",
+                  "sequence": 2,
+                  "event_kind": "resumed",
+                  "reason": null
+                }
+              },
+              {
+                "protocol": 1,
+                "type": "event",
+                "method": "scanner.session.event",
+                "payload": {
+                  "session_id": "synthetic-sf1a-tactical_lobby",
+                  "generation": 1,
+                  "scan_kind": "tactical_lobby",
+                  "sequence": 3,
+                  "event_kind": "terminal",
+                  "outcome": "failed",
+                  "error": {
+                    "code": "input_geometry_changed",
+                    "message": "input target changed"
+                  },
+                  "input_failure": {
+                    "version": 2,
+                    "action": "click",
+                    "stage": "geometry",
+                    "target_class": "unity",
+                    "foreground": null,
+                    "hit": null
+                  }
+                }
+              }
+            ],
+            "candidates": [],
+            "input_policy": "cooperative_sections_v1",
+            "input_section": null,
+            "input_failure": {
+              "version": 2,
+              "action": "click",
+              "stage": "geometry",
+              "target_class": "unity",
+              "foreground": null,
+              "hit": null
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "policy_negative": {
+    "input_policy": null,
+    "reasons": [
+      "input_focus_changed",
+      "input_geometry_changed"
+    ],
+    "expected": "client rejects opt-in-only reason"
+  },
+  "note": "Contract examples only; no product emit. Each timeline assumes a negotiated cooperative session."
+}

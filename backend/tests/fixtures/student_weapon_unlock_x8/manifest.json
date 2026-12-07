@@ -1,0 +1,61 @@
+{
+  "synthetic": true,
+  "source": "backend/tests/fixtures/student_level_f4_live/mika-basic.png",
+  "source_sha256": "8203e80ddc6fb19c12141e1a5f0ce7f9608898dcdd7569e37cbe3fc3a2999926",
+  "lock_region": {
+    "x1": 0.695,
+    "y1": 0.635,
+    "x2": 0.75,
+    "y2": 0.716
+  },
+  "fixtures": [
+    {
+      "student_ref": "mika_swimsuit",
+      "fixture": "mika_swimsuit-synthetic-lock.png",
+      "sha256": "3a1e2bc88869fa1a1d9133779be568b17f47a1c26f526c3a414b56e1654a84c2",
+      "synthetic": true,
+      "source": "Shared approved Mika Steam card; generated lock/dimming variation, not this student capture.",
+      "brightness": 0.58
+    },
+    {
+      "student_ref": "seia",
+      "fixture": "seia-synthetic-lock.png",
+      "sha256": "803bd2985c5d2316474e971f457430014eeb22e683a263303b6768e49e30ea98",
+      "synthetic": true,
+      "source": "Shared approved Mika Steam card; generated lock/dimming variation, not this student capture.",
+      "brightness": 0.605
+    },
+    {
+      "student_ref": "wakamo",
+      "fixture": "wakamo-synthetic-lock.png",
+      "sha256": "32fecb399ffbf1f9f6af0ebf7b33f8153b4c6b07c9a95a62c263b7fb8ee1c0e2",
+      "synthetic": true,
+      "source": "Shared approved Mika Steam card; generated lock/dimming variation, not this student capture.",
+      "brightness": 0.63
+    },
+    {
+      "student_ref": "shiroko_swimsuit",
+      "fixture": "shiroko_swimsuit-synthetic-lock.png",
+      "sha256": "102a38b2ac50aecef8fb1e2ba9f4f3d69d8eaa9cac0966edb7099bab38b6340b",
+      "synthetic": true,
+      "source": "Shared approved Mika Steam card; generated lock/dimming variation, not this student capture.",
+      "brightness": 0.655
+    },
+    {
+      "student_ref": "hanako_swimsuit",
+      "fixture": "hanako_swimsuit-synthetic-lock.png",
+      "sha256": "f1797a19998c554f9e40bcb481b1c855da79d193bdfcbfe8c5bfda654fd6fab4",
+      "synthetic": true,
+      "source": "Shared approved Mika Steam card; generated lock/dimming variation, not this student capture.",
+      "brightness": 0.6799999999999999
+    },
+    {
+      "student_ref": "hoshino_swimsuit",
+      "fixture": "hoshino_swimsuit-synthetic-lock.png",
+      "sha256": "12b815a81ce39fafb6bf5e17a87809d0322bc0082d66af4658075ba7040201ac",
+      "synthetic": true,
+      "source": "Shared approved Mika Steam card; generated lock/dimming variation, not this student capture.",
+      "brightness": 0.705
+    }
+  ]
+}

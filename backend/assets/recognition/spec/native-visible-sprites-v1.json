@@ -1,0 +1,278 @@
+{
+  "Card_Bg": {
+    "png": "39820483f2702213c952e33404b55db34ebcaa021e660540c7b318f68cbf877a",
+    "rgba": "0099c5d15e0f8ae85cc895c3d2a94271d853c562b38701a99e302bbb1275c876",
+    "sized_rgba": "7a914eff7c237b876d654848f07043cedff75052ed4014e3d907683e69e072f1",
+    "visible": "0dbb900ebeb4e3144fc3b8f3cbf55cf6b5a20631d64b7aa9ce0857e6b23ef63c"
+  },
+  "Card_Item_Bg_C": {
+    "png": "281264bbed3992542b77d1940305ab4db8123d4fa0d3f2aaeebee985a7f16930",
+    "rgba": "f950674b8d97cd4ee6d917c8f6727fb1a98bd1943b6bae11ae6ee4f0ec0a3055",
+    "sized_rgba": "38435ed0744c8f24773b5e63b6da2c0216ad8742564d8bbb62521eb73793872d",
+    "visible": "50949193fd707d1cb7e5e8bc838006d39d9a7b1501543166ef24d0ebd9a0807a"
+  },
+  "Card_Item_Bg_N": {
+    "png": "8d6496b253bc1b7dbb755b0242ef72c5595d9baeb8f02d18102f57c600d4b7c1",
+    "rgba": "df679480a6e23bd3c076ab97de90270d6502fe4bccfbc55a6149154d8203403a",
+    "sized_rgba": "24f2d8a6504effbd0f46978de988c229d32b43202f7096746a06e50e25e9d04f",
+    "visible": "2b973dcaf70cbd07a50f93a786023684739f170d7c8d98f2484be5b7200e3876"
+  },
+  "Card_Item_Bg_R": {
+    "png": "b553489360f97bb482c1554c1c25f7450a2824393d6a1cf231a69d769d6b49c0",
+    "rgba": "9342f20b727dfd61838807ccf6be0b2dc1c53db7acce656f384ea36ecbdabd90",
+    "sized_rgba": "20740af6d0a67890b6866dc6722dd905ea8eb906d7270227e697dfbf4d84b36d",
+    "visible": "f6f60994bb11f871387b24299b43ed2a9df1cb0e143836e1c85e79bbfc306514"
+  },
+  "Card_Item_Bg_SR": {
+    "png": "4f38374bc98daedb16547733edd8dae415ddf3c617c91dc61b615ea775d0fd29",
+    "rgba": "d4f732779e582dff6d6f745d4bfc0dde1acdfbd6e66acb912d3dfea55512fc08",
+    "sized_rgba": "ceea9fc8b00f375ed6e5c77b946a1ba284f1ce8e8941a757026e5fa796551ddc",
+    "visible": "25d48bbc1c8f5eb7dc8ce9ace9450eaedb8ce39cfbcdd0567c2120716ee244ba"
+  },
+  "Card_Item_Bg_SSR": {
+    "png": "bb73094d9867da7b9a3c0f05de484f4e0c40df242940d93e4101324a4f15f7d7",
+    "rgba": "ea67994055b3880cedd33946da06e24cf3a7af553c19bc79c80c05c1b256bfdf",
+    "sized_rgba": "8779878873038432639e24885d902849c182177797fc5f19121d9339e42eeea2",
+    "visible": "fb42892cafb41df3c2c0a67b907cccaab168af471b48d4dc8f91dcaeae71a775"
+  },
+  "Card_Select_Line": {
+    "png": "2679a7e5f09aed9063429cab7cbe89b86ca5a4103ae2e6902f5dd5707cae4bb9",
+    "rgba": "34ada0ff288fcd449d4c23ae22917bbb1eacc64dfde9b09e214d636d53a4314b",
+    "sized_rgba": "042a9090de9a409a5bcb084edb234060540c2800eaecb4b4fb685be0e1a29c6c",
+    "visible": "5d54f079ce1a0f2d7a4fc4162abfeaf97ff65eb12fe165db72002e3d46388772"
+  },
+  "Common_Bg_Raius10px": {
+    "png": "f5f29a11e3db9f6860344222fbae3018e78ba07eb8686dcea8a7d1bd74e3bab6",
+    "rgba": "2f4e3e2a5fa1f5faf6611b766efc698e349fbcda642e10435b651364ec00719d",
+    "sized_rgba": "2e4e525cda84e7a8a187be64a83994c696d0d8efc5df558a1cee72be474bf770",
+    "visible": "61da53d34364a87232b6b964e1edb49fb9ffc8f4067882a9a791e139b88000fb"
+  },
+  "Common_Bg_Raius20px": {
+    "png": "a9290ae049d84ded8f949c65aa6809bd6afa7c0371352d0fe383b1d03e5b7fe0",
+    "rgba": "f1726750e2405041b37e9375b87d87a420697d8b806c313e5b8762512d2e83e6",
+    "sized_rgba": "d89d1e0042ee1c57f9a61d99a275a7abfc11d3f4f0d46c59b20811487eb5d859",
+    "visible": "e728fc8d06c9c4532c6e57d1392710038b3b65de4f257839666c83ee884fab40"
+  },
+  "Common_Btn_BG": {
+    "png": "77f194fbbcb3407bbb507d35ab47c5685d0a249905a1476202d1fa63d80dffd8",
+    "rgba": "4aeac2e72a6aef6dcb8bd56f7315b1500296b6fe3577693e980168d7d2b886f5",
+    "sized_rgba": "6304529daa3f5324fb1ea3f98d50a8cbfe6db49a6a657138d17c475ee7898290",
+    "visible": "bf262501f8a49cbdad18b95c7aeb8bc2943f016d233926f2e2ea889cef3699d8"
+  },
+  "Common_Btn_Normal_B_C_Pt": {
+    "png": "1bf6bd0008ebb7137e8a98c3f211beaa197e54a486780acaa6ea8e879711c059",
+    "rgba": "d3ac69bfa0d8bab02c751be8b1584fc34c089a0f28dc5923c82cd77c8566e67a",
+    "sized_rgba": "03ae988c917f6602d98f6e1e6ab5c55ec5feace72bbfb5b0964980b4303a2419",
+    "visible": "53348e1c7ee9ca1b541b5d3cd50ffe64597aef7cdded05259fd1fc823245ae8d"
+  },
+  "Common_Btn_Normal_B_S_Pt": {
+    "png": "1f2981742f80b28fefdae302b17f4521778e2735d9f855d6bf37180ee1cb600e",
+    "rgba": "9d88df86f46709f637f3c2b6549c1412157ced7aed2b3f3576082f35cfd608c4",
+    "sized_rgba": "47b3fd40bd2d464484c926437b5f5e1de424a9cde19a728527a53089274f6952",
+    "visible": "b7559766d003750d4c7d09d895598d82296be4c0296cb0740fb6105621e3258b"
+  },
+  "Common_Empty": {
+    "png": "d3087be92b966101c984c266f4488f4a410d127feeb4b0742d60fb4c31a5342c",
+    "rgba": "b1f1e9cb44bc0fbbbdd6a365372f40511f7d7d9a39ec0c6c7a4d91d3783e9f2f",
+    "sized_rgba": "ccd3d9936bbf8f497dd760090877ecd01f02adbc4c3790475c2cb809c177d84f",
+    "visible": "a814835f6c7ab82029269fee65199c69062626296e30ab6230e310725ff5214c"
+  },
+  "Common_Filter_Tab_Type1_Pressed": {
+    "png": "3712973c28592d2373811dfe0cf43bbb5f350748f669ad5fecb7fafb43535a2f",
+    "rgba": "ae9bc5f31cb3ebfa14dd7afb18e72b1c1dc158b34709548da6c554e48618a2e6",
+    "sized_rgba": "b150525aecff9105cf0cb51fda938bf73f4e08b478ed96aad23b1e7711531b01",
+    "visible": "fc0a526460d974aba3fcacc30b01e549213f8a7145d7f5d82ab3c723b52fbb08"
+  },
+  "Common_Gacha_Bg": {
+    "png": "bae396ecf4928aabdcdff82dba70a06a2cf392b2cdaf7fe40733bdb31a6ea7b6",
+    "rgba": "1eee8aa872a7020f7ec5f82eeafb3682145ac4f6885a2cfde270f426cc3b0938",
+    "sized_rgba": "ea665cd700fbfc6512eb53531bcf3d2b00c71966a35264d5f55bf2277519905a",
+    "visible": "76fa5a88c83f9d42f3aedc57e0a13a01c533efcab4f52076340f53a9364f4bb3"
+  },
+  "Common_Icon_CharacterWeapon_off": {
+    "png": "2e014f7866a6b2a3e8883058141fb1724cc63e3d6b1046dae1649b7be4c67dec",
+    "rgba": "b2c1a501b160a7b89612a2858d34eb5a2edfe76fa2876f3629f69eee7bfcd9f0",
+    "sized_rgba": "482cfe2c04a45ae50de091b217024a946ab834d1a7c8dbaf1dfbef921db82786",
+    "visible": "222fed77ab5c3834fe8a145bff1d7184d075051e565f01abb725448def2ece6f"
+  },
+  "Common_Icon_CharacterWeapon_on": {
+    "png": "ae586c5dbb2db60e05932ca1d9d33cb6caafe4de201c59328aab462bee2cd71a",
+    "rgba": "6592a738649051c1c33aa2b8a4257e31c17347c20c7a265148920418fbaa4f83",
+    "sized_rgba": "0ea2fc91e35fc5d17794c522b5be93f892a957634fc997f012720e7209e889eb",
+    "visible": "3d26b6f21ac6161f162694deca133ed3117ef02995707fdca3a4016e5bd02059"
+  },
+  "Common_Icon_Check_B": {
+    "png": "dcd32c1338e5ff8fdb1f5ae1ccb611bbf80c991809ccbff62715458772827b88",
+    "rgba": "c935e505280ae53961c942388f1398a54f76f92325b18cc1a41f3c13da93927c",
+    "sized_rgba": "53d7f482b30d3fb5478663abce570cdb6ab262b1df7ce2c6979b1da383d4a0db",
+    "visible": "4d16bb3a90965c9ffb723d5c40fd78f1c88346a14a3e436b32801a98dbcf0574"
+  },
+  "Common_Icon_DamageDealer": {
+    "png": "3c175df38853e1cffc53379ce1a82067e0cf8930fa94d282d519487cfd279313",
+    "rgba": "58523d9adad6efde4cec8f6d07839d99ccae1c8bfe3ac2b801c50f1ebcf4c0f3",
+    "sized_rgba": "eb7168f0900afb873d6e12b6d028432c4561567da722cba7218065d21a0b0073",
+    "visible": "26ff226d456e6a09003a9dda6e1c1ffe26c94dff4c7b11abcf6689521c0a6e0e"
+  },
+  "Common_Icon_Formation_Star": {
+    "png": "c6f968c13b4cd4031eae29f149536ed2eb6f6d4023cbf6e03a56bff6b994db62",
+    "rgba": "cc1db7f313b68e937fecfe80abd72536d0044a97e5c96566fed4749a328d4b2a",
+    "sized_rgba": "3ad365f431b74fca56324830fccb73ac18cd255e3b9aff2c3eec100a82dc6ee1",
+    "visible": "fce45f68a864cc0cdfb26c1959e2304c5c91063eecaa0ca646d93f90402fcdd9"
+  },
+  "Common_Icon_Formation_Star_2": {
+    "png": "51bc1c9478709ff802fcb1bbfdaf20f41a6a494b9837d94bad2b9fea43c54049",
+    "rgba": "8ca16d2047057af079303e05756ace3782c7612be9b4e4628e216747598603b5",
+    "sized_rgba": "ee79ec9b03a032c11253b6e64c6739caa20c5172916c97fb15684693a5393688",
+    "visible": "9ce7d542be6135a2b8c3ea7d5d356e02d9d38db94ea76b61e761df97748b5a0a"
+  },
+  "Common_Icon_Formation_Star_Disable": {
+    "png": "3a9806ad5b8e6dbcffa9c69e2da89353873904890d61690fc9e51a357fd926d3",
+    "rgba": "04aec907c99bcd6f3e2756b116aa811f45480a32c4dceddb45fbf17707384c96",
+    "sized_rgba": "ae398a750b8467dd3fdc99a6d42273ea84e12b5b8257db3d4977b21a169a94ed",
+    "visible": "28e746346c5a9e6430a557f550c718dfe20b32d3f2d0ff8d558abf8f2f62fa59"
+  },
+  "Common_Icon_Healer": {
+    "png": "e76386cf16ae2f31ba63144e5d0c07230721bc9b7ec96bdc6ca8f6908158a0bd",
+    "rgba": "6c92f11c8f6e9652379978f71d00fb753cb4ed68637b224396e1e313f8c62f81",
+    "sized_rgba": "2cca10b257c6bf30f639f2f47774d0bad2118a09c3f445e859aa5997c6c2e7ef",
+    "visible": "83c49ff0234ab877a9174060e98fc644abb25bf72cad6befa9a72f1396d85646"
+  },
+  "Common_Icon_Heart": {
+    "png": "f40311ae2491fdf9bab3a632245d393334f87ef77c70236e27aae89d1d991dfa",
+    "rgba": "a8ea4f908f920eb2e562ccacfc43b8fc0c60377b06e9b11b8892e22e91b1c4cc",
+    "sized_rgba": "79df76c14f07c5dfea92a22c2be8c533149923275ad4ee1a8b3efddddc52e589",
+    "visible": "56b46d9324385d4033b3e16239b8ec08d1a17885b476b438ebbad43828404c2c"
+  },
+  "Common_Icon_Lock": {
+    "png": "3276e5ee54390368ca9ff53bbb087709ef34bd65cb7815e895d0332cc3f73b5f",
+    "rgba": "6bace1764c74de27615bccb3db590d90bf549284c8c9aa66cad8fde315d9c216",
+    "sized_rgba": "16ed9940b828d14bbb3d094758e7cd98b0977d5153a0614c16818b49f13eb2b6",
+    "visible": "0e12ee1fd5bed0d9b626e88303852066d66667abdd08e6e85ab9a296fdf3b7b4"
+  },
+  "Common_Icon_Supporter": {
+    "png": "857454e9fd481fa4a244d98452825e4b099ad10d75217ff9be5a5a467e1bc47d",
+    "rgba": "17d357d1bec27c791925fde45c8e648776e9cc6b6095dba241b9be60bbee7dae",
+    "sized_rgba": "5874493f85cce1a56c678f145066060d9c98146c2a6d0421c554b8558f79d754",
+    "visible": "64318bf2e833a0cbab7573fe529a21ca5c1e83d2b347a0abe62362180631f002"
+  },
+  "Common_Icon_Tanker": {
+    "png": "a6a8aaf4fa01957b8cdcd747fe23a13556c5527e7c329386d286b275822388d5",
+    "rgba": "767ca4e1653027fa2d991a4e9a17a8d3b5814817fc461424485038f0e4f45d4f",
+    "sized_rgba": "e7aca6de9ccc4dab2b97ba7b057d8028d1fef50021c358d38328de492599cf2a",
+    "visible": "82f6c1b477541bdda8fe6a7cdf03c8ba26057c06f590738309bde58cdffc2a9c"
+  },
+  "Common_Icon_Vehicle": {
+    "png": "ea104d7550e0124805a4c18832fb4831847873cd7557f84671237d30be343162",
+    "rgba": "495f047ed1afd68819953a043beef7dd9de4ff837617356d30f91108d06e8c99",
+    "sized_rgba": "25277516a22f3472f9633ba46385d0af54a01ff5a79044c07364d0bd49a27ee8",
+    "visible": "fc3d388c21f69936848da3eb3bc40469a86be06fe850e8f2071a77dd01c1c0b5"
+  },
+  "Common_Line_Raius10px": {
+    "png": "156c99f1addb2ef46fcaa8e187b301adcd41c0ab6b82a503286452b1e80cfcd1",
+    "rgba": "6dd99ddfa41467005028dad6dfc2747695813933338bec2a844ca8aeb9507c6d",
+    "sized_rgba": "3721798d250e3386a07349134717c4910dc6e1edab5ba8c59ac86647919ab7cc",
+    "visible": "197e72b9ffa4c671736e01e7f88a985e0161c510ac7c9ea1ecb6f4bdc8a06a32"
+  },
+  "Common_Line_Raius20px": {
+    "png": "7267aeaa447e52071750e1a3d3131ace95e0dfe654b77cd576e12664acfe2916",
+    "rgba": "3076007eaebda6197c9b85ea4c00f27aac9cb7e61e37d8e8a729d2266b150a56",
+    "sized_rgba": "b94f4a5c4a02901451c66863e68e1147c9a8c0c679429bbe7e5e8e527cd60dfc",
+    "visible": "8205cf3a8cad1c4c651b73d2058ccc6c2f96786979f96258ef2cce2011ec3584"
+  },
+  "Common_Nonoutline_W_Bg": {
+    "png": "0899abe6f80f042516a592203686b7a024941376cf5a4ba002cd1792032fdac8",
+    "rgba": "dfc04bac3e7bea135143608444583d4bbe27a650dd746ada443542048f86c8dc",
+    "sized_rgba": "12a911e66614bf1f1486f4cfb28f3e510f4cee777c34fe6d2e4f170286cc8c8c",
+    "visible": "2040288949f722372ddf5f8f73c7a0674a493b8e595489d65107d540ad5c8cbe"
+  },
+  "Common_Popup_Bg": {
+    "png": "b4e8df6566af39cf905f453f48cdb701d0025b18a228e92d2fd3aaa5f2becea1",
+    "rgba": "114b5561202dd86f206c62038defa3d0f98a0becfe6d3b50ee7fa185b5899ffe",
+    "sized_rgba": "a3e1f772c9ec113683bab7f9db4052454ffdb2376654206464b6d309ba170089",
+    "visible": "b4dcbaafd76ce3d56c3ace8a422daa3dabb29bb2edbb642ef88a1bee8b985632"
+  },
+  "Common_Tab_Normal_Btn": {
+    "png": "111f1a457e3ab9d626f38f959648575c5104ff29b83140411f99f471078ebea8",
+    "rgba": "890c854177a53ebd8f3142d0fa99e7ad8dd172db135070b2f57c8b1d148c6785",
+    "sized_rgba": "24fd312600fe6719edc28ded3fd4f66e5db8462ac0a7e725b2064d282c2e2c16",
+    "visible": "2c81cc0aede1e46c6cc0beb3044064b20b6360bbfba394077a7e1059f917e75c"
+  },
+  "Common_Top_Menu_Bg": {
+    "png": "8bb97386e543f7b5b1a913c045df0d446e2b5757a65786fdda67c9ae0aab8ab1",
+    "rgba": "4181eb12b562a84d0385e09cdfe65c70a86d0dee03baa24ebfd3c47e01ce6739",
+    "sized_rgba": "b910191bcaa8927ce9840db4c9256ecd7b044e4debe8a7be285977405312d935",
+    "visible": "3368acea24d31705abaf74533e8d53d13defb7138e8b442d78578515e257804e"
+  },
+  "Growth_Bg": {
+    "png": "5684e9faa4bd082841da554e9b9fc6288d5e85265c7a6987f1212038643eab19",
+    "rgba": "0932d2e784e7f54f353d14f9f5ef5944a79e5aead00437ba9dd90661fee5fb8d",
+    "sized_rgba": "9d04b0f0be428a08dd7acd42d9b8f7a13e249047579dac76924631822826da53",
+    "visible": "5c3991ca74935b4d9f5901e67638433c3128bdf39cf7ecc5c0f029606de9c99f"
+  },
+  "ImageFont_Max": {
+    "png": "de49adf6fbb822bdd6eb0fd7ed0f7294a6865f9d495c76df8d1e79b962a2da79",
+    "rgba": "d195be50bbb49c5d21ef454b6e3645f7094f9e05c2845732c837fdd9b8ef7e5b",
+    "sized_rgba": "153509729a988a548ff584351f04c1a64734bc8c148e8ffab755caa54e0ea112",
+    "visible": "dc5edd5d102082da975cc07675e34cee6044a55f63dcb55882bef66edfdca109"
+  },
+  "Image_Deco_Circle": {
+    "png": "470b00938846479f8be793c7da677a89b81de5fc8fa498d8f3968c2ee53a3a1a",
+    "rgba": "37d7301cd2b3a60fa9cce3b3df90c294cf3f37b5293f6719caadc96c1251bdbc",
+    "sized_rgba": "5b7bef1b52dc51ff7415ff0d3569e60ae44e1db4694f2ab88c9ab0648f95258c",
+    "visible": "d3715b773342f5807eade25719a7a95a15480a20df9383830587731e9e67b3da"
+  },
+  "Image_Deco_Circle2": {
+    "png": "aaa0889f44ee51603f731f7987b7955e956c6299ddc0bcac54f708db61276309",
+    "rgba": "213e8abde9f5a3a16a1d837470c2de149a47c3516e7408c4083baa4ca8d4fb8c",
+    "sized_rgba": "f329e30dc024f14eee688e88e8bb8fecabe14eff778216e3c6249be39be7287e",
+    "visible": "55e468f376f9b27d9b9ac0170fcbbe1625b56e88fe888072b3917dfd021fdf17"
+  },
+  "ImgFont_Back": {
+    "png": "2168b030b0bebc00fb0eac776336d80295c50452e137479fd161fdd229fa902b",
+    "rgba": "f5cdb1d3238af6da456d57794793ea11ff6dfe4ecbbeef43204805a07e52d91f",
+    "sized_rgba": "334e67a4ab621ed7e1e87b88466c35d6598cc23b4e01a0309f307cfb08e0b0a7",
+    "visible": "fc4a7b6868d4394038bc35a7ba249e2f89881c5137a25a58851c1df02e35620c"
+  },
+  "ImgFont_Front": {
+    "png": "ea1fdc9fad4a8c1dd7470d2c42bda3ec9e048d56b979fba484996050e3770cfd",
+    "rgba": "60efdb3ddf9ad8b781d3f22c75961ef61b1c6ffab17eed09699e5d1703d52c68",
+    "sized_rgba": "3d6567d2e36ee9fc23af2af9d2597a7e6a7820a2ac64b9c3f211398ab7cfc54e",
+    "visible": "06288a04a9b3490e28db9c66a8bd315e7f0010d66314ebae1aa86ac5b5170994"
+  },
+  "ImgFont_Main": {
+    "png": "4bb6618057d4bfcfc29b109046fd985a399b714b1152999554b88597ff483a3a",
+    "rgba": "8e70d31ad4ac2d850b665133f7acc3385f3d557b3a695b0ae4d6fca81e6b5114",
+    "sized_rgba": "b7610898a63d0a9a7c4abd58c8c155033ce45d553c3a4defa37ba3a7553cd9c9",
+    "visible": "1af3d34e344c26a2b1969a0455bcd60345a86cee22e5ad346ad78e3a36c52b87"
+  },
+  "ImgFont_Middle": {
+    "png": "67398e14e215a27f85714c6bb6014b66ba33547fc6d6e1741ce551b9953b3db6",
+    "rgba": "d0343791699f68cb0d846199dd44d77babea0f2bfd6becd84a8adbac8eeb0b12",
+    "sized_rgba": "6a392ddde6ef029ed50e93ec6d4a1dd1a8e26e2cc3109343f278b78124bfadf1",
+    "visible": "8dab10042e1dd3cee4ed9d6de14e3ff4688fe1a9cff420a20546ba1b986bdfc7"
+  },
+  "ImgFont_Support": {
+    "png": "555629732851a4b2affb458d2eabe72cf562a16c7c07175c51d1f5f5f3412057",
+    "rgba": "73c01308b8587b8ae983251a79ecd0856526346695202443a5406d4f2d5a904f",
+    "sized_rgba": "8d2876f6089e6ca6c72150f72c7bae8d929d4d2a8d0d7d9866109d6e6ef56f6f",
+    "visible": "12113bc71dcaef0b273f5928374408225e8d56fdd14efb90f9a67b962c154cd8"
+  },
+  "Img_Deco_Poli": {
+    "png": "cb7733f6bf5a4d64c3d45a991a391aeb1b5e89f8d7421b295edacb5badb7001a",
+    "rgba": "8e1030fda73ee41632214dfaa9e6017e841b4233854843b59bebb63fb9e6613c",
+    "sized_rgba": "fe085ff8ebfadb2d1ac3f48702e55a38d1fd27a796d00f4c2c33fabe18c20f05",
+    "visible": "2ab507d779fac6906831a6d49c6d6e8af0d37d37bcb4d53afa988b6d3cad00c1"
+  },
+  "UITex_BGPoliLight_1": {
+    "png": "b4ab2eb02b5ff89cf41184d507634263133d3b6c3052010a030c268fc2c5ceb3",
+    "rgba": "13b5dea28b8523601ea22a38ce80972979c3abe98d4ac72dd82f473d416fbcc3",
+    "sized_rgba": "3e442ef73df07741c4c8646b3566139cef18a4cf0039cd8e331b01c7b6c46bae",
+    "visible": "e198bbacf324a4eaf322af39dd1abded6b58a3cca14af099f74a30b9f113800d"
+  },
+  "UITex_BGPoliLight_4": {
+    "png": "05bdb731870ac1a5da5c8bed2e456c211cdaad0660c399c1ffb0bcda83ede477",
+    "rgba": "7934a07882eaf5857eeb1af29510f80b1ee0fe76934d4926371ef6e79e829828",
+    "sized_rgba": "2f32b6df8a743ccb092fa90dee2b974718258fbdfa5c880b6ee9dcdbe84b7f0b",
+    "visible": "8143816e67e7e3b635d297fe51c0d918624ea4f2b49c61fde4f8a17659aa6d7a"
+  }
+}

@@ -1,0 +1,1046 @@
+{
+  "version": 1,
+  "source_version": "student-potential-f3-v6-2026-08-31",
+  "assets": [
+    {
+      "path": "regions/student_potential_regions.json",
+      "scan_kind": "student",
+      "purpose": "student-potential-regions",
+      "required": true,
+      "bytes": 764,
+      "sha256": "bc266efddaada83be9c33bb1acc044c007714aa0b69a8f86bb20b1fae94381d1",
+      "source_path": "adapted:../v6/regions/student_{normal_info,data,statmenu}_regions.json",
+      "potential_value": null
+    },
+    {
+      "path": "templates/student_potential/basic_additional_stat_values/1.png",
+      "scan_kind": "student",
+      "purpose": "student-potential-template",
+      "required": true,
+      "bytes": 1778,
+      "sha256": "9619704dc1dc4eaae17c2e793044bd0f945a1c2b6dac1b6d8651ceb93767cb49",
+      "source_path": "generated:jp-potential-basic-v2/hp-2560-1",
+      "potential_value": "basic:1"
+    },
+    {
+      "path": "templates/student_potential/basic_additional_stat_values/10.png",
+      "scan_kind": "student",
+      "purpose": "student-potential-template",
+      "required": true,
+      "bytes": 2384,
+      "sha256": "83929d37438eac058cd4c5f79d683c79416b3f526e8f47bb16cce77ca516818c",
+      "source_path": "generated:jp-potential-basic-v2/hp-2560-10",
+      "potential_value": "basic:10"
+    },
+    {
+      "path": "templates/student_potential/basic_additional_stat_values/11.png",
+      "scan_kind": "student",
+      "purpose": "student-potential-template",
+      "required": true,
+      "bytes": 2018,
+      "sha256": "691684b1553e33e1d8142fe173b77125cbb5d4d6c5de193db1fe524be93858f3",
+      "source_path": "generated:jp-potential-basic-v2/hp-2560-11",
+      "potential_value": "basic:11"
+    },
+    {
+      "path": "templates/student_potential/basic_additional_stat_values/12.png",
+      "scan_kind": "student",
+      "purpose": "student-potential-template",
+      "required": true,
+      "bytes": 2295,
+      "sha256": "8626d1631fe172233062a13a7e4d4407e2696fda922778871a5c0ba202ab9e4e",
+      "source_path": "generated:jp-potential-basic-v2/hp-2560-12",
+      "potential_value": "basic:12"
+    },
+    {
+      "path": "templates/student_potential/basic_additional_stat_values/13.png",
+      "scan_kind": "student",
+      "purpose": "student-potential-template",
+      "required": true,
+      "bytes": 2395,
+      "sha256": "983180e14459ea182a65930d71ead274dbafa6e0c8a89608f38db2fe119ae4f9",
+      "source_path": "generated:jp-potential-basic-v2/hp-2560-13",
+      "potential_value": "basic:13"
+    },
+    {
+      "path": "templates/student_potential/basic_additional_stat_values/14.png",
+      "scan_kind": "student",
+      "purpose": "student-potential-template",
+      "required": true,
+      "bytes": 2266,
+      "sha256": "16f5bbf6fbfab62fd1d5e97b3f0f0422794e4f06e2b52cd502a4c53089f95fcf",
+      "source_path": "generated:jp-potential-basic-v2/hp-2560-14",
+      "potential_value": "basic:14"
+    },
+    {
+      "path": "templates/student_potential/basic_additional_stat_values/15.png",
+      "scan_kind": "student",
+      "purpose": "student-potential-template",
+      "required": true,
+      "bytes": 2247,
+      "sha256": "e81f3a488330edd07435471f513348c1ecf2dea209ec5af8e610301c1bf0b967",
+      "source_path": "generated:jp-potential-basic-v2/hp-2560-15",
+      "potential_value": "basic:15"
+    },
+    {
+      "path": "templates/student_potential/basic_additional_stat_values/16.png",
+      "scan_kind": "student",
+      "purpose": "student-potential-template",
+      "required": true,
+      "bytes": 2445,
+      "sha256": "e537303e30edbda1b8ce7b5bf3371de5996f42209c14b9a78c1d61d006e36017",
+      "source_path": "generated:jp-potential-basic-v2/hp-2560-16",
+      "potential_value": "basic:16"
+    },
+    {
+      "path": "templates/student_potential/basic_additional_stat_values/17.png",
+      "scan_kind": "student",
+      "purpose": "student-potential-template",
+      "required": true,
+      "bytes": 2169,
+      "sha256": "592eefe37f4f45a4bbeafb5e00b86dbc8636d836d20111b99beeb96a34252b11",
+      "source_path": "generated:jp-potential-basic-v2/hp-2560-17",
+      "potential_value": "basic:17"
+    },
+    {
+      "path": "templates/student_potential/basic_additional_stat_values/18.png",
+      "scan_kind": "student",
+      "purpose": "student-potential-template",
+      "required": true,
+      "bytes": 2557,
+      "sha256": "241d2cf3c8d9135a74d8c60ea883438a81a8b25d2164c5f5e5346d0e3ee05c73",
+      "source_path": "generated:jp-potential-basic-v2/hp-2560-18",
+      "potential_value": "basic:18"
+    },
+    {
+      "path": "templates/student_potential/basic_additional_stat_values/19.png",
+      "scan_kind": "student",
+      "purpose": "student-potential-template",
+      "required": true,
+      "bytes": 2462,
+      "sha256": "b50569c91be534a4e924126a3965a76575d35e785aafd4018de58e5aa41cd893",
+      "source_path": "generated:jp-potential-basic-v2/hp-2560-19",
+      "potential_value": "basic:19"
+    },
+    {
+      "path": "templates/student_potential/basic_additional_stat_values/2.png",
+      "scan_kind": "student",
+      "purpose": "student-potential-template",
+      "required": true,
+      "bytes": 2063,
+      "sha256": "6a9fdb8669172f670f860ae263c9c0ad7277ba2c881ef704b9eaf991570d0365",
+      "source_path": "generated:jp-potential-basic-v2/hp-2560-2",
+      "potential_value": "basic:2"
+    },
+    {
+      "path": "templates/student_potential/basic_additional_stat_values/20.png",
+      "scan_kind": "student",
+      "purpose": "student-potential-template",
+      "required": true,
+      "bytes": 2646,
+      "sha256": "d4d87aa9ddec102ef76628a45f624fa819935345743f24ff384cb626240e401e",
+      "source_path": "generated:jp-potential-basic-v2/hp-2560-20",
+      "potential_value": "basic:20"
+    },
+    {
+      "path": "templates/student_potential/basic_additional_stat_values/21.png",
+      "scan_kind": "student",
+      "purpose": "student-potential-template",
+      "required": true,
+      "bytes": 2321,
+      "sha256": "21ca43c73c6cc12d1532469dc7ebdfad4b3c764ba1f52003e8604db02476495d",
+      "source_path": "generated:jp-potential-basic-v2/hp-2560-21",
+      "potential_value": "basic:21"
+    },
+    {
+      "path": "templates/student_potential/basic_additional_stat_values/22.png",
+      "scan_kind": "student",
+      "purpose": "student-potential-template",
+      "required": true,
+      "bytes": 2564,
+      "sha256": "d21719ceb71482dac4df8e8484d41ba4f6643f473b70cbbd1b1550a8023a00b8",
+      "source_path": "generated:jp-potential-basic-v2/hp-2560-22",
+      "potential_value": "basic:22"
+    },
+    {
+      "path": "templates/student_potential/basic_additional_stat_values/23.png",
+      "scan_kind": "student",
+      "purpose": "student-potential-template",
+      "required": true,
+      "bytes": 2671,
+      "sha256": "ae30fc1a5858fd6df707410734b55bb1188129fbc92cd0fe992f00a494cb9e9c",
+      "source_path": "generated:jp-potential-basic-v2/hp-2560-23",
+      "potential_value": "basic:23"
+    },
+    {
+      "path": "templates/student_potential/basic_additional_stat_values/24.png",
+      "scan_kind": "student",
+      "purpose": "student-potential-template",
+      "required": true,
+      "bytes": 2536,
+      "sha256": "d7a4cc4a0ba2590af87b31c9d55aa4f01222cf3d4d1d7184bd1ce4428c3ec24f",
+      "source_path": "generated:jp-potential-basic-v2/hp-2560-24",
+      "potential_value": "basic:24"
+    },
+    {
+      "path": "templates/student_potential/basic_additional_stat_values/25.png",
+      "scan_kind": "student",
+      "purpose": "student-potential-template",
+      "required": true,
+      "bytes": 5003,
+      "sha256": "89138c2852756faef7780196646761633f09810c0de685d66c7bed74e288fb06",
+      "source_path": "generated:jp-potential-basic-v2/hp-2560-25",
+      "potential_value": "basic:25"
+    },
+    {
+      "path": "templates/student_potential/basic_additional_stat_values/3.png",
+      "scan_kind": "student",
+      "purpose": "student-potential-template",
+      "required": true,
+      "bytes": 2160,
+      "sha256": "bad1369a85211ee14a6982099e26e715589ea1b4088761afb9bb42482807f1cc",
+      "source_path": "generated:jp-potential-basic-v2/hp-2560-3",
+      "potential_value": "basic:3"
+    },
+    {
+      "path": "templates/student_potential/basic_additional_stat_values/4.png",
+      "scan_kind": "student",
+      "purpose": "student-potential-template",
+      "required": true,
+      "bytes": 2007,
+      "sha256": "096231e37451a7d9ec99cda86c8a4353289eb5e1a9a02711dd78e0e2a659ecb7",
+      "source_path": "generated:jp-potential-basic-v2/hp-2560-4",
+      "potential_value": "basic:4"
+    },
+    {
+      "path": "templates/student_potential/basic_additional_stat_values/5.png",
+      "scan_kind": "student",
+      "purpose": "student-potential-template",
+      "required": true,
+      "bytes": 1998,
+      "sha256": "1f35e8bb905ce3cdc123661045e4429456f279c2e5635b3503e0b9bc58221900",
+      "source_path": "generated:jp-potential-basic-v2/hp-2560-5",
+      "potential_value": "basic:5"
+    },
+    {
+      "path": "templates/student_potential/basic_additional_stat_values/6.png",
+      "scan_kind": "student",
+      "purpose": "student-potential-template",
+      "required": true,
+      "bytes": 2202,
+      "sha256": "924ac827880168d966bd46b8bf01c3bcd23d8b384a27afdd11b16d09a1d8b8d4",
+      "source_path": "generated:jp-potential-basic-v2/hp-2560-6",
+      "potential_value": "basic:6"
+    },
+    {
+      "path": "templates/student_potential/basic_additional_stat_values/7.png",
+      "scan_kind": "student",
+      "purpose": "student-potential-template",
+      "required": true,
+      "bytes": 1917,
+      "sha256": "4a874b29b9fa0186b69fa2f67b18ad1635992b4e71647dbe67144808a350c84b",
+      "source_path": "generated:jp-potential-basic-v2/hp-2560-7",
+      "potential_value": "basic:7"
+    },
+    {
+      "path": "templates/student_potential/basic_additional_stat_values/8.png",
+      "scan_kind": "student",
+      "purpose": "student-potential-template",
+      "required": true,
+      "bytes": 2298,
+      "sha256": "ac7919e08b60110dab02c0e8ae8e9ffcd717620d174c62f2ffab8b7cc1d9e3b4",
+      "source_path": "generated:jp-potential-basic-v2/hp-2560-8",
+      "potential_value": "basic:8"
+    },
+    {
+      "path": "templates/student_potential/basic_additional_stat_values/9.png",
+      "scan_kind": "student",
+      "purpose": "student-potential-template",
+      "required": true,
+      "bytes": 2229,
+      "sha256": "a03b7b6fda643d537aea051591c744189416a1b1c39a2a18afbc1191584478a7",
+      "source_path": "generated:jp-potential-basic-v2/hp-2560-9",
+      "potential_value": "basic:9"
+    },
+    {
+      "path": "templates/student_potential/stat_hp/0.png",
+      "scan_kind": "student",
+      "purpose": "student-potential-template",
+      "required": true,
+      "bytes": 4928,
+      "sha256": "560a2e09156e0a2fe1681ab82f7345f2973c5c2ff188d6ae80f11e0da51e1160",
+      "source_path": "generated:jp-potential-growth-reflow-v2/hp-0-2560.png",
+      "potential_value": "hp:0"
+    },
+    {
+      "path": "templates/student_potential/stat_hp/1.png",
+      "scan_kind": "student",
+      "purpose": "student-potential-template",
+      "required": true,
+      "bytes": 4414,
+      "sha256": "3cd5a231a48fa7a1950a56cf69004212a3d1023fc676a530ede1187761f8e49e",
+      "source_path": "generated:jp-potential-growth-reflow-v2/hp-1-2560.png",
+      "potential_value": "hp:1"
+    },
+    {
+      "path": "templates/student_potential/stat_hp/10.png",
+      "scan_kind": "student",
+      "purpose": "student-potential-template",
+      "required": true,
+      "bytes": 5274,
+      "sha256": "089b28d30761064bd8dd873b9a8536e52675a000ad25711d2099d420818b4dce",
+      "source_path": "generated:jp-potential-growth-reflow-v2/hp-10-2560.png",
+      "potential_value": "hp:10"
+    },
+    {
+      "path": "templates/student_potential/stat_hp/11.png",
+      "scan_kind": "student",
+      "purpose": "student-potential-template",
+      "required": true,
+      "bytes": 4687,
+      "sha256": "8095069d83bdfbfb68f5a9cc0c93bda306df18bd43a7041fe6de205142a28549",
+      "source_path": "generated:jp-potential-growth-reflow-v2/hp-11-2560.png",
+      "potential_value": "hp:11"
+    },
+    {
+      "path": "templates/student_potential/stat_hp/12.png",
+      "scan_kind": "student",
+      "purpose": "student-potential-template",
+      "required": true,
+      "bytes": 5210,
+      "sha256": "e9060f8baa7b7ed843ed86eb4aa72b191d849cfaf65c42e1b76208fee62f4b74",
+      "source_path": "generated:jp-potential-growth-reflow-v2/hp-12-2560.png",
+      "potential_value": "hp:12"
+    },
+    {
+      "path": "templates/student_potential/stat_hp/13.png",
+      "scan_kind": "student",
+      "purpose": "student-potential-template",
+      "required": true,
+      "bytes": 5395,
+      "sha256": "3f23b686517d7267cb50939c12bc70fb60c6a2455bf3f6e19a4aa4b66c6c10f2",
+      "source_path": "generated:jp-potential-growth-reflow-v2/hp-13-2560.png",
+      "potential_value": "hp:13"
+    },
+    {
+      "path": "templates/student_potential/stat_hp/14.png",
+      "scan_kind": "student",
+      "purpose": "student-potential-template",
+      "required": true,
+      "bytes": 4935,
+      "sha256": "bf54de3d7f4f29166ca2b3997cc3f205835d871c1202c02d7114e2194b4ac4a2",
+      "source_path": "generated:jp-potential-growth-reflow-v2/hp-14-2560.png",
+      "potential_value": "hp:14"
+    },
+    {
+      "path": "templates/student_potential/stat_hp/15.png",
+      "scan_kind": "student",
+      "purpose": "student-potential-template",
+      "required": true,
+      "bytes": 5100,
+      "sha256": "7dee90974aa2a46bb2d402338066f7a37c75c794d8e1e18c125b76367f3e00c5",
+      "source_path": "generated:jp-potential-growth-reflow-v2/hp-15-2560.png",
+      "potential_value": "hp:15"
+    },
+    {
+      "path": "templates/student_potential/stat_hp/16.png",
+      "scan_kind": "student",
+      "purpose": "student-potential-template",
+      "required": true,
+      "bytes": 5345,
+      "sha256": "435f65212fc525782729a1dc0143a66fa97374bfd68fbffebefd01aabfeb9e10",
+      "source_path": "generated:jp-potential-growth-reflow-v2/hp-16-2560.png",
+      "potential_value": "hp:16"
+    },
+    {
+      "path": "templates/student_potential/stat_hp/17.png",
+      "scan_kind": "student",
+      "purpose": "student-potential-template",
+      "required": true,
+      "bytes": 4935,
+      "sha256": "39f8f86f70adb6931688018b406281c355fb4dd6c1f18a1d83c65ed594b6fb59",
+      "source_path": "generated:jp-potential-growth-reflow-v2/hp-17-2560.png",
+      "potential_value": "hp:17"
+    },
+    {
+      "path": "templates/student_potential/stat_hp/18.png",
+      "scan_kind": "student",
+      "purpose": "student-potential-template",
+      "required": true,
+      "bytes": 5554,
+      "sha256": "b3bc30e4886c7b308c98c0d25b9cafd7eef23eed3dd0ea2e542a4ef232138297",
+      "source_path": "generated:jp-potential-growth-reflow-v2/hp-18-2560.png",
+      "potential_value": "hp:18"
+    },
+    {
+      "path": "templates/student_potential/stat_hp/19.png",
+      "scan_kind": "student",
+      "purpose": "student-potential-template",
+      "required": true,
+      "bytes": 5409,
+      "sha256": "4b582ce8006fab20db0934ad872ffd0f403d281c03dc3b4f21d5971940795c5c",
+      "source_path": "generated:jp-potential-growth-reflow-v2/hp-19-2560.png",
+      "potential_value": "hp:19"
+    },
+    {
+      "path": "templates/student_potential/stat_hp/2.png",
+      "scan_kind": "student",
+      "purpose": "student-potential-template",
+      "required": true,
+      "bytes": 4884,
+      "sha256": "7be3b270d0daab279282a4754a4d28f91d96e162d49308755843a6ed20cc26a1",
+      "source_path": "generated:jp-potential-growth-reflow-v2/hp-2-2560.png",
+      "potential_value": "hp:2"
+    },
+    {
+      "path": "templates/student_potential/stat_hp/20.png",
+      "scan_kind": "student",
+      "purpose": "student-potential-template",
+      "required": true,
+      "bytes": 5722,
+      "sha256": "181c096d561619c41b7262be999173c9421b6910dfbe4ad56917937572ee5bbb",
+      "source_path": "generated:jp-potential-growth-reflow-v2/hp-20-2560.png",
+      "potential_value": "hp:20"
+    },
+    {
+      "path": "templates/student_potential/stat_hp/21.png",
+      "scan_kind": "student",
+      "purpose": "student-potential-template",
+      "required": true,
+      "bytes": 5212,
+      "sha256": "cfc379b5dc7cc50c24bd48c831629023c88f63c2bf0f0030834d462e1e0656e4",
+      "source_path": "generated:jp-potential-growth-reflow-v2/hp-21-2560.png",
+      "potential_value": "hp:21"
+    },
+    {
+      "path": "templates/student_potential/stat_hp/22.png",
+      "scan_kind": "student",
+      "purpose": "student-potential-template",
+      "required": true,
+      "bytes": 5648,
+      "sha256": "a53cb0320deee7b85d934529ac1f105c543e9942f1933d78e077150f9eac5a0e",
+      "source_path": "generated:jp-potential-growth-reflow-v2/hp-22-2560.png",
+      "potential_value": "hp:22"
+    },
+    {
+      "path": "templates/student_potential/stat_hp/23.png",
+      "scan_kind": "student",
+      "purpose": "student-potential-template",
+      "required": true,
+      "bytes": 5840,
+      "sha256": "27f11632727f70e328d7bbe7710542592d17158c13a7538c174d0f6df6543b2a",
+      "source_path": "generated:jp-potential-growth-reflow-v2/hp-23-2560.png",
+      "potential_value": "hp:23"
+    },
+    {
+      "path": "templates/student_potential/stat_hp/24.png",
+      "scan_kind": "student",
+      "purpose": "student-potential-template",
+      "required": true,
+      "bytes": 5438,
+      "sha256": "0e0dcd979c97e1a580a008b549ec86ce55c07c3f2146b0dbf3875462b1eafc33",
+      "source_path": "generated:jp-potential-growth-reflow-v2/hp-24-2560.png",
+      "potential_value": "hp:24"
+    },
+    {
+      "path": "templates/student_potential/stat_hp/25.png",
+      "scan_kind": "student",
+      "purpose": "student-potential-template",
+      "required": true,
+      "bytes": 9617,
+      "sha256": "a1d46e06b36fbee74ce87ce34a4217d602057f280e548903506055770076c3ac",
+      "source_path": "generated:jp-potential-growth-reflow-v2/hp-25-2560.png",
+      "potential_value": "hp:25"
+    },
+    {
+      "path": "templates/student_potential/stat_hp/3.png",
+      "scan_kind": "student",
+      "purpose": "student-potential-template",
+      "required": true,
+      "bytes": 5034,
+      "sha256": "326bc31d33b2b45125a1619480feb78b31abaae7122fe01a6c81a6e83b5d1b31",
+      "source_path": "generated:jp-potential-growth-reflow-v2/hp-3-2560.png",
+      "potential_value": "hp:3"
+    },
+    {
+      "path": "templates/student_potential/stat_hp/4.png",
+      "scan_kind": "student",
+      "purpose": "student-potential-template",
+      "required": true,
+      "bytes": 4696,
+      "sha256": "46bcf7cc005bba742017cef0601f361355132e34a6ad4bd6929cee5043d7c8c6",
+      "source_path": "generated:jp-potential-growth-reflow-v2/hp-4-2560.png",
+      "potential_value": "hp:4"
+    },
+    {
+      "path": "templates/student_potential/stat_hp/5.png",
+      "scan_kind": "student",
+      "purpose": "student-potential-template",
+      "required": true,
+      "bytes": 4802,
+      "sha256": "dc7be76db7ebb2517a7dda8badfee42bbd53e125e4dd03567931acf07333f7d8",
+      "source_path": "generated:jp-potential-growth-reflow-v2/hp-5-2560.png",
+      "potential_value": "hp:5"
+    },
+    {
+      "path": "templates/student_potential/stat_hp/6.png",
+      "scan_kind": "student",
+      "purpose": "student-potential-template",
+      "required": true,
+      "bytes": 5065,
+      "sha256": "7560ed3604cc444d606393d403891393f5b89c6fe97adec269a5f9b0895ee867",
+      "source_path": "generated:jp-potential-growth-reflow-v2/hp-6-2560.png",
+      "potential_value": "hp:6"
+    },
+    {
+      "path": "templates/student_potential/stat_hp/7.png",
+      "scan_kind": "student",
+      "purpose": "student-potential-template",
+      "required": true,
+      "bytes": 4679,
+      "sha256": "744025eb3d66f6cb0d2fa0eb0ce2671f367bfcdbddf17192dad1e2d7e4c5ed99",
+      "source_path": "generated:jp-potential-growth-reflow-v2/hp-7-2560.png",
+      "potential_value": "hp:7"
+    },
+    {
+      "path": "templates/student_potential/stat_hp/8.png",
+      "scan_kind": "student",
+      "purpose": "student-potential-template",
+      "required": true,
+      "bytes": 5290,
+      "sha256": "597bf8183986948086a4d90b28cabb69e860a80f104bc52b78ec3aeaecffa2b9",
+      "source_path": "generated:jp-potential-growth-reflow-v2/hp-8-2560.png",
+      "potential_value": "hp:8"
+    },
+    {
+      "path": "templates/student_potential/stat_hp/9.png",
+      "scan_kind": "student",
+      "purpose": "student-potential-template",
+      "required": true,
+      "bytes": 5104,
+      "sha256": "ca24d4ff5e8b20a94761e9fd4a5b9400b84dc4f237d663dbecdb733750347e14",
+      "source_path": "generated:jp-potential-growth-reflow-v2/hp-9-2560.png",
+      "potential_value": "hp:9"
+    },
+    {
+      "path": "templates/student_potential/stat_atk/0.png",
+      "scan_kind": "student",
+      "purpose": "student-potential-template",
+      "required": true,
+      "bytes": 4973,
+      "sha256": "21a9bb6b339fc0919998a3730bc116240bf69a43c5467bb9263d011fc26f1e70",
+      "source_path": "generated:jp-potential-growth-reflow-v2/atk-0-2560.png",
+      "potential_value": "atk:0"
+    },
+    {
+      "path": "templates/student_potential/stat_atk/1.png",
+      "scan_kind": "student",
+      "purpose": "student-potential-template",
+      "required": true,
+      "bytes": 4419,
+      "sha256": "212939a034f7c1e6026c0c6b3667672e8895f1f05eb4d4b512c126934507db54",
+      "source_path": "generated:jp-potential-growth-reflow-v2/atk-1-2560.png",
+      "potential_value": "atk:1"
+    },
+    {
+      "path": "templates/student_potential/stat_atk/10.png",
+      "scan_kind": "student",
+      "purpose": "student-potential-template",
+      "required": true,
+      "bytes": 5288,
+      "sha256": "8a2fb960c490a35bd7cdc610ca8e6e175032fb8bed0f00929feea297421bd901",
+      "source_path": "generated:jp-potential-growth-reflow-v2/atk-10-2560.png",
+      "potential_value": "atk:10"
+    },
+    {
+      "path": "templates/student_potential/stat_atk/11.png",
+      "scan_kind": "student",
+      "purpose": "student-potential-template",
+      "required": true,
+      "bytes": 4699,
+      "sha256": "e372fbdb92fadadd5b8c101c82225662e4a4f1cf8b0e9a74878ea2adea798c30",
+      "source_path": "generated:jp-potential-growth-reflow-v2/atk-11-2560.png",
+      "potential_value": "atk:11"
+    },
+    {
+      "path": "templates/student_potential/stat_atk/12.png",
+      "scan_kind": "student",
+      "purpose": "student-potential-template",
+      "required": true,
+      "bytes": 5161,
+      "sha256": "39f6486c56414158fb3f74337f65aa065835a1c70a50d3dca7714e533f9ac7c3",
+      "source_path": "generated:jp-potential-growth-reflow-v2/atk-12-2560.png",
+      "potential_value": "atk:12"
+    },
+    {
+      "path": "templates/student_potential/stat_atk/13.png",
+      "scan_kind": "student",
+      "purpose": "student-potential-template",
+      "required": true,
+      "bytes": 5344,
+      "sha256": "0ba4f3f76fc5b4834c2356677c10d4cf36ed02b58acb2b616771f2a7ecf29e81",
+      "source_path": "generated:jp-potential-growth-reflow-v2/atk-13-2560.png",
+      "potential_value": "atk:13"
+    },
+    {
+      "path": "templates/student_potential/stat_atk/14.png",
+      "scan_kind": "student",
+      "purpose": "student-potential-template",
+      "required": true,
+      "bytes": 4950,
+      "sha256": "fd5771610a5e325395ab9a3b6447cfc63d38a1f781eb08edf101abb6034a2a47",
+      "source_path": "generated:jp-potential-growth-reflow-v2/atk-14-2560.png",
+      "potential_value": "atk:14"
+    },
+    {
+      "path": "templates/student_potential/stat_atk/15.png",
+      "scan_kind": "student",
+      "purpose": "student-potential-template",
+      "required": true,
+      "bytes": 5117,
+      "sha256": "88eb7129f9f77203ad1aafd7407620e128e7077da0173f929f7eda9a255e98d5",
+      "source_path": "generated:jp-potential-growth-reflow-v2/atk-15-2560.png",
+      "potential_value": "atk:15"
+    },
+    {
+      "path": "templates/student_potential/stat_atk/16.png",
+      "scan_kind": "student",
+      "purpose": "student-potential-template",
+      "required": true,
+      "bytes": 5352,
+      "sha256": "49fd36e719a235f951164fe301bf97f0649a80a3747097dadd6ad89560feea1c",
+      "source_path": "generated:jp-potential-growth-reflow-v2/atk-16-2560.png",
+      "potential_value": "atk:16"
+    },
+    {
+      "path": "templates/student_potential/stat_atk/17.png",
+      "scan_kind": "student",
+      "purpose": "student-potential-template",
+      "required": true,
+      "bytes": 4963,
+      "sha256": "d0f934e11982096358519a98da5899342d7d0e6e3612d14f19a0f733fae77eee",
+      "source_path": "generated:jp-potential-growth-reflow-v2/atk-17-2560.png",
+      "potential_value": "atk:17"
+    },
+    {
+      "path": "templates/student_potential/stat_atk/18.png",
+      "scan_kind": "student",
+      "purpose": "student-potential-template",
+      "required": true,
+      "bytes": 5526,
+      "sha256": "b5a1a18243f53b8e6475ef24cbf30eade61607a2f293da7782071b4c500bafb7",
+      "source_path": "generated:jp-potential-growth-reflow-v2/atk-18-2560.png",
+      "potential_value": "atk:18"
+    },
+    {
+      "path": "templates/student_potential/stat_atk/19.png",
+      "scan_kind": "student",
+      "purpose": "student-potential-template",
+      "required": true,
+      "bytes": 5323,
+      "sha256": "9e214c89b3be8fd4d502e1dace3e54ee69baa9841b8ade1d103db3f24f5333f4",
+      "source_path": "generated:jp-potential-growth-reflow-v2/atk-19-2560.png",
+      "potential_value": "atk:19"
+    },
+    {
+      "path": "templates/student_potential/stat_atk/2.png",
+      "scan_kind": "student",
+      "purpose": "student-potential-template",
+      "required": true,
+      "bytes": 4929,
+      "sha256": "69354c462bdde71c8c704755c36767ee4a73d59b575006f34f7ee118b4b3c105",
+      "source_path": "generated:jp-potential-growth-reflow-v2/atk-2-2560.png",
+      "potential_value": "atk:2"
+    },
+    {
+      "path": "templates/student_potential/stat_atk/20.png",
+      "scan_kind": "student",
+      "purpose": "student-potential-template",
+      "required": true,
+      "bytes": 5764,
+      "sha256": "3862ce44d842b14c74676770733b23b606b3f2e4afefeb4f03db17edc7a578b8",
+      "source_path": "generated:jp-potential-growth-reflow-v2/atk-20-2560.png",
+      "potential_value": "atk:20"
+    },
+    {
+      "path": "templates/student_potential/stat_atk/21.png",
+      "scan_kind": "student",
+      "purpose": "student-potential-template",
+      "required": true,
+      "bytes": 5221,
+      "sha256": "9206a8886f28416142514725c777d0d5061e9f9871b2db73ff0cb3b4790a87bb",
+      "source_path": "generated:jp-potential-growth-reflow-v2/atk-21-2560.png",
+      "potential_value": "atk:21"
+    },
+    {
+      "path": "templates/student_potential/stat_atk/22.png",
+      "scan_kind": "student",
+      "purpose": "student-potential-template",
+      "required": true,
+      "bytes": 5621,
+      "sha256": "5792890b00848f339ca4bf5586bf7f69e45e01821272f6244c0811e1e5df5a06",
+      "source_path": "generated:jp-potential-growth-reflow-v2/atk-22-2560.png",
+      "potential_value": "atk:22"
+    },
+    {
+      "path": "templates/student_potential/stat_atk/23.png",
+      "scan_kind": "student",
+      "purpose": "student-potential-template",
+      "required": true,
+      "bytes": 5828,
+      "sha256": "b6013a9f456089e039c4012ce000c98caeb672fa26c9bbef5307f10215eb14c2",
+      "source_path": "generated:jp-potential-growth-reflow-v2/atk-23-2560.png",
+      "potential_value": "atk:23"
+    },
+    {
+      "path": "templates/student_potential/stat_atk/24.png",
+      "scan_kind": "student",
+      "purpose": "student-potential-template",
+      "required": true,
+      "bytes": 5451,
+      "sha256": "585743c8a307c7626fdb4e20459cf41504f22bd08bb119bf09f15e032c8b5d3e",
+      "source_path": "generated:jp-potential-growth-reflow-v2/atk-24-2560.png",
+      "potential_value": "atk:24"
+    },
+    {
+      "path": "templates/student_potential/stat_atk/25.png",
+      "scan_kind": "student",
+      "purpose": "student-potential-template",
+      "required": true,
+      "bytes": 9713,
+      "sha256": "928c78802a71f7a3fb42fb2c3297a6def89e5aa469a3a9f9acde5ef8bffea407",
+      "source_path": "generated:jp-potential-growth-reflow-v2/atk-25-2560.png",
+      "potential_value": "atk:25"
+    },
+    {
+      "path": "templates/student_potential/stat_atk/3.png",
+      "scan_kind": "student",
+      "purpose": "student-potential-template",
+      "required": true,
+      "bytes": 5037,
+      "sha256": "204766d1d0f53427d4fe772178bfe6e8ece4994f726282a9f9564c8d69c208c6",
+      "source_path": "generated:jp-potential-growth-reflow-v2/atk-3-2560.png",
+      "potential_value": "atk:3"
+    },
+    {
+      "path": "templates/student_potential/stat_atk/4.png",
+      "scan_kind": "student",
+      "purpose": "student-potential-template",
+      "required": true,
+      "bytes": 4691,
+      "sha256": "1f013fb69ca6f88449d7649c3ff0d2fea7bb26f92f82afe38ee7188a0937e6e2",
+      "source_path": "generated:jp-potential-growth-reflow-v2/atk-4-2560.png",
+      "potential_value": "atk:4"
+    },
+    {
+      "path": "templates/student_potential/stat_atk/5.png",
+      "scan_kind": "student",
+      "purpose": "student-potential-template",
+      "required": true,
+      "bytes": 4824,
+      "sha256": "54f9f80c86822f51f5f8825d9d75e9a717e3873af6a2dc085ede38bafd59145e",
+      "source_path": "generated:jp-potential-growth-reflow-v2/atk-5-2560.png",
+      "potential_value": "atk:5"
+    },
+    {
+      "path": "templates/student_potential/stat_atk/6.png",
+      "scan_kind": "student",
+      "purpose": "student-potential-template",
+      "required": true,
+      "bytes": 5113,
+      "sha256": "0fd1c055981cadbdd1a8f9f7e92490ff6d5b37a7277cbd36056cae6e36562218",
+      "source_path": "generated:jp-potential-growth-reflow-v2/atk-6-2560.png",
+      "potential_value": "atk:6"
+    },
+    {
+      "path": "templates/student_potential/stat_atk/7.png",
+      "scan_kind": "student",
+      "purpose": "student-potential-template",
+      "required": true,
+      "bytes": 4686,
+      "sha256": "c4d1d8a871cab752582557a6021d30cb4b34b986792dded59e6afc2dae15ec92",
+      "source_path": "generated:jp-potential-growth-reflow-v2/atk-7-2560.png",
+      "potential_value": "atk:7"
+    },
+    {
+      "path": "templates/student_potential/stat_atk/8.png",
+      "scan_kind": "student",
+      "purpose": "student-potential-template",
+      "required": true,
+      "bytes": 5313,
+      "sha256": "79dbbb2930ecc34464e3dc8317b9d76c4301b596940e2b08865eefcbaef924dc",
+      "source_path": "generated:jp-potential-growth-reflow-v2/atk-8-2560.png",
+      "potential_value": "atk:8"
+    },
+    {
+      "path": "templates/student_potential/stat_atk/9.png",
+      "scan_kind": "student",
+      "purpose": "student-potential-template",
+      "required": true,
+      "bytes": 5080,
+      "sha256": "54e492e8138bbfab3e6ce4e2e0853a5cfb32520362553b678bed31863f808b51",
+      "source_path": "generated:jp-potential-growth-reflow-v2/atk-9-2560.png",
+      "potential_value": "atk:9"
+    },
+    {
+      "path": "templates/student_potential/stat_heal/0.png",
+      "scan_kind": "student",
+      "purpose": "student-potential-template",
+      "required": true,
+      "bytes": 4784,
+      "sha256": "32019c693fba8a6aa523dd39947cd79373e00f8882dbd9352159bb6907c1c114",
+      "source_path": "generated:jp-potential-growth-reflow-v2/heal-0-2560.png",
+      "potential_value": "heal:0"
+    },
+    {
+      "path": "templates/student_potential/stat_heal/1.png",
+      "scan_kind": "student",
+      "purpose": "student-potential-template",
+      "required": true,
+      "bytes": 4273,
+      "sha256": "7f864471ebb3f0747629875de68624e4ef92324bc938c1b7f364a2023c2f8cd4",
+      "source_path": "generated:jp-potential-growth-reflow-v2/heal-1-2560.png",
+      "potential_value": "heal:1"
+    },
+    {
+      "path": "templates/student_potential/stat_heal/10.png",
+      "scan_kind": "student",
+      "purpose": "student-potential-template",
+      "required": true,
+      "bytes": 5155,
+      "sha256": "f5935516a0dccb312c8f32db8804e38508bd9ecd9b6b88fbb0b7059d1340082b",
+      "source_path": "generated:jp-potential-growth-reflow-v2/heal-10-2560.png",
+      "potential_value": "heal:10"
+    },
+    {
+      "path": "templates/student_potential/stat_heal/11.png",
+      "scan_kind": "student",
+      "purpose": "student-potential-template",
+      "required": true,
+      "bytes": 4559,
+      "sha256": "49f033eba23305d386b0462a3eb9952cd25c1d2340bc5514d8b72068a07212b0",
+      "source_path": "generated:jp-potential-growth-reflow-v2/heal-11-2560.png",
+      "potential_value": "heal:11"
+    },
+    {
+      "path": "templates/student_potential/stat_heal/12.png",
+      "scan_kind": "student",
+      "purpose": "student-potential-template",
+      "required": true,
+      "bytes": 5137,
+      "sha256": "cb8cbb3ef9c309ac0a3641dba024150da6daa10cea76ffac465c8e49574b7fcd",
+      "source_path": "generated:jp-potential-growth-reflow-v2/heal-12-2560.png",
+      "potential_value": "heal:12"
+    },
+    {
+      "path": "templates/student_potential/stat_heal/13.png",
+      "scan_kind": "student",
+      "purpose": "student-potential-template",
+      "required": true,
+      "bytes": 5272,
+      "sha256": "971ae80d9207e069e6ba9393dbd69058dd2d3014e13035f7a3f99734d0a4c3f1",
+      "source_path": "generated:jp-potential-growth-reflow-v2/heal-13-2560.png",
+      "potential_value": "heal:13"
+    },
+    {
+      "path": "templates/student_potential/stat_heal/14.png",
+      "scan_kind": "student",
+      "purpose": "student-potential-template",
+      "required": true,
+      "bytes": 4806,
+      "sha256": "6ae60c7628ba32a05fd8fe17a0cfc19d2ad528f9053178d6b278a46f7820ba97",
+      "source_path": "generated:jp-potential-growth-reflow-v2/heal-14-2560.png",
+      "potential_value": "heal:14"
+    },
+    {
+      "path": "templates/student_potential/stat_heal/15.png",
+      "scan_kind": "student",
+      "purpose": "student-potential-template",
+      "required": true,
+      "bytes": 4977,
+      "sha256": "076c671d5fed8db8d1c61fa9ab4f9f9a5b088f4a8ecb4682272a65f68836d476",
+      "source_path": "generated:jp-potential-growth-reflow-v2/heal-15-2560.png",
+      "potential_value": "heal:15"
+    },
+    {
+      "path": "templates/student_potential/stat_heal/16.png",
+      "scan_kind": "student",
+      "purpose": "student-potential-template",
+      "required": true,
+      "bytes": 5256,
+      "sha256": "e0d5d2f57c7f71e1fdd98f3ba807f14aac666a2d8710163fddd3dca0e60ffca2",
+      "source_path": "generated:jp-potential-growth-reflow-v2/heal-16-2560.png",
+      "potential_value": "heal:16"
+    },
+    {
+      "path": "templates/student_potential/stat_heal/17.png",
+      "scan_kind": "student",
+      "purpose": "student-potential-template",
+      "required": true,
+      "bytes": 4840,
+      "sha256": "a511e6dfd409aa27950688b282e9d04b64e9eb48338c1a4e5763363f9d5501c9",
+      "source_path": "generated:jp-potential-growth-reflow-v2/heal-17-2560.png",
+      "potential_value": "heal:17"
+    },
+    {
+      "path": "templates/student_potential/stat_heal/18.png",
+      "scan_kind": "student",
+      "purpose": "student-potential-template",
+      "required": true,
+      "bytes": 5485,
+      "sha256": "9819553b19dea7ea53da9a63a54b5047e0f0ca4ebf5417853dd26e62f3c21e0b",
+      "source_path": "generated:jp-potential-growth-reflow-v2/heal-18-2560.png",
+      "potential_value": "heal:18"
+    },
+    {
+      "path": "templates/student_potential/stat_heal/19.png",
+      "scan_kind": "student",
+      "purpose": "student-potential-template",
+      "required": true,
+      "bytes": 5306,
+      "sha256": "f2fe0ccbb4d4a566a5af4162b131d7ad004c744162f0e3bd6be613d4cb488dc2",
+      "source_path": "generated:jp-potential-growth-reflow-v2/heal-19-2560.png",
+      "potential_value": "heal:19"
+    },
+    {
+      "path": "templates/student_potential/stat_heal/2.png",
+      "scan_kind": "student",
+      "purpose": "student-potential-template",
+      "required": true,
+      "bytes": 4747,
+      "sha256": "90ad017204e67c18b958f52e370987d2477e87c8c99a5ea0821ab8ffb5d5939c",
+      "source_path": "generated:jp-potential-growth-reflow-v2/heal-2-2560.png",
+      "potential_value": "heal:2"
+    },
+    {
+      "path": "templates/student_potential/stat_heal/20.png",
+      "scan_kind": "student",
+      "purpose": "student-potential-template",
+      "required": true,
+      "bytes": 5599,
+      "sha256": "e54afa40fccbf20eae7611f30636000a75295baebeb3ef23b39d15ffbb61cec5",
+      "source_path": "generated:jp-potential-growth-reflow-v2/heal-20-2560.png",
+      "potential_value": "heal:20"
+    },
+    {
+      "path": "templates/student_potential/stat_heal/21.png",
+      "scan_kind": "student",
+      "purpose": "student-potential-template",
+      "required": true,
+      "bytes": 5116,
+      "sha256": "ed3f98de26a9faee1a5c9cdc64ceb08779435506a746bb7294e62e5858b23808",
+      "source_path": "generated:jp-potential-growth-reflow-v2/heal-21-2560.png",
+      "potential_value": "heal:21"
+    },
+    {
+      "path": "templates/student_potential/stat_heal/22.png",
+      "scan_kind": "student",
+      "purpose": "student-potential-template",
+      "required": true,
+      "bytes": 5550,
+      "sha256": "8a2a2f75a18f809a5f4a4545db566c21bb380ce6253fa3e98bc4623e3ff2d0fd",
+      "source_path": "generated:jp-potential-growth-reflow-v2/heal-22-2560.png",
+      "potential_value": "heal:22"
+    },
+    {
+      "path": "templates/student_potential/stat_heal/23.png",
+      "scan_kind": "student",
+      "purpose": "student-potential-template",
+      "required": true,
+      "bytes": 5708,
+      "sha256": "5cb4a424c0df21d419cb1f258d4e89edc2a381db50110965a2b4e15ed853e591",
+      "source_path": "generated:jp-potential-growth-reflow-v2/heal-23-2560.png",
+      "potential_value": "heal:23"
+    },
+    {
+      "path": "templates/student_potential/stat_heal/24.png",
+      "scan_kind": "student",
+      "purpose": "student-potential-template",
+      "required": true,
+      "bytes": 5330,
+      "sha256": "ae097603d14c1976e199b73db543125f64dcb8490d48eb56a22cd33b8ba0f1bc",
+      "source_path": "generated:jp-potential-growth-reflow-v2/heal-24-2560.png",
+      "potential_value": "heal:24"
+    },
+    {
+      "path": "templates/student_potential/stat_heal/25.png",
+      "scan_kind": "student",
+      "purpose": "student-potential-template",
+      "required": true,
+      "bytes": 9512,
+      "sha256": "64fa4e5f2a647cbcd0f9adb1c0e8153eae886453d7853fdb496ca95dd595d9c7",
+      "source_path": "generated:jp-potential-growth-reflow-v2/heal-25-2560.png",
+      "potential_value": "heal:25"
+    },
+    {
+      "path": "templates/student_potential/stat_heal/3.png",
+      "scan_kind": "student",
+      "purpose": "student-potential-template",
+      "required": true,
+      "bytes": 4862,
+      "sha256": "717d7e3368d8109e4b54fa121f5e2b732786d4dd8ed9d494cde3b09e6839fa5f",
+      "source_path": "generated:jp-potential-growth-reflow-v2/heal-3-2560.png",
+      "potential_value": "heal:3"
+    },
+    {
+      "path": "templates/student_potential/stat_heal/4.png",
+      "scan_kind": "student",
+      "purpose": "student-potential-template",
+      "required": true,
+      "bytes": 4532,
+      "sha256": "445c4c42960ead67bc825526b553c7e13935be1004e3e809427dd3b0a03c2d6c",
+      "source_path": "generated:jp-potential-growth-reflow-v2/heal-4-2560.png",
+      "potential_value": "heal:4"
+    },
+    {
+      "path": "templates/student_potential/stat_heal/5.png",
+      "scan_kind": "student",
+      "purpose": "student-potential-template",
+      "required": true,
+      "bytes": 4641,
+      "sha256": "c8db5a7c7bf9f2d8a19f267dd58d7f9fe54b5162a13aa8ad8e6cc25340d2cd3d",
+      "source_path": "generated:jp-potential-growth-reflow-v2/heal-5-2560.png",
+      "potential_value": "heal:5"
+    },
+    {
+      "path": "templates/student_potential/stat_heal/6.png",
+      "scan_kind": "student",
+      "purpose": "student-potential-template",
+      "required": true,
+      "bytes": 4947,
+      "sha256": "4db0c2fe9f478534a718e4308dd9b13dc77c3abe8750506d19448d458199b64d",
+      "source_path": "generated:jp-potential-growth-reflow-v2/heal-6-2560.png",
+      "potential_value": "heal:6"
+    },
+    {
+      "path": "templates/student_potential/stat_heal/7.png",
+      "scan_kind": "student",
+      "purpose": "student-potential-template",
+      "required": true,
+      "bytes": 4528,
+      "sha256": "1ffd175ff1cbc6f500de5e973e243aecf1224d531426a8f6919987b7430f49c2",
+      "source_path": "generated:jp-potential-growth-reflow-v2/heal-7-2560.png",
+      "potential_value": "heal:7"
+    },
+    {
+      "path": "templates/student_potential/stat_heal/8.png",
+      "scan_kind": "student",
+      "purpose": "student-potential-template",
+      "required": true,
+      "bytes": 5185,
+      "sha256": "979c7b6c104a96fe481c06715eee87b0a375430604d09894ab47d1372582ca88",
+      "source_path": "generated:jp-potential-growth-reflow-v2/heal-8-2560.png",
+      "potential_value": "heal:8"
+    },
+    {
+      "path": "templates/student_potential/stat_heal/9.png",
+      "scan_kind": "student",
+      "purpose": "student-potential-template",
+      "required": true,
+      "bytes": 4953,
+      "sha256": "44620c930975e9797c07eadedf108dc17911266916bd56056ae216102635768d",
+      "source_path": "generated:jp-potential-growth-reflow-v2/heal-9-2560.png",
+      "potential_value": "heal:9"
+    }
+  ]
+}

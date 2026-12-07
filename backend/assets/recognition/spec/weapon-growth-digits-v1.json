@@ -1,0 +1,39 @@
+{
+  "font_sha256": "f490194d9bf161f70076d01c9fb0a24d0019a324102de46c5fef579188ee96e6",
+  "geometry_sha256": "7626f5b03b4e99c29b90ba4cf106904b353cdc71ba25cf36c18d307f6b484496",
+  "families": {
+    "weapon_menu_level": {
+      "node": "/UIPopup_WeaponGrowth/Center/Popup/Base/Target/LevelUp/Status/StatVal/PotentialStat_Lv/OriginalStat",
+      "prefix": "Lv.",
+      "model_bounds": [
+        0.17185809934461438,
+        0.6616216252873968,
+        0.21172296420947928,
+        0.6892492529150244
+      ],
+      "cells": [
+        [
+          0.192,
+          0.6619,
+          0.2,
+          0.6865
+        ],
+        [
+          0.2009,
+          0.6611,
+          0.2089,
+          0.6857
+        ]
+      ],
+      "font_size": 48,
+      "height": 46,
+      "spacing": -3,
+      "color": [
+        55,
+        57,
+        60,
+        255
+      ]
+    }
+  }
+}

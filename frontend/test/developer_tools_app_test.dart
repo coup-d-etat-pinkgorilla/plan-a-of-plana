@@ -1,0 +1,412 @@
+import 'dart:io';
+
+import 'package:ba_planner_v7/app/theme.dart';
+import 'package:ba_planner_v7/developer_tools/tool_backend_client.dart';
+import 'package:ba_planner_v7/developer_tools_main.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+class _MetadataClient implements ToolBackend {
+  List<dynamic>? savedForms;
+  String server = 'KR';
+  final calls = <String>[];
+
+  @override
+  Future<Map<String, dynamic>> call(
+    String method, [
+    Map<String, dynamic> params = const {},
+  ]) async {
+    calls.add(method);
+    if (method == 'metadata.list') {
+      return {
+        'fields': [
+          {'name': 'student_id', 'label': 'Student ID', 'type': 'text'},
+          {'name': 'display_name', 'label': 'Display Name', 'type': 'text'},
+          {'name': 'template_name', 'label': 'Template File', 'type': 'text'},
+          {'name': 'group', 'label': 'Group', 'type': 'text'},
+        ],
+        'students': [
+          {
+            'student_id': 'hoshino',
+            'display_name': '호시노',
+            'group': '호시노',
+            'template_name': 'hoshino.png',
+            'jp_only': false,
+          },
+        ],
+        'total': 1,
+      };
+    }
+    if (method == 'metadata.get') {
+      return {
+        'student_id': params['student_id'],
+        'jp_only': false,
+        'metadata': {
+          'display_name': '호시노',
+          'template_name': 'hoshino.png',
+          'group': '호시노',
+        },
+      };
+    }
+    if (method == 'metadata.forms.get') {
+      return {
+        'student_id': params['student_id'],
+        'forms': [
+          {'label': '1', 'template_name': 'hoshino.png'},
+          {'label': '2', 'template_name': 'hoshino_1.png'},
+        ],
+        'form_count': 2,
+      };
+    }
+    if (method == 'metadata.forms.save') {
+      savedForms = (params['forms'] as List).toList();
+      return {
+        'student_id': params['student_id'],
+        'forms': savedForms,
+        'form_count': savedForms!.length,
+      };
+    }
+    if (method == 'metadata.debug.list') {
+      return {
+        'rows': [
+          {
+            'student_id': 'hoshino',
+            'display_name': '호시노',
+            'server': server,
+            'group': '호시노',
+            'variant': '—',
+            'school': 'Abydos',
+            'rarity': '3',
+            'attack_type': 'Explosive',
+            'defense_type': 'Heavy',
+            'role': 'tanker',
+            'position': 'front',
+            'weapon_type': 'SG',
+            'favorite_item_jp': 'yes',
+            'favorite_item_kr': 'yes',
+            'multi_form_count': 2,
+            'portrait': true,
+            'portrait_asset': null,
+            'eleph': true,
+            'eleph_asset': null,
+            'match_found': 2,
+            'match_total': 2,
+          },
+        ],
+        'counts': {
+          'all': 2,
+          'kr': server == 'KR' ? 1 : 0,
+          'jp': server == 'JP' ? 2 : 1,
+        },
+        'visible_count': 1,
+      };
+    }
+    if (method == 'metadata.debug.get') {
+      return {
+        'student_id': 'hoshino',
+        'display_name': '호시노',
+        'template_name': 'hoshino.png',
+        'server': server,
+        'assets': {
+          'portrait': true,
+          'portrait_asset': null,
+          'eleph': true,
+          'eleph_asset': null,
+          'match_found': 2,
+          'match_total': 2,
+        },
+        'forms': [
+          {'label': '1', 'template_name': 'hoshino.png', 'role': 'tanker'},
+          {'label': '2', 'template_name': 'hoshino_1.png', 'role': 'dealer'},
+        ],
+        'form_count': 2,
+        'fields': [
+          {'name': 'student_id', 'label': 'Student ID', 'value': 'hoshino'},
+          {'name': 'server', 'label': 'Server', 'value': server},
+          {'name': 'school', 'label': 'School', 'value': 'Abydos'},
+        ],
+      };
+    }
+    if (method == 'metadata.server.set') {
+      // CM R-37(2026-11-25): 백엔드는 서버 전환을 거절한다(PermissionError, 읽기 · 쓰기 0).
+      throw StateError('PermissionError: 서버 전환은 막혔습니다');
+    }
+    if (method == 'metadata.items.analyze') {
+      return {
+        'source_label': 'v7 선택 계정 · 테스트',
+        'inventory_path': 'C:/data/profile.json',
+        'plan_path': null,
+        'summary': {
+          'catalog_count': 200,
+          'snapshot_count': 3,
+          'known_count': 2,
+          'unknown_count': 1,
+          'absent_count': 197,
+          'missing_catalog_count': 0,
+          'negative_count': 1,
+          'zero_count': 1,
+          'positive_count': 0,
+        },
+        'buckets': const <dynamic>[],
+        'categories': [
+          {
+            'category': 'equipment',
+            'catalog_count': 50,
+            'snapshot_count': 2,
+            'known_count': 2,
+            'unknown_count': 0,
+            'absent_count': 48,
+            'coverage_percent': 4.0,
+          },
+        ],
+        'rows': [
+          {
+            'resource_key': 'Equipment_Icon_Badge_Tier1',
+            'item_id': 'Equipment_Icon_Badge_Tier1',
+            'display_name': 'T1 배지',
+            'category': 'equipment',
+            'current_qty': 5,
+            'plan_delta': -7,
+            'adjusted_qty': -2,
+            'status': 'negative',
+            'index': 0,
+            'icon_asset':
+                'assets/item_icons/equipment/Equipment_Icon_Badge_Tier1.png',
+          },
+          {
+            'resource_key': 'unknown-item',
+            'item_id': null,
+            'display_name': '미확인 아이템',
+            'category': 'missing_catalog',
+            'current_qty': null,
+            'plan_delta': 0,
+            'adjusted_qty': null,
+            'status': 'unknown',
+            'index': null,
+            'icon_asset': null,
+          },
+        ],
+      };
+    }
+    throw StateError('Unexpected method: $method');
+  }
+}
+
+/// 기존 학생 메타데이터 편집기만 띄운다(MM1: 옛 이름 `student-metadata`는 새 도구 틀의 ② 학생 편집기 하위 화면을 연다.
+/// 편집기 자체의 동작 · 700px 배치는 여기서 그대로 고정하고, 새 틀 안의 길은 `metadata_manager_page_test` · `mm1_*_test`가 본다).
+Widget _editorApp(ToolBackend client) => MaterialApp(
+  theme: BAPlannerTheme.dark(),
+  home: Scaffold(body: MetadataEditorPage(client: client)),
+);
+
+void main() {
+  final client = ToolBackendClient(
+    backendDirectory: 'C:/not-used',
+    pythonExecutable: 'python',
+  );
+
+  testWidgets('template extractor is a standalone app surface', (tester) async {
+    await tester.pumpWidget(
+      DeveloperToolApp(tool: DeveloperTool.templateExtractor, client: client),
+    );
+    expect(find.text('Plan A of Plana · 학생 템플릿 추출기'), findsOneWidget);
+    expect(find.text('스크린샷 열기'), findsOneWidget);
+    expect(find.text('템플릿 저장'), findsOneWidget);
+  });
+
+  testWidgets('grid inspector is a standalone app surface', (tester) async {
+    await tester.pumpWidget(
+      DeveloperToolApp(tool: DeveloperTool.gridInspector, client: client),
+    );
+    expect(find.text('Plan A of Plana · 인벤토리 그리드 매치 검사기'), findsOneWidget);
+    expect(find.text('캡처 열기'), findsOneWidget);
+    expect(find.text('다시 검사'), findsOneWidget);
+  });
+
+  for (final size in [const Size(1200, 800), const Size(700, 800)]) {
+    testWidgets('metadata editor lays out at ${size.width} px', (tester) async {
+      tester.view.physicalSize = size;
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      await tester.pumpWidget(_editorApp(_MetadataClient()));
+      await tester.pump();
+
+      expect(tester.takeException(), isNull);
+      expect(find.text('호시노'), findsOneWidget);
+      expect(find.text('저장'), findsOneWidget);
+    });
+  }
+
+  testWidgets('metadata editor switches between its three surfaces', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1200, 900);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final metadataClient = _MetadataClient();
+
+    await tester.pumpWidget(_editorApp(metadataClient));
+    await tester.pump();
+
+    final segments = tester.widget<SegmentedButton<int>>(
+      find.byType(SegmentedButton<int>),
+    );
+    expect(segments.segments.map((segment) => segment.value), [0, 1, 2]);
+    expect(find.text('보유 메타데이터'), findsOneWidget);
+    expect(find.textContaining('SchaleDB'), findsNothing);
+
+    await tester.tap(find.text('메타데이터 진단'));
+    await tester.pumpAndSettle();
+    expect(find.text('학생·ID·학교·속성 검색'), findsOneWidget);
+
+    await tester.tap(find.text('아이템 통계'));
+    await tester.pumpAndSettle();
+    expect(find.text('v7 선택 계정 · 테스트'), findsOneWidget);
+
+    await tester.tap(find.text('보유 메타데이터'));
+    await tester.pumpAndSettle();
+    expect(find.text('저장'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+    expect(metadataClient.calls.toSet(), {
+      'metadata.list',
+      'metadata.debug.list',
+      'metadata.debug.get',
+      'metadata.items.analyze',
+    });
+  });
+
+  testWidgets('metadata editor duplicates drafts and saves multi-form JSON', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1200, 900);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final metadataClient = _MetadataClient();
+
+    await tester.pumpWidget(_editorApp(metadataClient));
+    await tester.pump();
+    await tester.tap(find.text('호시노').first);
+    await tester.pumpAndSettle();
+
+    expect(find.text('다중 폼 오버라이드'), findsOneWidget);
+    expect(find.text('2개 폼'), findsOneWidget);
+    final formEditor = find.byWidgetPredicate(
+      (widget) =>
+          widget is TextField &&
+          widget.decoration?.labelText == '폼 오버라이드 JSON 배열',
+    );
+    await tester.enterText(
+      formEditor,
+      '[{"label":"1","template_name":"hoshino.png"}]',
+    );
+    await tester.ensureVisible(find.text('폼 저장'));
+    await tester.tap(find.text('폼 저장'));
+    await tester.pumpAndSettle();
+    expect(metadataClient.savedForms, hasLength(1));
+
+    await tester.ensureVisible(find.text('복제하여 새 학생'));
+    await tester.tap(find.text('복제하여 새 학생'));
+    await tester.pump();
+    final studentIdEditor = tester.widget<TextField>(
+      find.byWidgetPredicate(
+        (widget) =>
+            widget is TextField && widget.decoration?.labelText == 'Student ID',
+      ),
+    );
+    expect(studentIdEditor.controller!.text, 'hoshino_copy');
+    expect(studentIdEditor.readOnly, isFalse);
+  });
+
+  testWidgets(
+    'metadata diagnostics shows server and asset status with details',
+    (tester) async {
+      tester.view.physicalSize = const Size(1200, 900);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      await tester.pumpWidget(_editorApp(_MetadataClient()));
+      await tester.pump();
+      await tester.tap(find.text('메타데이터 진단'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('학생·ID·학교·속성 검색'), findsOneWidget);
+      expect(find.text('인식 2/2'), findsWidgets);
+      expect(find.text('초상'), findsWidgets);
+      expect(find.text('엘레프'), findsWidgets);
+      expect(find.text('다중 폼'), findsOneWidget);
+      expect(find.text('전체 메타데이터'), findsOneWidget);
+      expect(find.text('Abydos'), findsWidgets);
+    },
+  );
+
+  testWidgets('item statistics separates unknown zero and planned shortage', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1200, 900);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(_editorApp(_MetadataClient()));
+    await tester.pump();
+    await tester.tap(find.text('아이템 통계'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('v7 선택 계정 · 테스트'), findsOneWidget);
+    expect(find.text('수량 미확인'), findsOneWidget);
+    expect(find.text('명시적 0'), findsOneWidget);
+    expect(find.text('계획 반영 부족'), findsOneWidget);
+    expect(find.text('T1 배지'), findsOneWidget);
+    expect(find.text('현재 5 · 계획 -7 · 결과 -2'), findsOneWidget);
+    expect(find.text('부족'), findsOneWidget);
+    expect(find.textContaining('총 보유량'), findsNothing);
+  });
+
+  testWidgets('metadata diagnostics no longer offers the KR / JP switch', (
+    tester,
+  ) async {
+    // CM R-37 · R-39(2026-11-25): 백엔드가 metadata.server.set을 거절하므로 진단 화면은 전환 단추 없이 안내만 보인다.
+    tester.view.physicalSize = const Size(1200, 900);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final metadataClient = _MetadataClient();
+
+    await tester.pumpWidget(_editorApp(metadataClient));
+    await tester.pump();
+    await tester.tap(find.text('메타데이터 진단'));
+    await tester.pumpAndSettle();
+    expect(find.text('호시노'), findsWidgets);
+    expect(find.text('JP 전용 지정'), findsNothing);
+    expect(find.text('KR로 전환'), findsNothing);
+    expect(find.text(metadataServerSwitchBlockedText), findsOneWidget);
+    expect(metadataClient.calls, contains('metadata.debug.get'));
+    expect(metadataClient.calls, isNot(contains('metadata.server.set')));
+  });
+
+  test('developer tool client prefers the backend virtual environment', () async {
+    final directory = await Directory.systemTemp.createTemp(
+      'ba_planner_v7_developer_tool_backend_',
+    );
+    try {
+      final python = File(
+        '${directory.path}${Platform.pathSeparator}.venv'
+        '${Platform.pathSeparator}${Platform.isWindows ? 'Scripts' : 'bin'}'
+        '${Platform.pathSeparator}${Platform.isWindows ? 'python.exe' : 'python'}',
+      );
+      await python.parent.create(recursive: true);
+      await python.writeAsBytes(const [0]);
+
+      final resolved = ToolBackendClient(backendDirectory: directory.path);
+
+      expect(resolved.pythonExecutable, python.absolute.path);
+    } finally {
+      await directory.delete(recursive: true);
+    }
+  });
+}

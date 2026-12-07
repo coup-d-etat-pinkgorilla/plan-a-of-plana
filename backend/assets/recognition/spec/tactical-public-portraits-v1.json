@@ -1,0 +1,1950 @@
+{
+  "version": 1,
+  "source_catalog": "03b9462fc89e7e33ff79caa0c83558eaf795db82c0656c75306142894dc22822",
+  "rows": {
+    "airi": {
+      "student_id": "airi",
+      "address": "uis/01_common/01_character/student_portrait_airi",
+      "pixel_sha256": "2c98eab848eb041b6181dd6af648372683d9eeae97a21fac40e6017b0e19e028",
+      "previous_png_sha256": "d65a49bbf5e69f7a1d54c24c495bd8513997e5cd923b43e98a25e1ce4a709612"
+    },
+    "airi_band": {
+      "student_id": "airi_band",
+      "address": "uis/01_common/01_character/student_portrait_ch0251",
+      "pixel_sha256": "227b38a73df392d2106ebba3082c964ceed89fcc5d047515654d63ce3cc3f8d9",
+      "previous_png_sha256": "db1f6671231c05693070163171aa294cb5ee2bc1fcd7f5c260bb7b82c3500480"
+    },
+    "akane": {
+      "student_id": "akane",
+      "address": "uis/01_common/01_character/student_portrait_akane",
+      "pixel_sha256": "e817dfbb89868e7ec499258ce90ec24ff3afb060287d18db4744e362c8fcb0c4",
+      "previous_png_sha256": "796b844547c3ae579b9478f4f678b7f5aae9ae7ee95be986ef365df5fe02ec21"
+    },
+    "akane_bunny_girl": {
+      "student_id": "akane_bunny_girl",
+      "address": "uis/01_common/01_character/student_portrait_ch0099",
+      "pixel_sha256": "be116b7f00b19a6cbfc94eb0c0a27c482f92427a1e197a5986f0941aeed40c99",
+      "previous_png_sha256": "bd14c6ea81e1142ded5b95fb7b36b0cf730a6647720082ba627840f6d8cef222"
+    },
+    "akane_school_uniform": {
+      "student_id": "akane_school_uniform",
+      "address": "uis/01_common/01_character/student_portrait_ch0307",
+      "pixel_sha256": "ab0cbf8e5cf220ea66f63ed9f18c3bbab1dde78f9d54528d259dc5ae508cf021",
+      "previous_png_sha256": "00fbf4f3ce3527912dc4cfe40322d9a4ae7d62f5044a3e20c6fbc762e5b6adbc"
+    },
+    "akari": {
+      "student_id": "akari",
+      "address": "uis/01_common/01_character/student_portrait_akari",
+      "pixel_sha256": "9923a2c35a855d7c93adf440ee1e6f489c8ee7920c3e58026c2fe95636fb4c7f",
+      "previous_png_sha256": "f90e683606f55efdc746378d73b37ca3718ffc7a5921538a0db328bbd86d9770"
+    },
+    "akari_new_year": {
+      "student_id": "akari_new_year",
+      "address": "uis/01_common/01_character/student_portrait_ch0196",
+      "pixel_sha256": "3739e0074d1a319446f55636ba632fc45963ceb6dfa323e2e6186e163dbbed01",
+      "previous_png_sha256": "f94b4313c5d57ddc2f95f68d559aed7f68252cc2e1c1fd472ddee1d7f6c98346"
+    },
+    "ako": {
+      "student_id": "ako",
+      "address": "uis/01_common/01_character/student_portrait_ako",
+      "pixel_sha256": "12a2996b58719e168644a22b6ad81e5d7c416fe6e34ea9492e827974ba816516",
+      "previous_png_sha256": "058437bfd42321b0313cbc7af595d898f53bb28f8c48117c38c0248aa5ac9f6c"
+    },
+    "ako_dress": {
+      "student_id": "ako_dress",
+      "address": "uis/01_common/01_character/student_portrait_ch0231",
+      "pixel_sha256": "db1e15ef086813424b4a8657326af94d3d93953c49af84555bc36fbea0029181",
+      "previous_png_sha256": "fdf6001f90b33f96d6f68c5aad144b8c3eb04ba1131e5386620346e34943b186"
+    },
+    "aoba": {
+      "student_id": "aoba",
+      "address": "uis/01_common/01_character/student_portrait_ch0288",
+      "pixel_sha256": "d2c5ab257494193954e8ac971713e168058ff842cae3bf0185cd01073b3b4fd4",
+      "previous_png_sha256": "70d93551368e1d9fb97074dec756f5ecf71f018ae07a3d1f1d510d0b079b33c3"
+    },
+    "aris": {
+      "student_id": "aris",
+      "address": "uis/01_common/01_character/student_portrait_aris",
+      "pixel_sha256": "3f1f1124637f0a8595618b042d73f724faf38055ab95d05abf5009b451952ece",
+      "previous_png_sha256": "eddae7aef01338791e03c8d553b0d34a9498c5f430a6a7ee54ef80868784622d"
+    },
+    "aris_battle": {
+      "student_id": "aris_battle",
+      "address": "uis/01_common/01_character/student_portrait_ch0334",
+      "pixel_sha256": "9ec9dfb76296d5fc2e8ba707715f9b5e97e1bae55c2c3bfe278c4d040b58db3b",
+      "previous_png_sha256": "27ccef402d56c95072c682ba6e06f0a36be33048ed50c0258b7a37614999ee30"
+    },
+    "aris_maid": {
+      "student_id": "aris_maid",
+      "address": "uis/01_common/01_character/student_portrait_ch0200",
+      "pixel_sha256": "856659a257ecb1c3077f6b70281a6fab7686350b520ec6456e93e9300ad8a776",
+      "previous_png_sha256": "ba2e96d6cc86b8a803718ac3ae5e9b5e5c4b5b5a76dd4d200f7afd0ef326513d"
+    },
+    "aru": {
+      "student_id": "aru",
+      "address": "uis/01_common/01_character/student_portrait_aru",
+      "pixel_sha256": "4721970a8434e08b12ed2ee79a891e4c8cfdf7e515fd7ddeeeed18e23f740ae8",
+      "previous_png_sha256": "0420c3e818ece453573be8f6c3cbaa1f555ca997ca703dc65af0ca635fc3b8ce"
+    },
+    "aru_dress": {
+      "student_id": "aru_dress",
+      "address": "uis/01_common/01_character/student_portrait_ch0240",
+      "pixel_sha256": "39fdecc9cc674b5d090e10ab69a2996cea1505abb8f3f88b9ae0fe6a5c7ae755",
+      "previous_png_sha256": "87fea5ed23c2ff8e87bdd87966cf921aaba717bce26d8ebd2939782a44a9161c"
+    },
+    "aru_new_year": {
+      "student_id": "aru_new_year",
+      "address": "uis/01_common/01_character/student_portrait_aru_newyear",
+      "pixel_sha256": "dbdd5b144d359894374645461cc66f1d902eb0cce6697989582b476599518999",
+      "previous_png_sha256": "469a56168bf20286a15755068c442d1175ada42d9bfedbf391faa9e1bd79d6f1"
+    },
+    "asuna": {
+      "student_id": "asuna",
+      "address": "uis/01_common/01_character/student_portrait_asuna",
+      "pixel_sha256": "51a4ff027debc2a6eb283617f8aaa2818792515dab286f431e81b7828a14166a",
+      "previous_png_sha256": "20aba45bbbaf8ce689f5229b98d61584155ae2356f7ff7351ff98b22540e40d1"
+    },
+    "asuna_bunny_girl": {
+      "student_id": "asuna_bunny_girl",
+      "address": "uis/01_common/01_character/student_portrait_ch0098",
+      "pixel_sha256": "78b024b9aef5f35fe4be7f1fde9db301a922b2df937cd03e25b1e74aeda17a7e",
+      "previous_png_sha256": "50f9dceb8c7c65a3458d29e619499593e0cfd17a9694306dd7ab969b67033be2"
+    },
+    "asuna_school_uniform": {
+      "student_id": "asuna_school_uniform",
+      "address": "uis/01_common/01_character/student_portrait_ch0281",
+      "pixel_sha256": "c4cd2bf4f23d85a9b0776245f054e15eb9ba83af7ffb655ae70ccd24b4cd95b0",
+      "previous_png_sha256": "e191cf0a84f750b0d8a57077e3e6b082806ec036b2e11424c16fd73f0c08c84d"
+    },
+    "atsuko": {
+      "student_id": "atsuko",
+      "address": "uis/01_common/01_character/student_portrait_atsuko",
+      "pixel_sha256": "4b4a2b33a5f20435a6cf20efb7d6c438ecf582702aa4cea3ccacf4d533e84c8c",
+      "previous_png_sha256": "3815ee9606c5b8b02565604e0d47a8e97007da31566561cd283223870c8f586e"
+    },
+    "atsuko_swimsuit": {
+      "student_id": "atsuko_swimsuit",
+      "address": "uis/01_common/01_character/student_portrait_ch0267",
+      "pixel_sha256": "3a8e7adcbc91ad640493cc1b7cde02dd9a84cf712fd6aa6d5073798405e3d6ec",
+      "previous_png_sha256": "ecdafce049f14f256329ea62cfb5d5cdb4c13823cd10fa6ca95ed3e0014688b9"
+    },
+    "ayane": {
+      "student_id": "ayane",
+      "address": "uis/01_common/01_character/student_portrait_ayane",
+      "pixel_sha256": "ca84a002250e922ce3e3c8bcd5f3facbf65d170731114b9e483bb6df29db15b0",
+      "previous_png_sha256": "06faaacb6ed6e923952e7e7be992d2eff9412e09bfd896bc878281667d271f37"
+    },
+    "ayane_swimsuit": {
+      "student_id": "ayane_swimsuit",
+      "address": "uis/01_common/01_character/student_portrait_ch0176",
+      "pixel_sha256": "3be369e1f241bf89b93e15a52dca318b2d8cdcbc40ce594b1385e6723576663f",
+      "previous_png_sha256": "d3f8cad8d5e14c0f3e92a59a0bc43d4dcd06a8f7855ad0b430cc90ffb270041f"
+    },
+    "azusa": {
+      "student_id": "azusa",
+      "address": "uis/01_common/01_character/student_portrait_azusa",
+      "pixel_sha256": "607ebc4673a4b8cc0e22175d8cce9dcffe52fc751d215ff483c3a5062d9ce3a8",
+      "previous_png_sha256": "a9722205ca5c28bb8cbf7246606ad7cd01794f230f38fb29df0daf861f92c739"
+    },
+    "azusa_swimsuit": {
+      "student_id": "azusa_swimsuit",
+      "address": "uis/01_common/01_character/student_portrait_azusa_swimsuit",
+      "pixel_sha256": "595238e1142d2d4726503f4b1c5317dc10ac0fca3f620c308c85ac2011fab6d9",
+      "previous_png_sha256": "83875cc6a587e060fdda0b2639cd1b839e050d6c4268b20d907db5830338bc0c"
+    },
+    "cherino": {
+      "student_id": "cherino",
+      "address": "uis/01_common/01_character/student_portrait_cherino",
+      "pixel_sha256": "7946f9275d0db1ba5374f9f917630d1313a3b55706319f9ce5847f4c11673e9f",
+      "previous_png_sha256": "e0c9a5122ad58868dc85924debbccda0b3c5692338c9ceb2d2a2ab8f6b8bc68d"
+    },
+    "cherino_hot_springs": {
+      "student_id": "cherino_hot_springs",
+      "address": "uis/01_common/01_character/student_portrait_ch0164",
+      "pixel_sha256": "adc2435c1384bd4432903f6e183965bcc7a99790b0f99d8a2a3cc54da9c7b634",
+      "previous_png_sha256": "582ea0166a5d695793bd8e7267670c209a81a4537bc6a301de006fa4fefd47be"
+    },
+    "chiaki": {
+      "student_id": "chiaki",
+      "address": "uis/01_common/01_character/student_portrait_ch0238",
+      "pixel_sha256": "1e6adc04dd958318551962a6eb5ed77a2ae1cff0860a896d3c02876420679b32",
+      "previous_png_sha256": "100f181f80e63da2e45dc84457477f2c731d36d5e6621124d8b05fdd965880d1"
+    },
+    "chiaki_swimsuit": {
+      "student_id": "chiaki_swimsuit",
+      "address": "uis/01_common/01_character/student_portrait_ch0348",
+      "pixel_sha256": "264d602cb6d058cc421e4bf2af98fed8f24ad2071ce2a5ce6d952f454371d6c5",
+      "previous_png_sha256": "ede3bae413691d65b84b37d320de479b1ad5b3d6453d66a2309bc0f11620723b"
+    },
+    "chihiro": {
+      "student_id": "chihiro",
+      "address": "uis/01_common/01_character/student_portrait_ch0160",
+      "pixel_sha256": "0a428ba6ae6e14ee000aeca790dddb538cfecaed38631d8fc4c693b64d8f8357",
+      "previous_png_sha256": "8599b171a735e172e7e258a554016c9635056f4e02ed822703813b5205534789"
+    },
+    "chinatsu": {
+      "student_id": "chinatsu",
+      "address": "uis/01_common/01_character/student_portrait_chinatsu",
+      "pixel_sha256": "6c5d3ac522a92993bc4c3b5ad41f8ed2e5b34c1977456cddaee01b7814e70dff",
+      "previous_png_sha256": "a84dd9c40c5e9388f46c44c5fd90397839db94171bc6b263f3d22164b8467631"
+    },
+    "chinatsu_hot_springs": {
+      "student_id": "chinatsu_hot_springs",
+      "address": "uis/01_common/01_character/student_portrait_ch0163",
+      "pixel_sha256": "7a93ef4ae482976657eb4fe3138f9e49fd595ebd861e780ec7a9a1c4f45f5da9",
+      "previous_png_sha256": "40a9cbea005ff4c9eb6b70a90436326f590fb4a099eb617e730a27ea81893ab0"
+    },
+    "chise": {
+      "student_id": "chise",
+      "address": "uis/01_common/01_character/student_portrait_chise",
+      "pixel_sha256": "01dd75182d73971d2c1347bd4778004e4bd7935a216547b7d9ede0c893869e33",
+      "previous_png_sha256": "d32b1851f39132d601aae3510c2010ba2cad52aa09d6cfffa4175a6bc71c50e6"
+    },
+    "chise_swimsuit": {
+      "student_id": "chise_swimsuit",
+      "address": "uis/01_common/01_character/student_portrait_ch0178",
+      "pixel_sha256": "293687f7548405f0fab0236fa057d74c2a1b7c10bf1c2e02ea80d57887d1e1b9",
+      "previous_png_sha256": "0cfe4ac2e1c97302aad5fd29ec4e688b062f31e72aff60b8f8a5076c02953268"
+    },
+    "eimi": {
+      "student_id": "eimi",
+      "address": "uis/01_common/01_character/student_portrait_eimi",
+      "pixel_sha256": "fa5ccc4598c68bafb3516b2f67b77b8091f1b30e339a8ab1ba435a4c7e50172f",
+      "previous_png_sha256": "e7e417bb152a2ebf423dfa47efe30b1930b12cd3edfec998cd9d2d00f198ba72"
+    },
+    "eimi_battle": {
+      "student_id": "eimi_battle",
+      "address": "uis/01_common/01_character/student_portrait_ch0337",
+      "pixel_sha256": "7cc1ddd75eeb6c1658c393f524b79cdd458088839454c1d9bd7a6a1a4d6d8989",
+      "previous_png_sha256": "feabf084c1437e2915b59210451e6c2d3a470e5bba55342edda01e29d5530cda"
+    },
+    "eimi_swimsuit": {
+      "student_id": "eimi_swimsuit",
+      "address": "uis/01_common/01_character/student_portrait_ch0219",
+      "pixel_sha256": "bb7ab33e9a35b129291097511590b919f02a50f3b9ffd2ac01909329756f719a",
+      "previous_png_sha256": "2158d1a01b1598a616029c3d696551b8fe170ac10532ea437746cb9a6aff1213"
+    },
+    "eri": {
+      "student_id": "eri",
+      "address": "uis/01_common/01_character/student_portrait_ch0304",
+      "pixel_sha256": "f77f2d9a86d9ff23ecf8bc507fcd4c2d00c8ba92ed64d8bee4eae841b4211288",
+      "previous_png_sha256": "f48868905938fae9641a0dbb79494808543d2cd035f94e682a3c55d78ce1b3e3"
+    },
+    "erika": {
+      "student_id": "erika",
+      "address": "uis/01_common/01_character/student_portrait_erika",
+      "pixel_sha256": "bf6740b5143ffa2bfbef3ee098fcaf2af8fdb67dbebe33521b76b555ab43038a",
+      "previous_png_sha256": "4eead11bf13d6fb1bc6281dc0eae6121570d654ceddf3631206a4381ce8e31a6"
+    },
+    "fubuki": {
+      "student_id": "fubuki",
+      "address": "uis/01_common/01_character/student_portrait_ch0141",
+      "pixel_sha256": "21044bd47d658cf1d07e698335cc84a68a9e6eadd7cc02e19e758bdd4823838d",
+      "previous_png_sha256": "79281fa7bb026c149f4658609dfac61da1a561f4c9d3707b2f835bb858287b72"
+    },
+    "fubuki_swimsuit": {
+      "student_id": "fubuki_swimsuit",
+      "address": "uis/01_common/01_character/student_portrait_ch0261",
+      "pixel_sha256": "b6f5990161f9da794e41ca8bab1e5233d1bffa703d604bd2c311ad5b3b5c27da",
+      "previous_png_sha256": "da366a41d177edf34c901385ab277d04483d3a897f2ead15c31699dd57eb75db"
+    },
+    "fuuka": {
+      "student_id": "fuuka",
+      "address": "uis/01_common/01_character/student_portrait_fuuka",
+      "pixel_sha256": "83b1e76289de9e1763806e15706b65f99d449ec9dd96fe8dd790b19c50cc8fd0",
+      "previous_png_sha256": "16bb0def483e07ff48dac526c28d026a343c85f512580cafb614c00b94c3777e"
+    },
+    "fuuka_new_year": {
+      "student_id": "fuuka_new_year",
+      "address": "uis/01_common/01_character/student_portrait_ch0177",
+      "pixel_sha256": "5193d53e5ac1020876281e7a1cf30e173981359ae1070f52fc9e171e3945e9f7",
+      "previous_png_sha256": "45f9928b55bdeb1df9116ddd638dde5ff675d41411693aa14620834fb4fb1605"
+    },
+    "fuyu": {
+      "student_id": "fuyu",
+      "address": "uis/01_common/01_character/student_portrait_ch0318",
+      "pixel_sha256": "5655dd0d13af550859e6e80908ed7b38132a39245708e9bef940b89098b532ca",
+      "previous_png_sha256": "9176cb23ad01ca6bc57becad6fc038a899c855fc06c9b25264f97e4ea41e10c1"
+    },
+    "hanae": {
+      "student_id": "hanae",
+      "address": "uis/01_common/01_character/student_portrait_hanae",
+      "pixel_sha256": "52a7cca6bedc04491d5bbd36e3f445dd6e35a5b23a9d436241cebb6eaf66d829",
+      "previous_png_sha256": "208506c1b6f734eccd79f012ff6bd2563bf57b66707988bd1be4362a09d2a315"
+    },
+    "hanae_christmas": {
+      "student_id": "hanae_christmas",
+      "address": "uis/01_common/01_character/student_portrait_ch0195",
+      "pixel_sha256": "5cba3ca4fb731d7d4ddfdfd03c52a5d0c449d498b35728c3d7b9ccd7ad199ac5",
+      "previous_png_sha256": "147ac1f5da1f6f0c413210dbc3849456480129844f45010c86095784238afb8a"
+    },
+    "hanako": {
+      "student_id": "hanako",
+      "address": "uis/01_common/01_character/student_portrait_hanako",
+      "pixel_sha256": "c3f21f0ba9be09979134b3c3096a9386965575e105fada9f5a59cfefb42313ad",
+      "previous_png_sha256": "0c056fbf57dd913587042b3fe94fbec1432e4a73f5532c4158bff6df8984c3a3"
+    },
+    "hanako_swimsuit": {
+      "student_id": "hanako_swimsuit",
+      "address": "uis/01_common/01_character/student_portrait_ch0209",
+      "pixel_sha256": "0e05b647c1e8e2dec25416960f659b3641c81ea5c110000423141e4e3c3b5993",
+      "previous_png_sha256": "b350084d82dac144eff286bb975d5ea42f9e8bd2972e79176008da96387ced67"
+    },
+    "hare": {
+      "student_id": "hare",
+      "address": "uis/01_common/01_character/student_portrait_hare",
+      "pixel_sha256": "5086d29d985630468bb0a7ef5cabc6bcfb0868893d9a2fdbc86f803d03799b56",
+      "previous_png_sha256": "7165c8ebab972c536bbbcd0960c8a919dce0aef1fa76f03978edc7bac2416992"
+    },
+    "hare_camping": {
+      "student_id": "hare_camping",
+      "address": "uis/01_common/01_character/student_portrait_ch0233",
+      "pixel_sha256": "4b4aa0d43a7f7475a05d27cd808f38be667648f9010a6f0d91404c67b685abd0",
+      "previous_png_sha256": "a766c6952e36619d160f77f3ac556b1a2e7cf19bf0681c46bdda72f004f292ba"
+    },
+    "haruka": {
+      "student_id": "haruka",
+      "address": "uis/01_common/01_character/student_portrait_haruka",
+      "pixel_sha256": "a150f21fc6e69af6025a1ed5af6fb78e935ba2efcb037d4e87a78c38410454f9",
+      "previous_png_sha256": "53853458204b735ba59a5806890cd0396be2982291d48c93bc4c8278e7f605bb"
+    },
+    "haruka_dress": {
+      "student_id": "haruka_dress",
+      "address": "uis/01_common/01_character/student_portrait_ch0247",
+      "pixel_sha256": "35fe59f1efc6eb35db3c9bd16bd4a85d36d149a5b793c68b7f9eb8687385b965",
+      "previous_png_sha256": "691661e156e7fc70a5d0e1c1c09e4f7c0c59d4ad4a4abaac665de9a09059ae31"
+    },
+    "haruka_new_year": {
+      "student_id": "haruka_new_year",
+      "address": "uis/01_common/01_character/student_portrait_ch0087",
+      "pixel_sha256": "0239686fcdba2064bb65337c0b6288917f586717ee5e76e149d5dd35a32c51cc",
+      "previous_png_sha256": "7ee2d147f4b9cfc70613c844e4718069e697dc379e614c6cc6a0b70681c05f99"
+    },
+    "haruna": {
+      "student_id": "haruna",
+      "address": "uis/01_common/01_character/student_portrait_haruna",
+      "pixel_sha256": "d6b6b569ed39a7c9c8ec4f90767d47fcb174c62b8d1d2861ef10318cfa82fb2b",
+      "previous_png_sha256": "76ef2ab379db9c5e1f192eeaea7ca3b17f8239733446752055973021a31fc03c"
+    },
+    "haruna_new_year": {
+      "student_id": "haruna_new_year",
+      "address": "uis/01_common/01_character/student_portrait_ch0191",
+      "pixel_sha256": "b131a115cf731215cad7a8fa675a91748e7d96992da7727401699bad920ec30f",
+      "previous_png_sha256": "952304c8ec47b419fa143ac471533e35e682dbfbc5bbd036ec68a4476dc2ffd3"
+    },
+    "haruna_sportswear": {
+      "student_id": "haruna_sportswear",
+      "address": "uis/01_common/01_character/student_portrait_ch0193",
+      "pixel_sha256": "abddc9c3d8534b5480b38e6380cf600273e1ceefbdee5cacd602dc23e51a3979",
+      "previous_png_sha256": "586da608f25bacb9c68f8ab2f467ed5227f9a20a26fe4fe34c7d6874f3afa1be"
+    },
+    "hasumi": {
+      "student_id": "hasumi",
+      "address": "uis/01_common/01_character/student_portrait_hasumi",
+      "pixel_sha256": "40c49003866a11414d838c18887c3af6c31b70e03d6489692b9b7c8dc9acb28a",
+      "previous_png_sha256": "830b3c503fed99926a8c0c785b23b9c839ecba99a32660853431455cdbb663be"
+    },
+    "hasumi_sportswear": {
+      "student_id": "hasumi_sportswear",
+      "address": "uis/01_common/01_character/student_portrait_ch0190",
+      "pixel_sha256": "8f9a3be1775fa8b524e3cf28b6128aa5a1c7da0ff46449eea3b4a120cb0e442c",
+      "previous_png_sha256": "0ffa845bc3691f3296116c1f3233853fcd7c3d19821b67aaf82a8481b7f9f386"
+    },
+    "hasumi_swimsuit": {
+      "student_id": "hasumi_swimsuit",
+      "address": "uis/01_common/01_character/student_portrait_ch0291",
+      "pixel_sha256": "fed0da9ebc9b25d42bc9c5bcd129c196edd69fec4973e2f179674d9b8fb96da1",
+      "previous_png_sha256": "0945d9410ec775e23ab04de727643d4a131a2d18189fc5b0dc9d1077c7962580"
+    },
+    "hatsune_miku": {
+      "student_id": "hatsune_miku",
+      "address": "uis/01_common/01_character/student_portrait_ch9999",
+      "pixel_sha256": "e19c9f39f26b95cb31c8147943c9ec383fa010c54999c113adbaaafa13773c8f",
+      "previous_png_sha256": "8e8fd474b878c329e0bd9bb6689dd6d9ba74bbedd18585b2f591f8092098663e"
+    },
+    "hibiki": {
+      "student_id": "hibiki",
+      "address": "uis/01_common/01_character/student_portrait_hibiki",
+      "pixel_sha256": "e8dccffbb8ed95925c5ac45d472df8b2c8dacbc1bae2a571027626346ee4eb34",
+      "previous_png_sha256": "fc5cc0c3dec379bf0bf0ef4ed3e179e8a564bde6ea2dbdc7211eeb5b745ff6fe"
+    },
+    "hibiki_cheerleader": {
+      "student_id": "hibiki_cheerleader",
+      "address": "uis/01_common/01_character/student_portrait_ch0181",
+      "pixel_sha256": "d4cbd2c3b5406cc1ce5493f414a98ad3c3462469e6336f7a528b0bd22908fcf7",
+      "previous_png_sha256": "054a71d3f3ee3b99f5ffac378ef54c7aa55a46f836de0ab1c756286d67c380a5"
+    },
+    "hifumi": {
+      "student_id": "hifumi",
+      "address": "uis/01_common/01_character/student_portrait_hihumi",
+      "pixel_sha256": "4ede2168e99e062986fe0359d1d10fa758fd9dc895d8926b005bf2acbf937e96",
+      "previous_png_sha256": "cb8e39ebbd967a6174a887d495fb4e63be2a10f9b3f90615ee25cf89b0c5d909"
+    },
+    "hifumi_swimsuit": {
+      "student_id": "hifumi_swimsuit",
+      "address": "uis/01_common/01_character/student_portrait_ch0058",
+      "pixel_sha256": "ae6e87e5f7b052233d890556ea6a06b4621f94efec29456868509e35f711d3e4",
+      "previous_png_sha256": "7cc3b589cfe3e06950e62dea81defaa35a96d7e277857c7bf837e2aed602491f"
+    },
+    "hikari": {
+      "student_id": "hikari",
+      "address": "uis/01_common/01_character/student_portrait_ch0242",
+      "pixel_sha256": "91da5e280e383e9d53d16a27712b1ac25256854cd73f047d9bd8dfaf21c7826f",
+      "previous_png_sha256": "b2de9adbcf5e5bef4a1b4126834b08fdcafe1451224fd7e7a4601bd33ca6cd30"
+    },
+    "himari": {
+      "student_id": "himari",
+      "address": "uis/01_common/01_character/student_portrait_ch0159",
+      "pixel_sha256": "6103a2d86e9a060c70048030f906d58e2d241b4aeab65829995aca3d56f50439",
+      "previous_png_sha256": "44bc443e17abae6d579bf0fe0da83c01cc4313bfa7f9bf606c6632ac98855d8c"
+    },
+    "himari_battle": {
+      "student_id": "himari_battle",
+      "address": "uis/01_common/01_character/student_portrait_ch0332",
+      "pixel_sha256": "d2c4513d0090a7f1c3c6b91dd694ab9a2e9a6174412b73cf7275a7064e0d21cb",
+      "previous_png_sha256": "e3a8d00d88a3dffb081ee14d3da7590865a19a51279513ed4f1d812540a4f429"
+    },
+    "hina": {
+      "student_id": "hina",
+      "address": "uis/01_common/01_character/student_portrait_hina",
+      "pixel_sha256": "99b59879b479a72327f1b04d1eba4e3e93a8ffe7c90121b4e09231f764cb8353",
+      "previous_png_sha256": "03c15ab235607be27f1d821bf02ee6f604ed58beee52bf265328f59882db7155"
+    },
+    "hina_dress": {
+      "student_id": "hina_dress",
+      "address": "uis/01_common/01_character/student_portrait_ch0230",
+      "pixel_sha256": "99d85f5295e3dd2ff0fb870e90bf402b2508d0d63823fdc07ee2aee6543f6b9c",
+      "previous_png_sha256": "05e1e4b14944fa306dd4faf616bd28e9b54745b7ad53d5c908fc43ea86ee24e0"
+    },
+    "hina_swimsuit": {
+      "student_id": "hina_swimsuit",
+      "address": "uis/01_common/01_character/student_portrait_ch0063",
+      "pixel_sha256": "fa831960c55707f236201b290b5e69c83ff3ac38ca30df4cbed6d85ca850224d",
+      "previous_png_sha256": "4e3932f7c19e2c5eb6e049a739934cd88f844275fb8ed18ac71195b3f58908d3"
+    },
+    "hinata": {
+      "student_id": "hinata",
+      "address": "uis/01_common/01_character/student_portrait_hinata",
+      "pixel_sha256": "5efe8359af292edcf22cdc02086dbfb4b7f68bdc6d7bbed514933ba570ba18ed",
+      "previous_png_sha256": "17b752b952c26adcd19293f1894a591603b9f4228bdebf4ff04c8e9746a96af9"
+    },
+    "hinata_swimsuit": {
+      "student_id": "hinata_swimsuit",
+      "address": "uis/01_common/01_character/student_portrait_ch0210",
+      "pixel_sha256": "2700ea5c36cc51d8a2e4cca520250de6ed326b92ac671f86f8cc706295c711d1",
+      "previous_png_sha256": "d734d6bc6853c7bdc805257c1c90b1fd57675131467b524454f3430a43c64017"
+    },
+    "hiyori": {
+      "student_id": "hiyori",
+      "address": "uis/01_common/01_character/student_portrait_hiyori",
+      "pixel_sha256": "a1bae542b6406e59a6ceb8eae6598f193a962b58964baa9ff94a6f07ce684e2e",
+      "previous_png_sha256": "c8a20226b1c8e6048f12dddd8ac816df7d05d0641e2b3aa928ef7157c526bd54"
+    },
+    "hiyori_swimsuit": {
+      "student_id": "hiyori_swimsuit",
+      "address": "uis/01_common/01_character/student_portrait_ch0269",
+      "pixel_sha256": "377d5b2c7013984285d3cac7da12f0b5634d5209e84efbc89363cff11d725316",
+      "previous_png_sha256": "ed262d5d5da133b2dd8acc5565e7365d6405a011de40db45c34f43c443b93ea0"
+    },
+    "hoshino": {
+      "student_id": "hoshino",
+      "address": "uis/01_common/01_character/student_portrait_hoshino",
+      "pixel_sha256": "30e5f6771c9dfcd1c92fc6bec73aadccf460c6c6bd657e719fee0fcb8fa46137",
+      "previous_png_sha256": "a72f2e3972ce3a4c63c8f6ca3eda6813d430d604bbf5e07753734700c1e40c09"
+    },
+    "hoshino_battle": {
+      "student_id": "hoshino_battle",
+      "address": "uis/01_common/01_character/student_portrait_ch0258",
+      "pixel_sha256": "1f037b9a90c27a7713caef709d1155064aa12e73c2680fb59885b61867091d3e",
+      "previous_png_sha256": "6746d22d5de84bed749e29ade37db2048766d1b60d16a9bcaf347f0cb3c256ce"
+    },
+    "hoshino_battle_1": {
+      "student_id": "hoshino_battle",
+      "address": "uis/01_common/01_character/student_portrait_ch0258_01",
+      "pixel_sha256": "773bc2434d323ca6c78870d4de3065e19ec6cbb68f289df80a241764bda533f2",
+      "previous_png_sha256": "0cff02ad2ad9cdc82f1417f4c5f18245edc3fdaad603761dca63a51b8663cb74"
+    },
+    "hoshino_swimsuit": {
+      "student_id": "hoshino_swimsuit",
+      "address": "uis/01_common/01_character/student_portrait_hoshino_swimsuit",
+      "pixel_sha256": "c32f41c8d60464125bd42b8b9c01220acd0e902d3267a1da9b6792494e206a10",
+      "previous_png_sha256": "a24450f77e84d94c5b803465009581a708ba86db7afcc0e10e2e6e29bd48ab7a"
+    },
+    "ibuki": {
+      "student_id": "ibuki",
+      "address": "uis/01_common/01_character/student_portrait_ibuki",
+      "pixel_sha256": "82970479b5a8810fe85712538bcfaecb30fd26df178cc0bb3c63d7375fbe846a",
+      "previous_png_sha256": "7be5b94826dac2d0e49aa0a674a0b103deda395ae009908c03b5cf22dc3f2f77"
+    },
+    "ibuki_swimsuit": {
+      "student_id": "ibuki_swimsuit",
+      "address": "uis/01_common/01_character/student_portrait_ch0347",
+      "pixel_sha256": "902a1371ee39d5f2dfa3d3e4b34059c31d64f952688516e2791f2ea1b1f5229b",
+      "previous_png_sha256": "e5d41166f4f5e6e9473c7bd8717e00cde6652900bd3950a78400c3505cccb83f"
+    },
+    "ichika": {
+      "student_id": "ichika",
+      "address": "uis/01_common/01_character/student_portrait_ch0071",
+      "pixel_sha256": "bd094bba51ff22d8f611f914d411411f69127f086ea9229b82308ef32ef7e45f",
+      "previous_png_sha256": "a36740858080c3c94733683f4c977afc7213c3e16bd45fe1127a913093818150"
+    },
+    "ichika_swimsuit": {
+      "student_id": "ichika_swimsuit",
+      "address": "uis/01_common/01_character/student_portrait_ch0292",
+      "pixel_sha256": "b3b292842c9cde026733ae935b38bb1dcc8479b7666c514ec7ce8a5a3164fe0f",
+      "previous_png_sha256": "cfe0573fec9429547417efc24fbfb1327b336c09864ed095880067589c4deb38"
+    },
+    "iori": {
+      "student_id": "iori",
+      "address": "uis/01_common/01_character/student_portrait_iori",
+      "pixel_sha256": "91045e45fcaa9526283b0bb1bf29cce858d65edef33e4edb66a1be474322cd49",
+      "previous_png_sha256": "e323e3cdbe173c09e5fe81e550905d7202f8856b87bf161b40b85b99fd2154fb"
+    },
+    "iori_swimsuit": {
+      "student_id": "iori_swimsuit",
+      "address": "uis/01_common/01_character/student_portrait_ch0064",
+      "pixel_sha256": "ea6c9f7accd9c3366debe300e66956a7a581e127b10580743ebbf383b736b3ec",
+      "previous_png_sha256": "c639e263fb2c2ce5d4d777b148e3a79732984b46370ec0348593c8278ef4819b"
+    },
+    "iroha": {
+      "student_id": "iroha",
+      "address": "uis/01_common/01_character/student_portrait_ch0156",
+      "pixel_sha256": "448eb540dffe9a8ce13a353a24ce84041c2678197cc93b7e8cca8ae3a79604b8",
+      "previous_png_sha256": "74be24a2fe6357e25eaa886cc3775c04fb0ffeea3a7adb2933df70374f03a4df"
+    },
+    "iroha_swimsuit": {
+      "student_id": "iroha_swimsuit",
+      "address": "uis/01_common/01_character/student_portrait_ch0346",
+      "pixel_sha256": "020e9bb6b4a7bbc6e1836a017a3084211b197dd9557b68ea16058d0e9d5f067d",
+      "previous_png_sha256": "c315d8ccdc8d49d2f4cdf2ead50634443816abcdb81feee6162efbfea0ef1694"
+    },
+    "izumi": {
+      "student_id": "izumi",
+      "address": "uis/01_common/01_character/student_portrait_izumi",
+      "pixel_sha256": "36b0bd9fb8629e52c2d84cc0dcdd10679fd5f85bc71a04ae194030a91a127dc1",
+      "previous_png_sha256": "c0f4c308d3635d5473754169c647444adc2ccc56ee589345ae824c56d3a1d321"
+    },
+    "izumi_new_year": {
+      "student_id": "izumi_new_year",
+      "address": "uis/01_common/01_character/student_portrait_ch0197",
+      "pixel_sha256": "5ac143b9fa4bb4e256146a0b3a41b4a07da1e12e3195c2e2acd828c19f6d3964",
+      "previous_png_sha256": "6bc0fbf224014a42edec78c6c909c30e20b2ad159f623c4b1275e6fbec624273"
+    },
+    "izumi_swimsuit": {
+      "student_id": "izumi_swimsuit",
+      "address": "uis/01_common/01_character/student_portrait_izumi_swimsuit",
+      "pixel_sha256": "092e42c46926334b97f9d31af918385752ed37e82b0987755a72aedf86dd9b1e",
+      "previous_png_sha256": "9a7fffd20d7cca597a98cfc54e158be7804db9ea2b26fbbafe77b39cb8695531"
+    },
+    "izuna": {
+      "student_id": "izuna",
+      "address": "uis/01_common/01_character/student_portrait_izuna",
+      "pixel_sha256": "c54cf212d417bc54b3f66bbac0c71c60175451f2172197720dc9a93297bad6ec",
+      "previous_png_sha256": "402c74c78115a3cf4b52c29fbce91e107dee18d71d3228971eb98b1723bab9ab"
+    },
+    "izuna_swimsuit": {
+      "student_id": "izuna_swimsuit",
+      "address": "uis/01_common/01_character/student_portrait_ch0179",
+      "pixel_sha256": "8872e4bc36e75af47860b4e562dbc55ee0ff71409785cd8f817a487392e56aac",
+      "previous_png_sha256": "6e8c6ec9974afa87877811dbf1423376eb179872545315ecf81ca16f282192fd"
+    },
+    "junko": {
+      "student_id": "junko",
+      "address": "uis/01_common/01_character/student_portrait_zunko",
+      "pixel_sha256": "20c46383091682f668c81a2aae2905cf0def39cc70e946fe907512571a3afe84",
+      "previous_png_sha256": "15b3e3abdf762c4e1641266858590b541d829bfc4d81b64d56bde60b0fc8cb0a"
+    },
+    "junko_new_year": {
+      "student_id": "junko_new_year",
+      "address": "uis/01_common/01_character/student_portrait_ch0192",
+      "pixel_sha256": "a5b0373d44f651c96357ab4904d84bd86a30fca1711a60a49596bc5d7c80b36d",
+      "previous_png_sha256": "4c2b9773f6683d9980f5c75e253b9f44eadb3f508084caf690a14abbc629bc9b"
+    },
+    "juri": {
+      "student_id": "juri",
+      "address": "uis/01_common/01_character/student_portrait_juri",
+      "pixel_sha256": "0dfa0342e316df46f051e413dbcc5e0f77e568c1a5a54f40d649b46133ddfdab",
+      "previous_png_sha256": "18c95a5995ac865acfe73c22bad86dd0b5b18b9e90e344c375491e8b007e5350"
+    },
+    "juri_part_timer": {
+      "student_id": "juri_part_timer",
+      "address": "uis/01_common/01_character/student_portrait_ch0286",
+      "pixel_sha256": "b384f1b081e4cdca765b796194e0323e3fda3a63a673075fb3abb62c4d4c3c21",
+      "previous_png_sha256": "cd2398a1253852e9d231cca42bf5f11f86bfa2e3dfe653e285148d20c845938e"
+    },
+    "kaede": {
+      "student_id": "kaede",
+      "address": "uis/01_common/01_character/student_portrait_kaede",
+      "pixel_sha256": "3ed3c8eec680a17c5f9762200421a6cb6f19fda783b0fec045581cdc96ef810e",
+      "previous_png_sha256": "89b43213ae5ddba2720164d6599aeb5a5567f4294ee99d76850a415ef505c6ac"
+    },
+    "kaho": {
+      "student_id": "kaho",
+      "address": "uis/01_common/01_character/student_portrait_ch0107",
+      "pixel_sha256": "f55f34dac94d7d97de22e085edcc4bf4589a2d77e6bc6910f6bf8877ebe2a947",
+      "previous_png_sha256": "4704cfa73b7f87d7f5e51f2a9e906e809c27cde0924a8d2cc9e7e1f4d0ab4003"
+    },
+    "kanna": {
+      "student_id": "kanna",
+      "address": "uis/01_common/01_character/student_portrait_ch0170",
+      "pixel_sha256": "f9a0bdd3289c49293c90ec9c72a43fdd39e74a1a4b3fe8c26b72f62e21596341",
+      "previous_png_sha256": "0c3695fe65e3090b2bc8f8766e08de9071ee42255934cd2fdae87ac1a4c821fa"
+    },
+    "kanna_swimsuit": {
+      "student_id": "kanna_swimsuit",
+      "address": "uis/01_common/01_character/student_portrait_ch0260",
+      "pixel_sha256": "cf3c1d359d602a3eb90a5820ffd628fa3163873d7d24b9404156cad9940dda02",
+      "previous_png_sha256": "01b347f005365d1adce0454d15991a1eb77fa72fb35e6b77e17e39f6080d40ab"
+    },
+    "kanoe": {
+      "student_id": "kanoe",
+      "address": "uis/01_common/01_character/student_portrait_ch0306",
+      "pixel_sha256": "27b85f9fcbfcaed4cbf74a708623e91b02cb0475a1ec74e6fed710e2c18efdc7",
+      "previous_png_sha256": "c6858308f8442e9c24ad1185cddf6442347e7038734bba60525324a26039cb6d"
+    },
+    "karin": {
+      "student_id": "karin",
+      "address": "uis/01_common/01_character/student_portrait_karin",
+      "pixel_sha256": "1125343869a5e281f002192b662e309bcb80de46b8d0faf06e14d6bf97b2bd26",
+      "previous_png_sha256": "e83e930f2a5360a4927430064b2702a22221830f77d69a656b49e536d6d4e728"
+    },
+    "karin_bunny_girl": {
+      "student_id": "karin_bunny_girl",
+      "address": "uis/01_common/01_character/student_portrait_ch0100",
+      "pixel_sha256": "8c83948329eecd7d14ea56a91125f4d3aaa144f6feb9164b25122da72a62f941",
+      "previous_png_sha256": "14e39cfb5cc18ba04781e7703106b616fae8e0d3ad7ee327be024b4220e5a826"
+    },
+    "karin_school_uniform": {
+      "student_id": "karin_school_uniform",
+      "address": "uis/01_common/01_character/student_portrait_ch0282",
+      "pixel_sha256": "7b016d95c0d55ced3bcad74ebb3839af62de3a61b142b139fbb0b509dbb7994a",
+      "previous_png_sha256": "29409d6c39ef3ea4f446f3974b2990abb226ea7ba32a3c35538ad5a0ea24a802"
+    },
+    "kasumi": {
+      "student_id": "kasumi",
+      "address": "uis/01_common/01_character/student_portrait_ch0089",
+      "pixel_sha256": "16dc34459b79a1e7cebb8082495a96ab4ff9b15c85d15f5ca082cfc2c60c9d09",
+      "previous_png_sha256": "b69443fdf7150bd1f2b780d8cb7f662cfaed1fc687c061239726bf59c2cda745"
+    },
+    "kayoko": {
+      "student_id": "kayoko",
+      "address": "uis/01_common/01_character/student_portrait_kayoko",
+      "pixel_sha256": "ce68b5b3e9e211e3421f032daf7926397cf250a3c24edd3ba2f5c38c27a3b5ea",
+      "previous_png_sha256": "1a129e0af76bea1c5e19924de3d64aff5fe27c71d80404acde88d490678e4eb4"
+    },
+    "kayoko_dress": {
+      "student_id": "kayoko_dress",
+      "address": "uis/01_common/01_character/student_portrait_ch0239",
+      "pixel_sha256": "56a9ccbe914841d58aede1a4157b8c4a208d1702c660afd65599162c73fbc6bf",
+      "previous_png_sha256": "4262c094bd29dedcf545a611776d25ff0ea560bd28012be7a889504a4d20df51"
+    },
+    "kayoko_new_year": {
+      "student_id": "kayoko_new_year",
+      "address": "uis/01_common/01_character/student_portrait_ch0086",
+      "pixel_sha256": "7b471f15e3c2e025a3456384c95d22c293cbcc9a037642dd88c85e20f06ca38a",
+      "previous_png_sha256": "2a66ade9a28025d95e2f152ed1627ef2e3191b7062f3f61c428d8bae3c11f1f0"
+    },
+    "kazusa": {
+      "student_id": "kazusa",
+      "address": "uis/01_common/01_character/student_portrait_kazusa",
+      "pixel_sha256": "e10c5e4d73e86e2749715ab8be4d3d53b79fd9295af28bd58a1a65d16c738f82",
+      "previous_png_sha256": "ebdc8ed99860750340421723bc2c1fc39107165b14a98ee78770261bb5aa004c"
+    },
+    "kazusa_band": {
+      "student_id": "kazusa_band",
+      "address": "uis/01_common/01_character/student_portrait_ch0250",
+      "pixel_sha256": "22e18b8653dde416925eb0abee530c0d5b65cc42579b3df4bb018e7b042a75d5",
+      "previous_png_sha256": "4ece164f0fd96cb1c9566caf209b1426f68e2071d0d674a6fd63d1609b5e7622"
+    },
+    "kei": {
+      "student_id": "kei",
+      "address": "uis/01_common/01_character/student_portrait_ch0335",
+      "pixel_sha256": "ad8b3a89dfb94f4f1c819edb2c272ced79b49871869b022c9a9cc09f0b66e07d",
+      "previous_png_sha256": "ab92a6a9c24f196faa760966a5d5b653165ecb969c00d4e4caf6891d202a6f06"
+    },
+    "kikyou": {
+      "student_id": "kikyou",
+      "address": "uis/01_common/01_character/student_portrait_ch0225",
+      "pixel_sha256": "9f8814ecee1bca7209834056aab35e7233bc9ec8b6c1cd171f013f3cda6cc3c1",
+      "previous_png_sha256": "71364e1861c64abd6660f76397dfa5299e019418c7a7efb0d74a68781a28b7b8"
+    },
+    "kikyou_swimsuit": {
+      "student_id": "kikyou_swimsuit",
+      "address": "uis/01_common/01_character/student_portrait_ch0300",
+      "pixel_sha256": "55eac2cd478322f30b4abb704808fa3abcacd8051582235ddc7ea431d5ebfd30",
+      "previous_png_sha256": "8fd8e7c92c1d9eefc8628c2e74ab14584005d4aa28a13cab140a3c1e324e6859"
+    },
+    "kirara": {
+      "student_id": "kirara",
+      "address": "uis/01_common/01_character/student_portrait_kirara",
+      "pixel_sha256": "a1c6bcb1d7383278996a81d8ef547993fe84db8a95028374753fb9617e9e7757",
+      "previous_png_sha256": "c5958c66d196e289d08bca162e5aacfdc9b758c94f3dbefdee480c6cb782efdb"
+    },
+    "kirino": {
+      "student_id": "kirino",
+      "address": "uis/01_common/01_character/student_portrait_kirino",
+      "pixel_sha256": "d47ccb64561ee1d1df28fab4eeef7a524f0f81763a34e4bcf88080f402f34ec1",
+      "previous_png_sha256": "a85d16a8e0fc1bc6b17c671471f22f79200aa288fff56512226eca20f3bbceca"
+    },
+    "kirino_swimsuit": {
+      "student_id": "kirino_swimsuit",
+      "address": "uis/01_common/01_character/student_portrait_ch0262",
+      "pixel_sha256": "51c316c79cee98b9f29e408712c715b5e99debc8f5a8c80f90263f7bbe3b604f",
+      "previous_png_sha256": "2340c2e2b9d7bb03a0008f8905214b3df318b509c7c2ae96b33639ed38067fa3"
+    },
+    "kisaki": {
+      "student_id": "kisaki",
+      "address": "uis/01_common/01_character/student_portrait_ch0139",
+      "pixel_sha256": "7bbdc3662b71ea8c855ce706b9d2fcdedf40204465f6fe83c5a1e04a53ffbece",
+      "previous_png_sha256": "ed3b915ebc9c4145ecaab8d7b81ed91706653a2233251b8af0cc61d98f6455a5"
+    },
+    "kisaki_swimsuit": {
+      "student_id": "kisaki_swimsuit",
+      "address": "uis/01_common/01_character/student_portrait_ch0356",
+      "pixel_sha256": "660a121b5b8f4a0dddb6cbec39f738e4d3539b257f84f1560f79a6f342550616",
+      "previous_png_sha256": "38e525f5282cab1c62e1d304c7eca33ac2203d9d1acacb2531ba615671cac905"
+    },
+    "koharu": {
+      "student_id": "koharu",
+      "address": "uis/01_common/01_character/student_portrait_koharu",
+      "pixel_sha256": "ae1e87549f1cac3bd8458a22333487ae4c0027d098367712d0cf95640b82dfc6",
+      "previous_png_sha256": "1a204bae5f394953242ee8265721f8eee9aefebac96b49c775712b7cacc98c0e"
+    },
+    "koharu_swimsuit": {
+      "student_id": "koharu_swimsuit",
+      "address": "uis/01_common/01_character/student_portrait_ch0205",
+      "pixel_sha256": "c3725c1fa21bf00491adfc2db0733f957329c93a7de22832df4421cfcd5e6467",
+      "previous_png_sha256": "3725f87794e402abe230ced92f73ea3b8d97c51b37b659607a58931974439532"
+    },
+    "kokona": {
+      "student_id": "kokona",
+      "address": "uis/01_common/01_character/student_portrait_ch0137",
+      "pixel_sha256": "7d1161693816849a43fde40f46ecfd008cd855418bc5fe37394f56fee3573272",
+      "previous_png_sha256": "9c83118c8af7477e280ea47493d817d33480ae4440d5c5876ba08c2240110a5d"
+    },
+    "konoka": {
+      "student_id": "konoka",
+      "address": "uis/01_common/01_character/student_portrait_ch0264",
+      "pixel_sha256": "abb6a7f0295d17940a0bcb85280a98f702b28b88ed58dad8a2b74b65257645ba",
+      "previous_png_sha256": "4b55accc34bbbfac10d7099a006cfe7641cd88a7e61ef69f30f57f201b524e3f"
+    },
+    "kotama": {
+      "student_id": "kotama",
+      "address": "uis/01_common/01_character/student_portrait_kotama",
+      "pixel_sha256": "1a884477984e787587bd716e5450ec27ffbc3dd84d2a4d7270dadc6cf1cae842",
+      "previous_png_sha256": "0ab8f22e540c4dba9b19eb21e1459a7d981cbd33306d03867e6b777c5b239ed1"
+    },
+    "kotama_camping": {
+      "student_id": "kotama_camping",
+      "address": "uis/01_common/01_character/student_portrait_ch0232",
+      "pixel_sha256": "7697847fb64419857096c0bc59f74ca66655be43834677e84f62150ea3cb513d",
+      "previous_png_sha256": "fda1f7e544402ed09c6282e47640d6b40e1cce048704b9b3af4c2d8878269e82"
+    },
+    "kotori": {
+      "student_id": "kotori",
+      "address": "uis/01_common/01_character/student_portrait_kotori",
+      "pixel_sha256": "2d34c88ccf3cb830b4477607c0c46d2285b8b6d7999d1f2b2dfb7afeb910850e",
+      "previous_png_sha256": "9ac16a654428ba1773d3e446711d3d4e477bba56e0fb643d1db7cf389fa5501d"
+    },
+    "kotori_cheerleader": {
+      "student_id": "kotori_cheerleader",
+      "address": "uis/01_common/01_character/student_portrait_ch0185",
+      "pixel_sha256": "9c5238166a708038b35364b2dfe1bc4af51267c75c9919b216cf2f61e4d96796",
+      "previous_png_sha256": "2a658b8f4fe6d9af4d7a1df06b10dd1671e897134dfe7ca5afa06932b85e99e5"
+    },
+    "koyuki": {
+      "student_id": "koyuki",
+      "address": "uis/01_common/01_character/student_portrait_ch0198",
+      "pixel_sha256": "e041ffe62bac485ca16289da284bfe610475cc2099b82c8052858a5610260b3b",
+      "previous_png_sha256": "46654e65375b14bc49d733dde35558874ef19350541d09ff9a30c5c031947daf"
+    },
+    "koyuki_pajama": {
+      "student_id": "koyuki_pajama",
+      "address": "uis/01_common/01_character/student_portrait_ch0310",
+      "pixel_sha256": "79eec5f569fdfe8c3e26b0b353da0d752354752ada51fac59a7d995e3153be76",
+      "previous_png_sha256": "ec098729f1b270bd5482018fc3bae32d2a4b3ac7ffdc46ba8f9e15461ca2579c"
+    },
+    "kurumi": {
+      "student_id": "kurumi",
+      "address": "uis/01_common/01_character/student_portrait_ch0173",
+      "pixel_sha256": "e988f669366d0e3d16e94675be643ef9c384418d14e589c1e1a48278db4daca5",
+      "previous_png_sha256": "78442d502fbe008c30403b1bf7e4389b845e5e3928e4cf6457837da06b80f484"
+    },
+    "maki": {
+      "student_id": "maki",
+      "address": "uis/01_common/01_character/student_portrait_maki",
+      "pixel_sha256": "23dd311befa934a003b4d46a773db9b340c471306a5de520c72ccc8ecd9b10f7",
+      "previous_png_sha256": "ed7d1ad80cd39ef4e52f9a2fdfd7bd4d53eddaef07ac22cff92899c4db46c315"
+    },
+    "maki_camping": {
+      "student_id": "maki_camping",
+      "address": "uis/01_common/01_character/student_portrait_ch0235",
+      "pixel_sha256": "1eef7269aa8a83e215ab55284666e7945d3c6fdc0b36b4ce0c1a102617652e2d",
+      "previous_png_sha256": "504e0c046cbf3d713e7412c6b9eb829ec4e5498b43d9c32cc554b955b5bf1da7"
+    },
+    "makoto": {
+      "student_id": "makoto",
+      "address": "uis/01_common/01_character/student_portrait_ch0079",
+      "pixel_sha256": "8bb97c559f7ea1131e1efd9a66964e1b0da7d05639b60325f8c1cd6dc6f6f3c0",
+      "previous_png_sha256": "b0d14c3db80479b73e49bd7715a89f5e1485f32db1f56c98176599fe1e81d87c"
+    },
+    "makoto_swimsuit": {
+      "student_id": "makoto_swimsuit",
+      "address": "uis/01_common/01_character/student_portrait_ch0344",
+      "pixel_sha256": "f671aa167bc752698eb5778ce8441a2f849cea5e4d6d0f346a072d6ad552b6ae",
+      "previous_png_sha256": "a55d67619d1813c51a26e15a409d56682a27f2f84b3aa550bcde9921c55a6eee"
+    },
+    "mari": {
+      "student_id": "mari",
+      "address": "uis/01_common/01_character/student_portrait_mari",
+      "pixel_sha256": "47608db433abd2be36d7d28a4ee73b2f569bc10c2de07ef6e5549d13141a453e",
+      "previous_png_sha256": "96c388c729981f954dfc1491860e1ad69bb7c23ed465dd5a23c950ebfa0991a0"
+    },
+    "mari_idol": {
+      "student_id": "mari_idol",
+      "address": "uis/01_common/01_character/student_portrait_ch0273",
+      "pixel_sha256": "f44863d3d8a642daa14c41ae03f06f1610ae0fc3bf8fa096d0b6110118400424",
+      "previous_png_sha256": "ad54880812653b6fa57b8b97dbcc3907134e773f49be7b4b260285dab55a2f1d"
+    },
+    "mari_sportswear": {
+      "student_id": "mari_sportswear",
+      "address": "uis/01_common/01_character/student_portrait_ch0186",
+      "pixel_sha256": "bda6c845a8340532d9fb0a131f593108a52331f234ec567e525fb3400688db0b",
+      "previous_png_sha256": "501646d45803c1c06161b5fa29235415fefc88626a2b352ae62681845b22113d"
+    },
+    "marina": {
+      "student_id": "marina",
+      "address": "uis/01_common/01_character/student_portrait_marina",
+      "pixel_sha256": "97a577f35609e83bc32a81d10dc0877d291da6866a63e380fa80eaea472a461a",
+      "previous_png_sha256": "9ab36d2bb5db9f596b76b2b05b164b0242fa28513388c1286d9c2b7f271c9190"
+    },
+    "marina_qipao": {
+      "student_id": "marina_qipao",
+      "address": "uis/01_common/01_character/student_portrait_ch0270",
+      "pixel_sha256": "3b5588d2be26c01c7488c5fd57a719807c6a5ccece99a27eb9931a852ef0246c",
+      "previous_png_sha256": "42997dcd0dd96c9247b20dc12ef7f00e39cbe5f9181f3ac46c315bf291b6eb55"
+    },
+    "mashiro": {
+      "student_id": "mashiro",
+      "address": "uis/01_common/01_character/student_portrait_mashiro",
+      "pixel_sha256": "3bf0ac3a8a3c6487f1209632af1dbd7c9648284daf630a5859e545ebcacf231e",
+      "previous_png_sha256": "ac2aad81b0cb4fd54f54f3e9f1b9fd54aac2d4789d507856f6c4eb36fb69f22d"
+    },
+    "mashiro_swimsuit": {
+      "student_id": "mashiro_swimsuit",
+      "address": "uis/01_common/01_character/student_portrait_mashiro_swimsuit",
+      "pixel_sha256": "03789f2aea809426994357092d4882805148515c8ae7d149ccbc792656c30f1d",
+      "previous_png_sha256": "d61e2bdb7401ba018970e2b0c76e5704e411e65b6d44890cc54e2835e4ba343e"
+    },
+    "megu": {
+      "student_id": "megu",
+      "address": "uis/01_common/01_character/student_portrait_ch0088",
+      "pixel_sha256": "515d3e402a8b4e7abfa2bf5580b563281c268609832173ffac3b64e07ba03d93",
+      "previous_png_sha256": "3e474523716443ed7c90129f92702466ed04dcee50d0cb576bbbb69e6217b6c0"
+    },
+    "meru": {
+      "student_id": "meru",
+      "address": "uis/01_common/01_character/student_portrait_ch0124",
+      "pixel_sha256": "07fc0a5a05fd3ab0a814748d61db579cc8bfa87cac27fe83f1a80fbbfa06b237",
+      "previous_png_sha256": "2f46d7d765cfd35f2b8374e336cbd35e3ffc5aff3ea15fb04060ebbaa051ec63"
+    },
+    "michiru": {
+      "student_id": "michiru",
+      "address": "uis/01_common/01_character/student_portrait_ch0113",
+      "pixel_sha256": "cc70ebb54e09881c018afd46ca0720de97090f56a0ca17ce6b77e1c319570409",
+      "previous_png_sha256": "36fcedcae5e7d7b650587fb918f610203f14a3af0f89a0e381987fb3c52dd900"
+    },
+    "michiru_dress": {
+      "student_id": "michiru_dress",
+      "address": "uis/01_common/01_character/student_portrait_ch0296",
+      "pixel_sha256": "fd1493365674b2ac363388efbd759fbb5b2d2b0a44a3ebac7066ca5200c71fae",
+      "previous_png_sha256": "9e5ed715acbcd6389c0385888aee2b5cf6f49eb1d9a3ab3f4fe776256ac776da"
+    },
+    "midori": {
+      "student_id": "midori",
+      "address": "uis/01_common/01_character/student_portrait_midori",
+      "pixel_sha256": "9d0f0546e1e506a95013bea8e15aa641b298e9a4e1fdae38b2df6077d3d293ad",
+      "previous_png_sha256": "a8327056784e5d002d6756a7822553eae0fdb1e44782b67d2c321566babaa17c"
+    },
+    "midori_maid": {
+      "student_id": "midori_maid",
+      "address": "uis/01_common/01_character/student_portrait_ch0202",
+      "pixel_sha256": "cd36755a1761144adb5c9e975956569eddebc0bf7dae30760164847d9387054b",
+      "previous_png_sha256": "81c2cc648f1548a9bb7abfe6cfef34171c2b29df26bd71dcff35c0bf32e5f4e4"
+    },
+    "mika": {
+      "student_id": "mika",
+      "address": "uis/01_common/01_character/student_portrait_ch0069",
+      "pixel_sha256": "0c228c39654c94184cca6cf0fb3f1b85d5392fd213f141acf8162cfb440e463f",
+      "previous_png_sha256": "0f5d42f2dff034a9099f41f4b7a34d638201fb615a1db07ad1fafcbcef671965"
+    },
+    "mika_swimsuit": {
+      "student_id": "mika_swimsuit",
+      "address": "uis/01_common/01_character/student_portrait_ch0294",
+      "pixel_sha256": "62337359000e0b0b4ee3d48633a019a116c48978ac665b5aacbffdc14fd8a147",
+      "previous_png_sha256": "4372e791b3329b8d211dcc0971efcdfb3c994d45cbb32cf0e588bc5a301125c2"
+    },
+    "mimori": {
+      "student_id": "mimori",
+      "address": "uis/01_common/01_character/student_portrait_mimori",
+      "pixel_sha256": "18435d5bd797fc3df98e08058fa12451c61185ea98025056ced9a3ea3f13bd03",
+      "previous_png_sha256": "69eaac3247a680e2b974939e6921d8781b2586a158f48f146ae2f97a3b9ac060"
+    },
+    "mimori_swimsuit": {
+      "student_id": "mimori_swimsuit",
+      "address": "uis/01_common/01_character/student_portrait_ch0183",
+      "pixel_sha256": "c739ee91718b67e2f2806116514772e1a7817534cfd36c55e1b22872f3eceb95",
+      "previous_png_sha256": "054d9a411fa731c1a687efec74170628c7eaf0ba260b0946cd0099a7d72aeb25"
+    },
+    "mina": {
+      "student_id": "mina",
+      "address": "uis/01_common/01_character/student_portrait_ch0138",
+      "pixel_sha256": "5f06248754cf9743684d02ab21d7f40738a1e9f7cbb249b64e073cfb0b71b498",
+      "previous_png_sha256": "0be8ace2103c83f969e1467f7b7aad28ddf295b242b5c96ebc764e1fee7ec8d9"
+    },
+    "mine": {
+      "student_id": "mine",
+      "address": "uis/01_common/01_character/student_portrait_ch0152",
+      "pixel_sha256": "d8931d6fa9a0892166fd8e1c2c90a32862e7dec280123bac0f9ffaf1e1494e06",
+      "previous_png_sha256": "7d3af617af3913ea2c4319c7a5a58eb8acfa067fc82bfe0b08b5923126619474"
+    },
+    "mine_idol": {
+      "student_id": "mine_idol",
+      "address": "uis/01_common/01_character/student_portrait_ch0275",
+      "pixel_sha256": "d90fa6db6beb25cdc2d40d1d7d64deaa11742cdf63bda804a7899485900d9fa8",
+      "previous_png_sha256": "75f43687b8cd4a590d91716e3dcc5e1af2a2d5e73bebc3ee8bb2c7f01934f8d0"
+    },
+    "minori": {
+      "student_id": "minori",
+      "address": "uis/01_common/01_character/student_portrait_ch0214",
+      "pixel_sha256": "5e4a4b79361f26fc490a277ec8a055dfe90d1afaec0f7c7adf0663c2ceedd1c0",
+      "previous_png_sha256": "bda9294fb69c9ba8bb12ca796129852bf0c5eb5771a0e761e206bc265a01f44d"
+    },
+    "misaka_mikoto": {
+      "student_id": "misaka_mikoto",
+      "address": "uis/01_common/01_character/student_portrait_ch9998",
+      "pixel_sha256": "15effb1010c65fb3f2df8909c4026e5c1fef96a59a91710bb438e2a3c741c85e",
+      "previous_png_sha256": "b8b2c71aa1ed473d6a13aa3e12e981b02753e79d3a1602e8c73abb2236dd71af"
+    },
+    "misaki": {
+      "student_id": "misaki",
+      "address": "uis/01_common/01_character/student_portrait_misaki",
+      "pixel_sha256": "5162f733926978bb4c3ae229ca67ea3920f8555cd46b90dc8fa9640bc62fb51f",
+      "previous_png_sha256": "3ea34b19567c5f8cfa417bcdafaacc6fef52fc0920fb778bf75905706b3424f3"
+    },
+    "misaki_swimsuit": {
+      "student_id": "misaki_swimsuit",
+      "address": "uis/01_common/01_character/student_portrait_ch0268",
+      "pixel_sha256": "c2a57560be87046a1a1e5eeaedc28adba5d7b6d92803a7006a0f25f66af3e02c",
+      "previous_png_sha256": "33748e61da492bb2838352ca824d6139c50d916099d26215f63725d2ee35d711"
+    },
+    "miyako": {
+      "student_id": "miyako",
+      "address": "uis/01_common/01_character/student_portrait_miyako",
+      "pixel_sha256": "8de461c4f0c6612352489074493bde9311ec85e85b84a019d580d344397d4467",
+      "previous_png_sha256": "6b86dc19450ae1f337e631db90ac88ebb429f6f7c9d92ce5e685ba5f328c281d"
+    },
+    "miyako_swimsuit": {
+      "student_id": "miyako_swimsuit",
+      "address": "uis/01_common/01_character/student_portrait_ch0215",
+      "pixel_sha256": "f15d7aed47aea1c1c5404db114fe62bbe8a55ae476569ae380f7dc7f8d865abe",
+      "previous_png_sha256": "3d6660c0ef0d1754773751d21bf18831158fd2909ccb50136845afaa14fe8158"
+    },
+    "miyo": {
+      "student_id": "miyo",
+      "address": "uis/01_common/01_character/student_portrait_ch0317",
+      "pixel_sha256": "098d079f4be218c40070ec5e8d40310b9661da9487ce003b1ab04335a4df9e2e",
+      "previous_png_sha256": "0a5d46302d5f7c3633fafc74efc440f9a5aa3990521d31dfecc55013bdddfe72"
+    },
+    "miyu": {
+      "student_id": "miyu",
+      "address": "uis/01_common/01_character/student_portrait_ch0145",
+      "pixel_sha256": "ca6499348983784b8983b1b3bc36dcd7475ddbc1a934ed7e7531acc5d52e9db3",
+      "previous_png_sha256": "854998d71c4fdc4c113f64778be7ce76201aa51d3c7422fc664926b36bfb5073"
+    },
+    "miyu_swimsuit": {
+      "student_id": "miyu_swimsuit",
+      "address": "uis/01_common/01_character/student_portrait_ch0218",
+      "pixel_sha256": "9df426814290fca07d54a2bc6a53ba28b146bc2c3183184fec21e1f69dc8341a",
+      "previous_png_sha256": "cf0d7ddffcf9133ae26e900db88c0a825df6a12e65c0dd9d031e294f86d24701"
+    },
+    "moe": {
+      "student_id": "moe",
+      "address": "uis/01_common/01_character/student_portrait_moe",
+      "pixel_sha256": "3b42ac6f78e49c6ff089d7452cf5eb8a737572e3310f1aff1ed6a0a4c823be08",
+      "previous_png_sha256": "55b80a6fc110e5fbd5ed23ce6a0e6733c2371929183e3ff78251d4dbc87e0200"
+    },
+    "moe_swimsuit": {
+      "student_id": "moe_swimsuit",
+      "address": "uis/01_common/01_character/student_portrait_ch0216",
+      "pixel_sha256": "9f2f74452a42edc506be7f33e317776e0d902a81893f0607e3090c0e4539a928",
+      "previous_png_sha256": "ce6dc31e41cd3d0be3079a972a805f5d5b7fa86666929fe951f16920bab54035"
+    },
+    "momiji": {
+      "student_id": "momiji",
+      "address": "uis/01_common/01_character/student_portrait_momiji",
+      "pixel_sha256": "d4413896f26c402207187ed40569ed2b533f356c0c2199762781ce51f74b8096",
+      "previous_png_sha256": "598fed280dfd952748e5d63f2192b99cde7ce7ed4ac5a34146cc3809aacd9b96"
+    },
+    "momoi": {
+      "student_id": "momoi",
+      "address": "uis/01_common/01_character/student_portrait_momoi",
+      "pixel_sha256": "0ea12674ee6f0e5904022a159d29e9a31088a46158d0e851f4fc9580159076dc",
+      "previous_png_sha256": "7d270039c180a14abd50759eb4537f1913b062714a7f6ba12a85283987549f87"
+    },
+    "momoi_maid": {
+      "student_id": "momoi_maid",
+      "address": "uis/01_common/01_character/student_portrait_ch0201",
+      "pixel_sha256": "5d05dcf6b3c8f7e98a94278af96ccdf0094dc8a306377bdd274c0c83b7af3fd9",
+      "previous_png_sha256": "097bdc5890f3f6da17f94d8afe01c51901a843d31b04b61fe05a727b949f151f"
+    },
+    "mutsuki": {
+      "student_id": "mutsuki",
+      "address": "uis/01_common/01_character/student_portrait_mutsuki",
+      "pixel_sha256": "f9e4d5fbbe4ac2881456e439a5eacd3ac2e9eb7fe6aa1e98e25e919b2ead9a47",
+      "previous_png_sha256": "bc73721610da9324781eebfd5cda739e4d7ae1169eebf0778f919e6404feee2b"
+    },
+    "mutsuki_dress": {
+      "student_id": "mutsuki_dress",
+      "address": "uis/01_common/01_character/student_portrait_ch0246",
+      "pixel_sha256": "599b3fc408bf13d1e022b1e455d07523bbbda1372cd0749ef2e0fdc5464a1aeb",
+      "previous_png_sha256": "4acaf0e4567f8e26b0e35ec0980edc2a83046a3d96ea7607eb7c4cc9195a1191"
+    },
+    "mutsuki_new_year": {
+      "student_id": "mutsuki_new_year",
+      "address": "uis/01_common/01_character/student_portrait_mutsuki_newyear",
+      "pixel_sha256": "e69bb59d5e91dae04f077fbf553f9afc15e68f892ee91e53627ee554ce1a8cca",
+      "previous_png_sha256": "a926fdddd8f5ba04fc0ff21755c757362bbc47c51976487ceee6b71a8b8e99ec"
+    },
+    "nagisa": {
+      "student_id": "nagisa",
+      "address": "uis/01_common/01_character/student_portrait_nagisa",
+      "pixel_sha256": "396ecce74b5b7c316c0e657c9efb7c9aa18a9d1139e68cce9ecd1284bf95bda7",
+      "previous_png_sha256": "60c9cde280f4766292e0ec88eb4e2c661f0852cf2a2cf628ae01e37b81121740"
+    },
+    "nagisa_swimsuit": {
+      "student_id": "nagisa_swimsuit",
+      "address": "uis/01_common/01_character/student_portrait_ch0293",
+      "pixel_sha256": "b4559e629b4021c074f37ef9295c6de739031623fc4754170f16be59c5c5be91",
+      "previous_png_sha256": "17e4a9eaf78c00178a48d06bd393d9c679de04ffb89c954235f123a51889d735"
+    },
+    "nagusa": {
+      "student_id": "nagusa",
+      "address": "uis/01_common/01_character/student_portrait_ch0222",
+      "pixel_sha256": "ba902f5b2f705939e45a03664487e13c12dadd0b63513c944a0a14b3252d6af8",
+      "previous_png_sha256": "7b71b9b65c9aa91c935c6c3a29de715fd90ceee228f0b24171b1d11b266a09db"
+    },
+    "nagusa_swimsuit": {
+      "student_id": "nagusa_swimsuit",
+      "address": "uis/01_common/01_character/student_portrait_ch0303",
+      "pixel_sha256": "48d6e549a81269b6c178078a921ead72ea2ffac2a075c447a8e0cfb107eccbff",
+      "previous_png_sha256": "f8a83e75f53f5f3c73687697dfce9edf7e5825584cd4690121d4873f0713f859"
+    },
+    "natsu": {
+      "student_id": "natsu",
+      "address": "uis/01_common/01_character/student_portrait_ch0155",
+      "pixel_sha256": "d68687907f30be12531008c0da639d70d193fa1cc98b48e982b130c89a898814",
+      "previous_png_sha256": "4e0a7408f501ad28cf0714fd01c65dae7556a29fcf6bab814a3fcef86c71d001"
+    },
+    "natsu_band": {
+      "student_id": "natsu_band",
+      "address": "uis/01_common/01_character/student_portrait_ch0221",
+      "pixel_sha256": "24a947ae557abe995df8f93b1a7d80597548215001ed5ce3027b7ba406ac0635",
+      "previous_png_sha256": "75cd987cf85f265eee4247c5510fa9511b40b8219d5375bd9a5afe38f33ad44f"
+    },
+    "neru": {
+      "student_id": "neru",
+      "address": "uis/01_common/01_character/student_portrait_neru",
+      "pixel_sha256": "2292722fef9345da66e68bb1a0318785139dcd4df2b477f054d2e818590db1c6",
+      "previous_png_sha256": "cce797a611c4cda23777ac1c84bc6e2ed1c37e3ffb61d4fffd5477663fc1646b"
+    },
+    "neru_bunny_girl": {
+      "student_id": "neru_bunny_girl",
+      "address": "uis/01_common/01_character/student_portrait_ch0101",
+      "pixel_sha256": "d4bbddcc34230df4dd170320b56ae2b460c8944b29a2011fa0f39b64a62dc691",
+      "previous_png_sha256": "dac6496e1f42b07965109efbe3285d873c6ada8d4999fdc7eb36c7fced8cbb60"
+    },
+    "neru_school_uniform": {
+      "student_id": "neru_school_uniform",
+      "address": "uis/01_common/01_character/student_portrait_ch0280",
+      "pixel_sha256": "db7961a6e04969095a630ea35874c6de6f8adab933ec30521102cbbc6b8bd894",
+      "previous_png_sha256": "d56c5ba0bbf5b0019c9704e8d0ea541251861cb2f6d73c52856bf88f847c29a6"
+    },
+    "niko": {
+      "student_id": "niko",
+      "address": "uis/01_common/01_character/student_portrait_ch0172",
+      "pixel_sha256": "de5fdee6ab3d24d591a1e8a8b6c352b278b89e920fc28967419968a12c1fb2e7",
+      "previous_png_sha256": "48b799ce59ef4fcc592d270cd13657ea6e39bfe726771b627e0bbe1165c7cafd"
+    },
+    "niya": {
+      "student_id": "niya",
+      "address": "uis/01_common/01_character/student_portrait_ch0109",
+      "pixel_sha256": "7ef6606d886a90363fc82d144b82d607b0d927115b4d02afcb3007bb95bd4b85",
+      "previous_png_sha256": "aa5a69c77ca5e6bef79027e433dc054fb89b9902f31a17a54b3e99e372c702f4"
+    },
+    "noa": {
+      "student_id": "noa",
+      "address": "uis/01_common/01_character/student_portrait_ch0095",
+      "pixel_sha256": "4eccfc0432fc6fdd7d070163caf85537d8a1eab41620bfb08117157cd48fd91b",
+      "previous_png_sha256": "ae223fcc3dd779d93e0bd963e50c9b1ea1d0aa7e0f6772843a62c050ca576d5c"
+    },
+    "noa_pajama": {
+      "student_id": "noa_pajama",
+      "address": "uis/01_common/01_character/student_portrait_ch0285",
+      "pixel_sha256": "c4f2ba4d7b7bdf490b1c22ede93ff7d36257417a4db5f031332115ff9a468ca5",
+      "previous_png_sha256": "42d9d722cf565430f6f24109759ff220e2680ef5a26c52212af1b7c7f7e72da7"
+    },
+    "nodoka": {
+      "student_id": "nodoka",
+      "address": "uis/01_common/01_character/student_portrait_nodoka",
+      "pixel_sha256": "e9c734cb49e6b4a766e66803f123b33f19b6b0e553ae01230488dc1b897523da",
+      "previous_png_sha256": "e209f178d8bd5e2dad170ff77bf6b19dff824436e33d1c63323e58eac204fd65"
+    },
+    "nodoka_hot_springs": {
+      "student_id": "nodoka_hot_springs",
+      "address": "uis/01_common/01_character/student_portrait_ch0165",
+      "pixel_sha256": "b79e9bbc403c495f52a80250e76b12ba217dad5841d24f1d2a2bca8cf92f5600",
+      "previous_png_sha256": "0d439ba31b61356dea1aebd65d7c2cc2de3902b2628077987500a16cc5b0e433"
+    },
+    "nonomi": {
+      "student_id": "nonomi",
+      "address": "uis/01_common/01_character/student_portrait_nonomi",
+      "pixel_sha256": "0da74da320b81858497cf27ecb87c6c5c0181b2386c3ccda743ccbc45bc8e6a2",
+      "previous_png_sha256": "9f1aecd97c3e90d5628501ed7e685007096b5395a3abed42ae470adbfe064101"
+    },
+    "nonomi_swimsuit": {
+      "student_id": "nonomi_swimsuit",
+      "address": "uis/01_common/01_character/student_portrait_ch0092",
+      "pixel_sha256": "159ff8918eb89627d8c7774c2bd9e5f32165eae7db9c05e5185c33103f579b25",
+      "previous_png_sha256": "0b73d6d2328cbc74f641e89ce630e11a8f56932039a66e1052f764ddbe466d50"
+    },
+    "nozomi": {
+      "student_id": "nozomi",
+      "address": "uis/01_common/01_character/student_portrait_ch0243",
+      "pixel_sha256": "cfeb10a1eb4f9d8b63c0e8ab4e91c229994c34c5d1a4d1473a2d17386967a437",
+      "previous_png_sha256": "905e187aa51c142164d6cbffcc641121a0ffce5827d48f2b816fd94eaded6704"
+    },
+    "otogi": {
+      "student_id": "otogi",
+      "address": "uis/01_common/01_character/student_portrait_ch0174",
+      "pixel_sha256": "09071ffe7583718e1a8891afd26e64f82865d85f9e4d5d1247c83bd8d004b8b0",
+      "previous_png_sha256": "ef89ae6d6a067a93137d0c44b0386d233892ca1ecf636ceb51f1253e164a54de"
+    },
+    "pina": {
+      "student_id": "pina",
+      "address": "uis/01_common/01_character/student_portrait_pina",
+      "pixel_sha256": "4ab60c478847e7cb67492291b1a85eceec7ebe978ad9fc6c80152bd6122bd691",
+      "previous_png_sha256": "c4debcaa8df8892d5e6b1433988022002b193cfacbab913896b24428da353e6e"
+    },
+    "pina_guide": {
+      "student_id": "pina_guide",
+      "address": "uis/01_common/01_character/student_portrait_ch0257",
+      "pixel_sha256": "3827858528c48ff5c20b6acc97daab3731dc60110c14facdb1a81ecc33ef7b81",
+      "previous_png_sha256": "dc1f3628ea83dcad8c820e67e26927fa11e90b228878986077d0a01422afdb77"
+    },
+    "rabu": {
+      "student_id": "rabu",
+      "address": "uis/01_common/01_character/student_portrait_ch0166",
+      "pixel_sha256": "06b49d342fcc4cfe2ca11fda909803e5f7b7d6bfc884060d11c19196a6c3e0f0",
+      "previous_png_sha256": "53abc97f07211f1262cbc9f26f368cff17a3453c52627f4c3762449b858a530f"
+    },
+    "rei": {
+      "student_id": "rei",
+      "address": "uis/01_common/01_character/student_portrait_ch0245",
+      "pixel_sha256": "694003cece7322a4cb1cd7a14d8401eaf5100b8d31bb8dfabfc82060ddbcb511",
+      "previous_png_sha256": "f3e90c5272855ecee8c8bec2102419f79144e48edf6897fca66439dc8ff9f659"
+    },
+    "reijo": {
+      "student_id": "reijo",
+      "address": "uis/01_common/01_character/student_portrait_reizyo",
+      "pixel_sha256": "4146113050ebf461e451c23a0f563abe1cfc045466f99f1e3c238d506f6dc89f",
+      "previous_png_sha256": "0cab2b175041d6c302896e194f3461f2aaf14316a3918c226cb11f1b523f25c5"
+    },
+    "reisa": {
+      "student_id": "reisa",
+      "address": "uis/01_common/01_character/student_portrait_ch0167",
+      "pixel_sha256": "802a21933b2e5d1abaa16dcc6e1424238f424cacd10a24fb69768463d091d1f5",
+      "previous_png_sha256": "5357edfb6c2ed2bcecd0a4ddf7c47f4460d077922b476cf9426d4cc8a9ec7380"
+    },
+    "reisa_magical": {
+      "student_id": "reisa_magical",
+      "address": "uis/01_common/01_character/student_portrait_ch0326",
+      "pixel_sha256": "760d11cbcd8e12118e608e2a37be0bac2a5c384d1028b3b0397d25d53109d815",
+      "previous_png_sha256": "f2ad5ed9fcd7df57e8794357244ed75c90e7670bc49277b3e7302efc5dff3b6f"
+    },
+    "rena": {
+      "student_id": "rena",
+      "address": "uis/01_common/01_character/student_portrait_ch0305",
+      "pixel_sha256": "75ddac11345e3b2f33f1e98cc3f862dfbdd2c34c32719adee6f1bee9cd0d79b3",
+      "previous_png_sha256": "51e2b265be56dc3b4193de755f0d639c37b360eea4e38586d180d19b29c994c1"
+    },
+    "renge": {
+      "student_id": "renge",
+      "address": "uis/01_common/01_character/student_portrait_ch0224",
+      "pixel_sha256": "7b582f2eb9fc9d28bc822f52ddde862727e060530cd32c16b19d108270327bba",
+      "previous_png_sha256": "16a7ea2433e87becb9fe8301b6f658028eac1d3eec3a7012d42d5d90f0bafed3"
+    },
+    "renge_swimsuit": {
+      "student_id": "renge_swimsuit",
+      "address": "uis/01_common/01_character/student_portrait_ch0302",
+      "pixel_sha256": "babd3031707e631ea6370b76b2e27fb99c0617143b6b758cd7afa1cdb71bd1d6",
+      "previous_png_sha256": "26ef397de083b798316f04d72c59fa8452386ba2f9a2e6f4a4dd5c91bba85c41"
+    },
+    "rio": {
+      "student_id": "rio",
+      "address": "uis/01_common/01_character/student_portrait_ch0158",
+      "pixel_sha256": "17fcf6fa03d07e75bc4fdcdccadc7248f2e3699ab9a17d4c80366d49b699f433",
+      "previous_png_sha256": "731be741075f6b0ad34d9dfa99e73e3caaad9548344ca754a41c1f890270295f"
+    },
+    "rio_battle": {
+      "student_id": "rio_battle",
+      "address": "uis/01_common/01_character/student_portrait_ch0331",
+      "pixel_sha256": "64c87e5425ec383ed7943b1893425e26047e122a6721d54c0d1683823e38625d",
+      "previous_png_sha256": "84764caac56549d8409a513df56c4673f9546f4b7156b68cf702abbb10bab536"
+    },
+    "ritsu": {
+      "student_id": "ritsu",
+      "address": "uis/01_common/01_character/student_portrait_ch0319",
+      "pixel_sha256": "1039dc44ca72858b4c94ee4ae9362c518466e6dae16e02e88cc98073c7221238",
+      "previous_png_sha256": "371d64367151c41f6686592495611ae6de0393b14cdc9a22c8051f46fa7352fd"
+    },
+    "rumi": {
+      "student_id": "rumi",
+      "address": "uis/01_common/01_character/student_portrait_ch0135",
+      "pixel_sha256": "099431d93c186661a76fc7eec1c9c07eaa7a8eed6ae8c582d25048a01692b766",
+      "previous_png_sha256": "f33f013f3c5c0fa52632c973d45f0425c99153229d4f9a659fdb7edee2d900e2"
+    },
+    "saki": {
+      "student_id": "saki",
+      "address": "uis/01_common/01_character/student_portrait_ch0144",
+      "pixel_sha256": "e847da6bc7c2387d64182cc6b98c6fdc9fad9ff7406adf6100094115cd587395",
+      "previous_png_sha256": "1faaf6e4df7767cee7745da5fde1dac4d8bdde9ece3206a6e85e261047b30ddb"
+    },
+    "saki_swimsuit": {
+      "student_id": "saki_swimsuit",
+      "address": "uis/01_common/01_character/student_portrait_ch0217",
+      "pixel_sha256": "32437c72e8f3f7c423e72d2d53df5c91c15896ff3d35aa352e380e0fda73e814",
+      "previous_png_sha256": "505a0ab4f2004a11bbc47ba98be9de27e2feedb6d329ce82438f13061e234c60"
+    },
+    "sakurako": {
+      "student_id": "sakurako",
+      "address": "uis/01_common/01_character/student_portrait_sakurako",
+      "pixel_sha256": "d750bca202ec541297def97f3d365576c42f1c8e28c0dc85121d5f03ec51252c",
+      "previous_png_sha256": "5a0b41afa575930c3fd83c09b183c1aeb574bc5a2b797fc9615f5e8a0ac211d3"
+    },
+    "sakurako_idol": {
+      "student_id": "sakurako_idol",
+      "address": "uis/01_common/01_character/student_portrait_ch0274",
+      "pixel_sha256": "b2f5ee304aee5571ef387370d7cfbfae2640caacf52ce39cd28609cde76d97d0",
+      "previous_png_sha256": "1fbfa9b702b822b126a78ed250c44d2870cf346f858f20a41078476a9123e5b5"
+    },
+    "saori": {
+      "student_id": "saori",
+      "address": "uis/01_common/01_character/student_portrait_saori",
+      "pixel_sha256": "9293bd9d746b0bbbf29f8e446ec00bcc559c13fa2615d6a337e6597d85e7c97e",
+      "previous_png_sha256": "67a56ffd5e9a56de1ab9f598ec1a90b16efbd90a4e60e8d84b3f25a02fe4509a"
+    },
+    "saori_dress": {
+      "student_id": "saori_dress",
+      "address": "uis/01_common/01_character/student_portrait_ch0259",
+      "pixel_sha256": "cee9a69db92713d6498d2de24f36488dc3423b0602db0888c8e12b9fc2f2cd69",
+      "previous_png_sha256": "14dc88540a8be5a175e4bd21d96ff16e688193bfa59fdb4d1b21b276b43d6879"
+    },
+    "saori_swimsuit": {
+      "student_id": "saori_swimsuit",
+      "address": "uis/01_common/01_character/student_portrait_ch0266",
+      "pixel_sha256": "b0ac2c93766bc7bf92c09bf01fdc0c07aba134545729bd318916f6cf72befcde",
+      "previous_png_sha256": "1650c47ac31e8b229ae47eecdb00c027b38d1071d942832bb3773f9456297eac"
+    },
+    "saten_ruiko": {
+      "student_id": "saten_ruiko",
+      "address": "uis/01_common/01_character/student_portrait_ch9996",
+      "pixel_sha256": "b4c72b8de3c33bcf83b5046c91d94fcb1d2ef83cece545435ff28286ac14464b",
+      "previous_png_sha256": "35f87793b1488fad37adf6abb08e30a6e9de3d94ae9f1894a00a30ffa6e01989"
+    },
+    "satsuki": {
+      "student_id": "satsuki",
+      "address": "uis/01_common/01_character/student_portrait_ch0080",
+      "pixel_sha256": "fd2c9b82e3b964de499e93cdf6b44cae928cef2c54ccc1acee7c7eec368dfd9d",
+      "previous_png_sha256": "dc0c7a5a8c7507373484074f222d84017156637ae1b7babc87a2d65813b21dae"
+    },
+    "satsuki_swimsuit": {
+      "student_id": "satsuki_swimsuit",
+      "address": "uis/01_common/01_character/student_portrait_ch0345",
+      "pixel_sha256": "afa9dcbc26c1a643eb3f9524aa2a4d4cf531a493cdb4f2d4eb7ba0ecdc2b830a",
+      "previous_png_sha256": "8a320b1f336c8c5545a92f7339e0f742e7c03dfd8ed42f3c0d44b09d4822c93d"
+    },
+    "saya": {
+      "student_id": "saya",
+      "address": "uis/01_common/01_character/student_portrait_saya",
+      "pixel_sha256": "c90208cb5d1b36de27d9de51aae74376a2381cf60c9eb6da7824df9ee5dcd4cc",
+      "previous_png_sha256": "d477ef484ad18622437b34bc80c0aad629f0d1c3100319cc39f39ced5c02c379"
+    },
+    "saya_casual": {
+      "student_id": "saya_casual",
+      "address": "uis/01_common/01_character/student_portrait_saya_casual",
+      "pixel_sha256": "b9258809d8fa10436f8b21e5407f1623044842dda3acf5158add5bcdf30c5ed8",
+      "previous_png_sha256": "faeba63dcca75c5f7f9841bc299e6b87e374f23eb23c1e41bdb98edc861dbf79"
+    },
+    "seia": {
+      "student_id": "seia",
+      "address": "uis/01_common/01_character/student_portrait_ch0070",
+      "pixel_sha256": "d822ccfccfd886c5a31d80bde5346eb15cd68fe325a5a18ceb946730cc7de7c5",
+      "previous_png_sha256": "bfca1e2b636452e55b7b64b687dd54748c6c9d198fd8b0731d7333ff74f5a6a5"
+    },
+    "seia_swimsuit": {
+      "student_id": "seia_swimsuit",
+      "address": "uis/01_common/01_character/student_portrait_ch0295",
+      "pixel_sha256": "705536a8c0f2d82e3c4ea086f2f100d6d252ee26f79da78e454277e1ad6bcfb2",
+      "previous_png_sha256": "e7a254f76f515f8275f4cf7a7f8344325d3451c45451af733114e62af2903f15"
+    },
+    "sena": {
+      "student_id": "sena",
+      "address": "uis/01_common/01_character/student_portrait_sena",
+      "pixel_sha256": "d05d46997894237963c00dd4a30943324f42d279412f63a0362208dca7fc2589",
+      "previous_png_sha256": "8a4af7cb7894a86ad2c374bf570cf59ee1263dc10831a9dd635864d53373eda7"
+    },
+    "sena_casual": {
+      "student_id": "sena_casual",
+      "address": "uis/01_common/01_character/student_portrait_ch0082",
+      "pixel_sha256": "d5ef9b1d0b44b876c7d90ac53e14882673a404dc468c53f5b288b23af23089da",
+      "previous_png_sha256": "9f1031d2c74f4dc0ff1aeb58e130ebdbbc1239a97288b3148ce48847c4b5a98d"
+    },
+    "serika": {
+      "student_id": "serika",
+      "address": "uis/01_common/01_character/student_portrait_serika",
+      "pixel_sha256": "e1f3026228ebc328693ff345a8f77d600735b95a675aab9fec1dd727907a5bba",
+      "previous_png_sha256": "eccda94e106f3bc93ae8eb39ad148f895159e8bdf597198a3cdb1d60ce2a19d9"
+    },
+    "serika_new_year": {
+      "student_id": "serika_new_year",
+      "address": "uis/01_common/01_character/student_portrait_serika_newyear",
+      "pixel_sha256": "f6b05f963c022c8f36cef13b38c90efc764fb46b3d2f18902c4d50b6f72a07e2",
+      "previous_png_sha256": "2ec6ac73b13e6669170f5a69d12606f7fa3f851ad5de61585b853f299bd3a897"
+    },
+    "serika_swimsuit": {
+      "student_id": "serika_swimsuit",
+      "address": "uis/01_common/01_character/student_portrait_ch0189",
+      "pixel_sha256": "8a9e4937ad5789a30eb99015ac11b3d6b27026cb7c2d005668199e98caf1ccc0",
+      "previous_png_sha256": "a71c9417c93758265f6ca626b77d7371056d39870176f96fef694e54446ad625"
+    },
+    "serina": {
+      "student_id": "serina",
+      "address": "uis/01_common/01_character/student_portrait_serina",
+      "pixel_sha256": "f62a247b7056254dd13a3c269539aaa3a19a41a16a6a5d9ad8c548bfa775a444",
+      "previous_png_sha256": "c5495d2709f21791d3b217bfc46c3cf62190b875e61c415d628f0d45a7f10863"
+    },
+    "serina_christmas": {
+      "student_id": "serina_christmas",
+      "address": "uis/01_common/01_character/student_portrait_ch0194",
+      "pixel_sha256": "e0806404f9f5b64f35b0cde3367de5e66fe804c2128e2073f23aea624134583d",
+      "previous_png_sha256": "9bcc76d6e6cedbfc69e6e8209c8feed4edd11747360522eb211eca648e760b93"
+    },
+    "shigure": {
+      "student_id": "shigure",
+      "address": "uis/01_common/01_character/student_portrait_shigure",
+      "pixel_sha256": "11c3c8082d55b0838df14f58b19dbdfdf975673bc92a1ba67351bb11b45d7243",
+      "previous_png_sha256": "bd44649e6d1ba15db6e717dd20a009e030d3f380fadb6c486a83fa514d03f2d8"
+    },
+    "shigure_hot_springs": {
+      "student_id": "shigure_hot_springs",
+      "address": "uis/01_common/01_character/student_portrait_ch0123",
+      "pixel_sha256": "680f2d30312bd94e4fa24867ed6272c5f3101449920ad141c7175a16b7e90d20",
+      "previous_png_sha256": "87235f043d090e18ee58d838d25651564552706254868558299645339b3b6bde"
+    },
+    "shimiko": {
+      "student_id": "shimiko",
+      "address": "uis/01_common/01_character/student_portrait_shimiko",
+      "pixel_sha256": "118803b7f04cc5306b52fe64531bc82e11146007b20de552e75a124fc77312fc",
+      "previous_png_sha256": "0a7c13cc831b442237271be21a5e10206e2f07cb4119af1d7e43d19ab2334901"
+    },
+    "shiroko": {
+      "student_id": "shiroko",
+      "address": "uis/01_common/01_character/student_portrait_shiroko",
+      "pixel_sha256": "76bcab2dacae323e816b516cdaf50324f42e26b682e44b9b4c4f9a84ac63b7d9",
+      "previous_png_sha256": "b51db4a26bf7e946a41b2b88df4a5dc0ed50dc8745df9210a03aecd3a8eab8e6"
+    },
+    "shiroko_riding": {
+      "student_id": "shiroko_riding",
+      "address": "uis/01_common/01_character/student_portrait_shiroko_ridingsuit",
+      "pixel_sha256": "42ad956518a1547b6e4c4dc934f825c315fcdb0b8242cdef67ae91edba582afc",
+      "previous_png_sha256": "a2422a0b696c4053731f3ff766f2c1ccc50c947b334d69f3a1b8820f532eb9ef"
+    },
+    "shiroko_swimsuit": {
+      "student_id": "shiroko_swimsuit",
+      "address": "uis/01_common/01_character/student_portrait_ch0188",
+      "pixel_sha256": "bc905809e575dd6a1b00713260e33ffb842b7e949d7a767c1157256f8af0e819",
+      "previous_png_sha256": "9652cdc89cb4907fac866688dd401a1baa4fc1e8621ccabebcb9d96524fc5554"
+    },
+    "shiroko_terror": {
+      "student_id": "shiroko_terror",
+      "address": "uis/01_common/01_character/student_portrait_ch0263",
+      "pixel_sha256": "ab150d8074f7171265ba6ebc4082b7f99d053dcf64fcae7e4088f73c4a6aa57e",
+      "previous_png_sha256": "9523cf998e80d1cb3d4667827381ffc4ed673024e05d58e7a08b2c08717c162e"
+    },
+    "shizuko": {
+      "student_id": "shizuko",
+      "address": "uis/01_common/01_character/student_portrait_shizuko",
+      "pixel_sha256": "5f5d70e13d8c62773f766dbd3e866eb32c89b9177b38343aa9e7abb24663f9ff",
+      "previous_png_sha256": "0e61287aaf23d2a66c63cfbf40270006bf9655998bbae702d1a1570d45f6e9e0"
+    },
+    "shizuko_swimsuit": {
+      "student_id": "shizuko_swimsuit",
+      "address": "uis/01_common/01_character/student_portrait_ch0180",
+      "pixel_sha256": "3b376d136988576c9341963e56849d11050f11b36d0897145d8d47e95e0b4481",
+      "previous_png_sha256": "51fb36ef96d308c8cf707045308c0c85d2b9eda71954d328adcd8f175bb8aa8d"
+    },
+    "shoukouhou_misaki": {
+      "student_id": "shoukouhou_misaki",
+      "address": "uis/01_common/01_character/student_portrait_ch9997",
+      "pixel_sha256": "859539295651e57b6b412f93e47b57d1f321ae49a786bd2fec1640082a9ec76b",
+      "previous_png_sha256": "b264eb50934ba8bec0d3e94f10028a9a3d654646ab096f644dd88b124aee58e8"
+    },
+    "shun": {
+      "student_id": "shun",
+      "address": "uis/01_common/01_character/student_portrait_shun",
+      "pixel_sha256": "bf7a68c98dcc42766ed786c2727ac243ed72192e6f644edd8d1bd66bd40c843a",
+      "previous_png_sha256": "8364034039aebffa72ce821ef28cc85be289909e834df79d4da3bd28323be3fa"
+    },
+    "shun_kid": {
+      "student_id": "shun_kid",
+      "address": "uis/01_common/01_character/student_portrait_ch0066",
+      "pixel_sha256": "426b1205350ab45a84de65e15baf4945c0df1265cbff782c73732380431eb55e",
+      "previous_png_sha256": "5a2cebd12231444608b17c88b3058530f6766da0064ff7ca6abeaa53d97c3efb"
+    },
+    "shun_swimsuit": {
+      "student_id": "shun_swimsuit",
+      "address": "uis/01_common/01_character/student_portrait_ch0355",
+      "pixel_sha256": "888258f96ec251f1ba163d32ba3edc348e8a25239bc3bdc8e77bfece9c11dbe1",
+      "previous_png_sha256": "5c1a942791ae91ff8e656bd724b3c587397b90120731a50c7ff0eb8643d7793f"
+    },
+    "shun_swimsuit_1": {
+      "student_id": "shun_swimsuit",
+      "address": "uis/01_common/01_character/student_portrait_ch0355_02",
+      "pixel_sha256": "a0fca0e704e25f05a1908b235285342d144e44796139d87f6264d3993d4571ba",
+      "previous_png_sha256": "be551cf7a954e6d7d6a2291981e603a5570d9502cd5fd555a8afcf21ff836c3c"
+    },
+    "subaru": {
+      "student_id": "subaru",
+      "address": "uis/01_common/01_character/student_portrait_ch0309",
+      "pixel_sha256": "0ce029417d955fd6a3a9e2285cf943cf479d6dadd856ff018cecbaf7ddfaba51",
+      "previous_png_sha256": "b3eeea867d00fd92620dd93353240caef5010a86e4e356c932e9267d631a8728"
+    },
+    "sumire": {
+      "student_id": "sumire",
+      "address": "uis/01_common/01_character/student_portrait_sumire",
+      "pixel_sha256": "a3360d8ca6fbef0b3561c28e9cf46ee4cc890b1b32c64378e42e973f1ff98caf",
+      "previous_png_sha256": "190158052c504e24b53f023ec0e53024534063668e776dc12a51de99b255c968"
+    },
+    "sumire_part_timer": {
+      "student_id": "sumire_part_timer",
+      "address": "uis/01_common/01_character/student_portrait_ch0287",
+      "pixel_sha256": "1f83fbb5d60bc34d3fefba8e788ee558039b69f8ac5db171e6e5a0f6914b8fd8",
+      "previous_png_sha256": "fa2e56cdf64a1db3c4099770c9f558609a07ee6bfe1dadad7891768f9d6e702e"
+    },
+    "suzumi": {
+      "student_id": "suzumi",
+      "address": "uis/01_common/01_character/student_portrait_suzumi",
+      "pixel_sha256": "6fc8da0a32d66fe2b06b8b0d58b939535a0890dcb9392c38e0d6433e6932a571",
+      "previous_png_sha256": "c06c0bbe9ed78c72c2e60be951d19127de041df5bc67bc9507b8e6c04eb712d2"
+    },
+    "suzumi_magical": {
+      "student_id": "suzumi_magical",
+      "address": "uis/01_common/01_character/student_portrait_ch0325",
+      "pixel_sha256": "9c26201a93a135e9431200f6fd7d05d91163576b7126237c0f756292570c7a69",
+      "previous_png_sha256": "fae1b62bd0247a6998cc07af6e9750a4d9cb57dd2cf5fb93887b4282ba863242"
+    },
+    "takane": {
+      "student_id": "takane",
+      "address": "uis/01_common/01_character/student_portrait_ch0229",
+      "pixel_sha256": "22488fd3a24686fce794a86dba6b5b1d02934fd52e3406547a31dce946cfbd30",
+      "previous_png_sha256": "ec051d7113ec9fb99409062f25aed8048435bdaba807520dabab71f7df3f35ca"
+    },
+    "toki": {
+      "student_id": "toki",
+      "address": "uis/01_common/01_character/student_portrait_ch0187",
+      "pixel_sha256": "0df984c47cfb6061e639eebb4287acf01adfb1670c827076f46e87783e74cec1",
+      "previous_png_sha256": "a0baf2ae1b0d1cfd984432881cd5bbc5c28700f5c8b709f05c589098ca2bd818"
+    },
+    "toki_battle": {
+      "student_id": "toki_battle",
+      "address": "uis/01_common/01_character/student_portrait_ch0333",
+      "pixel_sha256": "e77302eb628baee442b0943123319e8f4f1a5b38eb61de6135a6d55879afcf0b",
+      "previous_png_sha256": "2ad35e31d2ae691b3b1a827edecab0d28e179682deccc3497602ae7618228a39"
+    },
+    "toki_bunny_girl": {
+      "student_id": "toki_bunny_girl",
+      "address": "uis/01_common/01_character/student_portrait_ch0211",
+      "pixel_sha256": "44b01e2d31341afa43b3a80325d05de8b3c0dd3521d7da421001e9679fc0ba0e",
+      "previous_png_sha256": "8936e0539826bac036a00548861bff4ea27b4f4e3cda26fdb6191c7a0f2da966"
+    },
+    "tomoe": {
+      "student_id": "tomoe",
+      "address": "uis/01_common/01_character/student_portrait_tomoe",
+      "pixel_sha256": "9c86a2f11ab9db4fa2e8f3e8b51c784865266d10f0b3ee4493e11fa75d3649f8",
+      "previous_png_sha256": "8b028e43dae6538ea4137f366cd2835622f7cb1b77882ae58bab689fe0eccf28"
+    },
+    "tomoe_qipao": {
+      "student_id": "tomoe_qipao",
+      "address": "uis/01_common/01_character/student_portrait_ch0271",
+      "pixel_sha256": "3b0a9326d0509a1364ba51bb746c0467eb5797c26161682ce0ae50f042fbe790",
+      "previous_png_sha256": "24c4b1f3f93c6768517ad1cf0595f2da54138cb5fa1d1164a50300a65fb573a9"
+    },
+    "tsubaki": {
+      "student_id": "tsubaki",
+      "address": "uis/01_common/01_character/student_portrait_tsubaki",
+      "pixel_sha256": "7c1bf73a2798953e52c59a0b6b1a3c8026561fc1fb5e7a0b8d2626613e9cf28b",
+      "previous_png_sha256": "6caef0b784e77e99346f36a652f46905d68a44114dc7b774e23788bff70ef0fc"
+    },
+    "tsubaki_guide": {
+      "student_id": "tsubaki_guide",
+      "address": "uis/01_common/01_character/student_portrait_ch0255",
+      "pixel_sha256": "da693d43926498e9ad5c65e7ea8d7dc9e611ae3cd6fd8b6b080559f9c188a577",
+      "previous_png_sha256": "daa6a2feced6319471291818084809c3117016aa24cb67cfc9eef42e0d6f015d"
+    },
+    "tsukuyo": {
+      "student_id": "tsukuyo",
+      "address": "uis/01_common/01_character/student_portrait_ch0114",
+      "pixel_sha256": "2eabb4f18cc1cd1bc83dfd63faf6c65463b34ae57305d10dbd714e04c9e78d5b",
+      "previous_png_sha256": "582a87440888d74c2d576c090601ae91760461302974a0b721705d73203e1420"
+    },
+    "tsukuyo_dress": {
+      "student_id": "tsukuyo_dress",
+      "address": "uis/01_common/01_character/student_portrait_ch0297",
+      "pixel_sha256": "afc340b9064b4008785f633d4fbde9e37bc6a8322809f6845e242c3b68d335bc",
+      "previous_png_sha256": "6cbbcfb2cba0d2d4c5b0db77efd2dccaae107de32970fb9d6ccd6d4ae95dc507"
+    },
+    "tsurugi": {
+      "student_id": "tsurugi",
+      "address": "uis/01_common/01_character/student_portrait_tsurugi",
+      "pixel_sha256": "04f8c791b9404c1a9e5d658bfa130df319afb1d7f66562eeba9fca3cccacd4c9",
+      "previous_png_sha256": "683befe3410ff58433a5351fb0f4947c7ccb32b00fcc0f3bce465199ff038e13"
+    },
+    "tsurugi_swimsuit": {
+      "student_id": "tsurugi_swimsuit",
+      "address": "uis/01_common/01_character/student_portrait_ch0060",
+      "pixel_sha256": "b66f4671d25a5af532535c64871992a647f31ac7251e7bb64dbda0a10d5d4ec3",
+      "previous_png_sha256": "0f6baa6046aba930db68851c0951499add2dfe54c889f683359e98ab11d6d3ac"
+    },
+    "ui": {
+      "student_id": "ui",
+      "address": "uis/01_common/01_character/student_portrait_ch0169",
+      "pixel_sha256": "30160f7122eddf3ddd59efbcf35f0d2b8895c1c9db00160207e2106a1205f5eb",
+      "previous_png_sha256": "631cb395f1988c70d547ff19503c05a0c785526b6effcdeef25f0ad722fb154b"
+    },
+    "ui_swimsuit": {
+      "student_id": "ui_swimsuit",
+      "address": "uis/01_common/01_character/student_portrait_ch0204",
+      "pixel_sha256": "fa6dbe28ff2c985aeca4e8f0fc145cec5b45645c798589d819e8027fd2b85b59",
+      "previous_png_sha256": "92d6aaf9a105fcaa31e1c6829304893815d055b2c1d18b8a5a30c06e3b51d82d"
+    },
+    "umika": {
+      "student_id": "umika",
+      "address": "uis/01_common/01_character/student_portrait_ch0110",
+      "pixel_sha256": "23fbe1af78cb1eed16cbc4825c52e92ede01df6f507d760c0b2e5ab4a3d5d8d7",
+      "previous_png_sha256": "a112eb665f938454cdceef8d8e4b79aa71a9be76a7eddc38dec02a193c74d3ee"
+    },
+    "utaha": {
+      "student_id": "utaha",
+      "address": "uis/01_common/01_character/student_portrait_utaha",
+      "pixel_sha256": "6c65e5ad4f424e98480b64c6271259e9513fd7057cd406c156bb718a4874ac1f",
+      "previous_png_sha256": "3f3f779dacb5506348a6d508f5455141e8f6bf4c93f61903699c1344adbccdb5"
+    },
+    "utaha_cheerleader": {
+      "student_id": "utaha_cheerleader",
+      "address": "uis/01_common/01_character/student_portrait_ch0182",
+      "pixel_sha256": "02222d821561296fff37d1b009b9a671d321db2b1e4f4befd1e2a9037a00f32c",
+      "previous_png_sha256": "a96ceaedeb57963a3caaf4ac6903d39f04eb183c39d4852a12fa59d3bf570f69"
+    },
+    "wakamo": {
+      "student_id": "wakamo",
+      "address": "uis/01_common/01_character/student_portrait_wakamo",
+      "pixel_sha256": "ec62d36b72a87e6a856d729c3afba772fd8a2f13e67e2356bbe9a69940689ed7",
+      "previous_png_sha256": "48ee6139c522f0d02d3887f85cc613e7791106e90385276fb529c73f7bd9de50"
+    },
+    "wakamo_swimsuit": {
+      "student_id": "wakamo_swimsuit",
+      "address": "uis/01_common/01_character/student_portrait_ch0175",
+      "pixel_sha256": "0f65c7a48467cea98d3ad1e2d449c186b1954a82bc33a2fd779e7b9e05c76a69",
+      "previous_png_sha256": "f024966e86e7b718050f32f9afbe3ef2b07c4bb7e1f883db2e42134cbda5a1c8"
+    },
+    "yakumo": {
+      "student_id": "yakumo",
+      "address": "uis/01_common/01_character/student_portrait_ch0228",
+      "pixel_sha256": "13eb5f0416fe69560f6c536eec820d9619b53695ba438e8cff1ca9dbaf702f16",
+      "previous_png_sha256": "bd3db02c9073c679b2cfd0e73edc2e2f02310bb09ffd8d7187d82763c170a152"
+    },
+    "yoshimi": {
+      "student_id": "yoshimi",
+      "address": "uis/01_common/01_character/student_portrait_yoshimi",
+      "pixel_sha256": "4ea85b79bd3f33df195dfb545183af225432c49d5e5079f4c12216dea3d31f18",
+      "previous_png_sha256": "3c2319a093272f35a252574594762676c3802ada8e8670c669c7a40e328f3ee9"
+    },
+    "yoshimi_band": {
+      "student_id": "yoshimi_band",
+      "address": "uis/01_common/01_character/student_portrait_ch0220",
+      "pixel_sha256": "d5aae3674ceac86eded5ee60b17a7506b757fef982d7deb1972dc0f27da0224b",
+      "previous_png_sha256": "3e795474feb37b398729768b1ea90a0fc73d8ffe58d2a9e2c43989ed7590b66c"
+    },
+    "yukari": {
+      "student_id": "yukari",
+      "address": "uis/01_common/01_character/student_portrait_ch0161",
+      "pixel_sha256": "74ffbd25c5275e8275e77cec0d803ada3527b7b688b6f199ea6caf42bc571cb6",
+      "previous_png_sha256": "795911e7d0cf8d957f6538312044375850c01119a63353563e132ec9dedd22ef"
+    },
+    "yukari_swimsuit": {
+      "student_id": "yukari_swimsuit",
+      "address": "uis/01_common/01_character/student_portrait_ch0301",
+      "pixel_sha256": "0f767f9e484c6601628240e75f249a1d14c6c01842b804f9d5b134d9a98ffd18",
+      "previous_png_sha256": "4b3760a47e3f83fe5900e406d1cccdfb43df8496bc6140c0bd8768c3868dc272"
+    },
+    "yuuka": {
+      "student_id": "yuuka",
+      "address": "uis/01_common/01_character/student_portrait_yuuka",
+      "pixel_sha256": "4416680762254db1f930629e5247f371424f9526d627fe93ad18ad9cf1ccd98f",
+      "previous_png_sha256": "00558b4faa81e7ea869513ea2bc26a2b392e6ab0c1b9e30d22e7f99a57390d06"
+    },
+    "yuuka_pajama": {
+      "student_id": "yuuka_pajama",
+      "address": "uis/01_common/01_character/student_portrait_ch0284",
+      "pixel_sha256": "3302355cbb0d42d89476295eaa697b1ca518c16b8c96e1db4d516fa25392c5ca",
+      "previous_png_sha256": "e97e50907860c6386d0ec24c6909f11e1a56b9e90209ff94229f731bf6b636b4"
+    },
+    "yuuka_sportswear": {
+      "student_id": "yuuka_sportswear",
+      "address": "uis/01_common/01_character/student_portrait_ch0184",
+      "pixel_sha256": "25b5d275c5c731c0a93feb33ded601bdc344081a75111d9dbb469ce9f37c8057",
+      "previous_png_sha256": "8c12fe1d0ba8262f5d973ef8747920ae65f35bb0ededc4171d64508e3a48e40b"
+    },
+    "yuzu": {
+      "student_id": "yuzu",
+      "address": "uis/01_common/01_character/student_portrait_yuzu",
+      "pixel_sha256": "e9f9cc02e87f3d88372b0107c36426c28983d7a39d554b753f325bb9f490eaef",
+      "previous_png_sha256": "24061c02b57c9f44716a8b13f3cf5b06c78569e1e27828d246db51d5629791da"
+    },
+    "yuzu_battle": {
+      "student_id": "yuzu_battle",
+      "address": "uis/01_common/01_character/student_portrait_ch0336",
+      "pixel_sha256": "61b1a15e572a6332e205fe25b1a1c3e84fc2624ec90a18f4dd46993f5a213005",
+      "previous_png_sha256": "4233685218a60749e0cfe5e3410d80f77c221a99f87f7a598edd5489155a88a7"
+    },
+    "yuzu_maid": {
+      "student_id": "yuzu_maid",
+      "address": "uis/01_common/01_character/student_portrait_ch0203",
+      "pixel_sha256": "6276353998146718009236d0ad1f37a556f7648e52395942bfffcd653fccfba8",
+      "previous_png_sha256": "bf9cf027eabf3947b0860451745afc72a00668cf25e19c7d8a7d6ea272ad9e91"
+    }
+  },
+  "registration_order": [
+    "airi",
+    "airi_band",
+    "akane",
+    "akane_bunny_girl",
+    "akane_school_uniform",
+    "akari",
+    "akari_new_year",
+    "ako",
+    "ako_dress",
+    "aoba",
+    "aris",
+    "aris_battle",
+    "aris_maid",
+    "aru",
+    "aru_dress",
+    "aru_new_year",
+    "asuna",
+    "asuna_bunny_girl",
+    "asuna_school_uniform",
+    "atsuko",
+    "atsuko_swimsuit",
+    "ayane",
+    "ayane_swimsuit",
+    "azusa",
+    "azusa_swimsuit",
+    "cherino",
+    "cherino_hot_springs",
+    "chiaki",
+    "chihiro",
+    "chinatsu",
+    "chinatsu_hot_springs",
+    "chise",
+    "chise_swimsuit",
+    "eimi",
+    "eimi_battle",
+    "eimi_swimsuit",
+    "eri",
+    "erika",
+    "fubuki",
+    "fubuki_swimsuit",
+    "fuuka",
+    "fuuka_new_year",
+    "fuyu",
+    "hanae",
+    "hanae_christmas",
+    "hanako",
+    "hanako_swimsuit",
+    "hare",
+    "hare_camping",
+    "haruka",
+    "haruka_dress",
+    "haruka_new_year",
+    "haruna",
+    "haruna_new_year",
+    "haruna_sportswear",
+    "hasumi",
+    "hasumi_sportswear",
+    "hasumi_swimsuit",
+    "hatsune_miku",
+    "hibiki",
+    "hibiki_cheerleader",
+    "hifumi",
+    "hifumi_swimsuit",
+    "hikari",
+    "himari",
+    "himari_battle",
+    "hina",
+    "hina_dress",
+    "hina_swimsuit",
+    "hinata",
+    "hinata_swimsuit",
+    "hiyori",
+    "hiyori_swimsuit",
+    "hoshino",
+    "hoshino_battle",
+    "hoshino_battle_1",
+    "hoshino_swimsuit",
+    "ibuki",
+    "ichika",
+    "ichika_swimsuit",
+    "iori",
+    "iori_swimsuit",
+    "iroha",
+    "izumi",
+    "izumi_new_year",
+    "izumi_swimsuit",
+    "izuna",
+    "izuna_swimsuit",
+    "junko",
+    "junko_new_year",
+    "juri",
+    "juri_part_timer",
+    "kaede",
+    "kaho",
+    "kanna",
+    "kanna_swimsuit",
+    "kanoe",
+    "karin",
+    "karin_bunny_girl",
+    "karin_school_uniform",
+    "kasumi",
+    "kayoko",
+    "kayoko_dress",
+    "kayoko_new_year",
+    "kazusa",
+    "kazusa_band",
+    "kei",
+    "kikyou",
+    "kikyou_swimsuit",
+    "kirara",
+    "kirino",
+    "kirino_swimsuit",
+    "kisaki",
+    "kisaki_swimsuit",
+    "koharu",
+    "koharu_swimsuit",
+    "kokona",
+    "konoka",
+    "kotama",
+    "kotama_camping",
+    "kotori",
+    "kotori_cheerleader",
+    "koyuki",
+    "koyuki_pajama",
+    "kurumi",
+    "maki",
+    "maki_camping",
+    "makoto",
+    "mari",
+    "mari_idol",
+    "mari_sportswear",
+    "marina",
+    "marina_qipao",
+    "mashiro",
+    "mashiro_swimsuit",
+    "megu",
+    "meru",
+    "michiru",
+    "michiru_dress",
+    "midori",
+    "midori_maid",
+    "mika",
+    "mika_swimsuit",
+    "mimori",
+    "mimori_swimsuit",
+    "mina",
+    "mine",
+    "mine_idol",
+    "minori",
+    "misaka_mikoto",
+    "misaki",
+    "misaki_swimsuit",
+    "miyako",
+    "miyako_swimsuit",
+    "miyo",
+    "miyu",
+    "miyu_swimsuit",
+    "moe",
+    "moe_swimsuit",
+    "momiji",
+    "momoi",
+    "momoi_maid",
+    "mutsuki",
+    "mutsuki_dress",
+    "mutsuki_new_year",
+    "nagisa",
+    "nagisa_swimsuit",
+    "nagusa",
+    "nagusa_swimsuit",
+    "natsu",
+    "natsu_band",
+    "neru",
+    "neru_bunny_girl",
+    "neru_school_uniform",
+    "niko",
+    "niya",
+    "noa",
+    "noa_pajama",
+    "nodoka",
+    "nodoka_hot_springs",
+    "nonomi",
+    "nonomi_swimsuit",
+    "nozomi",
+    "otogi",
+    "pina",
+    "pina_guide",
+    "rabu",
+    "rei",
+    "reijo",
+    "reisa",
+    "reisa_magical",
+    "rena",
+    "renge",
+    "renge_swimsuit",
+    "rio",
+    "rio_battle",
+    "ritsu",
+    "rumi",
+    "saki",
+    "saki_swimsuit",
+    "sakurako",
+    "sakurako_idol",
+    "saori",
+    "saori_dress",
+    "saori_swimsuit",
+    "saten_ruiko",
+    "satsuki",
+    "saya",
+    "saya_casual",
+    "seia",
+    "seia_swimsuit",
+    "sena",
+    "sena_casual",
+    "serika",
+    "serika_new_year",
+    "serika_swimsuit",
+    "serina",
+    "serina_christmas",
+    "shigure",
+    "shigure_hot_springs",
+    "shimiko",
+    "shiroko",
+    "shiroko_riding",
+    "shiroko_swimsuit",
+    "shiroko_terror",
+    "shizuko",
+    "shizuko_swimsuit",
+    "shoukouhou_misaki",
+    "shun",
+    "shun_kid",
+    "shun_swimsuit",
+    "shun_swimsuit_1",
+    "subaru",
+    "sumire",
+    "sumire_part_timer",
+    "suzumi",
+    "suzumi_magical",
+    "takane",
+    "toki",
+    "toki_battle",
+    "toki_bunny_girl",
+    "tomoe",
+    "tomoe_qipao",
+    "tsubaki",
+    "tsubaki_guide",
+    "tsukuyo",
+    "tsukuyo_dress",
+    "tsurugi",
+    "tsurugi_swimsuit",
+    "ui",
+    "ui_swimsuit",
+    "umika",
+    "utaha",
+    "utaha_cheerleader",
+    "wakamo",
+    "wakamo_swimsuit",
+    "yakumo",
+    "yoshimi",
+    "yoshimi_band",
+    "yukari",
+    "yukari_swimsuit",
+    "yuuka",
+    "yuuka_pajama",
+    "yuuka_sportswear",
+    "yuzu",
+    "yuzu_battle",
+    "yuzu_maid",
+    "chiaki_swimsuit",
+    "ibuki_swimsuit",
+    "iroha_swimsuit",
+    "makoto_swimsuit",
+    "satsuki_swimsuit"
+  ],
+  "legacy": {
+    "templates/tactical_lobby/portraits/eimi.png": {
+      "sha256": "38bcd6280cbb576d89be387c36a639cb368c333080997289d2a2d058f3de54dc",
+      "student_id": "eimi"
+    },
+    "templates/tactical_lobby/portraits/hibiki.png": {
+      "sha256": "21436c2e99bfe243d1842fdebd3dd1b577c7e0d0a4d1b815e32a9d09846a5d56",
+      "student_id": "hibiki"
+    },
+    "templates/tactical_lobby/portraits/hibiki_r3.png": {
+      "sha256": "92d69ddea04e0abefb96ea6ae52bf3b93876a346a125ae8359952c34d15e2a66",
+      "student_id": "hibiki"
+    },
+    "templates/tactical_lobby/portraits/michiru_dress.png": {
+      "sha256": "0ce82c217238e4842b5b402bf5b5cad747491d13341b1ed51886390913025107",
+      "student_id": "michiru_dress"
+    },
+    "templates/tactical_lobby/portraits/michiru_dress_r2.png": {
+      "sha256": "e50952d4268623f23c5d5d62a874f4f12e4681b0f983f152a1eef859f023cb62",
+      "student_id": "michiru_dress"
+    },
+    "templates/tactical_lobby/portraits/michiru_dress_r3.png": {
+      "sha256": "a9b30bc204999adfe22a3319814e27c73bbc719bd86a3214a06848dde768a276",
+      "student_id": "michiru_dress"
+    },
+    "templates/tactical_lobby/portraits/tsubaki.png": {
+      "sha256": "eecfcacfb20b63c3e2e5a350a76fbdf5049c900796982c5addd75d751e63d358",
+      "student_id": "tsubaki"
+    },
+    "templates/tactical_lobby/portraits/tsubaki_r3.png": {
+      "sha256": "cfdd813d54d985bd159a31cd076ea79e70bb5ae93f1e6a5d244267c6b362bcb5",
+      "student_id": "tsubaki"
+    },
+    "templates/tactical_lobby/portraits/yakumo.png": {
+      "sha256": "1ed363b6bacd6a0201f02ad1fa471efc1c589350b8c07b095028413df2b71905",
+      "student_id": "yakumo"
+    }
+  }
+}

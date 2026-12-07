@@ -1,0 +1,1840 @@
+{
+  "version": 1,
+  "synthetic": true,
+  "valid": [
+    {
+      "name": "legacy_absent",
+      "weapon": {
+        "student_star": 5,
+        "state": "weapon_equipped",
+        "status": "ok",
+        "source": "basic_weapon_state_template",
+        "confidence": 0.99,
+        "slots": [],
+        "detail_needed": true,
+        "detail_opened": false,
+        "detail_attempts": 0,
+        "detail_result": "failed",
+        "restore": "basic",
+        "level": null,
+        "star": null
+      }
+    },
+    {
+      "name": "success",
+      "weapon": {
+        "student_star": 5,
+        "state": "weapon_equipped",
+        "status": "ok",
+        "source": "basic_weapon_state_template",
+        "confidence": 0.99,
+        "slots": [],
+        "detail_needed": true,
+        "detail_opened": true,
+        "detail_attempts": 1,
+        "detail_result": "confirmed",
+        "restore": "basic",
+        "level": {
+          "value": 50,
+          "status": "ok",
+          "source": "weapon_menu_level_template",
+          "confidence": 0.99
+        },
+        "star": {
+          "value": 4,
+          "status": "ok",
+          "source": "weapon_menu_star_template",
+          "confidence": 0.99
+        },
+        "panel_trace": {
+          "version": 1,
+          "events": [
+            {
+              "phase": "open",
+              "stage": "capture",
+              "outcome": "returned",
+              "methods": [],
+              "state": null,
+              "scores": null,
+              "thresholds": null,
+              "error": null,
+              "foreground": "game",
+              "elapsed_ms": 12
+            },
+            {
+              "phase": "open",
+              "stage": "open_input",
+              "outcome": "returned",
+              "methods": [
+                "send_input"
+              ],
+              "state": null,
+              "scores": null,
+              "thresholds": null,
+              "error": null,
+              "foreground": "game",
+              "elapsed_ms": 12
+            },
+            {
+              "phase": "read",
+              "stage": "detail_read",
+              "outcome": "returned",
+              "methods": [],
+              "state": null,
+              "scores": null,
+              "thresholds": null,
+              "error": null,
+              "foreground": "game",
+              "elapsed_ms": 12
+            },
+            {
+              "phase": "restore",
+              "stage": "transaction",
+              "outcome": "returned",
+              "methods": [],
+              "state": "basic",
+              "scores": null,
+              "thresholds": null,
+              "error": null,
+              "foreground": "game",
+              "elapsed_ms": 12
+            }
+          ],
+          "truncated": false
+        }
+      }
+    },
+    {
+      "name": "open_unconfirmed",
+      "weapon": {
+        "student_star": 5,
+        "state": "weapon_equipped",
+        "status": "ok",
+        "source": "basic_weapon_state_template",
+        "confidence": 0.99,
+        "slots": [],
+        "detail_needed": true,
+        "detail_opened": false,
+        "detail_attempts": 0,
+        "detail_result": "failed",
+        "restore": "basic",
+        "level": null,
+        "star": null,
+        "panel_trace": {
+          "version": 1,
+          "events": [
+            {
+              "phase": "open",
+              "stage": "menu_check",
+              "outcome": "raised",
+              "methods": [],
+              "state": "basic",
+              "scores": null,
+              "thresholds": null,
+              "error": {
+                "kind": "scanner",
+                "code": "panel_unconfirmed"
+              },
+              "foreground": "game",
+              "elapsed_ms": 12
+            },
+            {
+              "phase": "restore",
+              "stage": "transaction",
+              "outcome": "returned",
+              "methods": [],
+              "state": "basic",
+              "scores": null,
+              "thresholds": null,
+              "error": null,
+              "foreground": "game",
+              "elapsed_ms": 12
+            },
+            {
+              "phase": "open",
+              "stage": "transaction",
+              "outcome": "raised",
+              "methods": [],
+              "state": null,
+              "scores": null,
+              "thresholds": null,
+              "error": {
+                "kind": "scanner",
+                "code": "panel_open_failed"
+              },
+              "foreground": "game",
+              "elapsed_ms": 12
+            }
+          ],
+          "truncated": false
+        }
+      }
+    },
+    {
+      "name": "read_failure",
+      "weapon": {
+        "student_star": 5,
+        "state": "weapon_equipped",
+        "status": "ok",
+        "source": "basic_weapon_state_template",
+        "confidence": 0.99,
+        "slots": [],
+        "detail_needed": true,
+        "detail_opened": false,
+        "detail_attempts": 0,
+        "detail_result": "failed",
+        "restore": "basic",
+        "level": null,
+        "star": null,
+        "panel_trace": {
+          "version": 1,
+          "events": [
+            {
+              "phase": "read",
+              "stage": "detail_read",
+              "outcome": "raised",
+              "methods": [],
+              "state": null,
+              "scores": null,
+              "thresholds": null,
+              "error": {
+                "kind": "value",
+                "code": "unknown"
+              },
+              "foreground": "game",
+              "elapsed_ms": 12
+            }
+          ],
+          "truncated": false
+        }
+      }
+    },
+    {
+      "name": "restore_failure",
+      "weapon": {
+        "student_star": 5,
+        "state": "weapon_equipped",
+        "status": "ok",
+        "source": "basic_weapon_state_template",
+        "confidence": 0.99,
+        "slots": [],
+        "detail_needed": true,
+        "detail_opened": false,
+        "detail_attempts": 0,
+        "detail_result": "failed",
+        "restore": "failed",
+        "level": null,
+        "star": null,
+        "panel_trace": {
+          "version": 1,
+          "events": [
+            {
+              "phase": "restore",
+              "stage": "transaction",
+              "outcome": "raised",
+              "methods": [],
+              "state": null,
+              "scores": null,
+              "thresholds": null,
+              "error": {
+                "kind": "scanner",
+                "code": "panel_restore_failed"
+              },
+              "foreground": "game",
+              "elapsed_ms": 12
+            }
+          ],
+          "truncated": false
+        }
+      }
+    },
+    {
+      "name": "interrupted",
+      "weapon": {
+        "student_star": 5,
+        "state": "weapon_equipped",
+        "status": "ok",
+        "source": "basic_weapon_state_template",
+        "confidence": 0.99,
+        "slots": [],
+        "detail_needed": true,
+        "detail_opened": false,
+        "detail_attempts": 0,
+        "detail_result": "failed",
+        "restore": "unknown",
+        "level": null,
+        "star": null,
+        "panel_trace": {
+          "version": 1,
+          "events": [
+            {
+              "phase": "open",
+              "stage": "open_input",
+              "outcome": "raised",
+              "methods": [
+                "post_message"
+              ],
+              "state": null,
+              "scores": null,
+              "thresholds": null,
+              "error": {
+                "kind": "control",
+                "code": "section_stopped"
+              },
+              "foreground": "planner",
+              "elapsed_ms": 12
+            }
+          ],
+          "truncated": false
+        }
+      }
+    },
+    {
+      "name": "signed_scores",
+      "weapon": {
+        "student_star": 5,
+        "state": "weapon_equipped",
+        "status": "ok",
+        "source": "basic_weapon_state_template",
+        "confidence": 0.99,
+        "slots": [],
+        "detail_needed": true,
+        "detail_opened": false,
+        "detail_attempts": 0,
+        "detail_result": "failed",
+        "restore": "basic",
+        "level": null,
+        "star": null,
+        "panel_trace": {
+          "version": 1,
+          "events": [
+            {
+              "phase": "open",
+              "stage": "menu_check",
+              "outcome": "returned",
+              "methods": [],
+              "state": "unknown",
+              "scores": {
+                "basic": -0.2,
+                "level": -0.2,
+                "star": -0.2,
+                "weapon": -0.2,
+                "equipment": -0.2,
+                "skill": -0.2,
+                "stat": -0.2
+              },
+              "thresholds": {
+                "tab.correlation_floor": 0.5,
+                "title.score": 0.5,
+                "title.margin": 0.5,
+                "title.ambiguous": 0.5,
+                "tab.score": 0.5
+              },
+              "error": null,
+              "foreground": "game",
+              "elapsed_ms": 12
+            }
+          ],
+          "truncated": false
+        }
+      }
+    }
+  ],
+  "invalid": [
+    {
+      "name": "invalid_foreground_0",
+      "weapon": {
+        "student_star": 5,
+        "state": "weapon_equipped",
+        "status": "ok",
+        "source": "basic_weapon_state_template",
+        "confidence": 0.99,
+        "slots": [],
+        "detail_needed": true,
+        "detail_opened": true,
+        "detail_attempts": 1,
+        "detail_result": "confirmed",
+        "restore": "basic",
+        "level": {
+          "value": 50,
+          "status": "ok",
+          "source": "weapon_menu_level_template",
+          "confidence": 0.99
+        },
+        "star": {
+          "value": 4,
+          "status": "ok",
+          "source": "weapon_menu_star_template",
+          "confidence": 0.99
+        },
+        "panel_trace": {
+          "version": 1,
+          "events": [
+            {
+              "phase": "open",
+              "stage": "capture",
+              "outcome": "returned",
+              "methods": [],
+              "state": null,
+              "scores": null,
+              "thresholds": null,
+              "error": null,
+              "foreground": "PRIVATE_TITLE",
+              "elapsed_ms": 12
+            },
+            {
+              "phase": "open",
+              "stage": "open_input",
+              "outcome": "returned",
+              "methods": [
+                "send_input"
+              ],
+              "state": null,
+              "scores": null,
+              "thresholds": null,
+              "error": null,
+              "foreground": "game",
+              "elapsed_ms": 12
+            },
+            {
+              "phase": "read",
+              "stage": "detail_read",
+              "outcome": "returned",
+              "methods": [],
+              "state": null,
+              "scores": null,
+              "thresholds": null,
+              "error": null,
+              "foreground": "game",
+              "elapsed_ms": 12
+            },
+            {
+              "phase": "restore",
+              "stage": "transaction",
+              "outcome": "returned",
+              "methods": [],
+              "state": "basic",
+              "scores": null,
+              "thresholds": null,
+              "error": null,
+              "foreground": "game",
+              "elapsed_ms": 12
+            }
+          ],
+          "truncated": false
+        }
+      }
+    },
+    {
+      "name": "invalid_elapsed_ms_1",
+      "weapon": {
+        "student_star": 5,
+        "state": "weapon_equipped",
+        "status": "ok",
+        "source": "basic_weapon_state_template",
+        "confidence": 0.99,
+        "slots": [],
+        "detail_needed": true,
+        "detail_opened": true,
+        "detail_attempts": 1,
+        "detail_result": "confirmed",
+        "restore": "basic",
+        "level": {
+          "value": 50,
+          "status": "ok",
+          "source": "weapon_menu_level_template",
+          "confidence": 0.99
+        },
+        "star": {
+          "value": 4,
+          "status": "ok",
+          "source": "weapon_menu_star_template",
+          "confidence": 0.99
+        },
+        "panel_trace": {
+          "version": 1,
+          "events": [
+            {
+              "phase": "open",
+              "stage": "capture",
+              "outcome": "returned",
+              "methods": [],
+              "state": null,
+              "scores": null,
+              "thresholds": null,
+              "error": null,
+              "foreground": "game",
+              "elapsed_ms": true
+            },
+            {
+              "phase": "open",
+              "stage": "open_input",
+              "outcome": "returned",
+              "methods": [
+                "send_input"
+              ],
+              "state": null,
+              "scores": null,
+              "thresholds": null,
+              "error": null,
+              "foreground": "game",
+              "elapsed_ms": 12
+            },
+            {
+              "phase": "read",
+              "stage": "detail_read",
+              "outcome": "returned",
+              "methods": [],
+              "state": null,
+              "scores": null,
+              "thresholds": null,
+              "error": null,
+              "foreground": "game",
+              "elapsed_ms": 12
+            },
+            {
+              "phase": "restore",
+              "stage": "transaction",
+              "outcome": "returned",
+              "methods": [],
+              "state": "basic",
+              "scores": null,
+              "thresholds": null,
+              "error": null,
+              "foreground": "game",
+              "elapsed_ms": 12
+            }
+          ],
+          "truncated": false
+        }
+      }
+    },
+    {
+      "name": "invalid_elapsed_ms_2",
+      "weapon": {
+        "student_star": 5,
+        "state": "weapon_equipped",
+        "status": "ok",
+        "source": "basic_weapon_state_template",
+        "confidence": 0.99,
+        "slots": [],
+        "detail_needed": true,
+        "detail_opened": true,
+        "detail_attempts": 1,
+        "detail_result": "confirmed",
+        "restore": "basic",
+        "level": {
+          "value": 50,
+          "status": "ok",
+          "source": "weapon_menu_level_template",
+          "confidence": 0.99
+        },
+        "star": {
+          "value": 4,
+          "status": "ok",
+          "source": "weapon_menu_star_template",
+          "confidence": 0.99
+        },
+        "panel_trace": {
+          "version": 1,
+          "events": [
+            {
+              "phase": "open",
+              "stage": "capture",
+              "outcome": "returned",
+              "methods": [],
+              "state": null,
+              "scores": null,
+              "thresholds": null,
+              "error": null,
+              "foreground": "game",
+              "elapsed_ms": 600001
+            },
+            {
+              "phase": "open",
+              "stage": "open_input",
+              "outcome": "returned",
+              "methods": [
+                "send_input"
+              ],
+              "state": null,
+              "scores": null,
+              "thresholds": null,
+              "error": null,
+              "foreground": "game",
+              "elapsed_ms": 12
+            },
+            {
+              "phase": "read",
+              "stage": "detail_read",
+              "outcome": "returned",
+              "methods": [],
+              "state": null,
+              "scores": null,
+              "thresholds": null,
+              "error": null,
+              "foreground": "game",
+              "elapsed_ms": 12
+            },
+            {
+              "phase": "restore",
+              "stage": "transaction",
+              "outcome": "returned",
+              "methods": [],
+              "state": "basic",
+              "scores": null,
+              "thresholds": null,
+              "error": null,
+              "foreground": "game",
+              "elapsed_ms": 12
+            }
+          ],
+          "truncated": false
+        }
+      }
+    },
+    {
+      "name": "invalid_stage_3",
+      "weapon": {
+        "student_star": 5,
+        "state": "weapon_equipped",
+        "status": "ok",
+        "source": "basic_weapon_state_template",
+        "confidence": 0.99,
+        "slots": [],
+        "detail_needed": true,
+        "detail_opened": true,
+        "detail_attempts": 1,
+        "detail_result": "confirmed",
+        "restore": "basic",
+        "level": {
+          "value": 50,
+          "status": "ok",
+          "source": "weapon_menu_level_template",
+          "confidence": 0.99
+        },
+        "star": {
+          "value": 4,
+          "status": "ok",
+          "source": "weapon_menu_star_template",
+          "confidence": 0.99
+        },
+        "panel_trace": {
+          "version": 1,
+          "events": [
+            {
+              "phase": "open",
+              "stage": "unknown",
+              "outcome": "returned",
+              "methods": [],
+              "state": null,
+              "scores": null,
+              "thresholds": null,
+              "error": null,
+              "foreground": "game",
+              "elapsed_ms": 12
+            },
+            {
+              "phase": "open",
+              "stage": "open_input",
+              "outcome": "returned",
+              "methods": [
+                "send_input"
+              ],
+              "state": null,
+              "scores": null,
+              "thresholds": null,
+              "error": null,
+              "foreground": "game",
+              "elapsed_ms": 12
+            },
+            {
+              "phase": "read",
+              "stage": "detail_read",
+              "outcome": "returned",
+              "methods": [],
+              "state": null,
+              "scores": null,
+              "thresholds": null,
+              "error": null,
+              "foreground": "game",
+              "elapsed_ms": 12
+            },
+            {
+              "phase": "restore",
+              "stage": "transaction",
+              "outcome": "returned",
+              "methods": [],
+              "state": "basic",
+              "scores": null,
+              "thresholds": null,
+              "error": null,
+              "foreground": "game",
+              "elapsed_ms": 12
+            }
+          ],
+          "truncated": false
+        }
+      }
+    },
+    {
+      "name": "invalid_error_4",
+      "weapon": {
+        "student_star": 5,
+        "state": "weapon_equipped",
+        "status": "ok",
+        "source": "basic_weapon_state_template",
+        "confidence": 0.99,
+        "slots": [],
+        "detail_needed": true,
+        "detail_opened": true,
+        "detail_attempts": 1,
+        "detail_result": "confirmed",
+        "restore": "basic",
+        "level": {
+          "value": 50,
+          "status": "ok",
+          "source": "weapon_menu_level_template",
+          "confidence": 0.99
+        },
+        "star": {
+          "value": 4,
+          "status": "ok",
+          "source": "weapon_menu_star_template",
+          "confidence": 0.99
+        },
+        "panel_trace": {
+          "version": 1,
+          "events": [
+            {
+              "phase": "open",
+              "stage": "capture",
+              "outcome": "returned",
+              "methods": [],
+              "state": null,
+              "scores": null,
+              "thresholds": null,
+              "error": {
+                "kind": "value",
+                "code": "panel_open_failed"
+              },
+              "foreground": "game",
+              "elapsed_ms": 12
+            },
+            {
+              "phase": "open",
+              "stage": "open_input",
+              "outcome": "returned",
+              "methods": [
+                "send_input"
+              ],
+              "state": null,
+              "scores": null,
+              "thresholds": null,
+              "error": null,
+              "foreground": "game",
+              "elapsed_ms": 12
+            },
+            {
+              "phase": "read",
+              "stage": "detail_read",
+              "outcome": "returned",
+              "methods": [],
+              "state": null,
+              "scores": null,
+              "thresholds": null,
+              "error": null,
+              "foreground": "game",
+              "elapsed_ms": 12
+            },
+            {
+              "phase": "restore",
+              "stage": "transaction",
+              "outcome": "returned",
+              "methods": [],
+              "state": "basic",
+              "scores": null,
+              "thresholds": null,
+              "error": null,
+              "foreground": "game",
+              "elapsed_ms": 12
+            }
+          ],
+          "truncated": false
+        }
+      }
+    },
+    {
+      "name": "invalid_scores_5",
+      "weapon": {
+        "student_star": 5,
+        "state": "weapon_equipped",
+        "status": "ok",
+        "source": "basic_weapon_state_template",
+        "confidence": 0.99,
+        "slots": [],
+        "detail_needed": true,
+        "detail_opened": true,
+        "detail_attempts": 1,
+        "detail_result": "confirmed",
+        "restore": "basic",
+        "level": {
+          "value": 50,
+          "status": "ok",
+          "source": "weapon_menu_level_template",
+          "confidence": 0.99
+        },
+        "star": {
+          "value": 4,
+          "status": "ok",
+          "source": "weapon_menu_star_template",
+          "confidence": 0.99
+        },
+        "panel_trace": {
+          "version": 1,
+          "events": [
+            {
+              "phase": "open",
+              "stage": "capture",
+              "outcome": "returned",
+              "methods": [],
+              "state": null,
+              "scores": {
+                "weapon": 2
+              },
+              "thresholds": null,
+              "error": null,
+              "foreground": "game",
+              "elapsed_ms": 12
+            },
+            {
+              "phase": "open",
+              "stage": "open_input",
+              "outcome": "returned",
+              "methods": [
+                "send_input"
+              ],
+              "state": null,
+              "scores": null,
+              "thresholds": null,
+              "error": null,
+              "foreground": "game",
+              "elapsed_ms": 12
+            },
+            {
+              "phase": "read",
+              "stage": "detail_read",
+              "outcome": "returned",
+              "methods": [],
+              "state": null,
+              "scores": null,
+              "thresholds": null,
+              "error": null,
+              "foreground": "game",
+              "elapsed_ms": 12
+            },
+            {
+              "phase": "restore",
+              "stage": "transaction",
+              "outcome": "returned",
+              "methods": [],
+              "state": "basic",
+              "scores": null,
+              "thresholds": null,
+              "error": null,
+              "foreground": "game",
+              "elapsed_ms": 12
+            }
+          ],
+          "truncated": false
+        }
+      }
+    },
+    {
+      "name": "raw_message_forbidden",
+      "weapon": {
+        "student_star": 5,
+        "state": "weapon_equipped",
+        "status": "ok",
+        "source": "basic_weapon_state_template",
+        "confidence": 0.99,
+        "slots": [],
+        "detail_needed": true,
+        "detail_opened": true,
+        "detail_attempts": 1,
+        "detail_result": "confirmed",
+        "restore": "basic",
+        "level": {
+          "value": 50,
+          "status": "ok",
+          "source": "weapon_menu_level_template",
+          "confidence": 0.99
+        },
+        "star": {
+          "value": 4,
+          "status": "ok",
+          "source": "weapon_menu_star_template",
+          "confidence": 0.99
+        },
+        "panel_trace": {
+          "version": 1,
+          "events": [
+            {
+              "phase": "open",
+              "stage": "capture",
+              "outcome": "returned",
+              "methods": [],
+              "state": null,
+              "scores": null,
+              "thresholds": null,
+              "error": null,
+              "foreground": "game",
+              "elapsed_ms": 12,
+              "raw_message": "PRIVATE"
+            },
+            {
+              "phase": "open",
+              "stage": "open_input",
+              "outcome": "returned",
+              "methods": [
+                "send_input"
+              ],
+              "state": null,
+              "scores": null,
+              "thresholds": null,
+              "error": null,
+              "foreground": "game",
+              "elapsed_ms": 12
+            },
+            {
+              "phase": "read",
+              "stage": "detail_read",
+              "outcome": "returned",
+              "methods": [],
+              "state": null,
+              "scores": null,
+              "thresholds": null,
+              "error": null,
+              "foreground": "game",
+              "elapsed_ms": 12
+            },
+            {
+              "phase": "restore",
+              "stage": "transaction",
+              "outcome": "returned",
+              "methods": [],
+              "state": "basic",
+              "scores": null,
+              "thresholds": null,
+              "error": null,
+              "foreground": "game",
+              "elapsed_ms": 12
+            }
+          ],
+          "truncated": false
+        }
+      }
+    },
+    {
+      "name": "over_bound",
+      "weapon": {
+        "student_star": 5,
+        "state": "weapon_equipped",
+        "status": "ok",
+        "source": "basic_weapon_state_template",
+        "confidence": 0.99,
+        "slots": [],
+        "detail_needed": true,
+        "detail_opened": true,
+        "detail_attempts": 1,
+        "detail_result": "confirmed",
+        "restore": "basic",
+        "level": {
+          "value": 50,
+          "status": "ok",
+          "source": "weapon_menu_level_template",
+          "confidence": 0.99
+        },
+        "star": {
+          "value": 4,
+          "status": "ok",
+          "source": "weapon_menu_star_template",
+          "confidence": 0.99
+        },
+        "panel_trace": {
+          "version": 1,
+          "events": [
+            {
+              "phase": "open",
+              "stage": "capture",
+              "outcome": "returned",
+              "methods": [],
+              "state": null,
+              "scores": null,
+              "thresholds": null,
+              "error": null,
+              "foreground": "game",
+              "elapsed_ms": 12
+            },
+            {
+              "phase": "open",
+              "stage": "capture",
+              "outcome": "returned",
+              "methods": [],
+              "state": null,
+              "scores": null,
+              "thresholds": null,
+              "error": null,
+              "foreground": "game",
+              "elapsed_ms": 12
+            },
+            {
+              "phase": "open",
+              "stage": "capture",
+              "outcome": "returned",
+              "methods": [],
+              "state": null,
+              "scores": null,
+              "thresholds": null,
+              "error": null,
+              "foreground": "game",
+              "elapsed_ms": 12
+            },
+            {
+              "phase": "open",
+              "stage": "capture",
+              "outcome": "returned",
+              "methods": [],
+              "state": null,
+              "scores": null,
+              "thresholds": null,
+              "error": null,
+              "foreground": "game",
+              "elapsed_ms": 12
+            },
+            {
+              "phase": "open",
+              "stage": "capture",
+              "outcome": "returned",
+              "methods": [],
+              "state": null,
+              "scores": null,
+              "thresholds": null,
+              "error": null,
+              "foreground": "game",
+              "elapsed_ms": 12
+            },
+            {
+              "phase": "open",
+              "stage": "capture",
+              "outcome": "returned",
+              "methods": [],
+              "state": null,
+              "scores": null,
+              "thresholds": null,
+              "error": null,
+              "foreground": "game",
+              "elapsed_ms": 12
+            },
+            {
+              "phase": "open",
+              "stage": "capture",
+              "outcome": "returned",
+              "methods": [],
+              "state": null,
+              "scores": null,
+              "thresholds": null,
+              "error": null,
+              "foreground": "game",
+              "elapsed_ms": 12
+            },
+            {
+              "phase": "open",
+              "stage": "capture",
+              "outcome": "returned",
+              "methods": [],
+              "state": null,
+              "scores": null,
+              "thresholds": null,
+              "error": null,
+              "foreground": "game",
+              "elapsed_ms": 12
+            },
+            {
+              "phase": "open",
+              "stage": "capture",
+              "outcome": "returned",
+              "methods": [],
+              "state": null,
+              "scores": null,
+              "thresholds": null,
+              "error": null,
+              "foreground": "game",
+              "elapsed_ms": 12
+            },
+            {
+              "phase": "open",
+              "stage": "capture",
+              "outcome": "returned",
+              "methods": [],
+              "state": null,
+              "scores": null,
+              "thresholds": null,
+              "error": null,
+              "foreground": "game",
+              "elapsed_ms": 12
+            },
+            {
+              "phase": "open",
+              "stage": "capture",
+              "outcome": "returned",
+              "methods": [],
+              "state": null,
+              "scores": null,
+              "thresholds": null,
+              "error": null,
+              "foreground": "game",
+              "elapsed_ms": 12
+            },
+            {
+              "phase": "open",
+              "stage": "capture",
+              "outcome": "returned",
+              "methods": [],
+              "state": null,
+              "scores": null,
+              "thresholds": null,
+              "error": null,
+              "foreground": "game",
+              "elapsed_ms": 12
+            },
+            {
+              "phase": "open",
+              "stage": "capture",
+              "outcome": "returned",
+              "methods": [],
+              "state": null,
+              "scores": null,
+              "thresholds": null,
+              "error": null,
+              "foreground": "game",
+              "elapsed_ms": 12
+            },
+            {
+              "phase": "open",
+              "stage": "capture",
+              "outcome": "returned",
+              "methods": [],
+              "state": null,
+              "scores": null,
+              "thresholds": null,
+              "error": null,
+              "foreground": "game",
+              "elapsed_ms": 12
+            },
+            {
+              "phase": "open",
+              "stage": "capture",
+              "outcome": "returned",
+              "methods": [],
+              "state": null,
+              "scores": null,
+              "thresholds": null,
+              "error": null,
+              "foreground": "game",
+              "elapsed_ms": 12
+            },
+            {
+              "phase": "open",
+              "stage": "capture",
+              "outcome": "returned",
+              "methods": [],
+              "state": null,
+              "scores": null,
+              "thresholds": null,
+              "error": null,
+              "foreground": "game",
+              "elapsed_ms": 12
+            },
+            {
+              "phase": "open",
+              "stage": "capture",
+              "outcome": "returned",
+              "methods": [],
+              "state": null,
+              "scores": null,
+              "thresholds": null,
+              "error": null,
+              "foreground": "game",
+              "elapsed_ms": 12
+            },
+            {
+              "phase": "open",
+              "stage": "capture",
+              "outcome": "returned",
+              "methods": [],
+              "state": null,
+              "scores": null,
+              "thresholds": null,
+              "error": null,
+              "foreground": "game",
+              "elapsed_ms": 12
+            },
+            {
+              "phase": "open",
+              "stage": "capture",
+              "outcome": "returned",
+              "methods": [],
+              "state": null,
+              "scores": null,
+              "thresholds": null,
+              "error": null,
+              "foreground": "game",
+              "elapsed_ms": 12
+            },
+            {
+              "phase": "open",
+              "stage": "capture",
+              "outcome": "returned",
+              "methods": [],
+              "state": null,
+              "scores": null,
+              "thresholds": null,
+              "error": null,
+              "foreground": "game",
+              "elapsed_ms": 12
+            },
+            {
+              "phase": "open",
+              "stage": "capture",
+              "outcome": "returned",
+              "methods": [],
+              "state": null,
+              "scores": null,
+              "thresholds": null,
+              "error": null,
+              "foreground": "game",
+              "elapsed_ms": 12
+            },
+            {
+              "phase": "open",
+              "stage": "capture",
+              "outcome": "returned",
+              "methods": [],
+              "state": null,
+              "scores": null,
+              "thresholds": null,
+              "error": null,
+              "foreground": "game",
+              "elapsed_ms": 12
+            },
+            {
+              "phase": "open",
+              "stage": "capture",
+              "outcome": "returned",
+              "methods": [],
+              "state": null,
+              "scores": null,
+              "thresholds": null,
+              "error": null,
+              "foreground": "game",
+              "elapsed_ms": 12
+            },
+            {
+              "phase": "open",
+              "stage": "capture",
+              "outcome": "returned",
+              "methods": [],
+              "state": null,
+              "scores": null,
+              "thresholds": null,
+              "error": null,
+              "foreground": "game",
+              "elapsed_ms": 12
+            },
+            {
+              "phase": "open",
+              "stage": "capture",
+              "outcome": "returned",
+              "methods": [],
+              "state": null,
+              "scores": null,
+              "thresholds": null,
+              "error": null,
+              "foreground": "game",
+              "elapsed_ms": 12
+            },
+            {
+              "phase": "open",
+              "stage": "capture",
+              "outcome": "returned",
+              "methods": [],
+              "state": null,
+              "scores": null,
+              "thresholds": null,
+              "error": null,
+              "foreground": "game",
+              "elapsed_ms": 12
+            },
+            {
+              "phase": "open",
+              "stage": "capture",
+              "outcome": "returned",
+              "methods": [],
+              "state": null,
+              "scores": null,
+              "thresholds": null,
+              "error": null,
+              "foreground": "game",
+              "elapsed_ms": 12
+            },
+            {
+              "phase": "open",
+              "stage": "capture",
+              "outcome": "returned",
+              "methods": [],
+              "state": null,
+              "scores": null,
+              "thresholds": null,
+              "error": null,
+              "foreground": "game",
+              "elapsed_ms": 12
+            },
+            {
+              "phase": "open",
+              "stage": "capture",
+              "outcome": "returned",
+              "methods": [],
+              "state": null,
+              "scores": null,
+              "thresholds": null,
+              "error": null,
+              "foreground": "game",
+              "elapsed_ms": 12
+            },
+            {
+              "phase": "open",
+              "stage": "capture",
+              "outcome": "returned",
+              "methods": [],
+              "state": null,
+              "scores": null,
+              "thresholds": null,
+              "error": null,
+              "foreground": "game",
+              "elapsed_ms": 12
+            },
+            {
+              "phase": "open",
+              "stage": "capture",
+              "outcome": "returned",
+              "methods": [],
+              "state": null,
+              "scores": null,
+              "thresholds": null,
+              "error": null,
+              "foreground": "game",
+              "elapsed_ms": 12
+            },
+            {
+              "phase": "open",
+              "stage": "capture",
+              "outcome": "returned",
+              "methods": [],
+              "state": null,
+              "scores": null,
+              "thresholds": null,
+              "error": null,
+              "foreground": "game",
+              "elapsed_ms": 12
+            },
+            {
+              "phase": "open",
+              "stage": "capture",
+              "outcome": "returned",
+              "methods": [],
+              "state": null,
+              "scores": null,
+              "thresholds": null,
+              "error": null,
+              "foreground": "game",
+              "elapsed_ms": 12
+            },
+            {
+              "phase": "open",
+              "stage": "capture",
+              "outcome": "returned",
+              "methods": [],
+              "state": null,
+              "scores": null,
+              "thresholds": null,
+              "error": null,
+              "foreground": "game",
+              "elapsed_ms": 12
+            },
+            {
+              "phase": "open",
+              "stage": "capture",
+              "outcome": "returned",
+              "methods": [],
+              "state": null,
+              "scores": null,
+              "thresholds": null,
+              "error": null,
+              "foreground": "game",
+              "elapsed_ms": 12
+            },
+            {
+              "phase": "open",
+              "stage": "capture",
+              "outcome": "returned",
+              "methods": [],
+              "state": null,
+              "scores": null,
+              "thresholds": null,
+              "error": null,
+              "foreground": "game",
+              "elapsed_ms": 12
+            },
+            {
+              "phase": "open",
+              "stage": "capture",
+              "outcome": "returned",
+              "methods": [],
+              "state": null,
+              "scores": null,
+              "thresholds": null,
+              "error": null,
+              "foreground": "game",
+              "elapsed_ms": 12
+            },
+            {
+              "phase": "open",
+              "stage": "capture",
+              "outcome": "returned",
+              "methods": [],
+              "state": null,
+              "scores": null,
+              "thresholds": null,
+              "error": null,
+              "foreground": "game",
+              "elapsed_ms": 12
+            },
+            {
+              "phase": "open",
+              "stage": "capture",
+              "outcome": "returned",
+              "methods": [],
+              "state": null,
+              "scores": null,
+              "thresholds": null,
+              "error": null,
+              "foreground": "game",
+              "elapsed_ms": 12
+            },
+            {
+              "phase": "open",
+              "stage": "capture",
+              "outcome": "returned",
+              "methods": [],
+              "state": null,
+              "scores": null,
+              "thresholds": null,
+              "error": null,
+              "foreground": "game",
+              "elapsed_ms": 12
+            },
+            {
+              "phase": "open",
+              "stage": "capture",
+              "outcome": "returned",
+              "methods": [],
+              "state": null,
+              "scores": null,
+              "thresholds": null,
+              "error": null,
+              "foreground": "game",
+              "elapsed_ms": 12
+            },
+            {
+              "phase": "open",
+              "stage": "capture",
+              "outcome": "returned",
+              "methods": [],
+              "state": null,
+              "scores": null,
+              "thresholds": null,
+              "error": null,
+              "foreground": "game",
+              "elapsed_ms": 12
+            },
+            {
+              "phase": "open",
+              "stage": "capture",
+              "outcome": "returned",
+              "methods": [],
+              "state": null,
+              "scores": null,
+              "thresholds": null,
+              "error": null,
+              "foreground": "game",
+              "elapsed_ms": 12
+            },
+            {
+              "phase": "open",
+              "stage": "capture",
+              "outcome": "returned",
+              "methods": [],
+              "state": null,
+              "scores": null,
+              "thresholds": null,
+              "error": null,
+              "foreground": "game",
+              "elapsed_ms": 12
+            },
+            {
+              "phase": "open",
+              "stage": "capture",
+              "outcome": "returned",
+              "methods": [],
+              "state": null,
+              "scores": null,
+              "thresholds": null,
+              "error": null,
+              "foreground": "game",
+              "elapsed_ms": 12
+            },
+            {
+              "phase": "open",
+              "stage": "capture",
+              "outcome": "returned",
+              "methods": [],
+              "state": null,
+              "scores": null,
+              "thresholds": null,
+              "error": null,
+              "foreground": "game",
+              "elapsed_ms": 12
+            },
+            {
+              "phase": "open",
+              "stage": "capture",
+              "outcome": "returned",
+              "methods": [],
+              "state": null,
+              "scores": null,
+              "thresholds": null,
+              "error": null,
+              "foreground": "game",
+              "elapsed_ms": 12
+            },
+            {
+              "phase": "open",
+              "stage": "capture",
+              "outcome": "returned",
+              "methods": [],
+              "state": null,
+              "scores": null,
+              "thresholds": null,
+              "error": null,
+              "foreground": "game",
+              "elapsed_ms": 12
+            },
+            {
+              "phase": "open",
+              "stage": "capture",
+              "outcome": "returned",
+              "methods": [],
+              "state": null,
+              "scores": null,
+              "thresholds": null,
+              "error": null,
+              "foreground": "game",
+              "elapsed_ms": 12
+            },
+            {
+              "phase": "open",
+              "stage": "capture",
+              "outcome": "returned",
+              "methods": [],
+              "state": null,
+              "scores": null,
+              "thresholds": null,
+              "error": null,
+              "foreground": "game",
+              "elapsed_ms": 12
+            },
+            {
+              "phase": "open",
+              "stage": "capture",
+              "outcome": "returned",
+              "methods": [],
+              "state": null,
+              "scores": null,
+              "thresholds": null,
+              "error": null,
+              "foreground": "game",
+              "elapsed_ms": 12
+            },
+            {
+              "phase": "open",
+              "stage": "capture",
+              "outcome": "returned",
+              "methods": [],
+              "state": null,
+              "scores": null,
+              "thresholds": null,
+              "error": null,
+              "foreground": "game",
+              "elapsed_ms": 12
+            },
+            {
+              "phase": "open",
+              "stage": "capture",
+              "outcome": "returned",
+              "methods": [],
+              "state": null,
+              "scores": null,
+              "thresholds": null,
+              "error": null,
+              "foreground": "game",
+              "elapsed_ms": 12
+            },
+            {
+              "phase": "open",
+              "stage": "capture",
+              "outcome": "returned",
+              "methods": [],
+              "state": null,
+              "scores": null,
+              "thresholds": null,
+              "error": null,
+              "foreground": "game",
+              "elapsed_ms": 12
+            },
+            {
+              "phase": "open",
+              "stage": "capture",
+              "outcome": "returned",
+              "methods": [],
+              "state": null,
+              "scores": null,
+              "thresholds": null,
+              "error": null,
+              "foreground": "game",
+              "elapsed_ms": 12
+            },
+            {
+              "phase": "open",
+              "stage": "capture",
+              "outcome": "returned",
+              "methods": [],
+              "state": null,
+              "scores": null,
+              "thresholds": null,
+              "error": null,
+              "foreground": "game",
+              "elapsed_ms": 12
+            },
+            {
+              "phase": "open",
+              "stage": "capture",
+              "outcome": "returned",
+              "methods": [],
+              "state": null,
+              "scores": null,
+              "thresholds": null,
+              "error": null,
+              "foreground": "game",
+              "elapsed_ms": 12
+            },
+            {
+              "phase": "open",
+              "stage": "capture",
+              "outcome": "returned",
+              "methods": [],
+              "state": null,
+              "scores": null,
+              "thresholds": null,
+              "error": null,
+              "foreground": "game",
+              "elapsed_ms": 12
+            },
+            {
+              "phase": "open",
+              "stage": "capture",
+              "outcome": "returned",
+              "methods": [],
+              "state": null,
+              "scores": null,
+              "thresholds": null,
+              "error": null,
+              "foreground": "game",
+              "elapsed_ms": 12
+            },
+            {
+              "phase": "open",
+              "stage": "capture",
+              "outcome": "returned",
+              "methods": [],
+              "state": null,
+              "scores": null,
+              "thresholds": null,
+              "error": null,
+              "foreground": "game",
+              "elapsed_ms": 12
+            },
+            {
+              "phase": "open",
+              "stage": "capture",
+              "outcome": "returned",
+              "methods": [],
+              "state": null,
+              "scores": null,
+              "thresholds": null,
+              "error": null,
+              "foreground": "game",
+              "elapsed_ms": 12
+            },
+            {
+              "phase": "open",
+              "stage": "capture",
+              "outcome": "returned",
+              "methods": [],
+              "state": null,
+              "scores": null,
+              "thresholds": null,
+              "error": null,
+              "foreground": "game",
+              "elapsed_ms": 12
+            },
+            {
+              "phase": "open",
+              "stage": "capture",
+              "outcome": "returned",
+              "methods": [],
+              "state": null,
+              "scores": null,
+              "thresholds": null,
+              "error": null,
+              "foreground": "game",
+              "elapsed_ms": 12
+            },
+            {
+              "phase": "open",
+              "stage": "capture",
+              "outcome": "returned",
+              "methods": [],
+              "state": null,
+              "scores": null,
+              "thresholds": null,
+              "error": null,
+              "foreground": "game",
+              "elapsed_ms": 12
+            },
+            {
+              "phase": "open",
+              "stage": "capture",
+              "outcome": "returned",
+              "methods": [],
+              "state": null,
+              "scores": null,
+              "thresholds": null,
+              "error": null,
+              "foreground": "game",
+              "elapsed_ms": 12
+            }
+          ],
+          "truncated": false
+        }
+      }
+    },
+    {
+      "name": "duplicate_method",
+      "weapon": {
+        "student_star": 5,
+        "state": "weapon_equipped",
+        "status": "ok",
+        "source": "basic_weapon_state_template",
+        "confidence": 0.99,
+        "slots": [],
+        "detail_needed": true,
+        "detail_opened": true,
+        "detail_attempts": 1,
+        "detail_result": "confirmed",
+        "restore": "basic",
+        "level": {
+          "value": 50,
+          "status": "ok",
+          "source": "weapon_menu_level_template",
+          "confidence": 0.99
+        },
+        "star": {
+          "value": 4,
+          "status": "ok",
+          "source": "weapon_menu_star_template",
+          "confidence": 0.99
+        },
+        "panel_trace": {
+          "version": 1,
+          "events": [
+            {
+              "phase": "open",
+              "stage": "capture",
+              "outcome": "returned",
+              "methods": [
+                "send_input",
+                "send_input"
+              ],
+              "state": null,
+              "scores": null,
+              "thresholds": null,
+              "error": null,
+              "foreground": "game",
+              "elapsed_ms": 12
+            },
+            {
+              "phase": "open",
+              "stage": "open_input",
+              "outcome": "returned",
+              "methods": [
+                "send_input"
+              ],
+              "state": null,
+              "scores": null,
+              "thresholds": null,
+              "error": null,
+              "foreground": "game",
+              "elapsed_ms": 12
+            },
+            {
+              "phase": "read",
+              "stage": "detail_read",
+              "outcome": "returned",
+              "methods": [],
+              "state": null,
+              "scores": null,
+              "thresholds": null,
+              "error": null,
+              "foreground": "game",
+              "elapsed_ms": 12
+            },
+            {
+              "phase": "restore",
+              "stage": "transaction",
+              "outcome": "returned",
+              "methods": [],
+              "state": "basic",
+              "scores": null,
+              "thresholds": null,
+              "error": null,
+              "foreground": "game",
+              "elapsed_ms": 12
+            }
+          ],
+          "truncated": false
+        }
+      }
+    }
+  ]
+}

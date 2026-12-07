@@ -1,0 +1,3 @@
+# The visible sprite identity table is verified byte-for-byte at runtime.
+.gitattributes text eol=lf
+assets/recognition/spec/native-visible-sprites-v1.json text eol=lf

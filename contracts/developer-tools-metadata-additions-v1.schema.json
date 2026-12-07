@@ -1,0 +1,1297 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ba-planner.local/contracts/developer-tools-metadata-additions-v1.schema.json",
+  "title": "MM JP student additions (wire version 1) - contract revision 1 (MMC M4 landing 2026-11-25: draft 5 as CF accepted it; has_favorite_item is the Korean-server value; R-39 old JP students)",
+  "$comment": "Design: debug/mm_complete_20261117/regen/design.md. A person names each new student when approving (CM 2026-11-23 23:12) by entering the id and the Korean display name (CM 2026-11-24 17:30 ①). Until the regenerated files are installed an approval can be released with hold and given again; once installed it never changes (17:30 ②). Two reads and two writes. Writes go to the review-records file in the user folder (section student_additions, records schema 2); the screen makes them for a person, they are never exposed over MCP (only approvals.get is an MCP tool). An approval is bound to (to_version_id, character_id, CharacterExcel row hash), so it stays checkable after the lock pins the new version; phase says where the student is. Same envelope, ten error types and Page rules as MM A/B and detect-v1; approved contracts are not changed. kr_release (user 2026-11-24 19:39): the Korean server release of the student - a date, released (date unknown) or null; null means JP only, the catalog derives the JP-only display from it. Draft 4 (CF review 2026-11-24, CM 2026-11-25 07:55): reads answer with response_<method> or error; approve and hold answer with response_<method> or error_write, whose Validation always carries details.problems. The screen compares the trimmed input, lower-cased in ASCII only, with whole values only; the backend compares NFC, whitespace-collapsed and trimmed, casefolded values, and its approve or hold result is final (a Validation error with details.problems). Draft 5 (CF review of draft 4, 2026-11-25 E; CM 2026-11-25 12:45): rules.students gives every catalog student in display form for the id_costume_hint label; comparisons stay on taken_ids and taken_display_names. Decoder rules beyond JSON Schema: students_ids_equal_taken_ids - the ids of rules.students are exactly rules.taken_ids; students_ids_unique - no id appears twice in rules.students. Revision 1 (MMC M4, CM 2026-11-25 19:25): words only, no validation change from draft 5. has_favorite_item is the Korean-server value (R-37 ②); the Japanese-server value comes from the client data when the files are regenerated. R-39: without a new version, a pinned-version student the catalog never took (detect reason catalog_gap_only) is a candidate of the pinned version, and its approval binds the pinned version.",
+  "anyOf": [
+    {
+      "$ref": "#/$defs/request_form_get"
+    },
+    {
+      "$ref": "#/$defs/response_form_get"
+    },
+    {
+      "$ref": "#/$defs/request_approvals_get"
+    },
+    {
+      "$ref": "#/$defs/response_approvals_get"
+    },
+    {
+      "$ref": "#/$defs/request_approve"
+    },
+    {
+      "$ref": "#/$defs/response_approve"
+    },
+    {
+      "$ref": "#/$defs/request_hold"
+    },
+    {
+      "$ref": "#/$defs/response_hold"
+    },
+    {
+      "$ref": "#/$defs/error"
+    },
+    {
+      "$ref": "#/$defs/error_write"
+    }
+  ],
+  "$defs": {
+    "sha": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "date_time": {
+      "type": "string",
+      "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])T([01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(\\.\\d+)?Z$"
+    },
+    "short_text": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100,
+      "pattern": "^[^\\x00-\\x1f\\x7f]+$"
+    },
+    "candidate_id": {
+      "type": "string",
+      "maxLength": 128,
+      "pattern": "^cand\\.student\\.[0-9]+$"
+    },
+    "student_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]{1,128}$",
+      "description": "Wire shape only; the stricter rule (id_shape, 2-32) is a problem code so the screen can say why."
+    },
+    "version_id": {
+      "type": "string",
+      "maxLength": 128,
+      "pattern": "^jp-[a-z0-9][a-z0-9._-]*$"
+    },
+    "favorite": {
+      "enum": [
+        "yes",
+        "no"
+      ],
+      "description": "Whether the student has a favorite item (애장품) on the Korean server - the value the planner screens use first (CM 2026-11-25 19:25, R-37 ②). The Japanese-server value is not entered here: it comes from the client data (CharacterGearExcel) when the files are regenerated, and when the two differ the catalog keeps both (has_favorite_item_kr / has_favorite_item_jp)."
+    },
+    "problem_code": {
+      "enum": [
+        "id_shape",
+        "id_machine_form",
+        "id_taken",
+        "id_alias",
+        "id_blocked",
+        "id_costume_only",
+        "id_batch_duplicate",
+        "id_derived_taken",
+        "id_locked",
+        "name_shape",
+        "name_taken",
+        "already_installed",
+        "request_shape"
+      ],
+      "description": "Closed set in table order. request_shape: the request does not follow this contract (a screen fault); the backend reports a bad student_id as id_shape and a bad display_name as name_shape."
+    },
+    "notice_code": {
+      "enum": [
+        "id_costume_hint",
+        "costume_new",
+        "costume_mismatch",
+        "digit_segment"
+      ]
+    },
+    "reason": {
+      "enum": [
+        "lock_unavailable",
+        "store_disconnected",
+        "catalog_unavailable",
+        "no_new_version",
+        "candidate_versions_ambiguous",
+        "source_verification_unavailable",
+        "records_unavailable",
+        "aliases_unavailable",
+        "blocked_standalone_review_pending"
+      ]
+    },
+    "reasons": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/reason"
+      },
+      "maxItems": 9,
+      "uniqueItems": true
+    },
+    "costume": {
+      "type": "object",
+      "properties": {
+        "segment": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(_[a-z0-9]+)*$",
+          "maxLength": 32
+        },
+        "variant": {
+          "$ref": "#/$defs/short_text"
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "segment",
+        "variant",
+        "count"
+      ],
+      "additionalProperties": false
+    },
+    "rules": {
+      "type": "object",
+      "description": "One rule table for the screen check and the backend check (design 2.2). The screen compares the trimmed input, lower-cased in ASCII only, with whole values only; the backend compares NFC, whitespace-collapsed and trimmed, casefolded values, and its approve or hold result is final (a Validation error with details.problems).",
+      "properties": {
+        "id_pattern": {
+          "const": "^[a-z][a-z0-9]*(?:_[a-z0-9]+)*$"
+        },
+        "id_min_length": {
+          "const": 2
+        },
+        "id_max_length": {
+          "const": 32
+        },
+        "machine_pattern": {
+          "const": "^(jp|ch|cand)_[0-9]+$"
+        },
+        "taken_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/student_id"
+          },
+          "maxItems": 4096,
+          "uniqueItems": true
+        },
+        "taken_display_names": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/short_text"
+          },
+          "maxItems": 4096,
+          "description": "Display names of every catalog student, normalized (NFC, whitespace collapsed and trimmed, casefolded) like aliases and blocked.",
+          "uniqueItems": true
+        },
+        "aliases": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "maxItems": 8192,
+          "description": "Aliases of every student, normalized (NFC, whitespace collapsed and trimmed, casefolded)."
+        },
+        "blocked": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 100
+          },
+          "maxItems": 256,
+          "description": "Blocked standalone names: catalog variants plus the CM supplement, normalized (NFC, whitespace collapsed and trimmed, casefolded)."
+        },
+        "blocked_verified": {
+          "type": "boolean",
+          "description": "False while the standalone blocked list waits for its review (reason blocked_standalone_review_pending): the list may still change. Every name in blocked is blocked now, so the screen checks id_blocked with it as given; id_costume_only comes from costumes and does not depend on it. approve checks again with the list of that moment and answers with the A codes."
+        },
+        "costumes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/costume"
+          },
+          "maxItems": 256
+        },
+        "batch_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/student_id"
+          },
+          "maxItems": 512,
+          "uniqueItems": true,
+          "description": "Ids already approved or held with an id for other candidates of the same new version."
+        },
+        "screen_checkable": {
+          "const": [
+            "id_shape",
+            "id_machine_form",
+            "id_taken",
+            "id_alias",
+            "id_blocked",
+            "id_costume_only",
+            "id_batch_duplicate",
+            "name_shape",
+            "name_taken"
+          ],
+          "description": "Problem codes the screen checks itself from this table (CF review C). For the others the screen says the approval checks them; name_shape is checked on the screen for the trimmed length and control characters, the NFC result is the backend's."
+        },
+        "students": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/student_entry"
+          },
+          "maxItems": 4096,
+          "uniqueItems": true,
+          "description": "Every catalog student once (the backend sends them sorted by id; the order has no meaning). The screen compares with taken_ids and taken_display_names and reads this list only to fill the id_costume_hint label: base_id is the part of the typed id before the first underscore when that part is in taken_ids (design 2.2, the same rule as the backend check), base_name and group come from the row of base_id. When group is null the screen uses the label notice_code_group_null.id_costume_hint, which has no group sentence. Decoder rules: students_ids_equal_taken_ids - the ids of rules.students are exactly rules.taken_ids; students_ids_unique - no id appears twice in rules.students."
+        }
+      },
+      "required": [
+        "id_pattern",
+        "id_min_length",
+        "id_max_length",
+        "machine_pattern",
+        "taken_ids",
+        "taken_display_names",
+        "aliases",
+        "blocked",
+        "blocked_verified",
+        "costumes",
+        "batch_ids",
+        "screen_checkable",
+        "students"
+      ],
+      "additionalProperties": false
+    },
+    "helper": {
+      "type": "object",
+      "description": "What lets a person recognise the student (CM 23:12 item 5). No suggested id.",
+      "properties": {
+        "label": {
+          "type": "string",
+          "maxLength": 256
+        },
+        "dev_name": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 256
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "school_raw": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 200
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "school_label": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 100
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "portrait": {
+          "type": "null"
+        }
+      },
+      "required": [
+        "label",
+        "dev_name",
+        "school_raw",
+        "school_label",
+        "portrait"
+      ],
+      "additionalProperties": false
+    },
+    "approval": {
+      "type": "object",
+      "properties": {
+        "candidate_id": {
+          "$ref": "#/$defs/candidate_id"
+        },
+        "character_id": {
+          "type": "integer"
+        },
+        "state": {
+          "enum": [
+            "approved",
+            "held"
+          ]
+        },
+        "student_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/student_id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "display_name": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/short_text"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "group": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/short_text"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "variant": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/short_text"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "has_favorite_item": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/favorite"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/short_text"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "recorded_at": {
+          "$ref": "#/$defs/date_time"
+        },
+        "subject_valid": {
+          "type": "boolean",
+          "description": "False when the new version row no longer matches the approval (another version is registered or pinned, or the row changed); such an approval counts as not approved."
+        },
+        "kr_release": {
+          "$ref": "#/$defs/kr_release"
+        },
+        "phase": {
+          "$ref": "#/$defs/phase"
+        }
+      },
+      "required": [
+        "candidate_id",
+        "character_id",
+        "state",
+        "student_id",
+        "display_name",
+        "group",
+        "variant",
+        "has_favorite_item",
+        "reason",
+        "recorded_at",
+        "subject_valid",
+        "kr_release",
+        "phase"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "const": "approved"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "student_id": {
+                "$ref": "#/$defs/student_id"
+              },
+              "display_name": {
+                "$ref": "#/$defs/short_text"
+              },
+              "group": {
+                "$ref": "#/$defs/short_text"
+              },
+              "has_favorite_item": {
+                "$ref": "#/$defs/favorite"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "phase": {
+                "const": "installed"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "state": {
+                "const": "approved"
+              },
+              "subject_valid": {
+                "const": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    "capability": {
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "disabled_reason": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/short_text"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "enabled",
+        "disabled_reason"
+      ],
+      "additionalProperties": false
+    },
+    "receipt": {
+      "type": "object",
+      "properties": {
+        "capability": {
+          "const": "student_additions_review"
+        },
+        "storage": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "user_folder"
+            },
+            "display": {
+              "const": "developer-tools/metadata-manager/review-records.json"
+            }
+          },
+          "required": [
+            "kind",
+            "display"
+          ],
+          "additionalProperties": false
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "recorded_at": {
+          "$ref": "#/$defs/date_time"
+        }
+      },
+      "required": [
+        "capability",
+        "storage",
+        "revision",
+        "recorded_at"
+      ],
+      "additionalProperties": false
+    },
+    "page_rules": {
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "availability": {
+                "const": "available"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "unavailable_reasons": {
+                "maxItems": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "availability": {
+                "const": "partial"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "unavailable_reasons": {
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "availability": {
+                "const": "unavailable"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "data": {
+                "type": "null"
+              },
+              "unavailable_reasons": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    "data_form_get": {
+      "type": "object",
+      "properties": {
+        "candidate_id": {
+          "$ref": "#/$defs/candidate_id"
+        },
+        "character_id": {
+          "type": "integer"
+        },
+        "to_version_id": {
+          "$ref": "#/$defs/version_id"
+        },
+        "helper": {
+          "$ref": "#/$defs/helper"
+        },
+        "rules": {
+          "$ref": "#/$defs/rules"
+        },
+        "approval": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/approval"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "can_approve": {
+          "$ref": "#/$defs/capability"
+        },
+        "phase": {
+          "$ref": "#/$defs/phase"
+        },
+        "can_hold": {
+          "$ref": "#/$defs/capability"
+        }
+      },
+      "required": [
+        "candidate_id",
+        "character_id",
+        "to_version_id",
+        "helper",
+        "rules",
+        "approval",
+        "can_approve",
+        "phase",
+        "can_hold"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "phase": {
+                "const": "installed"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "can_approve": {
+                "properties": {
+                  "enabled": {
+                    "const": false
+                  }
+                }
+              },
+              "can_hold": {
+                "properties": {
+                  "enabled": {
+                    "const": false
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "data_approvals_get": {
+      "type": "object",
+      "properties": {
+        "to_version_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/version_id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "approvals": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/approval"
+          },
+          "maxItems": 512
+        },
+        "counts": {
+          "type": "object",
+          "properties": {
+            "approved": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "held": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "invalid": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "awaiting_install": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "installed": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "approved",
+            "held",
+            "invalid",
+            "awaiting_install",
+            "installed"
+          ],
+          "additionalProperties": false,
+          "description": "approved and held count valid rows by state; invalid counts rows whose subject no longer matches; awaiting_install and installed count approved rows by phase."
+        }
+      },
+      "required": [
+        "to_version_id",
+        "approvals",
+        "counts"
+      ],
+      "additionalProperties": false
+    },
+    "data_write": {
+      "type": "object",
+      "properties": {
+        "receipt": {
+          "$ref": "#/$defs/receipt"
+        },
+        "view": {
+          "$ref": "#/$defs/approval"
+        },
+        "notices": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/notice_code"
+          },
+          "maxItems": 4,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "receipt",
+        "view",
+        "notices"
+      ],
+      "additionalProperties": false
+    },
+    "page_read": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "availability": {
+          "enum": [
+            "available",
+            "partial",
+            "unavailable"
+          ]
+        },
+        "snapshot_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/sha"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "state_revision": {
+          "type": "null"
+        },
+        "data": {},
+        "unavailable_reasons": {
+          "$ref": "#/$defs/reasons"
+        }
+      },
+      "required": [
+        "schema_version",
+        "availability",
+        "snapshot_id",
+        "state_revision",
+        "data",
+        "unavailable_reasons"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "$ref": "#/$defs/page_rules"
+        }
+      ]
+    },
+    "page_write": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "availability": {
+          "enum": [
+            "available",
+            "partial"
+          ]
+        },
+        "snapshot_id": {
+          "$ref": "#/$defs/sha"
+        },
+        "previous_snapshot_id": {
+          "$ref": "#/$defs/sha"
+        },
+        "state_revision": {
+          "type": "null"
+        },
+        "data": {
+          "$ref": "#/$defs/data_write"
+        },
+        "unavailable_reasons": {
+          "$ref": "#/$defs/reasons"
+        }
+      },
+      "required": [
+        "schema_version",
+        "availability",
+        "snapshot_id",
+        "previous_snapshot_id",
+        "state_revision",
+        "data",
+        "unavailable_reasons"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "$ref": "#/$defs/page_rules"
+        }
+      ]
+    },
+    "request_form_get": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "const": 1
+        },
+        "method": {
+          "const": "metadata.manager.update.candidates.student.form.get"
+        },
+        "params": {
+          "type": "object",
+          "properties": {
+            "candidate_id": {
+              "$ref": "#/$defs/candidate_id"
+            }
+          },
+          "required": [
+            "candidate_id"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "version",
+        "method",
+        "params"
+      ],
+      "additionalProperties": false
+    },
+    "response_form_get": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "const": 1
+        },
+        "ok": {
+          "const": true
+        },
+        "result": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/page_read"
+            },
+            {
+              "properties": {
+                "data": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/data_form_get"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      },
+      "required": [
+        "version",
+        "ok",
+        "result"
+      ],
+      "additionalProperties": false
+    },
+    "request_approvals_get": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "const": 1
+        },
+        "method": {
+          "const": "metadata.manager.update.candidates.student.approvals.get"
+        },
+        "params": {
+          "type": "object",
+          "maxProperties": 0
+        }
+      },
+      "required": [
+        "version",
+        "method",
+        "params"
+      ],
+      "additionalProperties": false
+    },
+    "response_approvals_get": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "const": 1
+        },
+        "ok": {
+          "const": true
+        },
+        "result": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/page_read"
+            },
+            {
+              "properties": {
+                "data": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/data_approvals_get"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      },
+      "required": [
+        "version",
+        "ok",
+        "result"
+      ],
+      "additionalProperties": false
+    },
+    "request_approve": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "const": 1
+        },
+        "method": {
+          "const": "metadata.manager.update.candidates.student.approve"
+        },
+        "params": {
+          "type": "object",
+          "properties": {
+            "candidate_id": {
+              "$ref": "#/$defs/candidate_id"
+            },
+            "student_id": {
+              "$ref": "#/$defs/student_id"
+            },
+            "display_name": {
+              "$ref": "#/$defs/short_text",
+              "description": "name_shape: 1-100 characters after NFC and whitespace collapse, no control characters; stored in that form, case kept. The screen checks the trimmed length and control characters only."
+            },
+            "group": {
+              "$ref": "#/$defs/short_text"
+            },
+            "variant": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/short_text"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "has_favorite_item": {
+              "$ref": "#/$defs/favorite"
+            },
+            "reason": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/short_text"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "expected_snapshot_id": {
+              "$ref": "#/$defs/sha",
+              "description": "snapshot_id of the form.get page for this candidate (it covers the candidate row, the rules and the records), so a write after anything changed is StaleSnapshot."
+            },
+            "kr_release": {
+              "$ref": "#/$defs/kr_release"
+            }
+          },
+          "required": [
+            "candidate_id",
+            "student_id",
+            "display_name",
+            "group",
+            "variant",
+            "has_favorite_item",
+            "reason",
+            "expected_snapshot_id",
+            "kr_release"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "version",
+        "method",
+        "params"
+      ],
+      "additionalProperties": false
+    },
+    "response_approve": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "const": 1
+        },
+        "ok": {
+          "const": true
+        },
+        "result": {
+          "$ref": "#/$defs/page_write"
+        }
+      },
+      "required": [
+        "version",
+        "ok",
+        "result"
+      ],
+      "additionalProperties": false
+    },
+    "request_hold": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "const": 1
+        },
+        "method": {
+          "const": "metadata.manager.update.candidates.student.hold"
+        },
+        "params": {
+          "type": "object",
+          "properties": {
+            "candidate_id": {
+              "$ref": "#/$defs/candidate_id"
+            },
+            "reason": {
+              "$ref": "#/$defs/short_text"
+            },
+            "expected_snapshot_id": {
+              "$ref": "#/$defs/sha",
+              "description": "snapshot_id of the form.get page for this candidate (it covers the candidate row, the rules and the records), so a write after anything changed is StaleSnapshot."
+            }
+          },
+          "required": [
+            "candidate_id",
+            "reason",
+            "expected_snapshot_id"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "version",
+        "method",
+        "params"
+      ],
+      "additionalProperties": false
+    },
+    "response_hold": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "const": 1
+        },
+        "ok": {
+          "const": true
+        },
+        "result": {
+          "$ref": "#/$defs/page_write"
+        }
+      },
+      "required": [
+        "version",
+        "ok",
+        "result"
+      ],
+      "additionalProperties": false
+    },
+    "error": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "const": 1
+        },
+        "ok": {
+          "const": false
+        },
+        "error": {
+          "type": "object",
+          "properties": {
+            "type": {
+              "enum": [
+                "Busy",
+                "Cancelled",
+                "IdempotencyConflict",
+                "Internal",
+                "NotFound",
+                "PreviewExpired",
+                "RevisionConflict",
+                "StaleSnapshot",
+                "Unavailable",
+                "Validation"
+              ]
+            },
+            "message": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "message"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "version",
+        "ok",
+        "error"
+      ],
+      "additionalProperties": false,
+      "description": "Error of form.get and approvals.get (no details)."
+    },
+    "kr_release": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^20[0-9]{2}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$"
+        },
+        {
+          "const": "released"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Korean server release: YYYY-MM-DD, released (date unknown) or null = JP only."
+    },
+    "phase": {
+      "enum": [
+        "candidate",
+        "awaiting_install",
+        "installed"
+      ],
+      "description": "candidate: a student candidate of the detect list - of the one registered new version that is not pinned, or, without a new version, a pinned-version student the catalog never took (R-39, detect reason catalog_gap_only); awaiting_install: the lock pins the version the approval is bound to and the catalog does not have the student yet (an approval of the pinned version is there at once); installed: the catalog refs have the character id - nothing changes any more."
+    },
+    "error_write": {
+      "type": "object",
+      "description": "Error of approve and hold. A Validation error lists every problem that refused the write in details.problems (table order, no repeats); no other error type has details. The screen shows the labels of those codes; the message is for logs only.",
+      "properties": {
+        "version": {
+          "const": 1
+        },
+        "ok": {
+          "const": false
+        },
+        "error": {
+          "type": "object",
+          "properties": {
+            "type": {
+              "enum": [
+                "Busy",
+                "Cancelled",
+                "IdempotencyConflict",
+                "Internal",
+                "NotFound",
+                "PreviewExpired",
+                "RevisionConflict",
+                "StaleSnapshot",
+                "Unavailable",
+                "Validation"
+              ]
+            },
+            "message": {
+              "type": "string"
+            },
+            "details": {
+              "type": "object",
+              "properties": {
+                "problems": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/problem_code"
+                  },
+                  "minItems": 1,
+                  "maxItems": 13,
+                  "uniqueItems": true
+                }
+              },
+              "required": [
+                "problems"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "type",
+            "message"
+          ],
+          "additionalProperties": false,
+          "if": {
+            "properties": {
+              "type": {
+                "const": "Validation"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "details"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "details"
+              ]
+            }
+          }
+        }
+      },
+      "required": [
+        "version",
+        "ok",
+        "error"
+      ],
+      "additionalProperties": false
+    },
+    "student_entry": {
+      "type": "object",
+      "description": "One catalog student, for display only (CF E). display_name is the catalog display name as it is (not normalized). group is the catalog group, or null when the record has none - the catalog loader requires a group today, so the current catalog never gives null.",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/student_id"
+        },
+        "display_name": {
+          "$ref": "#/$defs/short_text"
+        },
+        "group": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/short_text"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "display_name",
+        "group"
+      ],
+      "additionalProperties": false
+    }
+  }
+}
