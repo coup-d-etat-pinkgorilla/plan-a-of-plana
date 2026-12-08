@@ -11,7 +11,7 @@ RING_ICON_SHA256 = {
 }
 
 
-def runner_icon_offsets(image):
+def runner_icon_offsets(image, *, launcher=False):
     """Return approved PNG file offsets. Unsupported or incomplete layouts authorize none."""
     if image[:2] != b'MZ':
         return set()
@@ -69,9 +69,9 @@ def runner_icon_offsets(image):
             return base+offset, count
 
         types = entries(0)
-        groups = children(children(types[14])[101])
+        groups = children(children(types[14])[32512 if launcher else 101])
         icons = children(types[3])
-        language = 0x0409  # Runner.rc uses LANG_ENGLISH, SUBLANG_ENGLISH_US.
+        language = 0 if launcher else 0x0409  # csc uses neutral resources; Runner.rc uses en-US.
         group, group_len = data(groups[language])
         if group_len != 6+14*4 or struct.unpack_from('<HHH',image,group) != (0,1,4):
             return set()

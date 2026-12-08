@@ -3,11 +3,12 @@ from hashlib import sha256
 from io import BytesIO
 from zipfile import ZipFile
 
-PACK = 'ui-assets/packs/jp-portrait-six.zip'
-SIZE = 370850
-SHA256 = '280dcfe1fb9ac996e3e8b1cd6f7736f573b0c36a41d8562c553fb2a58d4d0680'
+PACK = 'ui-assets/packs/jp-portrait-eleven.zip'
+SIZE = 675005
+SHA256 = '96cef322fc5102643f1e330ff11a480b722791be8811f3fa570ac0d84a4b58f1'
 STUDENTS = {10149: 'kokoro', 10150: 'kotone', 10151: 'anna', 10152: 'tsumugi',
-            20061: 'kasumi_swimsuit', 20062: 'erina'}
+            20061: 'kasumi_swimsuit', 20062: 'erina',
+            10153: 'hifumi_racer', 10154: 'manami', 20063: 'azusa_racer', 20064: 'urara', 26017: 'rana'}
 
 
 def read_pack(path):

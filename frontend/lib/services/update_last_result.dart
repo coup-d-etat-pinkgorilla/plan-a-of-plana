@@ -49,13 +49,16 @@ enum UpdateOutcome {
   final String wire;
 }
 
-/// 실패 · 되돌림 사유(계약 `reason` 다섯 값).
+/// 실패 · 되돌림 사유(계약 `reason` 여섯 값 — R9 `launcher_too_old`는 런처 1.1.0부터).
 enum UpdateFailureReason {
   channelInvalid('channel_invalid'),
   downloadFailed('download_failed'),
   verificationFailed('verification_failed'),
   installFailed('install_failed'),
-  recoveryFailed('recovery_failed');
+  recoveryFailed('recovery_failed'),
+
+  /// R9(㉕-c): 릴리스가 이 런처보다 새 런처를 요구한다(`minLauncher`). `failed`에만 온다.
+  launcherTooOld('launcher_too_old');
 
   const UpdateFailureReason(this.wire);
 
@@ -139,7 +142,7 @@ UpdateLastResultRead readUpdateLastResult(String directory) {
 /// - BOM 없는 UTF-8 JSON 객체 하나. 키는 `schemaVersion` · `checkedAtUtc` · `outcome` · `reason`(값 null 가능) 필수,
 ///   `version` 선택 — 그 밖의 키는 거절.
 /// - `schemaVersion`은 정수 1. `checkedAtUtc`는 실제 있는 UTC 시각의 `yyyy-MM-ddTHH:mm:ssZ`.
-/// - `reason`: `failed`는 다섯 사유 중 하나, `rolled_back`은 `install_failed` · `verification_failed`, 나머지는 null.
+/// - `reason`: `failed`는 여섯 사유 중 하나, `rolled_back`은 `install_failed` · `verification_failed`, 나머지는 null.
 /// - `version`: `updated_app` · `rolled_back`은 앱 버전 문법, `updated_data`는 dataVersionId 문법일 때만(생략 가능).
 ///   `up_to_date` · `failed`에 있으면 거절한다. null 값도 런처가 쓰지 않으므로 거절한다.
 UpdateLastResultRead parseUpdateLastResult(List<int> bytes) {

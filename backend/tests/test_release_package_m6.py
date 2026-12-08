@@ -136,6 +136,47 @@ class ReleasePackageM6Tests(unittest.TestCase):
             self.assertIn('app/backend/core/backend_process.py', z.namelist())
             self.assertFalse(any('developer_tools' in name for name in z.namelist()))
 
+    def test_portrait_pack_matches_reviewed_pins_in_app_channel_only(self):
+        from core import jp_portrait_supplement as pack
+        name = Path(pack.PACK).name
+        url = 'https://example.invalid/packs/' + name
+        channel = json.loads(m6.channel_bytes('app', CHANNEL['latest_app_url'], CHANNEL['latest_data_url'], url))
+        self.assertEqual(channel['portraitPack'], dict(url=url, bytes=pack.SIZE, sha256=pack.SHA256, file=name))
+        with self.assertRaisesRegex(ValueError, 'four reviewed icon images'):
+            self.run_package('app', portrait_pack_url=url)
+        with self.assertRaises(ValueError):
+            self.run_package('data', portrait_pack_url=url)
+        for bad in (url.replace('https:', 'http:'), url + '#fragment', url + '.other'):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                self.run_package('app', portrait_pack_url=bad)
+
+    @unittest.skipUnless(os.name == 'nt', 'Windows launcher resources')
+    def test_own_icon_only_in_the_compiled_root_launcher(self):
+        from tools.release_runner_icon import runner_icon_offsets
+        compile_result = subprocess.run(['powershell.exe', '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File',
+                                         str(ROOT/'frontend/tool/compile_release_launcher.ps1'),
+                                         '-Output', str(self.root/'own.exe')], capture_output=True, timeout=90)
+        self.assertEqual(compile_result.returncode, 0, compile_result.stderr.decode(errors='replace'))
+        raw = (self.root/'own.exe').read_bytes()
+        offsets = runner_icon_offsets(raw, launcher=True)
+        self.assertEqual(len(offsets), 4)
+        self.launcher.write_bytes(raw)
+        from core import jp_portrait_supplement as pack
+        url = 'https://example.invalid/packs/' + Path(pack.PACK).name
+        out = self.run_package('app', portrait_pack_url=url)
+        with zipfile.ZipFile(out['zip']) as archive:
+            self.assertEqual(archive.read('BA Planner v7.exe'), raw)
+            self.assertEqual(archive.read('app/update-channel.json'), (self.output/'update-channel.json').read_bytes())
+            self.assertEqual(json.loads(archive.read('app/update-channel.json'))['portraitPack']['sha256'], pack.SHA256)
+        self.put('other.exe', raw)
+        with self.assertRaisesRegex(ValueError, 'rule 11'):
+            self.run_package('app')
+        (self.bundle/'other.exe').unlink()
+        # A second copy of the artwork outside its PE resource is still blocked.
+        self.launcher.write_bytes(raw + (ROOT/'frontend/windows/runner/resources/app_icon.ico').read_bytes())
+        with self.assertRaisesRegex(ValueError, 'rule 11'):
+            self.run_package('app')
+
     def test_channel_in_app_manifest_matches_publication_sidecar(self):
         urls = {'latest_app_url':'https://test.invalid/latest-app.json',
                 'latest_data_url':'https://test.invalid/latest-data.json'}

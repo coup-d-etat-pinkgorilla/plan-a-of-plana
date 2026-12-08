@@ -33,6 +33,7 @@ internal sealed class SyncProgressForm : Form
         MaximizeBox = false;
         MinimizeBox = false;
         ControlBox = false;
+        Icon = Program.OwnIcon();
 
         var label = new Label
         {
@@ -106,6 +107,7 @@ internal sealed class UpdateProgressForm : Form
         MaximizeBox = false;
         MinimizeBox = false;
         ControlBox = false;
+        Icon = Program.OwnIcon();
 
         label = new Label
         {
@@ -223,6 +225,9 @@ internal static class Program
                     MessageBox.Show(userRootProblem, "Plan A of Plana", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     return;
                 }
+                // R7 (EV 12-07 21:24 · ㉕-c): say what this launcher can do — every start, before the update and the
+                // app (the app it opens inherits the environment; update\launcher.json keeps it for later starts).
+                LauncherInfo.Publish(Path.Combine(userRoot, "update"), !String.IsNullOrEmpty(userOverride));
                 // AW-30: only a folder the user chose may be created here; the default user folder is set up by the backend.
                 // AW-18: an app a failed recovery could not verify is not opened — also when the update is left alone (⑭).
                 bool launchable = checkUpdates
@@ -299,15 +304,37 @@ internal static class Program
                 return;
             }
 
-            Process.Start(
-                new ProcessStartInfo
-                {
-                    FileName = executablePath,
-                    WorkingDirectory = Path.GetDirectoryName(executablePath),
-                    UseShellExecute = true,
-                }
-            );
+            // EV 12-07 00:22 1-1: a refused start ends here with a message, not with an unhandled Windows error.
+            try
+            {
+                Process.Start(
+                    new ProcessStartInfo
+                    {
+                        FileName = executablePath,
+                        WorkingDirectory = Path.GetDirectoryName(executablePath),
+                        UseShellExecute = true,
+                    }
+                );
+            }
+            catch (Exception)
+            {
+                MessageBox.Show(
+                    LauncherChecks.LaunchFailedMessage,
+                    "Plan A of Plana",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning
+                );
+            }
         }
+    }
+
+    /// U6 (EV 12-08 03:48 · ㉕-c): the launcher's windows show its own icon — the app logo compiled into the launcher
+    /// with /win32icon (compile_release_launcher.ps1) — where a dialog frame shows none unless one is set. If it
+    /// cannot be read the window keeps the default; the start never fails over it.
+    internal static System.Drawing.Icon OwnIcon()
+    {
+        try { return System.Drawing.Icon.ExtractAssociatedIcon(Application.ExecutablePath); }
+        catch (Exception) { return null; }
     }
 
     private static volatile string updatePhase = "checking";
@@ -336,11 +363,23 @@ internal static class Program
             {
                 try
                 {
-                    DistributionUpdater.TryUpdate(root, preferencesRoot, mayCreateUserRoot, out launchable);
-                }
-                catch (Exception)
-                {
-                    launchable = DistributionUpdater.AppLaunchable(root);
+                    try
+                    {
+                        DistributionUpdater.TryUpdate(root, preferencesRoot, mayCreateUserRoot, out launchable);
+                    }
+                    catch (Exception)
+                    {
+                        launchable = DistributionUpdater.AppLaunchable(root);
+                    }
+                    // CM 12-07 10:40: the portrait pack the user asked for in Settings — its own request, after the update.
+                    // R6 (㉕-c): which pack comes from this install's app channel file (after the update replaced it).
+                    try
+                    {
+                        PortraitPack.TryFetch(root, Path.GetDirectoryName(preferencesRoot), preferencesRoot);
+                    }
+                    catch (Exception)
+                    {
+                    }
                 }
                 finally
                 {

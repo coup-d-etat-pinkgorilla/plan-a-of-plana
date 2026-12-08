@@ -1,7 +1,7 @@
 import hashlib
 import json
 from pathlib import Path
-from tempfile import TemporaryDirectory
+from tempfile import TemporaryDirectory, gettempdir
 from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
@@ -11,11 +11,12 @@ from PIL import Image
 from core.numeric_sample_safety import numeric_mask_issue, ROI_FIELDS
 from core.recognition_answer_samples import RecognitionAnswerSampleStore
 from core.recognition_assets import RecognitionAssetCatalog
-from core.scanner_matchers import StudentMatcherAdapter
+from core.student_matcher_adapter import StudentMatcherAdapter
 from core.student_scan_recognizer import StudentBasicRecognizer, Observation
 from core.student_equipment_recognizer import StudentEquipmentRecognizer, EquipmentMetrics
 from core.studio_numeric_bank import StudioNumericBank, StudioNumericMatch
-from core.scanner_session import ScannerSessionService
+from core.scanner_session import ScannerError, ScannerSessionService
+from core.windows_filesystem_paths import filesystem_path
 
 BACKEND = Path(__file__).resolve().parents[1]
 FIXTURE = BACKEND / "tests/fixtures/studio_numeric_o0"
@@ -43,7 +44,8 @@ def training_adapter(store):
 
 class NumericSampleO1Tests(unittest.TestCase):
     def setUp(self):
-        self.temporary = self.enterContext(TemporaryDirectory())
+        # The test owner must also be able to remove deep Windows quarantine files.
+        self.temporary = self.enterContext(TemporaryDirectory(dir=filesystem_path(gettempdir())))
         self.store = RecognitionAnswerSampleStore(Path(self.temporary))
         self.adapter = training_adapter(self.store)
         self.bank = self.adapter.basic_recognizer.studio_numeric_bank
@@ -79,7 +81,9 @@ class NumericSampleO1Tests(unittest.TestCase):
     def test_actual_26_and_normal_10_after_correct_user_training(self):
         with Image.open(FIXTURE / "rank10-digit2.png") as old_zero:
             self.bank.add_user_template("affectionlevel_digit2", "0", old_zero, sample_id="legacy-zero")
-        self.assertIsNone(self.bank.match(self.rank26, field="relationship_rank",
+        # ㉕-b S5 (user 0.99.0, CM 12-07 20:10): the legacy wrong "0" no longer overturns a bond digit the bundled
+        # templates read past the bond gates on their own; before S5 it made this 26 unreadable.
+        self.assertEqual(26, self.bank.match(self.rank26, field="relationship_rank",
             roi_names=("affectionlevel_digit1", "affectionlevel_digit2")).value)
         self.assertEqual(2, self.train())
         for rank, source in ((26, self.rank26), (10, self.rank10)):
@@ -106,7 +110,7 @@ class NumericSampleO1Tests(unittest.TestCase):
         self.addCleanup(self.store.close, loaded)
         self.assertEqual(["2"], [s.digit for s in loaded])
 
-    def test_collision_keeps_review_red_until_corrected_field_is_confirmed(self):
+    def _review_session(self):
         payload = {"version": 1, "student_id": "airi", "values": {"bond_rank": 20}}
         service = ScannerSessionService(
             target_provider=lambda: [{"target_id": "w", "title": "fixture", "status": "ready"}],
@@ -122,12 +126,62 @@ class NumericSampleO1Tests(unittest.TestCase):
         session = service.start("student", "w", PROFILE)
         service.wait(session["session_id"])
         args = (session["session_id"],session["generation"],"candidate")
+        return service, args, payload
+
+    def test_collision_keeps_review_red_until_corrected_field_is_confirmed(self):
+        service, args, payload = self._review_session()
         wrong = service.review(*args,1,payload,approve=False,reason="edited_and_revalidated_in_scan_page",confirmed_fields=["bond_rank"])
         self.assertTrue(wrong["review_required"])
         self.assertTrue(any(row.get("source") == "recognition_sample_safety" for row in wrong["evidence"]))
         payload = {**payload,"values": {"bond_rank": 26}}
         correct = service.review(*args,2,payload,approve=False,reason="edited_and_revalidated_in_scan_page",confirmed_fields=["bond_rank"])
         self.assertFalse(correct["review_required"])
+
+    def test_failed_quarantine_save_keeps_review_until_retry_and_explicit_approval(self):
+        service, args, payload = self._review_session()
+        write_numeric = self.store.write_numeric
+
+        def deny_quarantine(*args, **kwargs):
+            if kwargs.get("quarantine_reason"):
+                raise PermissionError("synthetic-private-path")
+            return write_numeric(*args, **kwargs)
+
+        revalidate = {"reason": "edited_and_revalidated_in_scan_page", "confirmed_fields": ["bond_rank"]}
+        with patch.object(self.store, "write_numeric", side_effect=deny_quarantine):
+            for revision, approval in ((1, False), (2, True)):
+                result = service.review(*args, revision, payload, approve=approval, **revalidate)
+                self.assertTrue(result["review_required"])
+                self.assertFalse(result["approved"])
+                safety = [e for e in result["evidence"] if e["source"] == "recognition_sample_safety"]
+                self.assertEqual(["bond_rank"], [e["field"] for e in safety])
+                self.assertIn("Retry", safety[0]["note"])
+                self.assertNotIn("synthetic-private-path", json.dumps(result))
+                with self.assertRaises(ScannerError) as rejected:
+                    service.commit(session_id=args[0], generation=args[1], candidate_id=args[2],
+                                   candidate_revision=revision+1, profile_id=PROFILE,
+                                   expected_repository_revision=0, idempotency_key="blocked-edit")
+                self.assertEqual("review_required", rejected.exception.code)
+        correct = {**payload, "values": {"bond_rank": 26}}
+        rechecked = service.review(*args, 3, correct, approve=False, **revalidate)
+        self.assertFalse(rechecked["review_required"])
+        self.assertFalse(rechecked["approved"])
+        approved = service.review(*args, 4, correct, approve=True, reason="approved_in_scan_page")
+        self.assertTrue(approved["approved"])
+
+    def test_deep_numeric_folder_preserves_quarantine_and_active_sample(self):
+        # Pass an ordinary path as the application's configured storage root.
+        deep = Path(gettempdir()) / Path(self.temporary).name / ("deep-" * 17) / ("sample-" * 12)
+        self.store = RecognitionAnswerSampleStore(deep)
+        self.adapter.answer_samples = self.store
+        self.train(value=20)
+        manifest, = (self.store.root / "_quarantine").rglob("*.json")
+        self.assertGreater(len(str(manifest)), 260)
+        metadata = json.loads(manifest.read_bytes())
+        self.assertEqual("quarantined", metadata["safety_status"])
+        self.assertEqual(hashlib.sha256(manifest.with_suffix(".png").read_bytes()).hexdigest(), metadata["png_sha256"])
+        loaded = self.store.load_numeric(PROFILE, (1280, 720))
+        self.addCleanup(self.store.close, loaded)
+        self.assertEqual(["2"], [s.digit for s in loaded])
 
     def test_fragment_masks_are_rejected_for_every_supported_field_roi(self):
         for roi, field in ROI_FIELDS.items():

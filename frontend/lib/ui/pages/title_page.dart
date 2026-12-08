@@ -31,6 +31,7 @@ import '../widgets/section_surface.dart';
 import '../widgets/section_template_surface.dart';
 import '../widgets/student_grid_warmup.dart';
 import '../widgets/student_section_layout.dart' show studentGridCardPath;
+import '../models/student_form_rows.dart';
 
 // FE8-a(2026-10-10): 시안 `Title.dc.html` 값. T 번호는 A 보고서 §2.4의 차이 표다.
 
@@ -662,7 +663,7 @@ class _TitlePageState extends State<TitlePage>
 
   @override
   Widget build(BuildContext context) {
-    final ownedCount = _repositoryState?.students.length ?? 0;
+    final ownedCount = _repositoryState?.shownStudents.length ?? 0;
     final portraitStudentId = _profile?.avatarStudentId;
     final studioDocument = _studioDocument;
     return Scaffold(

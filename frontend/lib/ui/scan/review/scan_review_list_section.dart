@@ -20,12 +20,13 @@ class _HeaderItem extends _ListItem {
   double get height => ScanReviewMetrics.subHeaderItemHeight;
 
   String get title => switch (category) {
-    ScanReviewCategory.needsReview => '확인 필요 · ${rows.length}명',
+    ScanReviewCategory.needsReview =>
+      '확인 필요 · ${scanReviewStudentCount(rows)}명',
     ScanReviewCategory.changed =>
-      '바뀐 학생 · ${rows.length}명 · 값 '
+      '바뀐 학생 · ${scanReviewStudentCount(rows)}명 · 값 '
           '${rows.fold<int>(0, (sum, entry) => sum + entry.changes.length)}건',
-    ScanReviewCategory.newStudent => '새 학생 · ${rows.length}명',
-    ScanReviewCategory.unchanged => '그대로 · ${rows.length}명',
+    ScanReviewCategory.newStudent => '새 학생 · ${scanReviewStudentCount(rows)}명',
+    ScanReviewCategory.unchanged => '그대로 · ${scanReviewStudentCount(rows)}명',
   };
 
   String? get note => switch (category) {
@@ -48,6 +49,14 @@ class _BulkItem extends _ListItem {
 /// R-91: 새 학생 묶음 일괄 행(`새 학생 n명 모두 계산값이 화면과 일치합니다` + `검증된 n명 모두 저장`).
 class _VerifiedBulkItem extends _ListItem {
   const _VerifiedBulkItem();
+
+  @override
+  double get height => ScanReviewMetrics.changedRowHeight;
+}
+
+/// ㉕-c S6: 그대로 묶음 일괄 행(`그대로 n명 · 확정값과 같습니다` + `그대로 n명 확인`).
+class _KeepBulkItem extends _ListItem {
+  const _KeepBulkItem();
 
   @override
   double get height => ScanReviewMetrics.changedRowHeight;
@@ -203,7 +212,7 @@ class _ListSection extends StatelessWidget {
                 key: const ValueKey('scan-review-scope'),
                 label:
                     '${widget.scopeLabel} · ${widget.timeLabel ?? '—'} · '
-                    '${widget.candidates.length}명',
+                    '${studentRowCount(widget.candidates.map(scanStudentId))}명',
                 tone: AppTones.gray,
               ),
             ],
@@ -312,6 +321,7 @@ class _ListSection extends StatelessWidget {
     ),
     _BulkItem() => _BulkRow(board: board, view: view),
     _VerifiedBulkItem() => _BulkRow(board: board, view: view, verified: true),
+    _KeepBulkItem() => _KeepBulkRow(board: board, view: view),
     _CalcScopeItem() => Padding(
       padding: const EdgeInsets.symmetric(
         horizontal: ScanReviewMetrics.changedRowPadding,
@@ -597,7 +607,7 @@ class _ReviewRow extends StatelessWidget {
     final name = board._entryName(entry);
     final busy = board._busy(entry.id);
     final unidentified = entry.candidate.unidentifiedStudent;
-    final chipLabel = scanReviewRowChipLabel(entry, saved: board._saved(entry));
+    final chipLabel = board._rowChip(entry);
     final fresh = entry.category == ScanReviewCategory.newStudent;
     final primary = fresh ? null : entry.primary;
     final chips = fresh
@@ -781,7 +791,7 @@ class _ChangedRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final name = board._entryName(entry);
     final saved = board._saved(entry);
-    final chipLabel = scanReviewRowChipLabel(entry, saved: saved);
+    final chipLabel = board._rowChip(entry);
     final chips = scanReviewChips(entry);
     final expandable = chips.length > collapsedChips;
     final changed = entry.category == ScanReviewCategory.changed;
@@ -938,7 +948,7 @@ class _BulkRow extends StatelessWidget {
         (verified ? progress.verified : progress.changedBulk);
     final mine =
         outcome != null && (verified ? outcome.verified : outcome.changedBulk);
-    final count = running ? progress.commits : targets.length;
+    final count = running ? progress.commits : scanReviewStudentCount(targets);
     final title = targets.isEmpty && !running
         ? (mine ? outcome.text : '—')
         : verified
@@ -1046,6 +1056,90 @@ class _BulkRow extends StatelessWidget {
   }
 }
 
+/// ㉕-c S6: 그대로 묶음 일괄 행 — 그대로 둘 학생 수 · 아래 줄 · `그대로 n명 확인`(저장 없이 결과만 닫는다).
+class _KeepBulkRow extends StatelessWidget {
+  const _KeepBulkRow({required this.board, required this.view});
+
+  final _ScanStudentReviewBoardState board;
+  final _BoardView view;
+
+  @override
+  Widget build(BuildContext context) {
+    final targets = view.keepTargets;
+    final running = board._keepRunning;
+    final outcome = board._keepOutcome;
+    final title = running
+        ? '그대로 두는 중'
+        : targets.isEmpty
+        ? (outcome ?? '—')
+        : '그대로 ${targets.length}명 · 확정값과 같습니다';
+    final note = running || targets.isEmpty
+        ? '—'
+        : outcome ?? scanReviewKeepAllNote;
+    final canKeep = targets.isNotEmpty && !running && !board._applying;
+    return ClipPath(
+      clipper: const DiagonalRowClipper(DiagonalRowVariant.row),
+      child: CustomPaint(
+        painter: DiagonalRowPainter(
+          variant: DiagonalRowVariant.row,
+          look: DiagonalRowLook.of(DiagonalRowVariant.row),
+        ),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(
+            horizontal: ScanReviewMetrics.changedRowPadding,
+          ),
+          child: _MinBox(
+            minWidth: 640,
+            child: Row(
+              children: [
+                const Icon(
+                  Icons.check_circle_outline,
+                  size: 18,
+                  color: _okIcon,
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        title,
+                        key: const ValueKey('scan-review-keep-title'),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: _body(
+                          AppType.titleSmallSize,
+                          weight: AppType.bold,
+                        ),
+                      ),
+                      Text(
+                        note,
+                        key: const ValueKey('scan-review-keep-note'),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: _body(AppType.bodySmallSize, color: _muted),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(width: 12),
+                TonalButton(
+                  key: const ValueKey('scan-review-keep-all'),
+                  label: scanReviewKeepAllLabel(targets.length),
+                  variant: TonalButtonVariant.primary,
+                  height: 38,
+                  onPressed: canKeep ? () => board._keepAll(view) : null,
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 /// `.plain` 버튼(h36): `나머지 2명 · 2건` + `바뀐 학생 탭에서 보기`.
 class _MoreRow extends StatelessWidget {
   const _MoreRow({required this.hidden, required this.onPressed});
@@ -1062,14 +1156,14 @@ class _MoreRow extends StatelessWidget {
     return KitPressable(
       key: const ValueKey('scan-review-more'),
       onPressed: onPressed,
-      semanticLabel: '나머지 ${hidden.length}명 · 바뀐 학생 탭에서 보기',
+      semanticLabel: '나머지 ${scanReviewStudentCount(hidden)}명 · 바뀐 학생 탭에서 보기',
       builder: (context, state) => Padding(
         padding: const EdgeInsets.symmetric(horizontal: 16.3),
         child: Row(
           children: [
             Flexible(
               child: Text(
-                '나머지 ${hidden.length}명 · $values건',
+                '나머지 ${scanReviewStudentCount(hidden)}명 · $values건',
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: _body(AppType.popoverBodySize, color: _muted),

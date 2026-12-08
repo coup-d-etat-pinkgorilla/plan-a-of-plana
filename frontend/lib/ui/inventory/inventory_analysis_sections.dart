@@ -19,6 +19,10 @@
 // 위로 올리고 히트맵 자리를 그만큼 줄인다(I9). 부족 상위 행의 초상 줄은 슬롯 오른쪽부터 놓는다(I11, 티어 화면 T5도 같은 행).
 part of 'inventory_workspace.dart';
 
+/// U8(12-08): 꺼 둔 '이론상 전체 요구량' 칸의 까닭(FD-097).
+const inventoryCompareTheoryReason =
+    '이론상 전체 요구량은 아직 계산하지 않습니다 · 지금은 활성 계획의 요구량과만 비교합니다';
+
 const _analysisFocusSections = {
   InventoryAnalysisFocus.schools: inventoryAnalysisSchoolsSectionId,
   InventoryAnalysisFocus.ooparts: inventoryAnalysisOopartsSectionId,
@@ -52,6 +56,8 @@ extension _InventoryAnalysisSidebar on InventoryWorkspace {
         child: _Fit(
           minWidth: 300,
           minHeight: segHeight,
+          // U7(12-08): 좌측 트림 칸의 사선 모서리가 칸 밖으로 나간다 — 목록 줄(㉔ FU1)처럼 자르지 않는다.
+          clip: false,
           child: Row(
             children: [
               SkewSegmented<String>(
@@ -65,16 +71,23 @@ extension _InventoryAnalysisSidebar on InventoryWorkspace {
                 trimFirstLeft: true,
               ),
               const SizedBox(width: 6),
-              // FD-097: 이론상 전체 요구량은 이번 범위 밖이라 꺼 둔다.
-              Semantics(
-                label: '이론상 전체 요구량은 준비 중입니다',
-                child: const SkewSegmented<String>(
-                  key: ValueKey('inventory-compare-theory'),
-                  segments: [SkewSegment(value: 'theory', label: '이론상 전체 요구량')],
-                  selected: null,
-                  onChanged: null,
-                  height: segHeight,
-                  fontSize: AppType.bodySmallSize,
+              // FD-097: 이론상 전체 요구량은 이번 범위 밖이라 꺼 둔다. U8(12-08): 까닭을 마우스를 올리면 보인다.
+              Tooltip(
+                key: const ValueKey('inventory-compare-theory-reason'),
+                message: inventoryCompareTheoryReason,
+                excludeFromSemantics: true,
+                child: Semantics(
+                  label: inventoryCompareTheoryReason,
+                  child: const SkewSegmented<String>(
+                    key: ValueKey('inventory-compare-theory'),
+                    segments: [
+                      SkewSegment(value: 'theory', label: '이론상 전체 요구량'),
+                    ],
+                    selected: null,
+                    onChanged: null,
+                    height: segHeight,
+                    fontSize: AppType.bodySmallSize,
+                  ),
                 ),
               ),
             ],

@@ -2,6 +2,7 @@
 
 import '../services/app_service.dart';
 import '../services/repository_service.dart';
+import '../ui/models/student_form_rows.dart';
 import '../ui/inventory/inventory_analysis.dart' show InventoryCoverage;
 import '../ui/inventory/inventory_view_model.dart' show InventoryBoard;
 import 'statistics_supply_projection.dart';
@@ -70,7 +71,10 @@ StudentStatistics buildStudentStatistics(
   ]..sort((a, b) => a.studentId.compareTo(b.studentId))) {
     catalogById.putIfAbsent(item.studentId, () => item);
   }
-  final currentById = {for (final item in state.students) item.studentId: item};
+  // U5(㉕-c): 둘째 꼴 행은 기본 학생과 한 명이다(확정 수 · 분포 · 카탈로그 밖 학생에 넣지 않는다).
+  final currentById = {
+    for (final item in state.shownStudents) item.studentId: item,
+  };
   final goalIds = state.goals.map((item) => item.studentId).toSet();
   final missing =
       currentById.keys.where((id) => !catalogById.containsKey(id)).toList()

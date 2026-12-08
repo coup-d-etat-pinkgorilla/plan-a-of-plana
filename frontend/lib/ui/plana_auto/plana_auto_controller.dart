@@ -463,6 +463,7 @@ class PlanaAutoController extends ChangeNotifier {
           launch: firstRunLaunch,
           hasAccount: account,
           cache: _status?.cache.state,
+          uiImages: _status?.uiImages?.state,
         ) !=
         null;
   }

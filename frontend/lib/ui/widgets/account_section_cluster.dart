@@ -28,6 +28,7 @@ import 'lifted_path_shadow.dart';
 import 'section_surface.dart';
 import 'section_template_surface.dart';
 import 'student_section_layout.dart' show studentGridCardPath;
+import '../models/student_form_rows.dart';
 
 enum AccountClusterEntry { createFirst, manage }
 
@@ -750,7 +751,9 @@ class _AccountSectionClusterState extends State<AccountSectionCluster>
         final load = loads[index];
         final state = load.state;
         final error = load.error;
-        if (state != null) counts[state.profileId] = state.students.length;
+        if (state != null) {
+          counts[state.profileId] = state.shownStudents.length;
+        }
         if (error != null) {
           failures.add(
             '${profile.displayName}: ${repositoryLoadErrorText(error)}',

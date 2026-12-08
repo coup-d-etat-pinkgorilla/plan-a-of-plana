@@ -6,7 +6,9 @@ from typing import Any
 
 from core.inventory_catalog import resolve_planning_resource
 from core.planning import StudentGoal
-from core.planning_calc import PlanCostSummary, calculate_goal_cost, calculate_goal_transition
+from core.planning_calc import (
+    PlanCostSummary, calculate_goal_cost, calculate_goal_transition, unowned_start_record,
+)
 from core.planning_growth_rules import TARGET_TO_GOAL, growth_rule_violation
 from core.repository_dto import InventorySnapshot
 
@@ -259,6 +261,12 @@ def calculate_document_projection(
         for stage_index, stage in enumerate(phase.stages):
             phase_stage_ids.append(stage.stage_id)
             record = records.get(stage.student_id)
+            if record is None:
+                # ㉕ (12-07): an unowned student starts from the unowned start values; its later stages
+                # continue from this projected record like an owned student's.
+                record = unowned_start_record(stage.student_id)
+                if record is not None:
+                    records[stage.student_id] = record
             if record is None:
                 warnings.append(f"현재 상태가 없는 학생 단계 제외: {stage.student_id}/{stage.stage_id}")
                 summary = PlanCostSummary(warnings=["Current student state is missing."])

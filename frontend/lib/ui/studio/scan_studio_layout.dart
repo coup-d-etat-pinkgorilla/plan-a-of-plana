@@ -253,20 +253,25 @@ abstract final class ScanMetrics {
       (sectionHeight / referenceHeight).clamp(0.4, 1.0).toDouble();
 }
 
-/// 아이템 진행 창(FE8-g3, 시안 Scan-Item-Run `진행 창` 375×750 — 게임 창 옆 가로 1 : 세로 2, FD-141 (a)).
+/// 아이템 · 학생 진행 창(FE8-g3, 시안 Scan-Item-Run `진행 창`, FD-141 (a)).
 ///
 /// 진행 창은 플래너 창을 줄인 것이라 3-Section 문서가 아니라 한 장짜리 설계 좌표다. 창이 작아지면(시안 각주 "게임 창이
-/// 작아지면(예: 높이 540) 같은 비율로 줄어듭니다") 이 설계 크기를 통째로 같은 비율로 줄인다. 값은 시안 진행 창 rect
-/// (1382, 254) 기준이다. 종류 줄 수에 따라 아래 블록(NOW READING 카드 · KPI 타일 · 최근 기록)이 내려간다([ScanDockLayout]).
+/// 작아지면(예: 높이 540) 같은 비율로 줄어듭니다") 이 설계 크기를 통째로 같은 비율로 줄인다. 종류 줄 수에 따라 읽은 목록이
+/// 내려간다([ScanDockLayout]).
+///
+/// MK 판 7(사용자 12-07 19:55 통과 · CM 20:10 · `debug/mk_mock_20261207/handoff-scan-dock.md` 2절): 설계 크기 375×750 →
+/// 375×1000 — 실제 창 270×720(게임 높이 × 3/8, `windows/runner/flutter_window.cpp`)과 같은 3:8이라 위아래 빈 띠가 없다.
+/// 위 블록(머리 띠 · 이름 줄)은 그대로, 큰 숫자 +30%(그 아래는 13 내려감), 알림 · 경고 · 단추는 아래 끝을 따라 250 내려간다.
 abstract final class ScanDockMetrics {
   static const width = 375.0;
-  static const height = 750.0;
+  static const height = 1000.0;
 
   /// 안쪽 왼쪽 · 오른쪽 여백(내용 폭 347).
   static const inset = 14.0;
   static const contentWidth = 347.0;
 
-  /// 머리 띠(0, 0, 375×34, 바탕 #0d151f, 아래 선 1px): 안쪽 0 10, 간격 8, 분홍 표지 16×16 r4 skewX(−10°), 글자 12 w700.
+  /// 머리 띠(0, 0, 375×34, 바탕 #0d151f, 아래 선 1px): 안쪽 0 10, 간격 8, 표지 16×16 r4, 글자 12 w700. 판 7: 표지는 앱
+  /// 아이콘(기울이지 않음 · 그림이 없으면 예전 분홍 사선 표지).
   static const headerHeight = 34.0;
   static const headerPadding = 10.0;
   static const headerMark = 16.0;
@@ -275,17 +280,17 @@ abstract final class ScanDockMetrics {
   static const namesTop = 48.0;
   static const namesHeight = 24.0;
 
-  /// 큰 수치 줄(14, 78, 347): 경기천년제목 43.9 + 설명 12.
+  /// 큰 수치 줄(14, 78, 347): 경기천년제목 57.04(판 7: 43.88의 +30%) + 설명 12.
   static const numbersTop = 78.0;
-  static const numbersHeight = 46.0;
-  static const numberSize = 43.88;
+  static const numbersHeight = 59.0;
+  static const numberSize = 57.04;
 
-  /// 진행 막대(14, 131.6, 347.1×12).
-  static const barTop = 131.6;
+  /// 진행 막대(14, 144.6, 347.1×12).
+  static const barTop = 144.6;
   static const barHeight = 12.0;
 
-  /// 종류 줄(14, 162 · 203, 347): 그림 41×33 · 이름 12.5 w700 · 칩. 줄 피치 41. 4종 이상이면 피치 34 · 그림 34×27.5로 줄인다.
-  static const kindsTop = 162.0;
+  /// 종류 줄(14, 175 · 216, 347): 그림 41×33 · 이름 12.5 w700 · 칩. 줄 피치 41. 4종 이상이면 피치 34 · 그림 34×27.5로 줄인다.
+  static const kindsTop = 175.0;
   static const kindPitch = 41.0;
   static const kindIconWidth = 41.0;
   static const kindIconHeight = 33.0;
@@ -294,22 +299,32 @@ abstract final class ScanDockMetrics {
   static const compactKindIconWidth = 34.0;
   static const compactKindIconHeight = 27.5;
 
-  /// ㉓ B3 읽은 목록: 마지막 종류 줄 아래 16부터(머리 글자 없음 · 피치 22 · 줄 높이 18). 아래 끝은 알림이 없으면 경고 줄 위
-  /// 10(648), 알림이 있으면 알림 위 10(598). 줄은 아래 끝부터 쌓인다. (㉓ B1 · B2: KPI 타일 · 카드 자리를 없앴다.)
+  /// ㉓ B3 · 판 7 읽은 목록: 마지막 종류 줄 아래 16부터(머리 글자 없음). 아래 끝은 알림이 없으면 경고 줄 위 10(898), 알림이
+  /// 있으면 알림 위 10(848). 판 7: 줄 대신 평행사변형 카드(높이 33 · 피치 41 · 카드 사이 8)가 **위에서** 쌓인다(새 카드가 맨 위).
   static const feedGap = 16.0;
-  static const feedPitch = 22.0;
-  static const feedRowHeight = 18.0;
-  static const feedBottom = 648.0;
-  static const feedBottomWithNotice = 598.0;
+  static const feedPitch = 41.0;
+  static const feedRowHeight = 33.0;
+  static const feedBottom = 898.0;
+  static const feedBottomWithNotice = 848.0;
 
-  /// ㉓ B2 일시정지 · 끝 알림(14, 608, 347×72): 제목 한 줄 · 설명 두 줄. 버튼 줄 위 12.
-  static const noticeTop = 608.0;
+  /// 판 7 카드 바깥 좌우 여백(안쪽 왼쪽 6 · 오른쪽 14는 카드가 정한다).
+  static const feedCardInset = 6.0;
+
+  /// 판 7 움직임(handoff 4절): 카드 한 장이 붙을 때 목록 전체가 한 피치 아래로 밀리는 시간(easeOutCubic) · 여러 장이 한꺼번에
+  /// 오면 한 장씩 붙이는 간격 · 새 카드가 왼쪽에서 들어오는 거리 · 아래에서 흐려지는 높이 비율.
+  static const feedPushMs = 240;
+  static const feedStaggerMs = 140;
+  static const feedEnterX = 14.0;
+  static const feedFadeBottom = 0.14;
+
+  /// ㉓ B2 일시정지 · 끝 알림(14, 858, 347×72): 제목 한 줄 · 설명 두 줄. 버튼 줄 위 12.
+  static const noticeTop = 858.0;
   static const noticeHeight = 72.0;
 
-  /// 경고 줄(14, 658, 347)과 버튼 줄(14, 692, 347×44, 두 버튼 같은 폭 · 간격 8).
-  static const warningTop = 658.0;
+  /// 경고 줄(14, 908, 347)과 버튼 줄(14, 942, 347×44, 두 버튼 같은 폭 · 간격 8).
+  static const warningTop = 908.0;
   static const warningHeight = 18.0;
-  static const buttonsTop = 692.0;
+  static const buttonsTop = 942.0;
   static const buttonHeight = 44.0;
   static const buttonGap = 8.0;
 }

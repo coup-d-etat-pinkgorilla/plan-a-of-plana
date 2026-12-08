@@ -48,6 +48,7 @@ import '../tutorial/tutorial_highlight.dart'
 import '../tutorial/tutorial_script.dart';
 import '../tutorial_targets/tutorial_hooks.dart';
 import '../kit/ime_caret.dart';
+import '../models/planning_warning_text.dart';
 
 // K2: 단계 카드 부품은 `plan_goal_stage_card.dart`로 옮겼다. 사선 path는 그대로 이 파일 이름으로도 쓴다.
 export 'plan_goal_stage_card.dart' show planFlowGoalSkewPath;
@@ -160,6 +161,30 @@ List<PlanFlowStageResource> planFlowGoalCostRows(PlanFlowStageCost cost) {
     }
     return b.required.compareTo(a.required);
   });
+}
+
+/// 단계 카드 요약 한 줄. 미보유 학생도 백엔드가 최솟값에서 계산한 비용이 오면 `최솟값부터 · …`로 보인다
+/// (㉕ · CM 12-07 09:50 — 한국 서버 사용자도 일본 서버 출시 학생을 계획한다). 모집(엘레프) 비용은 아직 계산하지
+/// 않는다(FB-9). 칩 문구(`모집 필요`)는 그대로다.
+String planFlowGoalStageSummary({
+  required bool effective,
+  required bool owned,
+  required PlanFlowStageCost? cost,
+  required bool calculating,
+  required bool canCalculate,
+}) {
+  if (!effective) return '앞 단계보다 올린 목표가 없습니다';
+  if (cost != null) {
+    final line = planFlowGoalCostLine(cost);
+    final shown = owned ? line : '최솟값부터 · $line';
+    // ㉕-c 안전망: 재료(오파츠) 자료가 없는 학생은 그 재료만 빠진 비용이다 — 줄 끝에 표지를 단다.
+    return planningWarningsMissMaterials(cost.warnings)
+        ? '$shown · $planningMaterialDataMissingLabel'
+        : shown;
+  }
+  if (calculating) return '비용을 계산하고 있습니다';
+  if (!owned) return '모집 비용은 아직 계산하지 않습니다';
+  return canCalculate ? '비용을 기다립니다' : '비용을 계산할 수 없습니다';
 }
 
 /// 단계 카드 상태 칩(시안 `지금 가능`·`부족 n종`).
@@ -1398,17 +1423,13 @@ class _StageCard extends StatelessWidget {
       cost: cost,
       calculating: calculating,
     );
-    final summary = !effective
-        ? '앞 단계보다 올린 목표가 없습니다'
-        : !owned
-        ? '모집 비용은 아직 계산하지 않습니다'
-        : cost != null
-        ? planFlowGoalCostLine(cost!)
-        : calculating
-        ? '비용을 계산하고 있습니다'
-        : canCalculate
-        ? '비용을 기다립니다'
-        : '비용을 계산할 수 없습니다';
+    final summary = planFlowGoalStageSummary(
+      effective: effective,
+      owned: owned,
+      cost: cost,
+      calculating: calculating,
+      canCalculate: canCalculate,
+    );
     const layout = PlanGoalCardLayout.stage;
     // 카드는 겹쳐 놓인다(간격 363 < 폭 473). 누르기는 평행사변형 안에서만 받도록 자르기 안쪽에 둔다.
     return ClipPath(

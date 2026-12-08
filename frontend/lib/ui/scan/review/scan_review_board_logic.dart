@@ -4,6 +4,7 @@ import '../../../services/planning_protocol_client.dart'
 import '../../../services/repository_service.dart';
 import '../../../services/scanner_service.dart';
 import '../scan_student_review_logic.dart';
+import '../../models/student_form_rows.dart';
 import 'scan_review_board_actions.dart' show scanReviewWriteErrorText;
 
 /// 학생 결과 검토 보드의 순수 규칙(FE8-g4a, 시안 Scan-Student-Review, FD-144). 분류는 종료 후보 · 지금 확정값 ·
@@ -409,8 +410,14 @@ List<ScanReviewEntry> scanReviewEntries({
 /// 분류 버튼 숫자.
 Map<ScanReviewFilter, int> scanReviewCounts(List<ScanReviewEntry> entries) => {
   for (final filter in ScanReviewFilter.values)
-    filter: entries.where((entry) => filter.includes(entry.category)).length,
+    filter: scanReviewStudentCount(
+      entries.where((entry) => filter.includes(entry.category)),
+    ),
 };
+
+/// U5(㉕-c): 학생 수 — 둘째 꼴 후보(`hoshino_battle#2`)는 기본 학생 후보와 함께 있으면 한 명으로 센다.
+int scanReviewStudentCount(Iterable<ScanReviewEntry> entries) =>
+    studentRowCount([for (final entry in entries) entry.studentId]);
 
 List<ScanReviewEntry> scanReviewEntriesIn(
   List<ScanReviewEntry> entries,
@@ -445,6 +452,43 @@ String scanReviewVerifiedSaveLabel(int count) => '검증된 $count명 모두 저
 
 /// R-91: 일괄 저장 행 아래 줄(누르기 전).
 const scanReviewVerifiedSaveNote = '검토할 까닭이 없는 학생만 · 저장 전에 한 번 더 재검증합니다';
+
+/// ㉕-c S6: '그대로 두기' 대상 — 그대로(확정값과 같은 값 · 문제 없음) 학생, 미식별 제외, 목록 순서.
+List<ScanReviewEntry> scanReviewKeepTargets(List<ScanReviewEntry> entries) => [
+  for (final entry in entries)
+    if (entry.category == ScanReviewCategory.unchanged &&
+        !entry.candidate.unidentifiedStudent)
+      entry,
+];
+
+/// ㉕-c S6: 한 명 '그대로 두기'(상세 주 버튼 자리) 글자.
+({String title, String subtitle}) scanReviewKeepLabel(String name) =>
+    (title: '$name 그대로 두기', subtitle: '확정값과 같습니다 · 저장하지 않고 이 결과를 닫습니다');
+
+/// ㉕-c S6: '그대로' 묶음 일괄 단추 글자 · 아래 줄(아이템 보드 '그대로 n줄'과 짝).
+String scanReviewKeepAllLabel(int count) => '그대로 $count명 확인';
+const scanReviewKeepAllNote = '확정값과 같은 학생 · 저장하지 않고 결과만 닫습니다(값은 바뀌지 않습니다)';
+
+/// ㉕-c S4: 이 실행에서 이미 다룬 후보(결과 다시 읽기 · 최근 결과로 다시 연 것)의 칩 글자.
+const scanReviewResolvedAppliedLabel = '적용함';
+const scanReviewResolvedDiscardedLabel = '폐기함';
+const scanReviewResolvedKeptLabel = '그대로 둠';
+
+/// ㉕-c S3: 형제 다시 읽기로 revision만 오른 같은 후보인가 — 학생 id · values가 같고 새 revision이 검토를 요구하지 않는다.
+/// 이때만 보드의 '이 보드에서 검증함' 표시를 새 revision으로 옮긴다(X2SL 검토 대기 저장 표시 옮기기와 같은 잣대 · 계산 일치
+/// 여부는 주 버튼 규칙 [scanReviewCanApply]가 따로 본다).
+bool scanReviewSameAfterSiblingBump(
+  ScannerCandidate previous,
+  ScannerCandidate next,
+) =>
+    next.id == previous.id &&
+    next.sessionId == previous.sessionId &&
+    next.generation == previous.generation &&
+    next.revision > previous.revision &&
+    !next.reviewRequired &&
+    previous.payload['student_id'] == next.payload['student_id'] &&
+    historyCanonicalJson(previous.payload['values']) ==
+        historyCanonicalJson(next.payload['values']);
 
 /// X2S D3: 미식별 학생의 승인 · 적용 · 재검증 버튼을 끈 이유(툴팁).
 const scanReviewUnidentifiedReason =

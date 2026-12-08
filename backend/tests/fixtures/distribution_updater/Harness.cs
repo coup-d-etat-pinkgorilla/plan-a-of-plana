@@ -49,6 +49,34 @@ internal static class UpdaterHarness
                 Console.WriteLine(json.Serialize(new Dictionary<string,object> {
                     {"changed",changed},{"requested",requested},{"launchable",launchable},{"phases",phases}}));
             }
+            else if (args[0]=="portrait")
+            {
+                // CM 12-07 10:40: args[1] user root, args[2] preferences root, args[3] URL → file map (missing = offline).
+                var map=(Dictionary<string,object>)json.DeserializeObject(File.ReadAllText(args[3]));
+                var requested=new List<string>();
+                var phases=new List<string>();
+                DistributionUpdater.Fetch=delegate(string url) {
+                    requested.Add(url);
+                    if (!map.ContainsKey(url)) throw new IOException("synthetic offline");
+                    // ㉕-c R2: "404" = the release asset is not published (the launcher reads it as reason "none").
+                    if ("404".Equals(map[url])) throw new FileNotFoundException("synthetic 404");
+                    return File.ReadAllBytes((string)map[url]);
+                };
+                DistributionUpdater.PhaseChanged=delegate(string phase) { phases.Add(phase); };
+                // ㉕-c R6: args[4] (optional) = install root whose app channel file names the pack.
+                string outcome=args.Length>4 ? PortraitPack.TryFetch(args[4],args[1],args[2])
+                                             : PortraitPack.TryFetch(args[1],args[2]);
+                Console.WriteLine(json.Serialize(new Dictionary<string,object> {
+                    {"outcome",outcome},{"requested",requested},{"phases",phases}}));
+            }
+            else if (args[0]=="launcherinfo")
+            {
+                // ㉕-c R7: args[1] preferences root, args[2] "create" (a chosen user folder) or "default".
+                LauncherInfo.Publish(args[1],args[2]=="create");
+                Console.WriteLine(json.Serialize(new Dictionary<string,object> {
+                    {"text",LauncherInfo.Text()},{"variable",LauncherInfo.EnvironmentVariable},
+                    {"environment",Environment.GetEnvironmentVariable(LauncherInfo.EnvironmentVariable)}}));
+            }
             else if (args[0]=="vcruntime")
             {
                 // AW-22: args[1..] are the DLL names this fake PC has.

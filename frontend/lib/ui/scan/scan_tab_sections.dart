@@ -53,6 +53,7 @@ import 'scan_reasons.dart';
 import 'scan_run_logic.dart';
 import 'scan_section_motion.dart';
 import 'scan_session_controller.dart';
+import '../models/student_form_rows.dart';
 import '../tutorial/tutorial_script.dart';
 import '../tutorial_targets/tutorial_hooks.dart';
 
@@ -1194,7 +1195,7 @@ class _PickSection extends StatelessWidget {
         total *
         ScanMetrics.studentFullWidth /
         (ScanMetrics.studentFullWidth + ScanMetrics.studentSingleWidth);
-    final owned = controller.repositoryState?.students;
+    final owned = controller.repositoryState?.shownStudents;
     final ids = [
       for (final student in owned ?? const <ConfirmedStudentState>[])
         student.studentId,
@@ -2330,7 +2331,7 @@ _Detail? _detailFor(ScanPick pick, ScanSessionController controller) {
   final mode = pick.studentScanMode;
   if (mode != null) {
     final full = mode == StudentScanMode.full;
-    final owned = controller.repositoryState?.students.length;
+    final owned = controller.repositoryState?.shownStudents.length;
     return (
       title: full ? '전체 학생' : '지금 화면 1명',
       chip: '게임 창 사용',
@@ -2432,7 +2433,7 @@ class _DetailSection extends StatelessWidget {
       );
     } else {
       final student = pick.studentScanMode != null;
-      final owned = controller.repositoryState?.students;
+      final owned = controller.repositoryState?.shownStudents;
       children.addAll([
         placed(
           block(

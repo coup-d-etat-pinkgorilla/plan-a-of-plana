@@ -233,7 +233,7 @@ class LauncherFirstStartTests(FirstStartFolders, unittest.TestCase):
 # library, and a harness that calls Program's own update entry with a synthetic channel feed.
 COMPILE_ENTRY = r'''param([string]$Launcher, [string]$Updater, [string]$Harness, [string]$Library, [string]$Output)
 $ErrorActionPreference = 'Stop'
-Add-Type -Path @($Launcher, $Updater) -ReferencedAssemblies @('System.Windows.Forms', 'System.Core',
+Add-Type -Path @($Launcher, $Updater) -ReferencedAssemblies @('System.Windows.Forms', 'System.Drawing', 'System.Core',
     'System.Web.Extensions', 'System.IO.Compression', 'System.IO.Compression.FileSystem') `
     -OutputAssembly $Library -OutputType Library
 Add-Type -Path $Harness -ReferencedAssemblies @('System.Core', 'System.Web.Extensions') `

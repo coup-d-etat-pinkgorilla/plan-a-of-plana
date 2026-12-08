@@ -19,6 +19,43 @@ const autoUpdateDisabledFlagName = 'auto_update_disabled.flag';
 /// 있으면 다음 런처 시작 때 한 번 확인하고 지운다(DistributionUpdater.cs 381-383 — 자동 업데이트 끔도 한 번 넘는다).
 const checkNowFlagName = 'check_now.flag';
 
+/// CM 12-07 10:40: 있으면 다음 런처 시작 때 일본 서버 선행 학생 초상 팩을 한 번 받고 지운다(DistributionUpdater.cs
+/// `PortraitPack` — 본체 · 자료 업데이트와 따로, 자동 업데이트를 꺼 두었어도 이 요청은 받는다).
+const portraitPackFlagName = 'portrait_pack.flag';
+
+/// 런처가 남기는 초상 팩 결과(`{"schemaVersion":1,"outcome":"installed|present|failed","checkedAt":…}`).
+const portraitPackResultName = 'portrait_pack_last_result.json';
+
+/// 런처가 팩을 두는 자리(사용자 폴더 기준 — 백엔드 `core/jp_portrait_supplement.py` `PACK`과 같다).
+const portraitPackRelativePath = 'ui-assets/packs/jp-portrait-eleven.zip';
+
+/// 팩 크기(백엔드 · 런처와 같다). 앱은 크기만 보고, 바이트 검사는 런처와 백엔드가 한다.
+const portraitPackBytes = 675005;
+
+/// 팩에 든 학생 수(코코로 · 코토네 · 안나 · 츠무기 · 카스미(수영복) · 에리나).
+const portraitPackStudentCount = 11;
+
+/// R2 (EV 12-07 18:52 · ㉕-c): 런처가 실패 결과에 남기는 까닭(`reason` — 팩이 안 올라옴 · 연결 · 다른 파일 · 저장 · 앱 채널
+/// 파일의 팩 항목 꼴). ㉕-c 전 앱은 `outcome`만 읽는다.
+const portraitPackFailureReasons = {
+  'none',
+  'connection',
+  'mismatch',
+  'save',
+  'channel',
+};
+
+/// R7 (EV 12-07 21:24 · ㉕-c): 런처가 시작마다 설정 폴더에 남기는 '이 런처가 할 수 있는 것'(DistributionUpdater.cs
+/// `LauncherInfo` — `{"schemaVersion":1,"launcherVersion":…,"features":[…]}`). 앱 업데이트는 런처를 바꾸지 않으므로
+/// 앱은 이것이 말하는 기능만 켠다.
+const launcherInfoFileName = 'launcher.json';
+
+/// R7: 런처가 앱을 열 때 넘기는 환경 변수(내용은 [launcherInfoFileName]과 같다 — 사용자 폴더가 아직 없는 첫 시작용).
+const launcherInfoVariable = 'BA_PLANNER_LAUNCHER';
+
+/// R7: 초상 팩 받기를 아는 런처(㉕-c 이후 · 판 1.1.0)가 알리는 기능 이름.
+const launcherFeaturePortraitPack = 'portrait_pack';
+
 /// 런처가 실행하는 앱 파일 이름(Program.cs 115 `app\ba_planner_v7.exe`).
 const _appExecutableName = 'ba_planner_v7.exe';
 
@@ -141,6 +178,7 @@ class UpdatePreferences {
     required this.install,
     required this.directory,
     this.userDirOverridden = false,
+    this.launcherInfo,
   });
 
   /// 지금 실행 파일 · 환경 변수로 정한다. 시험은 [environment] · [executable]에 임시 폴더를 넘긴다.
@@ -153,6 +191,7 @@ class UpdatePreferences {
       install: UpdateInstall.detect(executable ?? Platform.resolvedExecutable),
       directory: updatePreferencesRoot(env),
       userDirOverridden: updateUserDirOverridden(env),
+      launcherInfo: env[launcherInfoVariable],
     );
   }
 
@@ -163,6 +202,9 @@ class UpdatePreferences {
 
   /// 사용자 폴더를 `BA_PLANNER_USER_DIR`로 직접 정했는가([UpdateFolderHold.awaitingCheck]).
   final bool userDirOverridden;
+
+  /// R7: 이번 시작에 런처가 넘긴 [launcherInfoVariable] 값(런처 밖에서 열었거나 ㉕-c 전 런처면 null).
+  final String? launcherInfo;
 
   bool get installed => install != null;
 
@@ -176,6 +218,94 @@ class UpdatePreferences {
 
   /// `check_now.flag`가 있어 다음 런처 시작 때 확인할 예정인가.
   bool get checkPending => _flag(checkNowFlagName).existsSync();
+
+  /// 초상 팩이 사용자 폴더에 있는가(크기만 본다 — 런처가 받을 때 · 백엔드가 읽을 때 바이트를 검사한다).
+  bool get portraitPackPresent {
+    final file = File(
+      _join(
+        _userRoot,
+        portraitPackRelativePath.replaceAll('/', Platform.pathSeparator),
+      ),
+    );
+    return file.existsSync() && file.lengthSync() == portraitPackBytes;
+  }
+
+  /// `portrait_pack.flag`가 있어 다음 런처 시작 때 받을 예정인가.
+  bool get portraitPackPending => _flag(portraitPackFlagName).existsSync();
+
+  /// 런처가 남긴 마지막 결과(`installed` · `present` · `failed`). 없거나 읽지 못하면 null.
+  String? get portraitPackLastOutcome {
+    try {
+      final file = _flag(portraitPackResultName);
+      if (!file.existsSync() || file.lengthSync() > 4096) return null;
+      final value = jsonDecode(utf8.decode(file.readAsBytesSync()));
+      final outcome = value is Map<String, dynamic> ? value['outcome'] : null;
+      return outcome is String &&
+              const {'installed', 'present', 'failed'}.contains(outcome)
+          ? outcome
+          : null;
+    } on FileSystemException {
+      return null;
+    } on FormatException {
+      return null;
+    }
+  }
+
+  /// R2: 런처가 남긴 마지막 실패 까닭([portraitPackFailureReasons]). 없거나 모르거나 읽지 못하면 null.
+  String? get portraitPackLastReason {
+    final reason = _readSmallJson(portraitPackResultName)?['reason'];
+    return reason is String && portraitPackFailureReasons.contains(reason)
+        ? reason
+        : null;
+  }
+
+  /// R7: 이 설치의 런처가 초상 팩을 받을 줄 아는가.
+  bool get portraitPackSupported =>
+      launcherSupports(launcherFeaturePortraitPack);
+
+  /// R7: 런처가 [feature]를 안다고 알렸는가 — 이번 시작의 환경 변수([launcherInfo])가 먼저, 그 값을 읽지 못하면 설정
+  /// 폴더의 [launcherInfoFileName]. 둘 다 없으면(㉕-c 전 런처 · 런처 밖에서 연 앱) 모른다고 본다.
+  bool launcherSupports(String feature) {
+    final features =
+        _launcherFeatures(launcherInfo) ??
+        _launcherFeatures(_readSmallJson(launcherInfoFileName));
+    return features?.contains(feature) ?? false;
+  }
+
+  /// 설정 폴더의 작은 JSON 객체(4 KiB까지). 없거나 읽지 못하면 null.
+  Map<String, dynamic>? _readSmallJson(String name) {
+    try {
+      final file = _flag(name);
+      if (!file.existsSync() || file.lengthSync() > 4096) return null;
+      final value = jsonDecode(utf8.decode(file.readAsBytesSync()));
+      return value is Map<String, dynamic> ? value : null;
+    } on FileSystemException {
+      return null;
+    } on FormatException {
+      return null;
+    }
+  }
+
+  /// 빈 `portrait_pack.flag`를 둔다(런처가 다음 시작 때 한 번 받고 지운다). 실패하면 [FileSystemException]을 던진다.
+  void requestPortraitPack() {
+    final flag = _flag(portraitPackFlagName);
+    _ensureDirectory();
+    flag.writeAsStringSync('');
+  }
+
+  /// 사용자 폴더(설정 폴더 `update`의 부모 — 런처 `Path.GetDirectoryName(preferencesRoot)`).
+  String get _userRoot {
+    final directory = this.directory;
+    if (!available || directory == null) {
+      throw StateError('update preferences are not available');
+    }
+    final parts = directory.split(RegExp(r'[\\/]'));
+    while (parts.isNotEmpty && parts.last.isEmpty) {
+      parts.removeLast();
+    }
+    parts.removeLast();
+    return parts.join(Platform.pathSeparator);
+  }
 
   /// 끔 = 설정 폴더(없으면 그 폴더만)를 만들고 빈 `auto_update_disabled.flag`를 둔다. 켬 = 그 파일만 지운다.
   /// 실패하면 [FileSystemException]을 던진다.
@@ -207,6 +337,27 @@ class UpdatePreferences {
   void _ensureDirectory() {
     Directory(directory!).createSync(recursive: true);
   }
+}
+
+/// R7: [launcherInfoFileName] 꼴(`schemaVersion` 1 · `features` 글자 목록)이면 기능 집합, 아니면 null.
+/// [value]는 환경 변수 글자 또는 이미 읽은 JSON 객체.
+Set<String>? _launcherFeatures(Object? value) {
+  var decoded = value;
+  if (value is String) {
+    try {
+      decoded = jsonDecode(value);
+    } on FormatException {
+      return null;
+    }
+  }
+  if (decoded is! Map<String, dynamic> || decoded['schemaVersion'] != 1) {
+    return null;
+  }
+  final features = decoded['features'];
+  if (features is! List || features.any((item) => item is! String)) {
+    return null;
+  }
+  return {for (final item in features) item as String};
 }
 
 /// .NET `Path.Combine(parent, child)`(child는 늘 상대 이름).

@@ -86,6 +86,13 @@ class _DetailSection extends StatelessWidget {
       final current = widget.currentStudents[entry.studentId]?.values;
       final fallback = entry.fallbackEvidence;
       final label = scanReviewApplyLabel(name, entry);
+      // ㉕-c S6: 그대로 행은 주 버튼 자리가 '그대로 두기'다(keep actions가 있을 때만 — 없으면 지금처럼 꺼진 적용).
+      final resolvedLabel = widget.resolvedLabels[id];
+      final keepRow =
+          board._keepActions != null &&
+          entry.category == ScanReviewCategory.unchanged &&
+          resolvedLabel == null;
+      final keepLabel = scanReviewKeepLabel(name);
       final canApply =
           scanReviewCanApply(
             entry,
@@ -134,7 +141,9 @@ class _DetailSection extends StatelessWidget {
           ),
           _DetailHeader(
             title: '$name · 학생 정보',
-            chip: board._saved(entry) || unidentified
+            chip: resolvedLabel != null
+                ? (resolvedLabel, AppTones.gray)
+                : board._saved(entry) || unidentified
                 ? (
                     scanReviewRowChipLabel(entry, saved: board._saved(entry)),
                     AppTones.warn,
@@ -311,6 +320,14 @@ class _DetailSection extends StatelessWidget {
                     subtitle: label.subtitle,
                     onPressed: null,
                   ),
+                )
+              : keepRow
+              ? _ApplyButton(
+                  title: keepLabel.title,
+                  subtitle: keepLabel.subtitle,
+                  onPressed: board._canKeepNow(entry)
+                      ? () => board._keepOne(view, entry)
+                      : null,
                 )
               : _ApplyButton(
                   title: label.title,

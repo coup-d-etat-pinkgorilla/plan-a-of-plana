@@ -158,7 +158,8 @@ void main() {
       final catalog = (await service.listInventoryItems()).items;
       // R-03: 새 수영복 5명의 엘레프 5종이 더해져 631 → 636이다(KR 출시 학생마다 엘레프 1종).
       // JP 전용 이관(R-MMC-JP-ONLY, kr_release): JP 전용이던 6명이 풀려 엘레프 6종이 더해져 636 → 642이다.
-      // NM2 전 지문은 이 11행을 빼고 남은 엘레프의 order_index를 다시 0부터 매겨 대조한다.
+      // ㉕-b(0.99.1): 코코로 · 코토네 한국판 출시(2026-12-08)로 엘레프 2종이 더해져 642 → 644이다.
+      // NM2 전 지문은 이 13행을 빼고 남은 엘레프의 order_index를 다시 0부터 매겨 대조한다.
       final r03ElephKeys = {
         for (final id in const [
           'chiaki_swimsuit',
@@ -174,20 +175,22 @@ void main() {
           'erika',
           'haruka_dress',
           'kisaki_swimsuit',
+          'kokoro',
+          'kotone',
           'mutsuki_dress',
           'nagusa_swimsuit',
           'shun_swimsuit',
         ])
           featureReviewElephKey(id),
       };
-      expect(catalog, hasLength(642));
+      expect(catalog, hasLength(644));
       expect(
         catalog.where((item) => r03ElephKeys.contains(item.resourceKey)),
         hasLength(5),
       );
       expect(
         catalog.where((item) => jpOnlyElephKeys.contains(item.resourceKey)),
-        hasLength(6),
+        hasLength(8),
       );
       final addedElephKeys = {...r03ElephKeys, ...jpOnlyElephKeys};
       var elephIndex = 0;

@@ -8,13 +8,20 @@
 // - 이 파일은 진행 창의 값만 만든다(그리기는 [ScanCompanionDock] 그대로). 머리글 제목은 '학생 스캔'이다(CM 12-05 02:15 ②).
 import 'dart:async';
 
+import 'package:flutter/material.dart' show Icons;
+
 import '../../app/theme.dart';
+import '../../services/repository_service.dart';
 import '../../services/scanner_service.dart';
 import '../widgets/scan_companion_dock.dart';
+import 'review/scan_review_board_logic.dart'
+    show ScanReviewCategory, scanReviewEntryFor;
 import 'scan_item_queue.dart' show scanQueuePausedCard;
 import 'scan_reasons.dart' show scanAutoResumeStatusText;
 import 'scan_run_logic.dart';
 import 'scan_session_controller.dart';
+import 'scan_student_review_logic.dart'
+    show scanStudentCandidateHasProblem, scanStudentId;
 
 /// 학생 스캔 진행 창 단계. 끝(terminal)은 창을 바로 닫으므로 그리지 않는다.
 ScanCompanionPhase scanStudentCompanionPhase(
@@ -109,23 +116,70 @@ ScanCompanionState? scanStudentCompanionStateFor(
   );
 }
 
-/// ㉓ B3: 학생 진행 창 읽은 목록 — 지금 세션에서 읽은 학생(후보가 온 순서 · 오래된 것 먼저). 이름은 카탈로그에서, 없으면
-/// 학생 id다. 확인이 필요한 학생은 호박 점과 `확인 필요`.
+/// ㉓ B3 · 판 7: 학생 진행 창 읽은 목록 — 지금 세션에서 읽은 학생(후보가 온 순서 · 오래된 것 먼저). 이름은 카탈로그에서,
+/// 없으면 학생 id다. 오른쪽은 상태 칩([scanStudentFeedStatus]) · 확인이 필요한 카드는 호박 테두리. 그림은 사람 모양 자리표(판 7
+/// 그대로 — 학생 초상은 사용자가 정하지 않았다).
 List<ScanCompanionFeedRow> scanStudentFeed(ScanSessionController controller) {
   final session = controller.session;
   if (session == null) return const [];
+  final state = controller.repositoryState;
+  final current = state == null
+      ? null
+      : {for (final student in state.students) student.studentId: student};
   return [
     for (final candidate in controller.candidates.values)
       if (candidate.kind == ScannerKind.student &&
           candidate.sessionId == session.id &&
           candidate.generation == session.generation)
         if (candidate.payload['student_id'] case final String studentId)
-          ScanCompanionFeedRow(
-            id: candidate.id,
-            text:
-                controller.studentCatalog[studentId]?.displayName ?? studentId,
-            value: candidate.reviewRequired ? '확인 필요' : null,
-            tone: candidate.reviewRequired ? AppTones.warn : AppTones.ok,
+          _studentFeedRow(
+            candidate,
+            controller.studentCatalog[studentId]?.displayName ?? studentId,
+            scanStudentFeedStatus(candidate, current),
           ),
   ];
+}
+
+ScanCompanionFeedRow _studentFeedRow(
+  ScannerCandidate candidate,
+  String name,
+  ScanCompanionStudentStatus? status,
+) => ScanCompanionFeedRow(
+  id: candidate.id,
+  text: name,
+  status: status,
+  tone: status == ScanCompanionStudentStatus.needsReview
+      ? AppTones.warn
+      : AppTones.ok,
+  placeholderIcon: Icons.person_outline_rounded,
+);
+
+/// 판 7(CM 12-07 20:10 물음 — 학생 상태를 스캔 중에 아는가): 학생 검토 보드와 **같은 분류**(`scanReviewEntryFor`)를 후보가 올
+/// 때마다 한다. 쓰는 것은 후보의 값 · 근거(이미 받은 것)와 저장된 확정값(`repositoryState` — 스캔 탭이 검토 보드에 넘기는 것과
+/// 같은 값)뿐이라 스캔 중에도 안다. 검토에서만 생기는 적용 실패 · 잘못 고친 값은 스캔 중에 없다. 확정값을 아직 읽지 못했으면
+/// [current]가 null — 새 학생 · 그대로 · 바뀜을 가를 수 없으므로 문제가 있는 후보만 `확인 필요`, 나머지는 칩 없음(null)이다.
+/// 가족 보정으로 후보 revision이 바뀌면 칩도 그 자리에서 바뀐다(검토 보드가 그때 보일 분류와 같다).
+ScanCompanionStudentStatus? scanStudentFeedStatus(
+  ScannerCandidate candidate,
+  Map<String, ConfirmedStudentState>? current,
+) {
+  if (current == null) {
+    return scanStudentCandidateHasProblem(
+          candidate,
+          applyFailed: false,
+          invalidEdit: false,
+        )
+        ? ScanCompanionStudentStatus.needsReview
+        : null;
+  }
+  final entry = scanReviewEntryFor(
+    candidate,
+    current: current[scanStudentId(candidate)],
+  );
+  return switch (entry.category) {
+    ScanReviewCategory.needsReview => ScanCompanionStudentStatus.needsReview,
+    ScanReviewCategory.changed => ScanCompanionStudentStatus.changed,
+    ScanReviewCategory.newStudent => ScanCompanionStudentStatus.newStudent,
+    ScanReviewCategory.unchanged => ScanCompanionStudentStatus.unchanged,
+  };
 }

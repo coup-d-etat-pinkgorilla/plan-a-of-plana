@@ -489,7 +489,31 @@
               "item_id": "Item_Icon_WorkBook_PotentialMaxHP",
               "display_name": "교양 체육 WB",
               "category": "workbook",
-              "required": 6,
+              "required": 2,
+              "owned": null,
+              "shortage": null,
+              "affected_stage_ids": [
+                "growth-calculator-stage"
+              ]
+            },
+            {
+              "resource_key": "Item_Icon_WorkBook_PotentialAttack",
+              "item_id": "Item_Icon_WorkBook_PotentialAttack",
+              "display_name": "교양 사격 WB",
+              "category": "workbook",
+              "required": 2,
+              "owned": null,
+              "shortage": null,
+              "affected_stage_ids": [
+                "growth-calculator-stage"
+              ]
+            },
+            {
+              "resource_key": "Item_Icon_WorkBook_PotentialHealPower",
+              "item_id": "Item_Icon_WorkBook_PotentialHealPower",
+              "display_name": "교양 위생 WB",
+              "category": "workbook",
+              "required": 2,
               "owned": null,
               "shortage": null,
               "affected_stage_ids": [
@@ -827,7 +851,31 @@
               "item_id": "Item_Icon_WorkBook_PotentialMaxHP",
               "display_name": "교양 체육 WB",
               "category": "workbook",
-              "required": 6,
+              "required": 2,
+              "owned": null,
+              "shortage": null,
+              "affected_stage_ids": [
+                "growth-calculator-stage"
+              ]
+            },
+            {
+              "resource_key": "Item_Icon_WorkBook_PotentialAttack",
+              "item_id": "Item_Icon_WorkBook_PotentialAttack",
+              "display_name": "교양 사격 WB",
+              "category": "workbook",
+              "required": 2,
+              "owned": null,
+              "shortage": null,
+              "affected_stage_ids": [
+                "growth-calculator-stage"
+              ]
+            },
+            {
+              "resource_key": "Item_Icon_WorkBook_PotentialHealPower",
+              "item_id": "Item_Icon_WorkBook_PotentialHealPower",
+              "display_name": "교양 위생 WB",
+              "category": "workbook",
+              "required": 2,
               "owned": null,
               "shortage": null,
               "affected_stage_ids": [

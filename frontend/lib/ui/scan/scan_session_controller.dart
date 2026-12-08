@@ -306,6 +306,10 @@ class ScanSessionController extends ChangeNotifier {
   /// 스캔 화면에서 적용(true) · 폐기(false)한 후보(세션 · generation · id). 최근 스캔 행의 "확정"을 판단한다.
   final Map<String, bool> _resolvedCandidates = {};
 
+  /// ㉕-c S6: '그대로 두기'로 닫은 후보(세션 · generation · id). [_resolvedCandidates]에는 true(확정값 그대로 = 확정)로 같이
+  /// 둔다 — 최근 스캔 행은 '확정', 다시 연 결과는 '그대로 둠'으로 보인다. 백엔드 쓰기는 없다.
+  final Set<String> _keptCandidates = {};
+
   /// 세션 id → 시작할 때의 profile_id(X4 임시 계정 범위, [discardProfileScope]).
   final Map<String, String?> _sessionProfiles = {};
 
@@ -656,6 +660,10 @@ class ScanSessionController extends ChangeNotifier {
   /// 스캔 화면에서 적용했으면 true, 폐기했으면 false, 아직이면 null.
   bool? candidateResolution(ScannerCandidate candidate) =>
       _resolvedCandidates[_candidateKey(candidate)];
+
+  /// ㉕-c S6: [candidate]를 '그대로 두기'로 닫았다(그때 [candidateResolution]은 true).
+  bool candidateKept(ScannerCandidate candidate) =>
+      _keptCandidates.contains(_candidateKey(candidate));
   Set<String> get busyCandidateIds => _busyCandidateIdsView;
   Map<String, String> get candidateErrors => _candidateErrorsView;
   String? get candidateNotice => _candidateNotice;
@@ -1317,6 +1325,7 @@ class ScanSessionController extends ChangeNotifier {
       _recent.removeWhere((item) => sessions.contains(item.sessionId));
       _recentDetails.removeWhere((key, _) => owned(key));
       _resolvedCandidates.removeWhere((key, _) => owned(key));
+      _keptCandidates.removeWhere(owned);
       _approvedSubsets.removeWhere((key, _) => owned(key));
       _unresolvedSlots.removeWhere((key, _) => owned(key));
       _unresolvedLoading.removeWhere(owned);
@@ -2664,6 +2673,25 @@ class ScanSessionController extends ChangeNotifier {
   Future<void> holdStudentCandidate(ScannerCandidate candidate) async {
     _update(() {
       _candidateNotice = '후보를 보류했습니다. 확정된 현재값은 변경되지 않았습니다.';
+    });
+  }
+
+  /// ㉕-c S6(CM 12-07 20:10 · CF 권장안): '그대로'(확정값과 같은 값) 학생 후보를 저장 없이 다룬 것으로 닫는다. 백엔드 쓰기 0 —
+  /// 확정값이 이미 이 값이라 적용할 것이 없고, 폐기(`discarded_in_scan_page`)와 달리 '그대로 둠'으로 남긴다. 후보는 지금
+  /// 목록에서 빼고(적용 · 폐기와 같다) 받은 이미지 사본을 지운다. 검토 대기에 저장된 적이 있는 후보는 보드가 막는다(대기 행은
+  /// 적용만 지운다).
+  Future<void> keepStudentCandidateUnchanged(ScannerCandidate candidate) async {
+    if (_disposed) return;
+    _update(() {
+      final key = _candidateKey(candidate);
+      if (_isShownCandidate(candidate)) {
+        _candidates.remove(candidate.id);
+        _candidateErrors.remove(candidate.id);
+      }
+      _resolvedCandidates[key] = true;
+      _keptCandidates.add(key);
+      _releaseStudentCandidateImages(candidate);
+      _candidateNotice = '그대로 두었습니다. 확정된 현재값은 변경되지 않았습니다.';
     });
   }
 

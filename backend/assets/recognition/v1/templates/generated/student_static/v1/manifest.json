@@ -2197,7 +2197,7 @@
     }
   ],
   "format": "ba-student-static-portraits",
-  "metadata_sha256": "0c68eb97e51b9ed7afe5b5c2f3287579193cf0c83ad50ed671119e183af2af08",
+  "metadata_sha256": "7b08f2815205d73f8b9f919f4d2954fd1fa4d91f707d74e6431505871debd710",
   "recipe": "static-00-idle-zero-v1",
   "roi_size": [
     323,

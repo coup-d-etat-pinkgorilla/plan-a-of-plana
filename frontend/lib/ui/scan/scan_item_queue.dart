@@ -279,7 +279,8 @@ ScanCompanionLogLine? _logLine(ScanQueueKind kind) {
 }
 
 /// ㉓ B3: 아이템 진행 창 읽은 목록 — 끝난 종류 줄과 지금 세션의 칸 결과(`slot_read`)를 읽은 순서로(오래된 것 먼저). 지금 종류가
-/// 끝나면 그 종류의 칸 줄 아래에 끝 줄이 붙고, 다음 종류가 시작되면 앞 종류는 끝 줄 하나만 남는다(칸 결과는 세션마다 새로 받는다).
+/// 끝나면 그 종류의 칸 줄 뒤에 끝 줄이 붙고, 다음 종류가 시작되면 앞 종류는 끝 줄 하나만 남는다(칸 결과는 세션마다 새로 받는다).
+/// 판 7: 진행 창은 이 순서를 뒤집어 그린다(새 카드가 맨 위).
 List<ScanCompanionFeedRow> scanItemQueueFeed(
   ScanSessionController controller,
   ScanItemQueue queue,
@@ -298,6 +299,11 @@ List<ScanCompanionFeedRow> scanItemQueueFeed(
       for (final read in controller.inventorySlotReads) {
         final row = scanItemAnalyzingRow(read, catalog);
         final unread = row.quantity == '—';
+        // 판 7: 칸 카드 그림은 그 품목 아이콘(못 가린 칸은 그림 없음).
+        final itemId = read.identified ? read.itemId : null;
+        final entry = itemId == null
+            ? null
+            : catalog[scanItemEntryKey({'item_id': itemId}) ?? itemId];
         rows.add(
           ScanCompanionFeedRow(
             id: '${kind.profile.wireName}-slot-${read.index}',
@@ -306,17 +312,34 @@ List<ScanCompanionFeedRow> scanItemQueueFeed(
             tone: row.identified && !row.abbreviated && !unread
                 ? AppTones.ok
                 : AppTones.warn,
+            iconAsset: entry == null
+                ? null
+                : planningResourceIconAsset(
+                    category: entry.category,
+                    itemId: entry.itemId,
+                  ),
           ),
         );
       }
     }
     final line = _logLine(kind);
     if (line != null) {
+      // 판 7: 종류 끝 카드 — 종류 그림 · `기술 노트 완료` · 값 `20칸`(끝난 종류만 값을 가른다).
+      final count = kind.count;
+      final completed =
+          kind.status == ScanQueueStatus.completed && count != null;
       rows.add(
         ScanCompanionFeedRow(
           id: '${kind.profile.wireName}-end',
-          text: line.text,
+          text: completed
+              ? '${scanInventoryProfileLabel(kind.profile)} 완료'
+              : line.text,
+          value: completed ? '$count칸' : null,
           tone: line.tone,
+          iconAsset: scanQueueProfileIcon(
+            kind.profile,
+            controller.inventoryCatalog,
+          ),
         ),
       );
     }

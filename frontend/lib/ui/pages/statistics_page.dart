@@ -89,6 +89,7 @@ import '../widgets/student_filter_modal.dart';
 import '../tutorial/tutorial_script.dart';
 import '../tutorial_host/tutorial_session.dart';
 import '../tutorial_targets/tutorial_hooks.dart';
+import '../models/student_form_rows.dart';
 
 export '../statistics/statistics_topics.dart' show StatisticsMode;
 
@@ -1262,7 +1263,7 @@ class _StatisticsPageState extends State<StatisticsPage> {
       onChanged: _filter.updateDraft,
       candidates: candidates,
       groups: _filter.groups,
-      totalCount: _state?.students.length ?? candidates.length,
+      totalCount: _state?.shownStudents.length ?? candidates.length,
       onApply: _applyFilter,
       onReset: _filter.resetDraft,
       onClose: _filterModal.close,

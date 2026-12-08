@@ -20,11 +20,17 @@ import 'package:ba_planner_v7/services/scanner_review_images.dart';
 import 'package:ba_planner_v7/services/scanner_service.dart';
 import 'package:ba_planner_v7/services/student_reconciliation_wire.dart';
 import 'package:ba_planner_v7/services/window_dock_service.dart';
+import 'package:ba_planner_v7/ui/kit/ba_chip.dart';
+import 'package:ba_planner_v7/ui/kit/buttons.dart' show RailButton;
+import 'package:ba_planner_v7/ui/kit/kit_pressable.dart';
 import 'package:ba_planner_v7/ui/scan/review/scan_student_review_board.dart';
+import 'package:ba_planner_v7/ui/scan/scan_header_progress.dart';
 import 'package:ba_planner_v7/ui/scan/scan_item_queue.dart'
     show scanItemDockCloseDelay;
 import 'package:ba_planner_v7/ui/scan/scan_review_board_adapter.dart';
 import 'package:ba_planner_v7/ui/scan/scan_session_controller.dart';
+import 'package:ba_planner_v7/ui/scan/scan_tab_page.dart'
+    show scanReviewResolvedLabels;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -508,6 +514,11 @@ Future<void> _pumpBoard(
                   actions: ScanReviewBoardControllerActions(controller),
                   busyCandidateIds: controller.busyCandidateIds,
                   candidateErrors: controller.candidateErrors,
+                  // ㉕-c S4: 스캔 탭과 같은 규칙(이미 다룬 후보는 읽기 전용).
+                  resolvedLabels: scanReviewResolvedLabels(
+                    controller,
+                    controller.candidates.values,
+                  ),
                 ),
               ),
             ),
@@ -548,6 +559,58 @@ void _expectApprovedA(ScannerCandidate mika, {required int revision}) {
 }
 
 void main() {
+  group('㉕-c S6: 그대로 두기(컨트롤러)', () {
+    testWidgets('저장 없이 닫는다 — 후보가 빠지고 확정 · 그대로 둠으로 남으며 머리글이 검토 남음을 놓는다', (
+      tester,
+    ) async {
+      final service = _S6faService();
+      addTearDown(service.dispose);
+      final changes = <List<ScannerRecentSummary>>[];
+      final controller = await _ready(tester, service, changes);
+      final session = await _scan(
+        tester,
+        controller,
+        service,
+        (session) => [
+          _student(session, 'c-aru', 'aru'),
+          _student(session, 'c-hina', 'hina'),
+        ],
+      );
+      expect(
+        ScanHeaderStatus.of(controller).activity,
+        ScanHeaderActivity.reviewPending,
+      );
+      final aru = controller.candidates['c-aru']!;
+      await controller.keepStudentCandidateUnchanged(aru);
+      await tester.pump();
+      expect(controller.candidates.containsKey('c-aru'), isFalse);
+      expect(controller.candidateResolution(aru), isTrue);
+      expect(controller.candidateKept(aru), isTrue);
+      expect(service.reviews, isEmpty);
+      expect(service.commits, isEmpty);
+      // 하나 남았으면 아직 검토 남음, 둘 다 그대로 두면 끝.
+      expect(
+        ScanHeaderStatus.of(controller).activity,
+        ScanHeaderActivity.reviewPending,
+      );
+      await controller.keepStudentCandidateUnchanged(
+        controller.candidates['c-hina']!,
+      );
+      await tester.pump();
+      expect(
+        ScanHeaderStatus.of(controller).activity,
+        isNot(ScanHeaderActivity.reviewPending),
+      );
+      // 다시 연 결과에서는 그대로 둠(읽기 전용) 칩.
+      controller.openRecent(_recentOf(controller.recent, session));
+      await tester.pump();
+      expect(
+        scanReviewResolvedLabels(controller, controller.candidates.values),
+        {'c-aru': '그대로 둠', 'c-hina': '그대로 둠'},
+      );
+    });
+  });
+
   group('재현: 별도 승인 → commit → 최근 결과 다시 열기 = 승인함 · 등급 A', () {
     testWidgets('보드 적용 경로(제안 적용 → 주 버튼 승인 · commit)', (tester) async {
       final service = _S6faService();
@@ -593,6 +656,23 @@ void main() {
       expect(texts, isNot(contains('적용함 · 등급 B — 확정은 아래 적용에서 따로 승인합니다')));
       expect(tester.takeException(), isNull);
       _expectApprovedA(controller.candidates['c-mika']!, revision: 3);
+      // ㉕-c S4(CM 12-07 20:10 · 사용자 승인 목록): 다시 연 적용 후보는 보이되 읽기 전용 — 칩 `적용함`, 주 버튼 · 보류 · 폐기 꺼짐.
+      expect(
+        tester.widget<BaChip>(_key('scan-review-chip-c-mika')).label,
+        '적용함',
+      );
+      expect(
+        tester.widget<RailButton>(_key('scan-review-apply')).onPressed,
+        isNull,
+      );
+      expect(
+        tester.widget<KitPressable>(_key('scan-review-detail-hold')).onPressed,
+        isNull,
+      );
+      expect(
+        tester.widget<KitPressable>(_key('scan-review-discard')).onPressed,
+        isNull,
+      );
 
       // 셸에 넘긴 최근 요약(마지막 onRecentChanged)도 승인 revision · A, 이미지 0.
       final saved = _inRecent(changes.last, session, 'c-mika');

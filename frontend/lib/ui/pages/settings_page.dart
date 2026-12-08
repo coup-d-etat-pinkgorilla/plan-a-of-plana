@@ -46,6 +46,7 @@ import '../widgets/empty_backend_overlay.dart'
 
 // F3e 비활성 이유 · 줄 설명(시안 Settings-Help에 없는 문구는 워커 문구 — CF 검수, status F3e 종료 기록 표).
 const settingsFirstRunUnavailableReason = '이 연결에서는 첫 실행 안내를 열 수 없습니다';
+
 /// 도움말 단추가 여는 곳(공개 저장소 설명서, CM 2026-11-24 20:42).
 const settingsHelpLink = publicHelpUrl;
 const settingsTutorialDescription = '임시 계정에서 처음부터 · 끝나면 지워짐';
@@ -55,12 +56,41 @@ const settingsTutorialNoAccountReason = '지금 쓰는 계정이 없습니다';
 const settingsAutoUpdateDescription = '켜 두면 앱을 열 때 새 버전을 받습니다';
 const settingsAutoUpdateDisabledReason = '개발 실행에서는 자동 업데이트를 쓰지 않습니다';
 const settingsAutoUpdateNoFolderReason = '설정 폴더를 찾지 못했습니다';
+
 /// ⑯ AW-56 앱 쪽: 사용자 폴더를 직접 정했고 백엔드가 아직 그 위치를 받아들이지 않았을 때(위치 거절이면 덮개 제목을 쓴다).
 const settingsAutoUpdateAwaitingCheckReason = '백엔드가 사용자 폴더 위치를 확인한 뒤 바꿀 수 있습니다';
 const settingsAutoUpdateCheckRequested = '다음에 앱을 시작할 때 확인합니다';
 const settingsAutoUpdateCheckPending = '다음 시작 때 확인 예정';
 const settingsAutoUpdateWriteFailed = '업데이트 설정을 저장하지 못했습니다';
 const settingsAutoUpdateVersionLabel = '지금 버전';
+
+/// CM 12-07 10:40: 설정 '일본 서버 선행 학생 초상' 줄(본체 · 자동 업데이트와 따로 받는 팩 — 11-15 · 11-22 결정).
+const settingsPortraitPackDisabledReason = '개발 실행에서는 초상 받기를 쓰지 않습니다';
+const settingsPortraitPackTitle = '일본 서버 선행 학생 초상';
+const settingsPortraitPackDescription = '한국 서버에 아직 없는 학생 11명의 초상을 따로 받습니다';
+const settingsPortraitPackPending =
+    '다음에 앱을 시작할 때 받습니다 · 받은 뒤 그림 다시 준비 전까지 게임 그림이 이름 판으로 보입니다';
+const settingsPortraitPackPresent = '받음 · 11명 · 그림 다시 준비 뒤 보입니다';
+const settingsPortraitPackFailed = '지난번에 받지 못했습니다 · 다시 받을 수 있습니다';
+const settingsPortraitPackWriteFailed = '받기 요청을 저장하지 못했습니다';
+
+/// R7 (EV 12-07 21:24 · ㉕-c): 이 설치의 런처가 초상 받기를 모를 때(앞 판에서 자동 업데이트한 설치 — 런처는 앱 업데이트로
+/// 바뀌지 않는다). 계정 · 프로필은 사용자 폴더에 있어 새 폴더의 런처로 열어도 그대로다.
+const settingsPortraitPackLauncherTooOld =
+    '이 설치의 런처는 초상을 받지 못합니다 · 새 압축 파일을 새 폴더에 모두 풀고 그 폴더의 런처로 열어 주세요(계정 · 프로필은 그대로 남습니다)';
+
+/// R2 (EV 12-07 18:52 · ㉕-c): 런처 결과 파일의 실패 까닭(`reason`)별 글. 까닭이 없거나 모르면 [settingsPortraitPackFailed].
+const settingsPortraitPackFailedReasons = <String, String>{
+  'none': '받을 초상 팩이 아직 올라와 있지 않습니다 · 나중에 다시 받아 주세요',
+  'connection': '연결하지 못해 받지 못했습니다 · 인터넷 연결을 확인하고 다시 받아 주세요',
+  'mismatch': '받은 파일이 예상과 달라 쓰지 않았습니다 · 나중에 다시 받아 주세요',
+  'save': '사용자 폴더에 저장하지 못했습니다 · 폴더 권한을 확인하고 다시 받아 주세요',
+  'channel': '이 판의 초상 팩 정보가 맞지 않습니다 · 앱을 업데이트한 뒤 다시 받아 주세요',
+};
+
+/// R2: 실패 줄 글.
+String settingsPortraitPackFailedText(String? reason) =>
+    settingsPortraitPackFailedReasons[reason] ?? settingsPortraitPackFailed;
 
 // R-33 ① 마지막 업데이트 확인 줄(워커 문구 — CF 검수). 런처 결과 파일(`update/last-result.json`)을 읽어 보인다.
 const settingsUpdateResultTitle = '마지막 업데이트 확인';
@@ -69,13 +99,16 @@ const settingsUpdateResultUnreadable = '확인 기록을 읽을 수 없습니다
 const settingsUpdateResultUpToDate = '최신입니다';
 const settingsUpdateResultFailed = '확인하지 못했습니다';
 
-/// 실패 · 되돌림 사유 문구(계약 `reason` 다섯 값 — 원문 · 경로 · 예외는 보이지 않는다).
+/// 실패 · 되돌림 사유 문구(계약 `reason` 여섯 값 — 원문 · 경로 · 예외는 보이지 않는다).
 const settingsUpdateReasonText = <UpdateFailureReason, String>{
   UpdateFailureReason.channelInvalid: '업데이트 주소 설정이 올바르지 않습니다',
   UpdateFailureReason.downloadFailed: '새 버전을 내려받지 못했습니다',
   UpdateFailureReason.verificationFailed: '받은 파일이 검사를 통과하지 못했습니다',
   UpdateFailureReason.installFailed: '새 버전을 설치하지 못했습니다',
   UpdateFailureReason.recoveryFailed: '이전 버전을 복구하지 못했습니다',
+  // R9(㉕-c): 확인은 됐지만 이 런처로는 받을 수 없다 — 줄에는 이 글만 보인다('확인하지 못했습니다'를 붙이지 않는다).
+  UpdateFailureReason.launcherTooOld:
+      '새 런처가 필요합니다 — 릴리스에서 앱 ZIP을 받아 새 폴더에 풀어 주세요',
 };
 
 /// 결과 종류 문구. 버전 글자가 있으면 "… 2.0.0 버전으로 …"처럼 넣는다(조사가 '버전'에 붙어 글자에 따라 바뀌지 않는다).
@@ -94,7 +127,10 @@ String settingsUpdateOutcomeText(UpdateLastResult result) {
     UpdateOutcome.rolledBack =>
       '새 버전에 문제가 있어 이전 버전${version == null ? '' : '($version)'}으로 '
           '되돌렸습니다$reasonText',
-    UpdateOutcome.failed => '$settingsUpdateResultFailed$reasonText',
+    UpdateOutcome.failed =>
+      reason == UpdateFailureReason.launcherTooOld
+          ? settingsUpdateReasonText[reason]!
+          : '$settingsUpdateResultFailed$reasonText',
   };
 }
 
@@ -967,6 +1003,7 @@ class _SettingsPageState extends State<SettingsPage> {
         ),
         _autoUpdateRow(),
         if (_updateUsable) _updateResultRow(),
+        _portraitPackRow(),
         _licenseRow(),
       ],
       actions: [
@@ -1585,6 +1622,103 @@ class _SettingsPageState extends State<SettingsPage> {
         ),
       ],
     );
+  }
+
+  /// CM 12-07 10:40: '일본 서버 선행 학생 초상' — '받기'는 `portrait_pack.flag`만 둔다(런처가 다음 시작 때 받는다).
+  /// 자동 업데이트 줄과 같은 조건(설치 실행 · 설정 폴더 · 백엔드 판정)에서만 켠다. 상태 글: 받음 · 받을 예정 · 지난번 실패 · 처음.
+  /// ㉕-c: 런처가 초상 받기를 알릴 때만 켠다(R7) · 실패 글은 런처가 남긴 까닭별(R2).
+  SettingsRowSpec _portraitPackRow() {
+    final hold = _update.available ? _updateHold : UpdateFolderHold.none;
+    final available = _update.available && hold == UpdateFolderHold.none;
+    final reason = switch (hold) {
+      UpdateFolderHold.locationUnsafe => userDataLocationUnsafeTitle,
+      UpdateFolderHold.awaitingCheck => settingsAutoUpdateAwaitingCheckReason,
+      UpdateFolderHold.none =>
+        available
+            ? null
+            : _update.installed
+            ? settingsAutoUpdateNoFolderReason
+            : settingsPortraitPackDisabledReason,
+    };
+    var present = false, pending = false, supported = false;
+    String? last, lastReason;
+    if (available) {
+      try {
+        present = _update.portraitPackPresent;
+        pending = _portraitRequested || _update.portraitPackPending;
+        last = _update.portraitPackLastOutcome;
+        lastReason = _update.portraitPackLastReason;
+        supported = _update.portraitPackSupported;
+      } on FileSystemException {
+        present = false;
+      }
+    }
+    // R7 (EV 12-07 21:24 · ㉕-c): 앞 판 런처(초상 받기를 모름)에는 '받기'를 켜지 않고, 이미 둔 요청도 '받기 예정' 대신
+    // 새 폴더 안내를 보인다 — 런처는 앱 업데이트로 바뀌지 않아 그 요청을 읽을 런처가 없다.
+    final launcherTooOld = available && !present && !supported;
+    final failed = !present && !pending && last == 'failed';
+    final status = _portraitWriteFailed
+        ? settingsPortraitPackWriteFailed
+        : present
+        ? settingsPortraitPackPresent
+        : launcherTooOld
+        ? settingsPortraitPackLauncherTooOld
+        : pending
+        ? settingsPortraitPackPending
+        : failed
+        ? settingsPortraitPackFailedText(lastReason)
+        : settingsPortraitPackDescription;
+    final waiting = pending && !launcherTooOld;
+    return _lineRow(
+      settingsBackendSectionId,
+      key: 'settings-portrait-pack',
+      title: settingsPortraitPackTitle,
+      description: available ? status : settingsPortraitPackDescription,
+      reason: reason,
+      error:
+          available &&
+          (_portraitWriteFailed || (launcherTooOld ? pending : failed)),
+      trailing: [
+        SettingsActionButton(
+          key: const ValueKey('settings-portrait-pack-request'),
+          label: present
+              ? '받음'
+              : waiting
+              ? '받기 예정'
+              : '받기',
+          icon: present
+              ? Icons.check
+              : waiting
+              ? Icons.schedule
+              : Icons.download,
+          onPressed: available && supported && !present && !pending
+              ? _requestPortraitPack
+              : null,
+          disabledReason:
+              reason ??
+              (present
+                  ? settingsPortraitPackPresent
+                  : launcherTooOld
+                  ? settingsPortraitPackLauncherTooOld
+                  : settingsPortraitPackPending),
+        ),
+      ],
+    );
+  }
+
+  bool _portraitRequested = false;
+  bool _portraitWriteFailed = false;
+
+  void _requestPortraitPack() {
+    try {
+      _update.requestPortraitPack();
+      setState(() {
+        _portraitRequested = true;
+        _portraitWriteFailed = false;
+      });
+    } on FileSystemException {
+      setState(() => _portraitWriteFailed = true);
+    }
   }
 
   /// AW-02 ③ (⑭): 앱 안에서 라이선스 전문을 연다(이 앱의 MIT · 함께 배포한 구성요소의 고지 · 전문 · Flutter 라이선스).

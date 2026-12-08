@@ -254,6 +254,53 @@ def _planning_aliases(catalog: tuple[InventoryCatalogRow, ...]) -> dict[str, str
     return aliases
 
 
+def _planning_only_rows(
+    student_ids: Iterable[str],
+    student_display_name: Callable[[str], str],
+    student_is_jp_only: Callable[[str], bool],
+) -> dict[str, InventoryCatalogRow]:
+    """㉕ (12-07, CM 2(가)): the eleph of a JP-only student resolves for planning only.
+
+    These rows are not catalog rows: the catalog payload, its revision, the scan order and stored inventories
+    stay as they are, so the owned quantity stays unknown. Keyed by resource key and by display name.
+    """
+    rows: dict[str, InventoryCatalogRow] = {}
+    for index, student_id in enumerate(sorted(sid for sid in student_ids if student_is_jp_only(sid))):
+        key = f"Item_Icon_SecretStone_{student_id}"
+        row = InventoryCatalogRow(
+            key, key, f"{student_display_name(student_id)}의 엘레프",
+            "student_eleph", "student_elephs", index, False,
+        )
+        rows[key] = row
+        rows.setdefault(row.display_name, row)
+    return rows
+
+
+# MMC 12-08 (U1): the Odyssey school (code 17; Kokoro and Kotone, KR release 2026-12-08) has no inventory scan rows
+# yet. Its notes and BDs resolve for planning only, like the ㉕ JP-only elephs: not catalog rows (payload, revision
+# and scan order stay), owned quantity unknown.
+_PLANNING_ONLY_SCHOOLS = {"Odyssey": "오디세이아"}
+
+
+def _planning_only_school_rows() -> dict[str, InventoryCatalogRow]:
+    rows: dict[str, InventoryCatalogRow] = {}
+    for profile, kind, prefix, noun in (
+        ("tech_notes", "Note", "Item_Icon_SkillBook", "기술 노트"),
+        ("tactical_bd", "BD", "Item_Icon_Material_ExSkill", "전술 교육 BD"),
+    ):
+        for school, name in _PLANNING_ONLY_SCHOOLS.items():
+            for tier in range(4):
+                key = f"{prefix}_{school}_{tier}"
+                row = InventoryCatalogRow(
+                    key, key, f"{name} {noun} ({_MATERIAL_TIER_NAMES_KR[tier]})",
+                    profile, profile, tier, False, school, profile, tier + 1,
+                )
+                rows[key] = row
+                rows[f"{school} {kind} T{tier + 1}"] = row
+                rows.setdefault(row.display_name, row)
+    return rows
+
+
 def _catalog_revision(rows: list[dict[str, object]]) -> str:
     content = json.dumps(rows, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
     return hashlib.sha256(content.encode("utf-8")).hexdigest()
@@ -267,6 +314,7 @@ class _CatalogState:
     item_scan_profiles: tuple[str, ...]
     aliases: dict[str, str]
     revision: str
+    planning_only: dict[str, InventoryCatalogRow]
 
 
 @lru_cache(maxsize=1)
@@ -289,6 +337,9 @@ def _catalog_state() -> _CatalogState:
         item_scan_profiles=item_scan_profiles,
         aliases=_planning_aliases(catalog),
         revision=_catalog_revision(payload),
+        planning_only={**_planning_only_school_rows(), **_planning_only_rows(
+            student_meta.all_ids(), student_meta.display_name, student_meta.is_jp_only,
+        )},
     )
 
 
@@ -299,7 +350,9 @@ def planning_aliases() -> dict[str, str]:
 def resolve_planning_resource(label: str) -> InventoryCatalogRow | None:
     state = _catalog_state()
     key = state.aliases.get(label)
-    return None if key is None else state.by_key.get(key)
+    if key is None:
+        return state.planning_only.get(label)
+    return state.by_key.get(key)
 
 
 def catalog_payload() -> list[dict[str, object]]:

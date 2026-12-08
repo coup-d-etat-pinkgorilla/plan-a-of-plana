@@ -2,6 +2,8 @@
 // 학생이 FE8-g2부터 dock을 쓰지 않아 이 진행 창 시험으로 바꿨다.
 // ㉓ B1 · B2 · B3 · B4(사용자 12-06 · CM 15:05): KPI 타일 · 가운데 카드가 없고, 읽은 목록이 아래에서 쌓이며 올라가고,
 // 일시정지 · 끝 사유는 버튼 위 알림이며, 분석 중에는 경고 줄이 분석 안내다.
+// MK 판 7(CM 12-07 20:10 · ㉕-c): 설계 크기 375×1000 · 큰 숫자 +30% · 읽은 목록은 위에서 쌓이는 카드(새 카드가 맨 위)라
+// 쌓임 방향 · 좌표 기대를 판 7 값으로 바꿨다(사용자 승인 목록). 카드 · 칩 · 대기열은 `g25c_scan_dock_cards_test.dart`.
 import 'package:ba_planner_v7/app/theme.dart';
 import 'package:ba_planner_v7/ui/kit/kit_pressable.dart';
 import 'package:ba_planner_v7/ui/widgets/scan_companion_dock.dart';
@@ -61,7 +63,7 @@ ScanCompanionState _state({
 Future<void> _pump(
   WidgetTester tester,
   ScanCompanionState state, {
-  Size size = const Size(375, 750),
+  Size size = const Size(375, 1000),
 }) async {
   await tester.binding.setSurfaceSize(size);
   addTearDown(() => tester.binding.setSurfaceSize(null));
@@ -133,7 +135,7 @@ void main() {
     for (var index = 0; index < 3; index += 1) {
       expect(_key('scan-dock-kpi-$index'), findsNothing);
     }
-    // ㉓ B3: 읽은 목록(오래된 것 위 · 새 줄 아래).
+    // ㉓ B3 · 판 7: 읽은 목록(새 카드 위 · 오래된 카드 아래).
     expect(find.text('최근 기록'), findsNothing);
     expect(_key('scan-dock-feed'), findsOneWidget);
     expect(_key('scan-dock-feed-ooparts-end'), findsOneWidget);
@@ -141,7 +143,7 @@ void main() {
     expect(find.text('x112'), findsOneWidget);
     expect(
       tester.getRect(_key('scan-dock-feed-ooparts-end')).top,
-      lessThan(tester.getRect(_key('scan-dock-feed-tech_notes-slot-0')).top),
+      greaterThan(tester.getRect(_key('scan-dock-feed-tech_notes-slot-0')).top),
     );
     expect(_key('scan-dock-notice'), findsNothing);
     expect(_key('scan-dock-warning'), findsOneWidget);
@@ -265,29 +267,29 @@ void main() {
       for (final kind in seven) {
         expect(_key('scan-dock-kind-${kind.id}'), findsOneWidget);
       }
-      // 7종이어도 읽은 목록은 종류 줄 아래 · 경고 줄 위에 들어간다(새 줄이 맨 아래).
-      final last = tester.getRect(_key('scan-dock-feed-row-29'));
+      // 7종이어도 읽은 목록은 종류 줄 아래 · 경고 줄 위에 들어간다(판 7: 새 카드가 맨 위 · 넘친 옛 카드는 아래에서 잘림).
+      final newest = tester.getRect(_key('scan-dock-feed-row-29'));
       final warning = tester.getRect(_key('scan-dock-warning'));
       final kind = tester.getRect(_key('scan-dock-kind-presents'));
-      expect(last.bottom, lessThanOrEqualTo(warning.top), reason: '$size');
-      expect(last.top, greaterThan(kind.bottom), reason: '$size');
+      expect(newest.bottom, lessThanOrEqualTo(warning.top), reason: '$size');
+      expect(newest.top, greaterThan(kind.bottom), reason: '$size');
       expect(_key('scan-dock-feed-row-0'), findsNothing, reason: '$size');
     }
     await _pump(tester, _state(feed: feed));
     // 설계 크기와 같은 창에서 막대 · 버튼 자리(시안 rect ±2px).
     final bar = tester.getRect(_key('scan-dock-bar'));
     expect((bar.left - 14).abs(), lessThanOrEqualTo(2));
-    expect((bar.top - 131.6).abs(), lessThanOrEqualTo(2));
+    expect((bar.top - 144.6).abs(), lessThanOrEqualTo(2));
     expect((bar.width - 347).abs(), lessThanOrEqualTo(2));
     final kind = tester.getRect(_key('scan-dock-kind-tactical_bd'));
-    expect((kind.top - 203).abs(), lessThanOrEqualTo(2));
+    expect((kind.top - 216).abs(), lessThanOrEqualTo(2));
     final cancel = tester.getRect(_key('scan-dock-cancel'));
-    expect((cancel.top - 692).abs(), lessThanOrEqualTo(2));
+    expect((cancel.top - 942).abs(), lessThanOrEqualTo(2));
     expect((cancel.right - 361).abs(), lessThanOrEqualTo(2));
     expect((cancel.height - 44).abs(), lessThanOrEqualTo(2));
     expect(tester.takeException(), isNull);
   });
-  testWidgets('a new feed row rises from the bottom and the list moves up', (
+  testWidgets('a new card joins at the top and pushes the list down', (
     tester,
   ) async {
     List<ScanCompanionFeedRow> rows(int count) => [
@@ -297,15 +299,15 @@ void main() {
     await _pump(tester, _state(feed: rows(3)));
     final before = tester.getRect(_key('scan-dock-feed-r2')).top;
     await _pump(tester, _state(feed: rows(4)));
-    // 붙은 직후: 새 줄은 아직 맨 아래 자리보다 아래에 있다(올라오는 중).
-    final rising = tester.getRect(_key('scan-dock-feed-r3')).top;
-    expect(rising, greaterThan(before));
+    // 붙은 직후: 새 카드는 아직 맨 위 자리보다 위에 있다(내려오는 중).
+    final entering = tester.getRect(_key('scan-dock-feed-r3')).top;
+    expect(entering, lessThan(before));
     await tester.pumpAndSettle();
-    // 끝나면 새 줄이 맨 아래 자리에, 옛 줄은 한 피치 위에 있다.
+    // 끝나면 새 카드가 맨 위 자리에, 옛 카드는 한 피치(41) 아래에 있다.
     expect(tester.getRect(_key('scan-dock-feed-r3')).top, closeTo(before, 0.5));
     expect(
       tester.getRect(_key('scan-dock-feed-r2')).top,
-      closeTo(before - 22, 0.5),
+      closeTo(before + 41, 0.5),
     );
     expect(tester.takeException(), isNull);
   });

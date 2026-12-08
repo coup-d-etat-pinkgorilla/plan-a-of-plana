@@ -8336,7 +8336,7 @@
       "purpose": "student-static-pack-index",
       "required": true,
       "bytes": 88102,
-      "sha256": "e399e2d7b71fcb9950b83744b413d11c99549b8f9281a77ccf56b84da12704ab",
+      "sha256": "8019ffca69a9f9e096b8359987cb5104852aa99e6b9a024765482690d3cb3a46",
       "source_path": "generated:static-00-idle-zero-v1"
     },
     {
@@ -8345,7 +8345,7 @@
       "purpose": "student-static-pack-index",
       "required": true,
       "bytes": 65,
-      "sha256": "4607e23fbd73b8650cbc7a26bdf25c4a63f02368dcc064189a58a9a7c4b020c9",
+      "sha256": "ae2947c67ae8ecee21b49b5b12bcc23e91c89b657bcbd2c16af7bee52f432095",
       "source_path": "generated:static-00-idle-zero-v1"
     },
     {

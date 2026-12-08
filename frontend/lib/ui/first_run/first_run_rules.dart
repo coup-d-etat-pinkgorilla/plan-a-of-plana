@@ -2,6 +2,7 @@
 //
 // - 언제 뜨나([decideFirstRun]): 새 저장소 없이 지금 상태(계정 목록 · `assets.prepare.status`의 cache.state)에서만 판단한다.
 //   계정이 없으면 ①부터, 계정이 있고 캐시가 missing · stale · invalid면 ②만. 나머지는 띄우지 않는다.
+//   ㉕-c R3: 캐시는 쓸 수 있고 화면 그림(`ui_images`)만 stale이어도 ②만(한 번 다시 준비 — [firstRunUiImagesOnlyStale]).
 // - 진행 수(contracts/asset-preparation-v1): 단위는 번들이다. total이 null이면 분모 · % · 남은 시간을 숨긴다. 작업 전체의
 //   고정 분모(예: 1,330 · 시안 예시 2,400)는 만들지 않는다. 결과 수의 null은 '—'(0으로 바꾸지 않음).
 // - 알파-1(D-ALPHA-SPLIT)은 인식 캐시만 준비한다: 단계 줄은 아이템 아이콘(icons) · 스캔용 그림(sprites) · 글꼴(fonts)
@@ -72,6 +73,7 @@ FirstRunEntry? decideFirstRun({
   required FirstRunLaunch launch,
   required bool hasAccount,
   required AssetCacheState? cache,
+  AssetUiImagesState? uiImages,
 }) {
   switch (launch) {
     case FirstRunLaunch.off:
@@ -83,9 +85,25 @@ FirstRunEntry? decideFirstRun({
       if (cache != null && firstRunImagesOnlyCacheStates.contains(cache)) {
         return FirstRunEntry.imagesOnly;
       }
+      if (firstRunUiImagesOnlyStale(cache: cache, uiImages: uiImages)) {
+        return FirstRunEntry.imagesOnly;
+      }
       return null;
   }
 }
+
+/// R3 (EV 12-07 18:52 · CM 12-08 01:50 ㉕-c): 인식 캐시는 쓸 수 있는데 화면 그림 세대만 `stale`이다(초상 팩이 들어옴 ·
+/// 그림 규칙이 바뀜). 앱은 `stale` 동안 세대를 걸지 않아 게임 그림이 모두 이름 판이므로(`game_art_sources.dart`
+/// `GameArtController.refresh`) 앱을 시작할 때 ②만으로 '그림 다시 준비'를 저절로 한 번 연다 — 앱 시작 때라 저장하지 않은
+/// 스캔 결과가 없다(R-102). missing · invalid · partial은 넣지 않는다(건너뛴 사용자를 시작마다 붙잡지 않는다 — 설정
+/// '그림 다시 준비' 줄이 그대로 안내한다).
+bool firstRunUiImagesOnlyStale({
+  required AssetCacheState? cache,
+  required AssetUiImagesState? uiImages,
+}) =>
+    uiImages == AssetUiImagesState.stale &&
+    cache != null &&
+    !firstRunImagesOnlyCacheStates.contains(cache);
 
 // --- 문구 ---------------------------------------------------------------
 
@@ -96,6 +114,11 @@ const firstRunUpdateTitle = '게임이 업데이트되어 이미지를 다시 �
 const firstRunUpdateInfoText =
     '바뀐 그림만 다시 만듭니다. 기다리는 동안 다른 탭은 열리지 않지만 건너뛸 수 있습니다.';
 const firstRunSkipNote = '설정에서 다시 열 수 있습니다';
+
+/// R3(㉕-c): 화면 그림만 다시 만드는 ②만의 제목 · 안내([firstRunUiImagesOnlyStale] — 워커 문구).
+const firstRunUiRefreshTitle = '새 그림 자료가 들어와 화면 그림을 다시 준비합니다';
+const firstRunUiRefreshInfoText =
+    '다시 준비가 끝날 때까지 게임 그림 자리는 이름 판으로 보입니다. 기다리는 동안 다른 탭은 열리지 않지만 건너뛸 수 있습니다.';
 
 /// 타이틀 첫 실행 ①의 건너뛰기 안내(F1R2, 사용자 결정 2026-10-27: ① 건너뛰기 → ③, ②는 건너뜀 — 워커 문구).
 const firstRunGameSkipNote = '계정 만들기로 넘어갑니다 · 그림 준비는 나중에 설정에서 합니다';

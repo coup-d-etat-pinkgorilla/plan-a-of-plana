@@ -89,6 +89,15 @@ internal static class LauncherChecks
         + "받은 압축 파일을 새 폴더에 모두 풀고, 그 폴더의 런처로 다시 실행해 주세요.\n"
         + "계정과 프로필은 앱 폴더 밖의 사용자 폴더에 있어 그대로 남습니다.";
 
+    /// EV 12-07 00:22 1-1: the app can still be refused after the launcher ran — "Do not run" in a second Windows
+    /// security window (a ZIP unpacked with "Extract all") or a security program. Say so instead of ending with an
+    /// unhandled Windows error.
+    internal const string LaunchFailedMessage =
+        "Plan A of Plana 앱을 열지 못했습니다.\n\n"
+        + "Windows 보안 창에서 '실행 안 함'을 눌렀거나, 보안 프로그램이 앱 실행 파일을 막았을 수 있습니다.\n"
+        + "런처를 다시 실행하고, 보안 창이 뜨면 '추가 정보'를 누른 뒤 '실행'을 눌러 주세요.\n"
+        + "계정과 프로필은 앱 폴더 밖의 사용자 폴더에 있어 그대로 남습니다.";
+
     /// AW-50: the progress window's text for the updater's current phase.
     internal static string ProgressText(string phase, long received, long total)
     {
@@ -101,6 +110,7 @@ internal static class LauncherChecks
             else if (received > 0) head += " " + Megabytes(received) + " MB";
         }
         else if (phase == "installing") head = "업데이트를 설치하고 있습니다...";
+        else if (phase == "portraits") head = "일본 서버 선행 학생 초상을 내려받고 있습니다...";
         else head = "업데이트를 확인하고 있습니다...";
         return head + "\n끝나면 Plan A of Plana가 열립니다. 창을 닫지 말고 기다려 주세요.";
     }
@@ -245,9 +255,203 @@ internal static class LauncherChecks
     }
 }
 
+/// CM 12-07 10:40 (11-15 · 11-22 decisions): the JP early-student portrait pack is its own release asset, apart from
+/// the app and data updates. It is fetched only when the user asked for it in Settings (portrait_pack.flag, used once
+/// like check_now.flag), after the update check. Exactly one pack is accepted — the size and SHA-256 below are the ones
+/// the backend reads (backend/core/jp_portrait_supplement.py) — and it goes to the user folder, never into app/.
+/// The default user folder is not created here (AW-30); links on the way are refused (the backend refuses them too).
+/// R6 (㉕-c): the pack itself (address, size, SHA-256, file name) comes from the app's channel file when it names one.
+internal static class PortraitPack
+{
+    internal const string FlagName = "portrait_pack.flag";
+    internal const string ResultName = "portrait_pack_last_result.json";
+    internal const string Url =
+        "https://github.com/coup-d-etat-pinkgorilla/plan-a-of-plana/releases/download/jp-portrait-pack-1/jp-portrait-eleven.zip";
+    internal const string Relative = @"ui-assets\packs\jp-portrait-eleven.zip";
+    internal const long Bytes = 675005;
+    internal const string Sha256 = "96cef322fc5102643f1e330ff11a480b722791be8811f3fa570ac0d84a4b58f1";
+
+    /// R6 (EV 12-07 21:24 · ㉕-c): the launcher is never replaced by an app update, so the pack it fetches is read from
+    /// the app's channel file (DistributionUpdater.PortraitFeedOf — optional object "portraitPack" {url, bytes, sha256,
+    /// file}). Without one the built-in pack above is fetched. Both pass the same filters: HTTPS, 1 to [MaxBytes]
+    /// bytes, a 64-hex SHA-256, a plain lower-case .zip name placed under ui-assets\packs.
+    internal const string ChannelKey = "portraitPack";
+    internal const long MaxBytes = 33554432;
+    internal const string BuiltInFileName = "jp-portrait-eleven.zip";
+
+    internal static PortraitFeed BuiltIn()
+    {
+        return new PortraitFeed { Url = Url, Bytes = Bytes, Sha256 = Sha256, FileName = BuiltInFileName };
+    }
+
+    /// null when nothing was asked; otherwise the outcome also written to the result file
+    /// ("installed", "present" = already there, "failed"). The built-in pack only (the ㉕-a call).
+    internal static string TryFetch(string userRoot, string preferencesRoot)
+    {
+        return TryFetch(null, userRoot, preferencesRoot);
+    }
+
+    /// [installRoot] is the folder that holds app\ (its channel file names the pack); null = the built-in pack.
+    /// R2 (EV 12-07 18:52 · ㉕-c): a failure also records "reason" — "none" (the pack is not published: 404),
+    /// "connection", "mismatch" (other size or bytes), "save" (user folder missing, a link on the way, or the write
+    /// failed) or "channel" (the app's portraitPack entry is malformed). Apps before ㉕-c read only "outcome".
+    internal static string TryFetch(string installRoot, string userRoot, string preferencesRoot)
+    {
+        string flag = Path.Combine(preferencesRoot, FlagName);
+        if (!File.Exists(flag)) return null;
+        string outcome, reason;
+        try { outcome = Fetch(installRoot, userRoot, out reason); }
+        catch (Exception) { outcome = "failed"; reason = "save"; }
+        try { File.Delete(flag); } catch (Exception) { }
+        try { WriteResult(preferencesRoot, outcome, outcome == "failed" ? reason : null); } catch (Exception) { }
+        return outcome;
+    }
+
+    private static string Fetch(string installRoot, string userRoot, out string reason)
+    {
+        reason = "channel";
+        PortraitFeed feed;
+        try { feed = DistributionUpdater.PortraitFeedOf(installRoot); }
+        catch (Exception) { return "failed"; }
+        reason = "save";
+        if (!Directory.Exists(userRoot)) return "failed";
+        string relative = feed.Relative;
+        string target = Path.Combine(userRoot, relative);
+        NoLinks(userRoot, relative);
+        if (Matches(target, feed)) return "present";
+        DistributionUpdater.PhaseChanged("portraits");
+        byte[] raw;
+        try { raw = DistributionUpdater.Fetch(feed.Url); }
+        catch (Exception error)
+        {
+            reason = NotPublished(error) ? "none" : "connection";
+            return "failed";
+        }
+        if (raw.LongLength != feed.Bytes || DistributionUpdater.Sha(raw) != feed.Sha256)
+        {
+            reason = "mismatch";
+            return "failed";
+        }
+        reason = "save";
+        Directory.CreateDirectory(Path.GetDirectoryName(target));
+        NoLinks(userRoot, relative);
+        string temp = target + ".part";
+        File.WriteAllBytes(temp, raw);
+        if (File.Exists(target)) File.Replace(temp, target, null);
+        else File.Move(temp, target);
+        return Matches(target, feed) ? "installed" : "failed";
+    }
+
+    /// R2: GitHub answers 404 for a release asset that is not uploaded yet (the test harness throws
+    /// FileNotFoundException for the same case).
+    private static bool NotPublished(Exception error)
+    {
+        if (error is FileNotFoundException) return true;
+        var web = error as WebException;
+        var response = web == null ? null : web.Response as HttpWebResponse;
+        return response != null && response.StatusCode == HttpStatusCode.NotFound;
+    }
+
+    private static bool Matches(string path, PortraitFeed feed)
+    {
+        if (!File.Exists(path)) return false;
+        if (new FileInfo(path).Length != feed.Bytes) return false;
+        return DistributionUpdater.Sha(File.ReadAllBytes(path)) == feed.Sha256;
+    }
+
+    private static void NoLinks(string userRoot, string relative)
+    {
+        string current = Path.GetFullPath(userRoot);
+        foreach (string part in relative.Split('\\'))
+        {
+            if ((File.Exists(current) || Directory.Exists(current)) &&
+                (File.GetAttributes(current) & FileAttributes.ReparsePoint) != 0)
+                throw new InvalidDataException("linked portrait pack path");
+            current = Path.Combine(current, part);
+        }
+        if ((File.Exists(current) || Directory.Exists(current)) &&
+            (File.GetAttributes(current) & FileAttributes.ReparsePoint) != 0)
+            throw new InvalidDataException("linked portrait pack path");
+    }
+
+    private static void WriteResult(string preferencesRoot, string outcome, string reason)
+    {
+        string text = "{\"schemaVersion\":1,\"outcome\":\"" + outcome + "\""
+            + (reason == null ? "" : ",\"reason\":\"" + reason + "\"") + ",\"checkedAt\":\""
+            + DateTime.UtcNow.ToString("yyyy-MM-dd'T'HH:mm:ss'Z'", CultureInfo.InvariantCulture) + "\"}";
+        string path = Path.Combine(preferencesRoot, ResultName);
+        string temp = path + ".tmp";
+        File.WriteAllText(temp, text, new UTF8Encoding(false));
+        if (File.Exists(path)) File.Replace(temp, path, null);
+        else File.Move(temp, path);
+    }
+}
+
+/// R6: one pack the launcher may fetch — from the app's channel file or the built-in 11-student pack.
+internal sealed class PortraitFeed
+{
+    internal string Url;
+    internal long Bytes;
+    internal string Sha256;
+    internal string FileName;
+
+    internal string Relative { get { return @"ui-assets\packs\" + FileName; } }
+}
+
+/// R7 (EV 12-07 21:24 · ㉕-c): an app update never replaces the launcher, so the app cannot tell from its own version
+/// what the launcher beside it can do. Each start of this launcher says so twice: in its own environment, which the
+/// app it opens inherits (BA_PLANNER_LAUNCHER — covers a first start before the user folder exists), and in
+/// update\launcher.json (later starts). The app turns on launcher-dependent actions (the portrait pack) only when one
+/// of them lists the feature. The file is written only where the update result may be written (AW-30: the default
+/// user folder is never created here); a failure to write is ignored.
+internal static class LauncherInfo
+{
+    internal const string FileName = "launcher.json";
+    internal const string EnvironmentVariable = "BA_PLANNER_LAUNCHER";
+    internal static readonly string[] Features = { "portrait_pack", "portrait_pack_reason", "portrait_pack_channel" };
+
+    internal static string Text()
+    {
+        return "{\"schemaVersion\":1,\"launcherVersion\":\"" + DistributionUpdater.LauncherVersion
+            + "\",\"features\":[\"" + String.Join("\",\"", Features) + "\"]}";
+    }
+
+    internal static void Publish(string preferencesRoot, bool mayCreateUserRoot)
+    {
+        string text = Text();
+        try { Environment.SetEnvironmentVariable(EnvironmentVariable, text); }
+        catch (Exception) { }
+        string temp = null;
+        try
+        {
+            string parent = Path.GetDirectoryName(Path.GetFullPath(preferencesRoot));
+            if (!mayCreateUserRoot && !Directory.Exists(preferencesRoot) &&
+                (parent == null || !DistributionUpdater.UserRootReady(parent))) return;
+            string path = Path.Combine(preferencesRoot, FileName);
+            if (File.Exists(path) && new FileInfo(path).Length < 4096 &&
+                File.ReadAllText(path, new UTF8Encoding(false)) == text) return;
+            Directory.CreateDirectory(preferencesRoot);
+            if ((File.GetAttributes(preferencesRoot) & FileAttributes.ReparsePoint) != 0) return;
+            temp = Path.Combine(preferencesRoot, "launcher-" + Guid.NewGuid().ToString("N") + ".tmp");
+            File.WriteAllText(temp, text, new UTF8Encoding(false));
+            if (File.Exists(path)) File.Replace(temp, path, null);
+            else File.Move(temp, path);
+            temp = null;
+        }
+        catch (Exception) { }
+        finally
+        {
+            try { if (temp != null) File.Delete(temp); }
+            catch (Exception) { }
+        }
+    }
+}
+
 internal static class DistributionUpdater
 {
-    internal const string LauncherVersion = "1.0.0";
+    /// R7 (㉕-c): 1.1.0 = this launcher knows LauncherInfo, the portrait pack from the channel file (R6) and the failure
+    /// reason (R2). ㉕-a/㉕-b launchers (0.99.1) said 1.0.0 with the built-in pack only; minLauncher stays 1.0.0.
+    internal const string LauncherVersion = "1.1.0";
     internal static Func<string, byte[]> Fetch = Download;
     internal static Action BeforePublish = delegate { };
     /// AW-50: progress for the launcher's window ("recovering", "checking", "downloading", "installing").
@@ -387,10 +591,20 @@ internal static class DistributionUpdater
     {
         if (kind != "app" && kind != "data") throw new InvalidDataException("unknown update kind");
         var value = ReadJson(raw);
-        Keys(value, new[] {"schemaVersion","releaseType","appVersion","dataVersionId","dataSnapshotSha256","zipUrl","sha256","notes","minLauncher"}, new string[0]);
+        // R9 (EV 12-08 03:48 · ㉕-c): a release for a newer launcher is told apart first — before any check a later
+        // release may change (keys, schema, formats) — so the result says a new launcher is needed (launcher_too_old).
+        // A malformed minLauncher is still refused below as a failed verification.
+        string minimum = value.ContainsKey("minLauncher") ? value["minLauncher"] as string : null;
+        bool tooOld;
+        try { tooOld = minimum != null && CompareVersions(minimum, LauncherVersion) > 0; }
+        catch (InvalidDataException) { tooOld = false; }
+        if (tooOld) throw new LauncherTooOld();
+        // R10 (㉕-c): the launcher is never replaced by an update (R-20 ②), so what it reads from a release stays
+        // forward compatible — required keys stay strict, keys a later release adds are ignored (this descriptor, the
+        // ZIP's release manifest and its pins, the data snapshot and its pins). The launcher's own markers stay exact.
+        RequiredKeys(value, new[] {"schemaVersion","releaseType","appVersion","dataVersionId","dataSnapshotSha256","zipUrl","sha256","notes","minLauncher"});
         if (Integer(value["schemaVersion"]) != 1 || Text(value,"releaseType") != kind) throw new InvalidDataException("descriptor version/type");
         VersionSyntax(Text(value,"appVersion")); VersionSyntax(Text(value,"minLauncher"));
-        if (CompareVersions(Text(value,"minLauncher"), LauncherVersion) > 0) throw new InvalidDataException("launcher too old");
         if (!Regex.IsMatch(Text(value,"dataVersionId"), "^(jp|steam)-[a-z0-9][a-z0-9._-]*$")) throw new InvalidDataException("data version");
         Hex(Text(value,"sha256")); Hex(Text(value,"dataSnapshotSha256")); SecureUri(Text(value,"zipUrl"));
         if (Text(value,"notes").Length < 1 || Text(value,"notes").Length > 8192) throw new InvalidDataException("notes length");
@@ -566,7 +780,7 @@ internal static class DistributionUpdater
         if (Sha(raw) != expected) throw new InvalidDataException("snapshot SHA mismatch");
         var snapshot = ReadJson(raw);
         if (Integer(snapshot["schemaVersion"]) != 1) throw new InvalidDataException("snapshot version");
-        Keys(snapshot,new[] {"schemaVersion","dataVersionId","lockSha256","pins","extracts","provenanceScope","files"},new string[0]);
+        RequiredKeys(snapshot,new[] {"schemaVersion","dataVersionId","lockSha256","pins","extracts","provenanceScope","files"}); // R10: unknown keys ignored
         Hex(Text(snapshot,"lockSha256"));
         if (!Regex.IsMatch(Text(snapshot,"dataVersionId"),"^(jp|steam)-[a-z0-9][a-z0-9._-]*$") ||
             Text(snapshot,"provenanceScope")!="lock-records-only; shipped-files-hashed-separately; manual-fields-retained")
@@ -576,7 +790,7 @@ internal static class DistributionUpdater
         var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         foreach (object rawPin in files)
         {
-            var pin=Object(rawPin); Keys(pin,new[] {"path","bytes","sha256"},new string[0]);
+            var pin=Object(rawPin); RequiredKeys(pin,new[] {"path","bytes","sha256"}); // R10
             string relative = Portable(Text(pin,"path"));
             if (!relative.StartsWith("backend/data/", StringComparison.Ordinal) || !seen.Add(relative)) throw new InvalidDataException("snapshot scope");
             Hex(Text(pin,"sha256"));
@@ -660,7 +874,8 @@ internal static class DistributionUpdater
                 ZipArchiveEntry manifestEntry;
                 if (!members.TryGetValue("release-manifest.json",out manifestEntry)) throw new InvalidDataException("manifest missing");
                 var manifest = ReadJson(ReadEntry(manifestEntry,16777216));
-                Keys(manifest,new[] {"schemaVersion","releaseType","appVersion","dataVersionId","dataSnapshotSha256","files"},new[] {"bundledUiAssets","bundledRecognitionAssets"});
+                // R10: unknown keys ignored; the two optional policy keys are still checked below when present.
+                RequiredKeys(manifest,new[] {"schemaVersion","releaseType","appVersion","dataVersionId","dataSnapshotSha256","files"});
                 if (Integer(manifest["schemaVersion"]) != 1) throw new InvalidDataException("manifest version");
                 foreach (string key in new[] {"releaseType","appVersion","dataVersionId","dataSnapshotSha256"})
                     if (Text(manifest,key) != Text(descriptor,key)) throw new InvalidDataException("manifest descriptor mismatch");
@@ -673,7 +888,7 @@ internal static class DistributionUpdater
                 if (files == null || files.Length == 0) throw new InvalidDataException("file list missing");
                 foreach (object raw in files)
                 {
-                    var pin = Object(raw); Keys(pin,new[] {"path","bytes","sha256"},new string[0]);
+                    var pin = Object(raw); RequiredKeys(pin,new[] {"path","bytes","sha256"}); // R10
                     string name = Portable(Text(pin,"path")); Hex(Text(pin,"sha256")); Integer(pin["bytes"]);
                     if (name == "release-manifest.json" || !listed.TryAddCompat(name,pin) || !members.ContainsKey(name) ||
                         kind == "data" && !DataMember(name) || kind == "app" && name != "BA Planner v7.exe" && !name.StartsWith("app/",StringComparison.Ordinal))
@@ -773,6 +988,12 @@ internal static class DistributionUpdater
         internal RecoveryFailure(Exception inner) : base("previous installation could not be verified",inner) { }
     }
 
+    /// R9 (㉕-c): the release's minLauncher is above this launcher's version; recorded as launcher_too_old.
+    private sealed class LauncherTooOld : Exception
+    {
+        internal LauncherTooOld() : base("launcher too old") { }
+    }
+
     [ThreadStatic] private static bool recordMayCreate;
     /// AW-19: false while this launch makes no check (no channel, or automatic checks off without a manual check).
     /// A failure is then not written, so the last result stays as the contract says; a verified rollback still is.
@@ -835,6 +1056,36 @@ internal static class DistributionUpdater
         string config=Inside(root,"update-channel.json");
         if (!File.Exists(config)) config=Inside(root,"app/update-channel.json");
         return File.Exists(config) ? config : null;
+    }
+
+    /// R6 (EV 12-07 21:24 · ㉕-c): the portrait pack to fetch. The app's own channel file (app\update-channel.json,
+    /// replaced by every app update) is read first, then the install-root one; the first holding a "portraitPack"
+    /// object decides. No such entry (or no install root) = the built-in pack. A malformed entry throws (the launcher
+    /// records reason "channel" and fetches nothing). Keys a later release adds inside the entry are ignored (R-20 ②).
+    internal static PortraitFeed PortraitFeedOf(string root)
+    {
+        if (root == null) return PortraitPack.BuiltIn();
+        root = Path.GetFullPath(root);
+        foreach (string relative in new[] {"app/update-channel.json","update-channel.json"})
+        {
+            string path = Inside(root, relative);
+            if (!File.Exists(path)) continue;
+            object value;
+            if (!ReadJson(File.ReadAllBytes(path)).TryGetValue(PortraitPack.ChannelKey, out value) || value == null) continue;
+            var entry = Object(value);
+            RequiredKeys(entry, new[] {"url","bytes","sha256","file"});
+            string url = Text(entry, "url");
+            SecureUri(url);
+            long bytes = Integer(entry["bytes"]);
+            if (bytes < 1 || bytes > PortraitPack.MaxBytes) throw new InvalidDataException("portrait pack size");
+            string sha = Text(entry, "sha256");
+            Hex(sha);
+            string name = Text(entry, "file");
+            if (name.Length > 64 || !Regex.IsMatch(name, @"^[a-z0-9][a-z0-9_-]*(?:\.[a-z0-9_-]+)*\.zip\z"))
+                throw new InvalidDataException("portrait pack name");
+            return new PortraitFeed { Url = url, Bytes = bytes, Sha256 = sha, FileName = name };
+        }
+        return PortraitPack.BuiltIn();
     }
 
     private static bool CheckWanted(string root, string preferencesRoot)
@@ -1002,6 +1253,7 @@ internal static class DistributionUpdater
         }
         catch (RestoredAfterPublishFailure restored) { return Record(preferencesRoot,"rolled_back","install_failed",restored.AppVersion); }
         catch (RecoveryFailure) { launchable=AppLaunchable(root); return Record(preferencesRoot,"failed","recovery_failed"); }
+        catch (LauncherTooOld) { return Record(preferencesRoot,"failed","launcher_too_old"); }
         catch
         {
             if (failure=="recovery_failed") launchable=AppLaunchable(root);

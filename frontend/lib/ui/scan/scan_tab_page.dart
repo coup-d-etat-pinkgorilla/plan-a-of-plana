@@ -883,6 +883,8 @@ class _ScanTabPageState extends State<ScanTabPage>
         for (final candidate in candidates)
           if (_controller.isPendingReviewLocked(candidate)) candidate.id,
       },
+      // ㉕-c S4: 다시 연 결과의 이미 다룬 후보는 읽기 전용(칩 글자만).
+      resolvedLabels: scanReviewResolvedLabels(_controller, candidates),
     );
   }
 
@@ -922,6 +924,21 @@ class _ScanTabPageState extends State<ScanTabPage>
     );
   }
 }
+
+/// ㉕-c S4(CM 12-07 20:10): [candidates] 가운데 이 실행에서 이미 적용 · 폐기 · 그대로 둔 후보 → 칩 글자(보드가 그 행을 읽기
+/// 전용으로 그린다). 결과 다시 읽기 · 최근 결과 다시 열기가 그 후보를 되살려도 다시 승인 · 검증 대상이 되지 않는다.
+Map<String, String> scanReviewResolvedLabels(
+  ScanSessionController controller,
+  Iterable<ScannerCandidate> candidates,
+) => {
+  for (final candidate in candidates)
+    if (controller.candidateResolution(candidate) case final applied?)
+      candidate.id: controller.candidateKept(candidate)
+          ? scanReviewResolvedKeptLabel
+          : applied
+          ? scanReviewResolvedAppliedLabel
+          : scanReviewResolvedDiscardedLabel,
+};
 
 /// 학생 결과 검토 보드에 넘길 후보: 끝난 세션의 학생 후보 중 적용 · 폐기하지 않았고 다른 탭이 적용하지 않은 것(정렬은
 /// 보드 몫). 끝나지 않았으면 빈 목록이다.

@@ -16,11 +16,15 @@ from core.ui_art_generation import DisplayArt, PNG_SIGNATURE
 class JpRosterSupplementTests(TestCase):
     def test_approved_roster_and_kr_scan_membership(self):
         placeholder_ids = {10153:'hifumi_racer', 10154:'manami', 20063:'azusa_racer', 20064:'urara', 26017:'rana'}
+        kr_released = {10149, 10150}  # KR release 2026-12-08 (user's release sheet, 12-07)
         expected = {**jp.STUDENTS, **placeholder_ids}
         scan = set(allowed_identities().values())
         for cid, sid in expected.items():
             self.assertEqual(cid, character_id(sid))
-            self.assertIn(sid, student_meta.JP_ONLY_STUDENT_IDS)
+            if cid in kr_released:
+                self.assertNotIn(sid, student_meta.JP_ONLY_STUDENT_IDS)
+            else:
+                self.assertIn(sid, student_meta.JP_ONLY_STUDENT_IDS)
             self.assertNotIn(sid, scan)
         self.assertNotIn(10155, [character_id(sid) for sid in student_meta.all_ids()])
 
@@ -49,7 +53,7 @@ class JpRosterSupplementTests(TestCase):
                 path.write_bytes(data)
                 self.assertEqual('stale', art.status(game)['state'])
                 second = prepare()
-                self.assertEqual((7,0),(second['available'],second['failed']))
+                self.assertEqual((12,0),(second['available'],second['failed']))
                 for cid,sid in jp.STUDENTS.items():
                     file = root/'ui-assets/v1'/second['generation_sha256']/f'assets/student_portraits/{sid}.png'
                     self.assertEqual(PNG_SIGNATURE + str(cid).encode(), file.read_bytes())

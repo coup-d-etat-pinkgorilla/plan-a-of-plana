@@ -27,6 +27,7 @@ import '../widgets/student_section_layout.dart';
 import '../tutorial/tutorial_script.dart';
 import '../tutorial_host/tutorial_session.dart';
 import '../tutorial_targets/tutorial_hooks.dart';
+import '../models/student_form_rows.dart';
 
 class StudentPage extends StatefulWidget {
   const StudentPage({
@@ -546,8 +547,9 @@ class _StudentPageState extends State<StudentPage> {
         return;
       }
       final known = _catalog.map((student) => student.studentId).toSet();
+      // U5(㉕-c): 둘째 꼴 행(`hoshino_battle#2`)은 기본 학생 카드에 묶는다 — 원문 id 카드를 만들지 않는다.
       final fallback = state.students
-          .where((student) => !known.contains(student.studentId))
+          .where((student) => !known.contains(studentBaseId(student.studentId)))
           .map((student) => StudentCatalogEntry.fallback(student.studentId));
       _recentCalculations.syncProfile(profile.id);
       setState(() {
@@ -657,7 +659,7 @@ class _StudentPageState extends State<StudentPage> {
     }
     final owned =
         (_repositoryState?.students ?? const <ConfirmedStudentState>[])
-            .map((student) => student.studentId)
+            .map((student) => studentBaseId(student.studentId))
             .toSet();
     final visible = _catalog
         .where((student) => student.matches(_search.text))

@@ -11,7 +11,7 @@ from core.recognition_asset_extract import AddressablesCatalog, resource_dir
 from core.student_portrait_pack import CATALOG_DIRECTORY, SIZE
 
 RECIPE = "spec/native-student-portraits-v1.json"
-PIN = "a81b54ac389468265fe2b2343ce8f5b74c1e1bdaa2a027d804cad029fe66f2bf"
+PIN = "366bd1cf7ef5cf3b73ddf0f76b918963674b3e0f2b01c600c7a631dcc6282242"
 INDEX = f"{CATALOG_DIRECTORY}/manifest.json"
 INDEX_HASH = f"{CATALOG_DIRECTORY}/manifest.sha256"
 

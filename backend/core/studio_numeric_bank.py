@@ -311,6 +311,7 @@ class StudioNumericBank:
                 templates = self.templates.get(roi_name, {})
                 ranked: list[tuple[str, float, int, int, str]] = []
                 bundled: list[tuple[str, float]] = []
+                bundled_shifts: list[tuple[str, float, int, int]] = []
                 bonus = {"bundled": 0.0, "session": 0.04, "user": 0.08}
                 for digit, template in templates.items():
                     variants = [(template, "bundled"), *(
@@ -327,11 +328,27 @@ class StudioNumericBank:
                         scored = [(*_best_shift(source, variant), provenance)
                                   for variant, provenance in variants]
                     bundled.append((digit, scored[0][0]))
+                    bundled_shifts.append((digit, *scored[0][:3]))
                     best = max(scored, key=lambda item: item[0] + bonus[item[3]])
                     ranked.append((digit, *best))
                 ranked.sort(key=lambda item: item[1] + bonus[item[4]], reverse=True)
                 if len(ranked) < 2:
                     return StudioNumericMatch(None, 0.0, 0.0, tuple(labels), tuple(shifts), False)
+                if field == "relationship_rank":
+                    # ㉕-b S5 (user 0.99.0, CM 12-07 20:10 freeze exception): a bond digit the bundled templates
+                    # read past this field's bank gates on their own stands. A user or session sample of another
+                    # digit (+0.08 / +0.04) can then neither overturn it nor shrink its margin; below the gates
+                    # samples help as before. Level, weapon and equipment numbers are unchanged.
+                    alone = sorted(bundled_shifts, key=lambda item: item[1], reverse=True)
+                    alone_margin = alone[0][1] - alone[1][1]
+                    if (alone[0][1] >= rt.value("student.relationship.bank.score")
+                            and alone_margin >= rt.value("student.relationship.bank.margin")):
+                        diagnostic_digits.append((alone[0][0], alone[0][1], alone_margin))
+                        labels.append(alone[0][0])
+                        scores.append(alone[0][1])
+                        margins.append(alone_margin)
+                        shifts.append((alone[0][2], alone[0][3]))
+                        continue
                 diagnostic_digits.append((ranked[0][0], ranked[0][1],
                     ranked[0][1] + bonus[ranked[0][4]] - ranked[1][1] - bonus[ranked[1][4]]))
                 # Provenance may break a near tie only within the bundled top label.

@@ -119,7 +119,7 @@
      }
     ],
     "payload": {
-     "catalog_revision": "610d6cdbd36a2863d852283701ed5a4c120c8b8c7461be41ac2ef2cb29b6a6b5",
+     "catalog_revision": "bf5a3981c925852c0556ea9fbf1d6c068bfb88ca4d8d10c5225919b1f2128d92",
      "entries": [
       {
        "inventory_scan_profile": "equipment",

@@ -466,7 +466,10 @@ class Server:
             raise RuntimeError('malformed backend response')
         if not response['ok']:
             error = response.get('error') or {}
-            return _text_result(f"{error.get('type', 'Internal')}: {error.get('message', '')}", True)
+            text = f"{error.get('type', 'Internal')}: {error.get('message', '')}"
+            if error.get('type') == 'Validation':
+                text = f'{text} {self._argument_hint(name)}'.rstrip()
+            return _text_result(text, True)
         page = scrub_binary(response.get('result'))
         if detail == 'summary' and isinstance(page, dict):
             page = summarize(page, *spec['summary'])
@@ -475,6 +478,34 @@ class Server:
         if size > MAX_TEXT_BYTES:
             return _text_result(f'응답이 너무 큽니다({size / 1024:.1f} KiB) — limit을 줄이거나 검색어 · 필터를 주세요.', True)
         return _text_result(text, False)
+
+    def _argument_hint(self, name):
+        """For a Validation answer: the tool's arguments with kind and range, and for the required ones where the
+        value comes from - read from the tool's own input schema (the backend's closed checks do not name it)."""
+        kind_names = {'integer': '정수', 'number': '수', 'string': '문자열', 'boolean': '참/거짓', 'array': '목록',
+                      'object': '객체', 'null': 'null'}
+        schema = next((entry['inputSchema'] for entry in self.tools if entry['name'] == name), {})
+        required = set(schema.get('required') or ())
+        parts = []
+        for arg, prop in (schema.get('properties') or {}).items():
+            if not isinstance(prop, dict):
+                parts.append(arg)
+                continue
+            options = [item for item in prop.get('anyOf') or prop.get('oneOf') or () if isinstance(item, dict)]
+            kinds = [item.get('type') for item in options] or (
+                prop.get('type') if isinstance(prop.get('type'), list) else [prop.get('type')])
+            kind = '/'.join(dict.fromkeys(kind_names.get(item, str(item)) for item in kinds if item)) or '값'
+            if prop.get('enum'):
+                kind += ' ' + '/'.join(str(item) for item in prop['enum'][:6])
+            if 'minimum' in prop or 'maximum' in prop:
+                kind += ' %s~%s' % (prop.get('minimum', ''), prop.get('maximum', ''))
+            if prop.get('pattern') == '^[a-f0-9]{64}$':
+                kind += ' 64자 16진수'
+            if arg in required:
+                note = (prop.get('description') or '').rstrip('.')
+                kind += ' · 필수' + (' — ' + note if note else '')
+            parts.append(f'{arg}({kind})')
+        return '— 이 도구의 인자: ' + ' · '.join(parts) if parts else ''
 
     def _dispatch(self, request):
         method = request['method']

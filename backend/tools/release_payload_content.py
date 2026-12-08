@@ -424,6 +424,9 @@ class Checker:
         if raw.startswith(b"MZ") and logical == "ba_planner_v7.exe" and shown == "app/ba_planner_v7.exe":
             from tools.release_runner_icon import runner_icon_offsets
             runner_icons = runner_icon_offsets(raw)
+        elif logical == shown == 'BA Planner v7.exe':
+            from tools.release_runner_icon import runner_icon_offsets
+            runner_icons = runner_icon_offsets(raw, launcher=True)
         # 11 pictures compiled into binaries (PNG signature / base64 PNG text / JPEG-GIF signatures)
         start = 0
         while True:

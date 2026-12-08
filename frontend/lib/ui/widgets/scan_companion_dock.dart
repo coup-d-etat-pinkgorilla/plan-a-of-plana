@@ -10,12 +10,17 @@
 // ㉓ B1 · B2 · B3(사용자 12-06 · CM 15:05): KPI 타일 셋 · 가운데 카드(NOW READING · 일시정지 · 끝 카드)를 그리지 않는다.
 // 그 자리에 읽은 학생 · 품목이 아래에서 쌓이며 위로 올라가는 목록([ScanCompanionState.feed] · 머리 글자 없음)을 두고, 일시정지 · 끝 사유는
 // 버튼 위 알림 두 줄([ScanCompanionState.card])로 보인다. ㉓ B4: 게임 입력이 끝난 뒤 분석 중에는 경고 줄이 분석 안내다.
+//
+// MK 판 7(사용자 12-07 19:55 통과 · CM 20:10 · `debug/mk_mock_20261207/handoff-scan-dock.md`): 설계 크기 375×1000(창과 같은
+// 3:8) · 큰 숫자 +30% · 읽은 목록은 평행사변형 카드가 위에서 한 장씩 붙고 나머지는 아래로 밀린다 · 학생 카드 오른쪽 상태 칩 ·
+// 머리 표지는 앱 아이콘. 창 붙기 · 글자 · 칩 · 알림 · 닫힘은 지금 그대로(움직임 없음).
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../app/theme.dart';
 import '../kit/ba_chip.dart';
 import '../kit/buttons.dart';
+import '../kit/game_image.dart';
 import '../kit/item_icon_tile.dart';
 import '../kit/kit_pressable.dart';
 import '../kit/skew_bar.dart';
@@ -62,7 +67,21 @@ class ScanCompanionLogLine {
   final AppTone tone;
 }
 
-/// ㉓ B3: 읽은 목록 한 줄(학생 이름 · 품목 이름과 읽은 수량 · 종류 끝 줄). [id]는 같은 줄을 알아보는 값이다(쌓임 연출).
+/// 판 7: 학생 카드 오른쪽 상태 칩 — 학생 검토 보드 분류(`scanReviewEntryFor`)와 같은 묶음이다(handoff 3절 색).
+enum ScanCompanionStudentStatus {
+  changed('바뀜', AppTones.pink),
+  unchanged('그대로', AppTones.gray),
+  newStudent('새 학생', AppTones.ok),
+  needsReview('확인 필요', AppTones.warn);
+
+  const ScanCompanionStudentStatus(this.label, this.tone);
+
+  final String label;
+  final AppTone tone;
+}
+
+/// ㉓ B3 · 판 7: 읽은 목록 카드 한 장(학생 이름 · 품목 이름과 읽은 수량 · 종류 끝 카드). [id]는 같은 카드를 알아보는
+/// 값이다(붙음 연출 · 값이 바뀐 카드는 자리 그대로 새 값).
 @immutable
 class ScanCompanionFeedRow {
   const ScanCompanionFeedRow({
@@ -70,14 +89,26 @@ class ScanCompanionFeedRow {
     required this.text,
     required this.tone,
     this.value,
+    this.iconAsset,
+    this.placeholderIcon,
+    this.status,
   });
 
   final String id;
   final String text;
+
+  /// [AppTones.warn]이면 카드 안쪽 호박 테두리 · 오른쪽 값이 호박 14다.
   final AppTone tone;
 
-  /// 오른쪽 작은 글자(읽은 수량 · `확인 필요` 등). 없으면 null.
+  /// 오른쪽 값(읽은 수량 `x112` · `수량 미판독` · 종류 끝 `20칸`). 없으면 null.
   final String? value;
+
+  /// 왼쪽 그림(품목 · 종류 아이콘, 바탕 없음). 없으면 [placeholderIcon], 그것도 없으면 빈 자리.
+  final String? iconAsset;
+  final IconData? placeholderIcon;
+
+  /// 판 7 학생 상태 칩. 있으면 [value] 대신 그린다. 모르는 상태는 null — 칩을 그리지 않는다(지어내지 않는다).
+  final ScanCompanionStudentStatus? status;
 }
 
 /// 일시정지 · 끝 사유(㉓ B2부터 카드가 아니라 버튼 위 알림 두 줄).
@@ -166,7 +197,7 @@ class ScanCompanionState {
   /// 종류마다 끝난 줄(최근 먼저). ㉓ B3부터 진행 창은 [feed]를 그린다(이 줄들도 [feed]에 들어간다).
   final List<ScanCompanionLogLine> log;
 
-  /// ㉓ B3 읽은 목록: 읽은 순서(오래된 것 먼저 · 새 줄이 맨 아래에 붙고 위로 밀려 올라간다).
+  /// ㉓ B3 · 판 7 읽은 목록: 읽은 순서(오래된 것 먼저). 진행 창은 뒤집어 그린다 — 새 카드가 맨 위에 붙고 아래로 민다.
   final List<ScanCompanionFeedRow> feed;
   final VoidCallback? onPause;
   final VoidCallback? onResume;
@@ -327,7 +358,7 @@ class _DockCanvas extends StatelessWidget {
               _KindRow(kind: kind, layout: layout),
               key: ValueKey('scan-dock-kind-${kind.id}'),
             ),
-          // ㉓ B3: 읽은 목록(머리 글자 없이 아래에서 쌓여 올라간다). 줄이 없으면 비워 둔다.
+          // ㉓ B3 · 판 7: 읽은 목록(머리 글자 없이 위에서 카드가 쌓인다). 카드가 없으면 비워 둔다.
           if (state.feed.isNotEmpty && layout.feedHeight > 0)
             at(
               layout.feedTop,
@@ -365,7 +396,7 @@ class _DockCanvas extends StatelessWidget {
   }
 }
 
-/// 머리 띠: 분홍 표지 · `Plan A · 아이템 스캔` · 항상 위 표시.
+/// 머리 띠: 앱 아이콘 표지(판 7) · `Plan A · 아이템 스캔` · 항상 위 표시.
 class _DockHeader extends StatelessWidget {
   const _DockHeader({required this.title});
 
@@ -383,17 +414,11 @@ class _DockHeader extends StatelessWidget {
       ),
       child: Row(
         children: [
-          Transform(
-            alignment: Alignment.center,
-            transform: Matrix4.skewX(-0.17633),
-            child: Container(
-              width: ScanDockMetrics.headerMark,
-              height: ScanDockMetrics.headerMark,
-              decoration: BoxDecoration(
-                color: AppColors.accent,
-                borderRadius: BorderRadius.circular(4),
-              ),
-            ),
+          // 판 7: 표지는 앱 아이콘(기울이지 않음).
+          const SizedBox.square(
+            key: ValueKey('scan-dock-app-icon'),
+            dimension: ScanDockMetrics.headerMark,
+            child: CustomPaint(painter: _AppIconMarkPainter()),
           ),
           const SizedBox(width: 8),
           Expanded(
@@ -416,6 +441,71 @@ class _DockHeader extends StatelessWidget {
       ),
     ),
   );
+}
+
+/// 판 7 머리 표지: 앱 아이콘(`windows/runner/resources/app_icon.ico` — 우리 로고)을 코드로 그린다. 그림 파일을 번들에
+/// 더하면 배포 ZIP의 승인 그림 8장 규칙(`contracts/release-package-v1.md` · `package_release.py`)이 바뀌므로 16×16 표지는
+/// 같은 모양(어두운 둥근 칸 · 테두리 · 흰 궤도 · 분홍 반짝임 두 획)을 256 기준 좌표로 그린다.
+class _AppIconMarkPainter extends CustomPainter {
+  const _AppIconMarkPainter();
+
+  static const _fill = Color(0xff0f1620);
+  static const _line = Color(0xff2b3b4d);
+  static const _orbit = Color(0xfff4f8fb);
+  static const _spark = Color(0xffe7a6ef);
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    canvas.scale(size.width / 256, size.height / 256);
+    final box = RRect.fromRectAndRadius(
+      const Rect.fromLTWH(4, 4, 248, 248),
+      const Radius.circular(36),
+    );
+    canvas.drawRRect(box, Paint()..color = _fill);
+    canvas.drawRRect(
+      box,
+      Paint()
+        ..color = _line
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 8,
+    );
+    canvas
+      ..save()
+      ..translate(140, 98)
+      ..rotate(0.36)
+      ..drawArc(
+        const Rect.fromLTWH(-98, -34, 196, 68),
+        3.5,
+        5.4,
+        false,
+        Paint()
+          ..color = _orbit
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 5,
+      )
+      ..restore();
+    void spark(Offset from, Offset to, Offset middle, double half) {
+      final direction = to - from;
+      final normal =
+          Offset(-direction.dy, direction.dx) / direction.distance * half;
+      canvas.drawPath(
+        Path()
+          ..moveTo(from.dx, from.dy)
+          ..lineTo(middle.dx + normal.dx, middle.dy + normal.dy)
+          ..lineTo(to.dx, to.dy)
+          ..lineTo(middle.dx - normal.dx, middle.dy - normal.dy)
+          ..close(),
+        Paint()..color = _spark,
+      );
+    }
+
+    const cross = Offset(142, 92);
+    spark(const Offset(26, 42), const Offset(236, 132), cross, 4);
+    spark(const Offset(178, 28), const Offset(70, 226), cross, 4);
+  }
+
+  @override
+  bool shouldRepaint(_AppIconMarkPainter oldDelegate) => false;
 }
 
 /// 종류 이름(`기술 노트 · 전술 교육 BD`) + 상태 칩.
@@ -521,8 +611,11 @@ class _KindRow extends StatelessWidget {
 String _short(String label) =>
     label.length <= 4 ? label : label.substring(0, 4);
 
-/// ㉓ B3 읽은 목록: 맨 아래가 새 줄이고, 새 줄이 붙으면 목록 전체가 한 줄 피치만큼 아래에서 위로 올라온다(260ms). 넘친 옛
-/// 줄은 위에서 흐려지며 잘린다. 처음 그릴 때와 줄이 줄어들 때(종류가 끝나 요약 줄로 바뀜)는 움직이지 않는다.
+/// 판 7 읽은 목록(handoff 3 · 4절): 새 카드가 맨 위에 붙고 옛 카드는 한 피치(41)씩 아래로 밀린다(240ms · easeOutCubic, 새
+/// 카드는 투명 → 불투명 · 왼쪽 14에서 들어옴). 한꺼번에 여러 장이 오면(아이템은 쪽마다 10칸) 대기열에 넣고 140ms마다 한 장씩
+/// 붙인다 — 앞 움직임이 안 끝났으면 끝 상태로 맞추고 새로 시작한다. 빠진 카드(다음 종류 시작 → 앞 종류 칸 카드)는 바로 뺀다.
+/// 처음 그릴 때는 움직이지 않는다. 넘친 카드는 아래에서 잘리고 아래 14%가 흐려진다 · 스크롤바 없음. 일시정지 중에도 대기열은
+/// 이어서 비운다(이미 읽은 칸이라서 — 목업과 같음, CF 판단).
 class _DockFeed extends StatefulWidget {
   const _DockFeed({required this.rows});
 
@@ -534,29 +627,52 @@ class _DockFeed extends StatefulWidget {
 
 class _DockFeedState extends State<_DockFeed>
     with SingleTickerProviderStateMixin {
-  late final AnimationController _rise = AnimationController(
+  late final AnimationController _push = AnimationController(
     vsync: this,
-    duration: const Duration(milliseconds: 260),
+    duration: const Duration(milliseconds: ScanDockMetrics.feedPushMs),
     value: 1,
-  );
+  )..addListener(_staggerNext);
 
-  /// 이번 움직임에서 새로 붙은 줄 수(올라올 거리 = 줄 수 × 피치).
-  int _added = 0;
+  /// 보이는 카드(오래된 것 먼저 — 그릴 때 뒤집는다).
+  late List<ScanCompanionFeedRow> _shown = widget.rows;
+
+  /// 아직 붙이지 않은 카드(받은 순서).
+  final List<ScanCompanionFeedRow> _pending = [];
 
   @override
   void didUpdateWidget(_DockFeed oldWidget) {
     super.didUpdateWidget(oldWidget);
-    final before = {for (final row in oldWidget.rows) row.id};
-    final added = widget.rows.where((row) => !before.contains(row.id)).length;
-    if (added > 0 && widget.rows.length > oldWidget.rows.length) {
-      _added = added.clamp(1, 3);
-      _rise.forward(from: 0);
+    final latest = {for (final row in widget.rows) row.id: row};
+    // 빠진 카드는 바로 빼고, 남은 카드는 새 값(칩 · 수량)으로 바꾼다.
+    _shown = [for (final row in _shown) ?latest[row.id]];
+    _pending
+      ..retainWhere((row) => latest.containsKey(row.id))
+      ..setAll(0, [for (final row in _pending) latest[row.id]!]);
+    final known = {
+      for (final row in _shown) row.id,
+      for (final row in _pending) row.id,
+    };
+    _pending.addAll(widget.rows.where((row) => !known.contains(row.id)));
+    if (_pending.isNotEmpty && !_push.isAnimating) _attachNext();
+  }
+
+  /// 앞 카드가 붙기 시작한 지 140ms가 지났으면 다음 카드를 붙인다.
+  void _staggerNext() {
+    if (_pending.isEmpty) return;
+    if (_push.value * ScanDockMetrics.feedPushMs >=
+        ScanDockMetrics.feedStaggerMs) {
+      setState(_attachNext);
     }
+  }
+
+  void _attachNext() {
+    _shown = [..._shown, _pending.removeAt(0)];
+    _push.forward(from: 0);
   }
 
   @override
   void dispose() {
-    _rise.dispose();
+    _push.dispose();
     super.dispose();
   }
 
@@ -564,40 +680,43 @@ class _DockFeedState extends State<_DockFeed>
   Widget build(BuildContext context) => LayoutBuilder(
     builder: (context, constraints) {
       const pitch = ScanDockMetrics.feedPitch;
-      final fit = (constraints.maxHeight / pitch).ceil() + 3;
-      final rows = widget.rows.length <= fit
-          ? widget.rows
-          : widget.rows.sublist(widget.rows.length - fit);
+      final fit = (constraints.maxHeight / pitch).ceil() + 1;
+      final rows = _shown.reversed.take(fit).toList();
       return ShaderMask(
         blendMode: BlendMode.dstIn,
         shaderCallback: (bounds) => const LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
+          begin: Alignment.bottomCenter,
+          end: Alignment.topCenter,
           colors: [Color(0x00000000), Color(0xff000000)],
-          stops: [0, 0.18],
+          stops: [0, ScanDockMetrics.feedFadeBottom],
         ).createShader(bounds),
         child: ClipRect(
           child: AnimatedBuilder(
-            animation: _rise,
+            animation: _push,
             builder: (context, _) {
-              final shift =
-                  _added *
-                  pitch *
-                  (1 - Curves.easeOutCubic.transform(_rise.value));
+              final t = Curves.easeOutCubic.transform(_push.value);
               return Stack(
                 clipBehavior: Clip.none,
                 children: [
                   for (final (index, row) in rows.indexed)
                     Positioned(
                       key: ValueKey('scan-dock-feed-${row.id}'),
-                      left: 0,
-                      right: 0,
+                      left: ScanDockMetrics.feedCardInset,
+                      right: ScanDockMetrics.feedCardInset,
+                      top: index * pitch - pitch * (1 - t),
                       height: ScanDockMetrics.feedRowHeight,
-                      bottom:
-                          (rows.length - 1 - index) * pitch -
-                          shift +
-                          (pitch - ScanDockMetrics.feedRowHeight) / 2,
-                      child: _FeedRow(row: row),
+                      child: index == 0 && t < 1
+                          ? Opacity(
+                              opacity: t,
+                              child: Transform.translate(
+                                offset: Offset(
+                                  -ScanDockMetrics.feedEnterX * (1 - t),
+                                  0,
+                                ),
+                                child: _FeedCard(row: row),
+                              ),
+                            )
+                          : _FeedCard(row: row),
                     ),
                 ],
               );
@@ -609,47 +728,103 @@ class _DockFeedState extends State<_DockFeed>
   );
 }
 
-/// 읽은 목록 한 줄: 6px 점 · 이름(12) · 오른쪽 값(11.5, 흐림 · 호박).
-class _FeedRow extends StatelessWidget {
-  const _FeedRow({required this.row});
+const _feedCardFill = Color.fromRGBO(16, 24, 35, 0.72);
+const _feedCardWarnLine = Color.fromRGBO(255, 198, 109, 0.45);
+const _feedCardShadows = [
+  BoxShadow(color: Color.fromRGBO(5, 9, 17, 0.18), offset: Offset(0.5, 0.5)),
+  BoxShadow(color: Color.fromRGBO(5, 9, 17, 0.15), offset: Offset(1, 1)),
+  BoxShadow(color: Color.fromRGBO(5, 9, 17, 0.11), offset: Offset(1.5, 1.5)),
+  BoxShadow(color: Color.fromRGBO(5, 9, 17, 0.08), offset: Offset(2, 2)),
+];
+
+/// 판 7 읽은 목록 카드(handoff 3절): 바탕만 기울인 평행사변형(skewX −10° · r8 · 반투명 · 들린 그림자 4층, 확인이 필요한
+/// 카드는 그림자 대신 안쪽 호박 1px 테두리) 위에 기울이지 않은 그림 41×33(바탕 없음) · 이름 12 w600 · 오른쪽 값(수량
+/// 경기천년제목 17 굵게 · 호박 카드는 14) 또는 학생 상태 칩.
+class _FeedCard extends StatelessWidget {
+  const _FeedCard({required this.row});
 
   final ScanCompanionFeedRow row;
 
   @override
   Widget build(BuildContext context) {
+    final warn = row.tone == AppTones.warn;
     final value = row.value;
-    return Row(
+    final status = row.status;
+    final iconAsset = row.iconAsset;
+    final placeholder = row.placeholderIcon;
+    return Stack(
+      fit: StackFit.expand,
       children: [
-        Container(
-          width: 6,
-          height: 6,
-          decoration: BoxDecoration(
-            color: row.tone.foreground,
-            shape: BoxShape.circle,
-          ),
-        ),
-        const SizedBox(width: 8),
-        Expanded(
-          child: Text(
-            row.text,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: _body(AppType.captionPlusSize, weight: AppType.semiBold),
-          ),
-        ),
-        if (value != null) ...[
-          const SizedBox(width: 8),
-          Text(
-            value,
-            maxLines: 1,
-            style: _body(
-              AppType.captionSize,
-              color: row.tone == AppTones.warn
-                  ? AppTones.warn.foreground
-                  : _muted,
+        Transform(
+          alignment: Alignment.center,
+          transform: Matrix4.skewX(-0.17633),
+          child: DecoratedBox(
+            key: ValueKey('scan-dock-feed-card-${row.id}'),
+            decoration: BoxDecoration(
+              color: _feedCardFill,
+              borderRadius: const BorderRadius.all(Radius.circular(8)),
+              border: warn ? Border.all(color: _feedCardWarnLine) : null,
+              boxShadow: warn ? null : _feedCardShadows,
             ),
           ),
-        ],
+        ),
+        Padding(
+          padding: const EdgeInsets.only(left: 6, right: 14),
+          child: Row(
+            children: [
+              SizedBox(
+                width: ScanDockMetrics.kindIconWidth,
+                height: ScanDockMetrics.kindIconHeight,
+                child: iconAsset != null
+                    ? GameImage(
+                        iconAsset,
+                        fit: BoxFit.contain,
+                        errorBuilder: (_, _, _) => const SizedBox.shrink(),
+                      )
+                    : placeholder != null
+                    ? Icon(placeholder, size: 22, color: _muted)
+                    : null,
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  row.text,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: _body(
+                    AppType.captionPlusSize,
+                    weight: AppType.semiBold,
+                    color: AppColors.textSecondary,
+                  ),
+                ),
+              ),
+              if (status != null) ...[
+                const SizedBox(width: 8),
+                BaChip(
+                  key: ValueKey('scan-dock-feed-chip-${row.id}'),
+                  label: status.label,
+                  tone: status.tone,
+                ),
+              ] else if (value != null) ...[
+                const SizedBox(width: 8),
+                Text(
+                  value,
+                  key: ValueKey('scan-dock-feed-value-${row.id}'),
+                  maxLines: 1,
+                  style:
+                      kitDisplayStyle(
+                        warn ? 14 : 17,
+                        color: warn ? AppTones.warn.foreground : AppColors.text,
+                      ).copyWith(
+                        height: 1,
+                        fontWeight: AppType.bold,
+                        fontFeatures: const [FontFeature.tabularFigures()],
+                      ),
+                ),
+              ],
+            ],
+          ),
+        ),
       ],
     );
   }

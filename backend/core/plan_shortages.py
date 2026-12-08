@@ -4,7 +4,7 @@ from typing import Any
 
 from core.inventory_catalog import resolve_planning_resource
 from core.planning import GrowthPlan
-from core.planning_calc import PlanCostSummary, calculate_goal_cost, calculate_plan_totals
+from core.planning_calc import PlanCostSummary, calculate_goal_cost, calculate_plan_totals, planning_record
 
 
 _MATERIAL_FIELDS = (
@@ -51,7 +51,7 @@ def derive_plan_shortages(
     required_by_label = _materials(gross)
     affected_by_label: dict[str, set[str]] = {}
     for goal in plan.goals:
-        record = records_by_id.get(goal.student_id)
+        record = planning_record(records_by_id, goal.student_id)
         if record is None:
             continue
         for label in _materials(calculate_goal_cost(record, goal)):

@@ -157,6 +157,9 @@ class _Session:
     # R-89: `inventory_events_version: 1` (no pressing, `input_finished` once, `slot_read` per slot).
     inventory_events_version: int | None = None
     input_finished_sent: bool = False
+    # ㉕-b S4 (user 0.99.0): candidate id -> the revision a durable commit saved. A family edit elsewhere leaves a
+    # candidate that is still at that revision as saved and approved (_refresh_reconciliation).
+    committed_revisions: dict[str, int] = field(default_factory=dict)
 
 
 @dataclass(frozen=True, slots=True)
@@ -1294,7 +1297,12 @@ class ScannerSessionService:
                 return
             self._attach_reconciliation(item, analyze_context(engine, {**context, 'rows': rows}))
             return
-        results = engine.analyze_normalized(rows)
+        # ㉕-b S3 boundary (CM 12-07 20:10, MMC option (나)): a fix that keeps the student keeps the roster the scan
+        # proved (R-68 row 2, context v3), as a restart does (pending_students). A student change still analyzes
+        # without it (more review, not less), as analyze_normalized's docstring describes for every refresh.
+        keep_roster = (context.get('version') == 3 and replacement is not None
+                       and replacement['student_id'] == context['rows'][at]['student_id'])
+        results = engine.analyze_normalized(rows, unseen_unowned=keep_roster)
         family_changed = old_payload is not None and (
             old_payload.get('values') != item.payload.get('values') or
             old_payload.get('student_id') != item.payload.get('student_id'))
@@ -1305,19 +1313,56 @@ class ScannerSessionService:
             if sibling is not item and not family_changed:
                 continue
             result = results[old_refs.index(private['own_ref'])]
-            if sibling is not item and family_changed:
-                self._revoke_favorite_proof(sibling)
-                sibling.payload.pop('reconciliation', None)
-                sibling.evidence = [e for e in sibling.evidence if e.get('source') != 'student_reconciliation_v1']
-                sibling.payload['provenance'] = {k: v for k, v in (sibling.payload.get('provenance') or {}).items()
-                                                  if v != 'inferred_by_reconciliation'}
-                sibling.approved = False
-                sibling.revision += 1
-                sibling.audit.append({'source': 'family_reconciliation_changed', 'from_revision': sibling.revision - 1})
-            # Keep explicit answers on the current review; update only safe direct context on siblings.
-            if sibling is not item:
-                self._revalidate_student(session, sibling, result['ranks'], set())
-            self._attach_reconciliation(sibling, result, independent_review=sibling.payload.get('student_id') is None)
+            if sibling is item:
+                self._attach_reconciliation(item, result, independent_review=item.payload.get('student_id') is None)
+            elif session.committed_revisions.get(sibling.candidate_id) == sibling.revision:
+                # ㉕-b S4 (user 0.99.0): a sibling saved at this revision keeps its saved review and approval; only
+                # the private family rows that a later edit starts from move on.
+                sibling.reconciliation_context = deepcopy(result['context'])
+            else:
+                self._refresh_family_sibling(session, sibling, result)
+
+    def _refresh_family_sibling(self, session, sibling, result):
+        """Re-derive a sibling's receipt after another outfit's values changed (S6-F).
+
+        ㉕-b S3 (user 0.99.0): the sibling loses its approval and gets a new revision only when what its review
+        shows changes: values, receipt, provenance, evidence grades, or the ranks its stat check used. An edit that
+        leaves all of that as it was (another outfit's level, say) no longer sends a verified outfit back. The
+        favorite proof is withdrawn only when the ranks it stood on change.
+        ㉕-b S3 boundary: the not-owned outfits the scan's proven roster gives (context v3) are passed on like the
+        ranks; a refresh without that proof passes none, as before.
+        """
+        unowned = set(result['unowned'])
+        ranks_changed = (dict(result['ranks']) != dict(sibling.validation_relationship_ranks)
+                         or unowned != set(sibling.validation_relationship_unowned_ids))
+        before = self._family_review_view(sibling)
+        kept = (deepcopy(sibling.payload), list(sibling.evidence), sibling.review_required)
+        if ranks_changed:
+            self._revoke_favorite_proof(sibling)
+        sibling.payload.pop('reconciliation', None)
+        sibling.evidence = [e for e in sibling.evidence if e.get('source') != 'student_reconciliation_v1']
+        sibling.payload['provenance'] = {k: v for k, v in (sibling.payload.get('provenance') or {}).items()
+                                          if v != 'inferred_by_reconciliation'}
+        # Keep explicit answers on the current review; update only safe direct context on siblings.
+        self._revalidate_student(session, sibling, result['ranks'], unowned)
+        self._attach_reconciliation(sibling, result, independent_review=sibling.payload.get('student_id') is None)
+        if before is not None and self._family_review_view(sibling) == before:
+            # Same review: keep the wire form of this revision byte for byte; only the private context is new.
+            sibling.payload, sibling.evidence, sibling.review_required = kept
+            return
+        sibling.approved = False
+        sibling.revision += 1
+        sibling.audit.append({'source': 'family_reconciliation_changed', 'from_revision': sibling.revision - 1})
+
+    @staticmethod
+    def _family_review_view(item):
+        """What a review shows of a candidate, evidence order aside; None when it cannot be compared."""
+        try:
+            return (canonical_json(item.payload), sorted(canonical_json(entry) for entry in item.evidence),
+                    item.review_required, sorted(item.validation_relationship_ranks.items()),
+                    sorted(item.validation_relationship_unowned_ids))
+        except (TypeError, ValueError):
+            return None
 
     def commit(
         self,
@@ -1479,6 +1524,7 @@ class ScannerSessionService:
                         "profile_id": request["profile_id"], **result}
             # The receipt is ready even if closing the accepted specimen fails after durable write.
             receipt.response_json = canonical_json(response)
+            session.committed_revisions[request["candidate_id"]] = request["candidate_revision"]
             receipt.request = None  # Keep signature/response; release full bucket/context before cleanup.
             item = session.candidates.get(request["candidate_id"])
             if item is not None:

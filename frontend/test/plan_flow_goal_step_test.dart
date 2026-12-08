@@ -662,6 +662,37 @@ void main() {
         ).label,
         '목표 없음',
       );
+      // ㉕(CM 12-07 10:40 CF ③): 미보유 학생도 백엔드가 준 비용을 보인다 — 칩은 그대로 '모집 필요'.
+      expect(
+        planFlowGoalStageSummary(
+          effective: true,
+          owned: false,
+          cost: first,
+          calculating: false,
+          canCalculate: true,
+        ),
+        '최솟값부터 · 크레딧 1.2K · 재화 X 9',
+      );
+      expect(
+        planFlowGoalStageSummary(
+          effective: true,
+          owned: true,
+          cost: first,
+          calculating: false,
+          canCalculate: true,
+        ),
+        '크레딧 1.2K · 재화 X 9',
+      );
+      expect(
+        planFlowGoalStageSummary(
+          effective: true,
+          owned: false,
+          cost: null,
+          calculating: false,
+          canCalculate: true,
+        ),
+        '모집 비용은 아직 계산하지 않습니다',
+      );
     });
 
     test('현재 → 최종 글자와 막대', () {

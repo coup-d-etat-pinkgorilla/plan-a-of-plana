@@ -221,6 +221,7 @@ class _FirstRunGateState extends State<FirstRunGate> {
       launch: widget.launch,
       hasAccount: hasAccount,
       cache: value.loaded ? value.cache?.state : null,
+      uiImages: value.loaded ? value.uiImages?.state : null,
     );
     if (entry == null) {
       widget.onDecided?.call();
@@ -328,6 +329,9 @@ class _FirstRunPanelState extends State<FirstRunPanel> {
   /// 이 모달이 시작한 작업(②만 성공 끝에 닫는다).
   bool _startedHere = false;
 
+  /// R3(㉕-c): 화면 그림만 stale이라 시작한 다시 준비 — 한 번만(끝나고도 stale이면 되풀이하지 않는다).
+  bool _uiRefreshStarted = false;
+
   /// ① 건너뛰기로 ③에 왔다(F1R2): 단계 표시의 ②는 '건너뜀', ③의 이전은 ①.
   bool _imagesSkipped = false;
 
@@ -433,7 +437,16 @@ class _FirstRunPanelState extends State<FirstRunPanel> {
   void _startIfNeeded() {
     final value = _preparation.value;
     if (value.preparing || !value.canStart) return;
-    if (value.ready && !widget.restart) return;
+    if (value.ready && !widget.restart) {
+      if (_uiRefreshStarted ||
+          !firstRunUiImagesOnlyStale(
+            cache: value.cache?.state,
+            uiImages: value.uiImages?.state,
+          )) {
+        return;
+      }
+      _uiRefreshStarted = true;
+    }
     _start();
   }
 
@@ -897,6 +910,12 @@ class _FirstRunPanelState extends State<FirstRunPanel> {
     final view = _progressView(value);
     final native = firstRunNativeLine(value.native);
     final stale = value.cache?.state == AssetCacheState.stale;
+    final uiRefresh =
+        !stale &&
+        firstRunUiImagesOnlyStale(
+          cache: value.cache?.state,
+          uiImages: value.uiImages?.state,
+        );
     final caption = Text(
       view.caption,
       key: const ValueKey('first-run-progress-caption'),
@@ -908,8 +927,16 @@ class _FirstRunPanelState extends State<FirstRunPanel> {
       key: const ValueKey('first-run-images-only'),
       height: firstRunImagesOnlyHeight,
       titleLeft: firstRunImagesOnlyTitleLeft,
-      title: stale ? firstRunUpdateTitle : firstRunTitle,
-      infoText: stale ? firstRunUpdateInfoText : firstRunInfoText,
+      title: stale
+          ? firstRunUpdateTitle
+          : uiRefresh
+          ? firstRunUiRefreshTitle
+          : firstRunTitle,
+      infoText: stale
+          ? firstRunUpdateInfoText
+          : uiRefresh
+          ? firstRunUiRefreshInfoText
+          : firstRunInfoText,
       children: [
         Positioned.fromRect(
           rect: firstRunImagesOnlyRowRect,

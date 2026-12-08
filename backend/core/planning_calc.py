@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import re
 from dataclasses import dataclass, field, replace
 from functools import lru_cache
 from types import SimpleNamespace
@@ -81,6 +82,12 @@ class PlanCostSummary:
 
 
 STAT_WORKBOOK_NAME = "Item_Icon_WorkBook_PotentialMaxHP"
+# Each potential stat takes its own workbook (JP CharacterPotentialStatExcel recipes: 70 over levels 1 to 25).
+STAT_WORKBOOK_NAMES = {
+    "HP": "Item_Icon_WorkBook_PotentialMaxHP",
+    "ATK": "Item_Icon_WorkBook_PotentialAttack",
+    "HEAL": "Item_Icon_WorkBook_PotentialHealPower",
+}
 FAVORITE_GIFT_SELECTION_NAME = "Item_Icon_Favor_Selection"
 LEVEL_EXP_ITEM_NAME = "Item_Icon_ExpItem_0"
 EQUIPMENT_EXP_ITEM_NAME = "Equipment_Icon_Exp_0"
@@ -431,6 +438,7 @@ def _calculate_single_stat_cost(
     main_name: str | None,
     current_level: int,
     target_level: int,
+    workbook_name: str = STAT_WORKBOOK_NAME,
 ) -> tuple[int, dict[str, int]]:
     materials: dict[str, int] = {}
     current = min(max(current_level, 0), len(_STAT_LEVEL_COSTS) - 1)
@@ -440,7 +448,7 @@ def _calculate_single_stat_cost(
     for level in range(current + 1, target + 1):
         row = _STAT_LEVEL_COSTS[level]
         credits += row["credits"]
-        _add_material_value(materials, STAT_WORKBOOK_NAME, 1, row["workbook"])
+        _add_material_value(materials, workbook_name, 1, row["workbook"])
         _add_material_value(materials, main_name, 1, row["main_t1"])
         _add_material_value(materials, main_name, 2, row["main_t2"])
 
@@ -898,18 +906,24 @@ def calculate_goal_cost(
         summary.skill_books = _calculate_skill_book_cost(student_id, current_ex, target_ex, current_skills, target_skills)
         summary.ex_ooparts = _calculate_ex_ooparts(student_id, current_ex, target_ex)
         summary.skill_ooparts = _calculate_skill_ooparts(student_id, current_skills, target_skills)
-        for current_stat, target_stat in (
-            (_safe_int(getattr(record, "stat_hp", 0)), _safe_int(goal.target_stat_hp, _safe_int(getattr(record, "stat_hp", 0)))),
-            (_safe_int(getattr(record, "stat_atk", 0)), _safe_int(goal.target_stat_atk, _safe_int(getattr(record, "stat_atk", 0)))),
-            (_safe_int(getattr(record, "stat_heal", 0)), _safe_int(goal.target_stat_heal, _safe_int(getattr(record, "stat_heal", 0)))),
+        for stat_key, current_stat, target_stat in (
+            ("HP", _safe_int(getattr(record, "stat_hp", 0)), _safe_int(goal.target_stat_hp, _safe_int(getattr(record, "stat_hp", 0)))),
+            ("ATK", _safe_int(getattr(record, "stat_atk", 0)), _safe_int(goal.target_stat_atk, _safe_int(getattr(record, "stat_atk", 0)))),
+            ("HEAL", _safe_int(getattr(record, "stat_heal", 0)), _safe_int(goal.target_stat_heal, _safe_int(getattr(record, "stat_heal", 0)))),
         ):
-            stat_credits, stat_materials = _calculate_single_stat_cost(main_name, current_stat, target_stat)
+            stat_credits, stat_materials = _calculate_single_stat_cost(
+                main_name, current_stat, target_stat, STAT_WORKBOOK_NAMES[stat_key]
+            )
             _add_credits(summary, credit_breakdown, "potential", stat_credits)
             for key, value in stat_materials.items():
                 summary.stat_materials[key] = summary.stat_materials.get(key, 0) + value
         if (
             target_ex > current_ex or any(target > current for current, target in zip(current_skills, target_skills))
-        ) and not summary.ex_ooparts and not summary.skill_ooparts:
+        ) and not summary.ex_ooparts and not summary.skill_ooparts and not (
+            # Rows present but holding only BDs and notes (the collab students): no oopart is the data, not a gap.
+            student_meta.mapped_skill_ex_material_rows(student_id)
+            and student_meta.mapped_skill_material_rows(student_id)
+        ):
             summary.warnings.append("No ooparts metadata found in student_meta.")
     else:
         summary.warnings.append("No student id available for ooparts lookup.")
@@ -969,10 +983,42 @@ def calculate_goal_transition(
     return summary, next_record
 
 
+_RARITY_DIGITS = re.compile(r"[0-9]+")
+
+
+def unowned_start_record(student_id: str) -> SimpleNamespace | None:
+    """Start values of an unowned student; None for an id the catalog does not know.
+
+    ㉕ (12-07): plans, statistics and shortages price a student without a current state from these values
+    instead of leaving it out. They are the screen's unowned current values (planElementCurrentTargets and
+    growthCalculatorCurrentStudentWire, bond 1): level 1, the rarity digit as the star (1..5, else 1), weapon
+    locked, skills 1, no equipment or favourite item, potential 0.
+    """
+    if student_meta.get(student_id) is None:
+        return None
+    rarity = student_meta.rarity(student_id)
+    match = _RARITY_DIGITS.search(rarity) if isinstance(rarity, str) else None
+    star = min(5, max(1, int(match.group()))) if match else 1
+    return SimpleNamespace(
+        student_id=student_id, level=1, student_star=star,
+        weapon_state="weapon_locked", weapon_star=0, weapon_level=0,
+        ex_skill=1, skill1=1, skill2=1, skill3=1,
+        equip1=None, equip2=None, equip3=None, equip4=None,
+        equip1_level=0, equip2_level=0, equip3_level=0,
+        stat_hp=0, stat_atk=0, stat_heal=0, bond_rank=1,
+    )
+
+
+def planning_record(records_by_id: dict[str, object], student_id: str) -> object | None:
+    """The current record, else the unowned start values (None for an unknown id: left out as before)."""
+    record = records_by_id.get(student_id)
+    return unowned_start_record(student_id) if record is None else record
+
+
 def calculate_plan_totals(records_by_id: dict[str, object], plan: GrowthPlan) -> PlanCostSummary:
     total = PlanCostSummary()
     for goal in plan.goals:
-        record = records_by_id.get(goal.student_id)
+        record = planning_record(records_by_id, goal.student_id)
         if record is None:
             continue
         total.merge(calculate_goal_cost(record, goal))

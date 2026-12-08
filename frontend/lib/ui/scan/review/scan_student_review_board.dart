@@ -55,6 +55,7 @@ import '../scan_section_motion.dart';
 import '../scan_student_review_logic.dart';
 import 'scan_review_board_actions.dart';
 import 'scan_review_board_logic.dart';
+import '../../models/student_form_rows.dart';
 
 export 'scan_review_board_actions.dart';
 export 'scan_review_board_logic.dart';
@@ -127,6 +128,7 @@ class ScanStudentReviewBoard extends StatefulWidget {
     this.pendingReviewIds = const {},
     this.discardLockedIds = const {},
     this.expiredCandidateIds = const {},
+    this.resolvedLabels = const {},
   });
 
   /// R-102: 끊긴 엔진의 세션 후보(보내면 `session_not_found`). 아이템 보드의 R-25b-UI1처럼 고치기 · 재검증 · 직접 고르기 ·
@@ -138,6 +140,10 @@ class ScanStudentReviewBoard extends StatefulWidget {
 
   /// X2S: 검토 대기에 저장된 적이 있는 후보(복원 행 포함). 폐기는 대기 행을 지우지 못하므로(계약에 지우는 방법 없음) 끈다.
   final Set<String> discardLockedIds;
+
+  /// ㉕-c S4(CM 12-07 20:10): 이 실행에서 이미 적용 · 폐기 · 그대로 둔 후보(결과 다시 읽기 · 최근 결과로 다시 연 것) → 칩 글자.
+  /// 그 행은 읽기 전용이다 — 칩에 이 글자를 보이고 고치기 · 재검증 · 적용 · 보류 · 폐기 · 일괄 대상에서 뺀다.
+  final Map<String, String> resolvedLabels;
 
   /// 검토할 학생 후보(끝난 세션, 적용 · 폐기하지 않은 것).
   final List<ScannerCandidate> candidates;
@@ -268,9 +274,23 @@ class _BoardView {
     required this.items,
     required this.rowOrder,
     required this.selected,
+    this.resolved = const {},
+    this.keepTargets = const [],
   });
 
   final List<ScanReviewEntry> entries;
+
+  /// ㉕-c S4: 읽기 전용(이미 다룬) 후보 id.
+  final Set<String> resolved;
+
+  /// ㉕-c S6: '그대로 n명 확인' 대상(지금 그대로 둘 수 있는 그대로 학생).
+  final List<ScanReviewEntry> keepTargets;
+
+  /// ㉕-c S4: 일괄 · 검토 대기 대상이 될 수 있는 행(읽기 전용 행 제외).
+  late final List<ScanReviewEntry> active = [
+    for (final entry in entries)
+      if (!resolved.contains(entry.id)) entry,
+  ];
   final List<_ListItem> items;
 
   /// 목록에 보이는 학생 행 순서(`다음`).
@@ -278,11 +298,11 @@ class _BoardView {
   final ScanReviewEntry? selected;
 
   late final Map<ScanReviewFilter, int> counts = scanReviewCounts(entries);
-  late final List<ScanReviewEntry> bulkTargets = scanReviewBulkTargets(entries);
+  late final List<ScanReviewEntry> bulkTargets = scanReviewBulkTargets(active);
 
   /// R-91: `검증된 n명 모두 저장` 대상(검증된 새 학생).
   late final List<ScanReviewEntry> verifiedNew = scanReviewVerifiedNewTargets(
-    entries,
+    active,
   );
 }
 
@@ -323,6 +343,10 @@ class _ScanStudentReviewBoardState extends State<ScanStudentReviewBoard> {
   /// 전에도 `검토 대기`로 보이고 폐기를 끈다.
   final Map<String, int> _deferredLocal = {};
 
+  /// ㉕-c S6: '그대로 n명 확인'이 도는 중 · 마지막 결과 줄.
+  bool _keepRunning = false;
+  String? _keepOutcome;
+
   /// 마지막 commit 응답 revision(바깥 revision이 따라오기 전에 다음 적용이 쓴다).
   int? _chainRevision;
   _ApplyProgress? _progress;
@@ -360,6 +384,11 @@ class _ScanStudentReviewBoardState extends State<ScanStudentReviewBoard> {
       // 다음 적용 · 재검증 성공에서 지운다.
       if (previous != null && previous.revision != candidate.revision) {
         _resetEdit(candidate.id);
+        // ㉕-c S3: 형제 다시 읽기로 revision만 올랐으면(학생 id · values 같음 · 검토 요구 없음) 이 보드의 검증 표시를 옮긴다.
+        if (_revalidated[candidate.id] == previous.revision &&
+            scanReviewSameAfterSiblingBump(previous, candidate)) {
+          _revalidated[candidate.id] = candidate.revision;
+        }
       }
     }
     final chain = _chainRevision;
@@ -400,10 +429,54 @@ class _ScanStudentReviewBoardState extends State<ScanStudentReviewBoard> {
       _applying ||
       _busyLocal.contains(id) ||
       widget.busyCandidateIds.contains(id) ||
-      widget.expiredCandidateIds.contains(id);
+      widget.expiredCandidateIds.contains(id) ||
+      widget.resolvedLabels.containsKey(id);
+
+  /// ㉕-c S4 · X2S: 행 · 상세 칩 글자 — 이미 다룬 후보는 그 글자(`적용함` · `폐기함` · `그대로 둠`), 아니면 지금 규칙.
+  String _rowChip(ScanReviewEntry entry) =>
+      widget.resolvedLabels[entry.id] ??
+      scanReviewRowChipLabel(entry, saved: _saved(entry));
+
+  /// ㉕-c S6: '그대로 두기' actions(없으면 null — 그대로 행은 지금처럼 할 일이 없다).
+  ScanStudentReviewKeepActions? get _keepActions {
+    final actions = widget.actions;
+    return actions is ScanStudentReviewKeepActions
+        ? actions as ScanStudentReviewKeepActions
+        : null;
+  }
+
+  /// ㉕-c S6: 그대로 둘 수 있는 행 — 그대로 분류 · 미식별 아님 · 읽기 전용 · 만료 아님 · 검토 대기에 저장된 적 없음(대기 행은
+  /// 적용만 지운다 — 폐기와 같은 잠금).
+  bool _keepable(ScanReviewEntry entry) =>
+      _keepActions != null &&
+      entry.category == ScanReviewCategory.unchanged &&
+      !entry.candidate.unidentifiedStudent &&
+      !widget.resolvedLabels.containsKey(entry.id) &&
+      !widget.expiredCandidateIds.contains(entry.id) &&
+      !_saved(entry) &&
+      _discardLockReason(entry) == null;
+
+  bool _canKeepNow(ScanReviewEntry entry) =>
+      _keepable(entry) &&
+      !_busy(entry.id) &&
+      !_editing.contains(entry.id) &&
+      !_keepRunning;
 
   String _name(String studentId) =>
-      widget.catalog[studentId]?.displayName ?? studentId;
+      widget.catalog[studentId]?.displayName ??
+      studentFormRowName(studentId, (id) => widget.catalog[id]?.displayName) ??
+      studentId;
+
+  /// U5(㉕-c): 결과 줄의 학생 수 — 둘째 꼴 후보는 기본 학생 후보와 함께면 한 명이다.
+  int _studentCount(
+    Iterable<String> candidateIds,
+    List<ScanReviewEntry> targets,
+  ) {
+    final studentOf = {for (final entry in targets) entry.id: entry.studentId};
+    return studentRowCount([
+      for (final id in candidateIds) studentOf[id] ?? id,
+    ]);
+  }
 
   /// 행 · 상세에 보일 이름. 미식별 학생(X2S D3)은 `미식별`이다(카탈로그에서 추측하지 않는다).
   String _entryName(ScanReviewEntry entry) =>
@@ -437,6 +510,7 @@ class _ScanStudentReviewBoardState extends State<ScanStudentReviewBoard> {
 
   _BoardView _view() {
     final errors = {...widget.candidateErrors, ..._applyErrors};
+    final resolved = widget.resolvedLabels.keys.toSet();
     final entries = scanReviewEntries(
       candidates: [
         for (final candidate in widget.candidates)
@@ -451,7 +525,11 @@ class _ScanStudentReviewBoardState extends State<ScanStudentReviewBoard> {
         ..._localErrors.keys,
       },
     );
-    final items = _listItems(entries);
+    final keepTargets = [
+      for (final entry in scanReviewKeepTargets(entries))
+        if (_keepable(entry)) entry,
+    ];
+    final items = _listItems(entries, keepTargets);
     final rowOrder = [
       for (final item in items)
         if (item is _RowItem) item.entry.id,
@@ -475,12 +553,17 @@ class _ScanStudentReviewBoardState extends State<ScanStudentReviewBoard> {
       items: items,
       rowOrder: rowOrder,
       selected: selected,
+      resolved: resolved,
+      keepTargets: keepTargets,
     );
   }
 
   /// 목록 항목: 전체 = 확인 필요 · 바뀐 학생(일괄 행, 4행 + `나머지`) · 새 학생(시안 — 그대로는 그대로 버튼에서),
   /// 분류 버튼 = 그 분류 전부(바뀐 학생은 일괄 행 포함).
-  List<_ListItem> _listItems(List<ScanReviewEntry> entries) {
+  List<_ListItem> _listItems(
+    List<ScanReviewEntry> entries,
+    List<ScanReviewEntry> keepTargets,
+  ) {
     final items = <_ListItem>[];
     void group(ScanReviewCategory category, {bool always = false, int? cap}) {
       final rows = scanReviewEntriesIn(entries, category);
@@ -495,10 +578,15 @@ class _ScanStudentReviewBoardState extends State<ScanStudentReviewBoard> {
           (rows.any(scanReviewVerifiedNew) ||
               _outcome?.verified == true ||
               _progress?.verified == true);
+      // ㉕-c S6: 그대로 묶음은 그대로 둘 학생이 있거나 그 일괄이 진행 중 · 끝났을 때 일괄 행을 단다(그대로 보기에서만 보인다).
+      final keepBulk =
+          category == ScanReviewCategory.unchanged &&
+          (keepTargets.isNotEmpty || _keepRunning || _keepOutcome != null);
       if (rows.isEmpty && !always && !bulk && !verifiedBulk) return;
       items.add(_HeaderItem(category, rows));
       if (bulk) items.addAll(const [_BulkItem(), _CalcScopeItem()]);
       if (verifiedBulk) items.add(const _VerifiedBulkItem());
+      if (keepBulk) items.add(const _KeepBulkItem());
       final shown = cap == null ? rows : rows.take(cap).toList();
       for (final entry in shown) {
         items.add(_RowItem(entry, expanded: _expanded.contains(entry.id)));
@@ -628,6 +716,76 @@ class _ScanStudentReviewBoardState extends State<ScanStudentReviewBoard> {
       _notice = '$name 후보를 검토 대기로 저장했습니다.';
     });
     _selectNext(view, id);
+  }
+
+  /// ㉕-c S6: 한 명을 그대로 둔다(성공하면 바깥 목록에서 빠질 때까지 숨긴다). 실패하면 행 오류에 두고 false.
+  Future<bool> _keepEntry(
+    ScanReviewEntry entry,
+    ScanStudentReviewKeepActions keep,
+  ) async {
+    final id = entry.id;
+    setState(() {
+      _busyLocal.add(id);
+      _applyErrors.remove(id);
+      _notice = null;
+    });
+    String? failure;
+    try {
+      await keep.keepUnchanged(entry.candidate);
+    } catch (error) {
+      failure = scanReviewWriteErrorText(error);
+    } finally {
+      if (mounted) setState(() => _busyLocal.remove(id));
+    }
+    if (!mounted) return false;
+    if (failure != null) {
+      setState(() => _applyErrors[id] = '그대로 두기 실패: $failure');
+      return false;
+    }
+    setState(() => _applied.add(id));
+    return true;
+  }
+
+  /// ㉕-c S6: 상세 주 버튼 '그대로 두기'.
+  Future<void> _keepOne(_BoardView view, ScanReviewEntry entry) async {
+    final keep = _keepActions;
+    if (keep == null || !_canKeepNow(entry)) return;
+    final name = _entryName(entry);
+    if (!await _keepEntry(entry, keep) || !mounted) return;
+    setState(() => _notice = '$name 결과를 그대로 두었습니다. 확정된 현재값은 변경되지 않았습니다.');
+    _selectNext(view, entry.id);
+  }
+
+  /// ㉕-c S6: '그대로 n명 확인' — 그대로 둘 학생을 목록 순서로 하나씩, 실패하면 그 학생에서 멈춘다.
+  Future<void> _keepAll(_BoardView view) async {
+    final keep = _keepActions;
+    final targets = [
+      for (final entry in view.keepTargets)
+        if (_canKeepNow(entry)) entry,
+    ];
+    if (keep == null || targets.isEmpty || _applying) return;
+    setState(() {
+      _keepRunning = true;
+      _keepOutcome = null;
+    });
+    var done = 0;
+    String? stoppedAt;
+    for (final entry in targets) {
+      if (!mounted) return;
+      if (await _keepEntry(entry, keep)) {
+        done += 1;
+      } else {
+        stoppedAt = _entryName(entry);
+        break;
+      }
+    }
+    if (!mounted) return;
+    setState(() {
+      _keepRunning = false;
+      _keepOutcome = stoppedAt == null
+          ? '$done명을 그대로 두었습니다'
+          : '$stoppedAt에서 멈췄습니다 · 그대로 둠 $done명';
+    });
   }
 
   void _askDiscard(ScanReviewEntry entry) {
@@ -997,7 +1155,7 @@ class _ScanStudentReviewBoardState extends State<ScanStudentReviewBoard> {
         ? const <String>{}
         : {
             for (final entry in scanReviewDeferTargets(
-              view.entries,
+              view.active,
               saved: {
                 for (final entry in view.entries)
                   if (_saved(entry)) entry.id,
@@ -1084,9 +1242,9 @@ class _ScanStudentReviewBoardState extends State<ScanStudentReviewBoard> {
       _outcome = _ApplyOutcome(
         bulk: true,
         verified: true,
-        applied: run.appliedIds.length,
-        remaining: run.remainingIds.length,
-        rejected: run.rejectedIds.length,
+        applied: _studentCount(run.appliedIds, targets),
+        remaining: _studentCount(run.remainingIds, targets),
+        rejected: _studentCount(run.rejectedIds, targets),
         failedName: failed == null ? null : names[failed.id],
         error: run.error,
       );
@@ -1163,9 +1321,9 @@ class _ScanStudentReviewBoardState extends State<ScanStudentReviewBoard> {
       }
       _outcome = _ApplyOutcome(
         bulk: bulk,
-        applied: run.appliedIds.length,
-        remaining: run.remainingIds.length,
-        deferred: run.deferredIds.length,
+        applied: _studentCount(run.appliedIds, targets),
+        remaining: _studentCount(run.remainingIds, targets),
+        deferred: _studentCount(run.deferredIds, targets),
         failedName: failed == null ? null : names[failed.id],
         error: run.error,
       );

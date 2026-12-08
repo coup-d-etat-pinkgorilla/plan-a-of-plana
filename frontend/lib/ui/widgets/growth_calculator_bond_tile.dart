@@ -27,6 +27,7 @@ import '../models/growth_calculator_adapter.dart';
 import '../models/growth_calculator_state.dart';
 import '../models/planning_resource_assets.dart';
 import 'growth_calculator_section.dart' show growthCalculatorNumber;
+import '../models/planning_warning_text.dart';
 
 /// 인연 타일 높이(시안 112).
 const growthCalculatorBondTileHeight = 112.0;
@@ -844,12 +845,25 @@ class GrowthCalculatorWarnings extends StatelessWidget {
   final KitOverlayGroup? group;
 
   @override
-  Widget build(BuildContext context) => Row(
+  Widget build(BuildContext context) {
+    // ㉕-c 안전망: 백엔드 영어 원문 대신 한국어 · 재료 자료만 없으면 칩이 '재료 자료 없음'.
+    final texts = planningWarningTexts(warnings);
+    final materialsOnly =
+        texts.length == 1 && planningWarningsMissMaterials(warnings);
+    return _rowOf(
+      texts,
+      materialsOnly
+          ? planningMaterialDataMissingLabel
+          : '계산 경고 ${texts.length}건',
+    );
+  }
+
+  Widget _rowOf(List<String> texts, String label) => Row(
     mainAxisSize: MainAxisSize.min,
     children: [
       BaChip(
         key: const ValueKey('calculator-growth-warnings'),
-        label: '계산 경고 ${warnings.length}건',
+        label: label,
         tone: AppTones.warn,
       ),
       const SizedBox(width: 6),
@@ -858,9 +872,7 @@ class GrowthCalculatorWarnings extends StatelessWidget {
         label: '성장 계산 경고',
         title: '성장 계산 경고',
         group: group,
-        children: [
-          for (final warning in warnings) InfoPopoverText.plain(warning),
-        ],
+        children: [for (final warning in texts) InfoPopoverText.plain(warning)],
       ),
     ],
   );

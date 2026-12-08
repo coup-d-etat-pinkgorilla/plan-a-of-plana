@@ -38,7 +38,7 @@ Publish the allow-list/provenance and audit receipt with X2 packaging evidence.
 ## Files and identity
 
 - `latest-app.json` and `latest-data.json` are **independent stable endpoints**.
-  Each uses `release-latest-v1.schema.json`: exact required keys `schemaVersion:1`,
+  Writers follow `release-latest-v1.schema.json`. Launchers from 1.1.0 require the listed fields and ignore unknown descriptor, release manifest, snapshot and file-pin fields. Updater-owned markers remain exact. The required descriptor keys are `schemaVersion:1`,
   `releaseType:app|data`, `appVersion`, `dataVersionId`, `dataSnapshotSha256`,
   `zipUrl`, `sha256`, `notes`, `minLauncher`. Versions are semantic version strings;
   the URL is absolute HTTPS without credentials/fragment; SHA256 is lowercase hex.
@@ -114,7 +114,7 @@ The full current app remains usable until the final swap succeeds.
 
 Where the user folder and the account store may lie in a distribution (never inside `app\` or its update working folders, which a later update deletes) is stated once, in `startup-user-data-v1.md` under "User data location in a distribution (AW-56)"; the launcher and the backend both apply it.
 
-Before extraction the updater checks minLauncher, ZIP SHA and ZIP membership,
+Before extraction the updater checks minLauncher first (from 1.1.0, an insufficient launcher records `launcher_too_old` before download), then ZIP SHA and ZIP membership,
 rejects absolute/drive/traversal/linked/duplicate paths, then checks each file and
 the snapshot SHA. On mismatch it discards staging and runs the current app. No
 launcher self-replacement is attempted while it is running. These are consumer
@@ -195,6 +195,8 @@ build may pass `--internal-no-update-channel` instead: its ZIP carries no
 That option rejects the channel flags, a channel file in the input bundle and
 data-only packages.
 Data-only packages reject the channel flags and leave the published sidecar intact.
+The optional app channel object `portraitPack` is written with `--portrait-pack-url` and contains an HTTPS `url`, integer `bytes` (1 through 33,554,432), lowercase 64-hex `sha256`, and a `file` matching `^[a-z0-9][a-z0-9_-]*(\.[a-z0-9_-]+)*\.zip$` of at most 64 characters. From 1.1.0 the launcher reads the app copy first for this object and installs under `ui-assets/packs/`. With no entry it uses its built-in eleven-portrait pack. A malformed entry stops the fetch. Older launchers ignore the channel extension.
+Keep the bootstrap paths stable across app updates: `app/ba_planner_v7.exe` and its running-process name, `app/backend/.venv/Scripts/python.exe`, the app, app-staging, app-previous and app-rejected-* directories, the user root specified in `startup-user-data-v1.md`, `update-channel.json` and `app/backend/data/`.
 
 ### Third-party notice of an application package
 
@@ -223,7 +225,7 @@ After a `failed` result the launcher skips automatic checks for 24 hours from `c
 | `schemaVersion` | Integer 1 |
 | `checkedAtUtc` | UTC time to whole seconds, e.g. `2026-11-24T12:34:56Z` |
 | `outcome` | `up_to_date`, `updated_app`, `updated_data`, `rolled_back`, `failed` |
-| `reason` | For failure, one of `channel_invalid`, `download_failed`, `verification_failed`, `install_failed`, `recovery_failed`. For verified rollback, `install_failed` or `verification_failed`. Otherwise null. |
+| `reason` | For failure, one of `channel_invalid`, `download_failed`, `verification_failed`, `install_failed`, `recovery_failed`, or `launcher_too_old` (from launcher 1.1.0). For verified rollback, `install_failed` or `verification_failed`. Otherwise null. |
 | `version` | Optional installed app version on app update or rollback, or installed dataVersionId on data update. Omitted on failure and up-to-date. |
 
 The reader distinguishes an absent result from a malformed or unsupported file. Unknown fields, outcomes and unsupported field combinations are invalid. A rollback ends this launch's check before the next network request. The reason contains only a category.

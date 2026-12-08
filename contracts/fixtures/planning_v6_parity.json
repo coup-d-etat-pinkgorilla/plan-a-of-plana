@@ -69,8 +69,10 @@
     "skill_ooparts": {},
     "favorite_item_materials": {},
     "stat_materials": {
-      "Item_Icon_WorkBook_PotentialMaxHP T1": 6,
-      "Nebra Disk T1": 30
+      "Item_Icon_WorkBook_PotentialMaxHP T1": 2,
+      "Nebra Disk T1": 30,
+      "Item_Icon_WorkBook_PotentialAttack T1": 2,
+      "Item_Icon_WorkBook_PotentialHealPower T1": 2
     },
     "stat_levels": { "HP": 1, "ATK": 1, "HEAL": 1 },
     "warnings": []

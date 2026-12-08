@@ -434,23 +434,52 @@ def compile_bytecode(files):
     return members, pins, sorted(uncompiled)
 
 
-def channel_bytes(mode, app_url, data_url):
-    if app_url is None and data_url is None:
+def channel_bytes(mode, app_url, data_url, portrait_pack_url=None):
+    if app_url is None and data_url is None and portrait_pack_url is None:
         return None
     if mode != 'app' or not isinstance(app_url, str) or not isinstance(data_url, str):
         raise ValueError('both channel URLs are required for an app release')
-    for url in (app_url, data_url):
+    urls = [app_url, data_url]
+    if portrait_pack_url is not None:
+        if not isinstance(portrait_pack_url, str):
+            raise ValueError('portrait pack URL must be a string')
+        urls.append(portrait_pack_url)
+    for url in urls:
         parts = urlsplit(url)
         if (parts.scheme != 'https' or not parts.hostname or parts.username is not None
                 or parts.password is not None or parts.fragment or any(c.isspace() for c in url)):
             raise ValueError('channel URL must be absolute HTTPS without credentials or fragment')
-    return json_bytes({'latestAppUrl':app_url,'latestDataUrl':data_url})
+    channel = {'latestAppUrl': app_url, 'latestDataUrl': data_url}
+    if portrait_pack_url is not None:
+        from core import jp_portrait_supplement as pack
+        filename = PurePosixPath(pack.PACK).name
+        if (urlsplit(portrait_pack_url).path.rsplit('/', 1)[-1] != filename
+                or len(filename) > 64 or not re.fullmatch(r'[a-z0-9][a-z0-9_-]*(?:\.[a-z0-9_-]+)*\.zip', filename)
+                or type(pack.SIZE) is not int or not 1 <= pack.SIZE <= 33554432
+                or not re.fullmatch('[a-f0-9]{64}', pack.SHA256)):
+            raise ValueError('portrait pack URL and reviewed pack pins must agree')
+        channel['portraitPack'] = {'url': portrait_pack_url, 'file': filename,
+                                   'bytes': pack.SIZE, 'sha256': pack.SHA256}
+    return json_bytes(channel)
+
+
+def validate_portrait_launcher(launcher):
+    from tools.release_runner_icon import runner_icon_offsets
+    raw = launcher.read_bytes()
+    if len(runner_icon_offsets(raw, launcher=True)) != 4:
+        raise ValueError('portrait pack launcher requires the four reviewed icon images')
+    result = subprocess.run(['powershell.exe', '-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass',
+                             '-File', str(BACKEND/'tools/read_launcher_version.ps1'),
+                             '-Launcher', str(launcher.resolve())], capture_output=True, timeout=30)
+    if result.returncode or result.stdout.strip() != b'1.1.0':
+        raise ValueError('expected portrait pack launcher version 1.1.0')
+    return sha(raw)
 
 
 def generate_release(*, bundle_dir, output_dir, lock_path, mode, app_version, zip_url,
                      notes, min_launcher='1.0.0', data_server='jp', launcher=None,
                      allow_bundled_ui_assets=False, allow_bundled_recognition_assets=False,
-                     latest_app_url=None, latest_data_url=None, internal_no_update_channel=False):
+                     latest_app_url=None, latest_data_url=None, internal_no_update_channel=False, portrait_pack_url=None):
     bundle = Path(bundle_dir).absolute()
     output = Path(output_dir).absolute()
     lock_path = Path(lock_path).resolve()
@@ -466,7 +495,7 @@ def generate_release(*, bundle_dir, output_dir, lock_path, mode, app_version, zi
     url = urlsplit(zip_url)
     if url.scheme != 'https' or not url.hostname or url.username or url.password or url.fragment or any(c.isspace() for c in zip_url):
         raise ValueError('zip URL must be an absolute HTTPS URL without credentials/fragment')
-    channel = channel_bytes(mode, latest_app_url, latest_data_url)
+    channel = channel_bytes(mode, latest_app_url, latest_data_url, portrait_pack_url)
     # AW-04: an installed app keeps the channel of its own app ZIP, so a public app ZIP without
     # one never updates again. Only an attended/internal build may opt out, explicitly.
     if mode == 'app' and channel is None and not internal_no_update_channel:
@@ -502,11 +531,14 @@ def generate_release(*, bundle_dir, output_dir, lock_path, mode, app_version, zi
     url = urlsplit(zip_url)
     if url.path.rsplit('/', 1)[-1] != zip_name:
         raise ValueError('zip URL filename must equal generated filename: ' + zip_name)
+    launcher_sha = None
     if mode == 'app':
         if launcher is None:
             raise ValueError('full ZIP requires an explicit distribution launcher')
         launcher = Path(launcher)
         _regular(launcher.absolute(), launcher.absolute().parent)
+        if portrait_pack_url is not None:
+            launcher_sha = validate_portrait_launcher(launcher)
     elif launcher is not None:
         raise ValueError('data-only ZIP must not contain a launcher')
     old_changelog_path = output / 'CHANGELOG-data.md'
@@ -543,6 +575,8 @@ def generate_release(*, bundle_dir, output_dir, lock_path, mode, app_version, zi
     if launcher is not None:
         sources['BA Planner v7.exe'] = launcher
     pins = {name: file_pin(path) for name, path in sources.items()}
+    if launcher_sha is not None and pins['BA Planner v7.exe']['sha256'] != launcher_sha:
+        raise ValueError('launcher changed after its version and icon were verified')
     if any(pins[name] != pin for name, pin in bytecode_sources.items()):
         raise ValueError('package input changed while compiling bytecode')
     pins.update({name: {'bytes': len(raw), 'sha256': sha(raw)} for name, raw in generated.items()})
@@ -616,6 +650,7 @@ def main():
                         help='private alpha-1 app ZIP only: include the existing recognition v1 pack')
     parser.add_argument('--latest-app-url', help='HTTPS location of the app descriptor')
     parser.add_argument('--latest-data-url', help='HTTPS location of the data descriptor')
+    parser.add_argument('--portrait-pack-url', help='HTTPS URL of the reviewed optional JP portrait ZIP (app only)')
     parser.add_argument('--internal-no-update-channel', action='store_true',
                         help='attended/internal app ZIP only: package without update-channel.json '
                              '(the installed app never updates itself); never for a public release')
@@ -627,7 +662,7 @@ def main():
             allow_bundled_ui_assets=args.allow_bundled_ui_assets,
             allow_bundled_recognition_assets=args.allow_bundled_recognition_assets,
             latest_app_url=args.latest_app_url, latest_data_url=args.latest_data_url,
-            internal_no_update_channel=args.internal_no_update_channel)
+            internal_no_update_channel=args.internal_no_update_channel, portrait_pack_url=args.portrait_pack_url)
     except (ValueError, OSError, zipfile.BadZipFile) as error:
         parser.exit(1, 'M6 packaging failed: ' + str(error) + '\n')
     print(json.dumps({key: value for key, value in result.items() if key != 'snapshot'}, ensure_ascii=True))

@@ -7,7 +7,8 @@
 // MM1: [MetadataEditorPage.initialStudentId]가 있으면 처음 목록을 읽은 뒤 그 학생을 고른다(② 학생 상세의 "편집기로 열기").
 // 목록에 없으면 아무것도 고르지 않는다. 읽기 · 편집 · 저장 메서드와 경로는 그대로다.
 // R-39 · R-37(CM 2026-11-25): 메타데이터 진단의 'JP 전용 지정' · 'KR로 전환' 단추를 뺐다 — 백엔드가 `metadata.server.set`을
-// 거절한다(서버 구분은 카탈로그에서 정함). 편집기의 'JP 전용 학생' · '서버' 고르기(`metadata.save`의 `jp_only`)는 CM 결정 전이라 그대로다.
+// 거절한다(서버 구분은 카탈로그에서 정함). B2(CM 2026-12-08 09:40): 편집기의 'JP 전용 학생'은 기존 학생에서 잠그고 까닭을
+// 보인다(백엔드 `metadata.save`도 같은 R-37 거절). 새 학생 · 복제 초안에서는 그대로 고른다.
 import 'dart:convert';
 import 'dart:io';
 
@@ -20,6 +21,10 @@ import 'tool_backend_client.dart';
 
 /// 메타데이터 진단의 서버 전환 안내(CM R-37 — 서버 전환 단추를 뺀 자리).
 const metadataServerSwitchBlockedText = '서버 전환은 막혔습니다. 서버 구분은 카탈로그에서 정합니다.';
+
+/// 편집기 'JP 전용 학생' 스위치가 기존 학생에서 잠긴 까닭(B2 · CM 2026-12-08 — 백엔드 거절과 같은 뿌리 R-37).
+const metadataJpOnlyLockedText =
+    '기존 학생은 여기서 바꿀 수 없습니다 — 한국판 출시는 카탈로그의 server_availability에서 정하고 다시 생성합니다(R-37).';
 
 mixin ToolPageState<T extends StatefulWidget> on State<T> {
   bool busy = false;
@@ -597,11 +602,15 @@ class _MetadataEditorPageState extends State<MetadataEditorPage>
                 padding: const EdgeInsets.all(16),
                 children: [
                   SwitchListTile(
+                    key: const ValueKey('metadata-editor-jp-only'),
                     value: jpOnly,
-                    onChanged: busy
+                    onChanged: busy || selectedId != null
                         ? null
                         : (value) => setState(() => jpOnly = value),
                     title: const Text('JP 전용 학생'),
+                    subtitle: selectedId != null
+                        ? const Text(metadataJpOnlyLockedText)
+                        : null,
                   ),
                   _multiFormEditor(),
                   const SizedBox(height: 12),

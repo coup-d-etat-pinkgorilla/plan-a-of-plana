@@ -91,21 +91,28 @@ class NumericSafetyTests(unittest.TestCase):
             with self.subTest(tier=tier):
                 self.add_sample(tier, "rank26-digit2.png", "0")
                 result = self.match(26)
-                self.assertIsNone(result.value)
-                self.assertTrue(result.bundled_conflict)
+                # ㉕-b S5 (user 0.99.0, CM 12-07 20:10): the bundled templates read this 6 past the bond gates on
+                # their own, so the mislabeled "0" is not used and raises no conflict (before S5: None, uncertain).
+                # Below the gates the conflict still holds (test_bond_bundled_first_s5).
+                self.assertEqual(26, result.value)
+                self.assertFalse(result.bundled_conflict)
+                self.assertFalse(result.used_user_sample or result.used_session_sample)
                 observation = StudentBasicRecognizer._studio_numeric_observation(
                     result, minimum=1, maximum=100, score_gate=.60, margin_gate=.025, source="test")
-                self.assertEqual("uncertain", observation.status)
+                self.assertEqual("ok", observation.status)
                 getattr(self.bank, f"clear_{tier}_templates")()
 
     def test_existing_normal_zero_bonus_cannot_turn_26_into_20_but_keeps_10(self):
         self.add_sample("user", "rank10-digit2.png", "0")
         result = self.match(26)
-        self.assertIsNone(result.value)
-        self.assertTrue(result.bundled_conflict)
+        # ㉕-b S5 (user 0.99.0, CM 12-07 20:10): the 0.99.0 observation itself. A correct "0" sample made this
+        # bundled-confident 26 unreadable (None, conflict); both bond digits now stand on the bundled templates,
+        # so 26 reads and 10 no longer needs the sample.
+        self.assertEqual(26, result.value)
+        self.assertFalse(result.bundled_conflict)
         normal = self.match(10)
         self.assertEqual(10, normal.value)
-        self.assertTrue(normal.used_user_sample)
+        self.assertFalse(normal.used_user_sample)
 
 
 if __name__ == "__main__":

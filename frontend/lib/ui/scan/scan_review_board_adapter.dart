@@ -7,12 +7,16 @@
 // - hold · discard: 지금 공개 메서드 그대로.
 // - defer(X2S): 검토 대기를 쓸 수 있는 계정이면 [ScanReviewBoardControllerDeferActions] — 보드의 보류 · 일괄 실행이 저장한다.
 // - batch(㉓ 7 D): [ScanSessionController.deferringStateReload] — 묶음 저장 동안 현재값 다시 읽기를 끝에 한 번만.
+// - keepUnchanged(㉕-c S6): [ScanSessionController.keepStudentCandidateUnchanged] — 그대로 학생을 저장 없이 닫는다.
 import '../../services/scanner_service.dart';
 import 'review/scan_student_review_board.dart';
 import 'scan_session_controller.dart';
 
 class ScanReviewBoardControllerActions
-    implements ScanStudentReviewBoardActions, ScanStudentReviewBatchActions {
+    implements
+        ScanStudentReviewBoardActions,
+        ScanStudentReviewBatchActions,
+        ScanStudentReviewKeepActions {
   const ScanReviewBoardControllerActions(this.controller);
 
   final ScanSessionController controller;
@@ -68,6 +72,10 @@ class ScanReviewBoardControllerActions
   @override
   Future<void> discard(ScannerCandidate candidate) =>
       controller.discardStudentCandidate(candidate);
+
+  @override
+  Future<void> keepUnchanged(ScannerCandidate candidate) =>
+      controller.keepStudentCandidateUnchanged(candidate);
 }
 
 /// X2S: 검토 대기 저장을 쓸 수 있는 계정(튜토리얼 임시 계정 아님)의 보드 actions. 보류 · 일괄 실행의 확인 필요 학생은

@@ -51,6 +51,13 @@ abstract interface class ScanStudentReviewDeferActions {
   });
 }
 
+/// ㉕-c S6(CM 12-07 20:10 · CF 권장안): '그대로'(확정값과 같은 값) 학생을 저장 없이 다룬 것으로 닫는다. 백엔드 쓰기 0 —
+/// 폐기(`discarded_in_scan_page`)와 달리 화면 기록에 '그대로 둠'으로 남는다. [ScanStudentReviewBoardActions]를 깨지 않게
+/// 따로 둔다 — 구현하지 않은 actions면 보드는 지금처럼 '그대로' 행에 할 일이 없다.
+abstract interface class ScanStudentReviewKeepActions {
+  Future<void> keepUnchanged(ScannerCandidate candidate);
+}
+
 /// ㉓ 7 D(CM 12-06 06:50): 묶음 저장([runScanReviewVerifiedSave]) 동안 현재값 다시 읽기를 끝에 한 번만 하게 하는 actions.
 /// [ScanStudentReviewBoardActions]를 깨지 않게 따로 둔다 — 구현하지 않은 actions면 지금처럼 commit마다 다시 읽는다.
 abstract interface class ScanStudentReviewBatchActions {

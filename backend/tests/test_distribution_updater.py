@@ -18,11 +18,20 @@ def encode(value): return (json.dumps(value,sort_keys=True,ensure_ascii=False)+'
 def sha(raw): return hashlib.sha256(raw).hexdigest()
 def pin(path,raw): return {'path':path,'bytes':len(raw),'sha256':sha(raw)}
 
-def snapshot(files,version='jp-test-2'):
-    return encode({'schemaVersion':1,'dataVersionId':version,'lockSha256':'a'*64,
+DROP=object()
+def changed(value,changes):
+    """R10 (㉕-c): a copy of [value] with keys set, or removed when the new value is DROP."""
+    value=dict(value)
+    for key,new in (changes or {}).items():
+        if new is DROP:value.pop(key)
+        else:value[key]=new
+    return value
+
+def snapshot(files,version='jp-test-2',change=None,pin_change=None):
+    return encode(changed({'schemaVersion':1,'dataVersionId':version,'lockSha256':'a'*64,
         'pins':{'jp':{'versionId':version,'clientVersion':None,'bundleRevision':None,'files':{'test':'b'*64}}},
         'extracts':[],'provenanceScope':'lock-records-only; shipped-files-hashed-separately; manual-fields-retained',
-        'files':[pin(name,raw) for name,raw in sorted(files.items())]})
+        'files':[changed(pin(name,raw),pin_change) for name,raw in sorted(files.items())]},change))
 
 
 class WindowsUpdaterTests(unittest.TestCase):
@@ -66,17 +75,20 @@ class WindowsUpdaterTests(unittest.TestCase):
     def tree(self):
         return {p.relative_to(self.app).as_posix():p.read_bytes() for p in self.app.rglob('*') if p.is_file()}
 
-    def package(self,kind='app',version='2.0.0',*,extra=None,unlisted=None,bad_pin=False,link=False,recognition_policy=None):
+    def package(self,kind='app',version='2.0.0',*,extra=None,unlisted=None,bad_pin=False,link=False,recognition_policy=None,
+                snapshot_change=None,snapshot_pin_change=None,manifest_change=None,manifest_pin_change=None):
         data={'backend/data/a.json':b'new-data'}
-        snap=snapshot(data)
+        snap=snapshot(data,change=snapshot_change,pin_change=snapshot_pin_change)
         payload={'app/'+name:raw for name,raw in data.items()}
         payload.update({'app/.ba_planner_data_snapshot.json':snap,'app/CHANGELOG-data.md':b'new changelog'})
         if kind=='app':payload.update({'BA Planner v7.exe':b'inert new launcher',
                                        'app/ba_planner_v7.exe':b'inert new app'})
         payload.update(extra or {})
         manifest={'schemaVersion':1,'releaseType':kind,'appVersion':version,'dataVersionId':'jp-test-2',
-                  'dataSnapshotSha256':sha(snap),'files':[pin(name,raw) for name,raw in sorted(payload.items())]}
+                  'dataSnapshotSha256':sha(snap),
+                  'files':[changed(pin(name,raw),manifest_pin_change) for name,raw in sorted(payload.items())]}
         if recognition_policy is not None:manifest['bundledRecognitionAssets']=recognition_policy
+        manifest=changed(manifest,manifest_change)
         if bad_pin:manifest['files'][0]['sha256']='0'*64
         out=io.BytesIO()
         with zipfile.ZipFile(out,'w') as archive:
@@ -247,12 +259,68 @@ class WindowsUpdaterTests(unittest.TestCase):
         self.install(*self.package('data','2.0.0'),ok=False)
         self.assertEqual(self.tree(),before)
 
-    def test_min_launcher_unknown_fields_and_bool_version_rejected(self):
+    def test_min_launcher_missing_keys_and_bool_version_rejected(self):
+        """R10 (㉕-c): the unknown descriptor key left this list — it is now ignored (next test); two missing required
+        keys came in. minLauncher 9.0.0 still fails in Descriptor (TryUpdate records it as launcher_too_old, R9)."""
         before=self.tree()
-        for change in ({'minLauncher':'9.0.0'},{'extra':True},{'schemaVersion':True},
+        for change in ({'minLauncher':'9.0.0'},{'notes':DROP},{'minLauncher':DROP},{'schemaVersion':True},
                        {'zipUrl':'https://user:password@test.invalid/app.zip'}):
-            desc,raw=self.package();desc.update(change)
+            desc,raw=self.package();desc=changed(desc,change)
             self.install(desc,raw,ok=False);self.assertEqual(self.tree(),before)
+
+    def test_r10_unknown_release_keys_are_ignored_and_required_keys_stay_strict(self):
+        """R10 (EV 12-08 03:48 · ㉕-c): the launcher is never replaced by an update (R-20 ②), so keys a later release
+        adds to the descriptor, the ZIP's release manifest (and its file pins) or the data snapshot (and its pins) do
+        not stop it. A missing required key still fails closed and changes nothing."""
+        desc,raw=self.package(manifest_change={'futureField':1},manifest_pin_change={'mode':'0644'},
+                              snapshot_change={'futureField':[1]},snapshot_pin_change={'kind':'data'})
+        self.install(changed(desc,{'futureField':True,'channel':'stable'}),raw)
+        self.assertEqual((self.app/'ba_planner_v7.exe').read_bytes(),b'inert new app')
+        self.assertEqual((self.app/'backend/data/a.json').read_bytes(),b'new-data')
+        before=self.tree()
+        for missing,options in (('manifest dataSnapshotSha256',{'manifest_change':{'dataSnapshotSha256':DROP}}),
+                                ('manifest pin bytes',{'manifest_pin_change':{'bytes':DROP}}),
+                                ('snapshot provenanceScope',{'snapshot_change':{'provenanceScope':DROP}}),
+                                ('snapshot pin sha256',{'snapshot_pin_change':{'sha256':DROP}})):
+            with self.subTest(missing=missing):
+                self.install(*self.package('app','3.0.0',**options),ok=False)
+                self.assertEqual(self.tree(),before)
+                self.assertFalse((self.root/'app-staging').exists())
+
+    def test_r9_a_release_for_a_newer_launcher_records_launcher_too_old(self):
+        """R9 (EV 12-08 03:48 · ㉕-c): minLauncher above this launcher (1.1.0) is recorded as launcher_too_old — before the
+        ZIP is downloaded, also when the rest of the descriptor is in a later format — and app/ stays as it is."""
+        app_url,data_url=self.channel['latestAppUrl'],self.channel['latestDataUrl']
+        before=self.tree()
+        for case in ('app','later format','data'):
+            with self.subTest(case=case):
+                self.map={}
+                if case=='data':
+                    same,_=self.package('app','1.0.0');desc,raw=self.package('data','1.0.0')
+                    desc['minLauncher']='1.1.1'
+                    self.serve(app_url,encode(same));self.serve(data_url,encode(desc));expected=[app_url,data_url]
+                else:
+                    desc,raw=self.package()
+                    desc=changed(desc,{'minLauncher':'9.0.0'} if case=='app' else
+                                 {'minLauncher':'1.2.0','schemaVersion':2,'notes':DROP,'channel':'stable'})
+                    self.serve(app_url,encode(desc));expected=[app_url]
+                self.serve(desc['zipUrl'],raw)
+                self.a_day_later()
+                result=self.attempt()
+                self.assertEqual((result['changed'],result['requested'],result['launchable']),(False,expected,True))
+                self.assert_record('failed','launcher_too_old')
+                self.assertEqual(self.tree(),before)
+        # Like any failure it quiets the automatic check for a day (EV 8); a manual check would still run.
+        self.assertEqual(self.attempt()['requested'],[])
+        # A malformed minLauncher is still a failed verification; one this launcher meets installs.
+        desc,raw=self.package()
+        for minimum in ('9','1.1.0'):
+            with self.subTest(minLauncher=minimum):
+                self.map={};self.serve(app_url,encode(changed(desc,{'minLauncher':minimum})));self.serve(desc['zipUrl'],raw)
+                self.a_day_later()
+                self.attempt()
+                if minimum=='9':self.assert_record('failed','verification_failed')
+                else:self.assert_record('updated_app',None,'2.0.0')
 
     def test_unknown_channel_key_is_ignored(self):
         self.channel['jpPackFeedUrl'] = 'https://test.invalid/jp-pack.json'
@@ -747,7 +815,7 @@ class WindowsUpdaterTests(unittest.TestCase):
         default credentials. Nothing is sent."""
         result=json.loads(self.run_harness('request','https://test.invalid/latest-app.json'))
         self.assertEqual(result,{'tls12':True,'proxyDefaultCredentials':True,'timeout':15000,
-            'readWriteTimeout':15000,'userAgent':'BA-Planner-v7-Launcher/1.0.0'})
+            'readWriteTimeout':15000,'userAgent':'BA-Planner-v7-Launcher/1.1.0'})
 
     def write_result(self,outcome,hours_ago,reason=None):
         from datetime import datetime,timedelta,timezone

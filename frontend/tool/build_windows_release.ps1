@@ -7,8 +7,8 @@ $ErrorActionPreference = "Stop"
 $frontendDirectory = Split-Path -Parent $PSScriptRoot
 $projectDirectory = Split-Path -Parent $frontendDirectory
 $syncScript = Join-Path $PSScriptRoot "sync_windows_release.ps1"
-$launcherSource = Join-Path $frontendDirectory "windows\release_launcher\Program.cs"
-$updaterSource = Join-Path $frontendDirectory "windows\release_launcher\DistributionUpdater.cs"
+# U6 (12-08): the launcher compile (with the app logo icon) lives in compile_release_launcher.ps1.
+$compileLauncher = Join-Path $PSScriptRoot "compile_release_launcher.ps1"
 $launcherDestination = Join-Path $projectDirectory "BA Planner v7.exe"
 $temporaryLauncher = Join-Path $projectDirectory ".BA Planner v7.launcher.tmp.exe"
 
@@ -27,11 +27,7 @@ if (Test-Path -LiteralPath $temporaryLauncher) {
 }
 
 try {
-    Add-Type `
-        -Path @($launcherSource, $updaterSource) `
-        -ReferencedAssemblies @("System.Windows.Forms", "System.Core", "System.Web.Extensions", "System.IO.Compression", "System.IO.Compression.FileSystem") `
-        -OutputAssembly $temporaryLauncher `
-        -OutputType WindowsApplication
+    & $compileLauncher -Output $temporaryLauncher
 
     Move-Item -LiteralPath $temporaryLauncher -Destination $launcherDestination -Force
 }

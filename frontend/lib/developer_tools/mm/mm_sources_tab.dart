@@ -562,6 +562,7 @@ class _SourcesTabState extends State<_SourcesTab>
   }
 
   // --- 자료 종류 -----------------------------------------------------------------
+  // (줄 key는 [mmSourcesKindRowKey] — 같은 kind가 서버마다 한 줄씩 온다.)
 
   Widget _previewKinds(MmSourcesOverview overview) => MmTable(
     keyPrefix: 'mm-sources-kind-table',
@@ -575,8 +576,7 @@ class _SourcesTabState extends State<_SourcesTab>
       MmColumn('검증', width: 110),
     ],
     rowCount: overview.kinds.length,
-    rowKey: (index) =>
-        ValueKey('mm-sources-kind-${overview.kinds[index].kind}'),
+    rowKey: (index) => ValueKey(mmSourcesKindRowKey(overview.kinds, index)),
     toneOf: (index) => overview.kinds[index].state.$1 == MmBadgeKind.warn
         ? MmRowTone.warn
         : MmRowTone.normal,
@@ -970,4 +970,15 @@ class _SourcesTabState extends State<_SourcesTab>
       ],
     );
   }
+}
+
+/// ⑦ 자료 종류 표의 줄 key(CF ㉕-c 관리자 화면 M1). `sources.get`은 lock의 extract마다 한 줄을 주므로 같은 kind가 서버마다
+/// 한 줄씩 온다(예: JP · Steam의 `cost-effects`). kind만으로 key를 만들면 겹쳐 표 전체가 그려지지 않는다. 처음 나온 줄은
+/// 예전 key(`mm-sources-kind-<kind>`) 그대로, 같은 kind의 n번째 줄은 `#n`을 붙인다.
+String mmSourcesKindRowKey(List<MmKindRow> kinds, int index) {
+  final kind = kinds[index].kind;
+  final earlier = kinds.take(index).where((row) => row.kind == kind).length;
+  return earlier == 0
+      ? 'mm-sources-kind-$kind'
+      : 'mm-sources-kind-$kind#${earlier + 1}';
 }

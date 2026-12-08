@@ -39,12 +39,9 @@ class RetiredProviderTests(unittest.TestCase):
                 source_id = character_id(sid, index)
                 if sid in JP175_CHARACTER_IDS:
                     self.assertEqual(JP175_CHARACTER_IDS[sid], source_id)
-                if source_id in {10153, 10154, 20063, 20064, 26017}:
-                    # No full stat row in the shipped stat snapshot. The public ID still resolves.
-                    with self.assertRaisesRegex(KeyError, 'student stat data not found'):
-                        student_stat_record(sid, index)
-                else:
-                    self.assertEqual(student_stat_record(sid, index).schaledb_id, source_id)
+                # Every form has its own stat row: the five JP-only ids 10153, 10154, 20063, 20064 and 26017 got
+                # theirs from the JP 1.75.0 student-stats kind on 12-08 (MMC U1, CM 09:50).
+                self.assertEqual(student_stat_record(sid, index).schaledb_id, source_id)
                 resolved.add(student_meta.format_form_ref(sid, index))
         self.assertEqual(resolved, expected)
         self.assertNotEqual(character_id('hoshino_battle', 1), character_id('hoshino_battle', 2))

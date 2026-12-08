@@ -68,8 +68,10 @@ class DisplayArt:
             if not isinstance(address, str) or not re.fullmatch(r'uis/[a-z0-9_/.-]+', address) or '..' in address:
                 raise ValueError('invalid public address')
         portraits = jp_portrait_supplement.read_pack(safe_child(self.user_root, jp_portrait_supplement.PACK))
-        if rules.keys() & portraits.keys():
-            raise ValueError('duplicate display portrait source')
+        # ㉕ (12-07): a recipe row wins over the pack for the same key (a student released after the pack was
+        # made); the pack only fills keys the recipe lacks, so one released student never voids the generation.
+        recipe_keys = {key.lower() for key in rules}
+        portraits = {key: data for key, data in portraits.items() if key.lower() not in recipe_keys}
         for key in portraits:
             rules[key] = key
         fingerprint = sha256(raw)

@@ -226,11 +226,20 @@ def metadata_save(params: dict[str, Any]) -> dict[str, Any]:
         raise ValueError(f"unknown metadata fields: {', '.join(sorted(unknown))}")
     module = _metadata_module()
     students = {key: dict(value) for key, value in module.STUDENTS.items()}
+    previous = students.get(student_id)
+    if previous is not None and bool(params.get("jp_only")) != (student_id in module.JP_ONLY_STUDENT_IDS):
+        # The JP-only tick of an existing student is the server switch R-37 blocked for metadata.server.set: it wrote
+        # kr_release 'released' beside the catalog's server_availability (MMC 12-08 scenario (다)). The refusal names
+        # the editor's switch (wording CF 12-08 12:26 B2); the screen also locks the switch for existing students.
+        raise PermissionError(JP_ONLY_EDIT_BLOCKED)
     candidate = {key: value for key, value in raw_updates.items() if value not in (None, "", [])}
     missing = REQUIRED_FIELDS - set(candidate)
     if missing:
         raise ValueError(f"required fields missing: {', '.join(sorted(missing))}")
     candidate.setdefault("variant", None)
+    if previous is not None:
+        # Fields the form does not show (kr_scan_portrait_available) stay as they were (MMC 12-08 scenario (나)).
+        candidate = {**{key: value for key, value in previous.items() if key not in EDITABLE_FIELDS}, **candidate}
     students[student_id] = candidate
     jp_only_ids = set(module.JP_ONLY_STUDENT_IDS)
     if bool(params.get("jp_only")):
@@ -436,6 +445,12 @@ def metadata_debug_get(params: dict[str, Any]) -> dict[str, Any]:
 SERVER_SET_BLOCKED = (
     "서버 전환(JP 전용 목록을 바로 고치는 쓰기)은 막혔습니다(CM 2026-11-25 R-37). 서버 구분은 카탈로그의 "
     "server_availability에서 정합니다 — 새 학생은 학생 추가 승인 폼에서, 기존 학생은 카탈로그를 고친 뒤 다시 생성합니다."
+)
+
+# metadata.save on an existing student whose JP-only tick changed (B2, CM 12-08 09:40; wording CF 12-08 12:26).
+JP_ONLY_EDIT_BLOCKED = (
+    "기존 학생의 'JP 전용 학생'은 편집기에서 바꿀 수 없어 저장하지 않았습니다(CM 2026-11-25 R-37 · 12-08 B2). "
+    "한국판 출시는 카탈로그의 server_availability에서 정하고 다시 생성합니다 — 스위치를 원래대로 두면 다른 칸은 저장됩니다."
 )
 
 

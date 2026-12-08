@@ -39,6 +39,7 @@ import '../widgets/asset_image_grid.dart';
 import '../widgets/ba_triangle_background.dart';
 import '../widgets/section_surface.dart';
 import '../widgets/student_section_layout.dart' show studentGridCardPath;
+import '../models/student_form_rows.dart';
 
 /// 팝업 바탕(시안 `rgba(29,42,58,.97)`).
 const _popupFill = Color.fromRGBO(29, 42, 58, 0.97);
@@ -467,7 +468,7 @@ class HomeScanPopup extends StatelessWidget {
       studentIds: homeScanStudentPicks(
         owned: [
           for (final ConfirmedStudentState student
-              in controller.repositoryState?.students ?? const [])
+              in controller.repositoryState?.shownStudents ?? const [])
             student.studentId,
         ],
         catalog: controller.studentCatalog.keys,

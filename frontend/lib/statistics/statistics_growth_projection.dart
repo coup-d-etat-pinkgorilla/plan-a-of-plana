@@ -24,6 +24,7 @@ import 'dart:math' as math;
 import '../services/app_service.dart';
 import '../services/repository_service.dart';
 import '../ui/models/planning_growth_rules.dart';
+import '../ui/models/student_form_rows.dart';
 
 /// A2 기준선이자 "낮음" 판정 값(FD-029).
 const statisticsGrowthLowThreshold = 0.6;
@@ -559,7 +560,7 @@ StatisticsGrowth? buildStatisticsGrowth({
   };
   final planned = {for (final goal in state.goals) goal.studentId};
   final students = [
-    for (final student in state.students)
+    for (final student in state.shownStudents)
       statisticsStudentGrowth(
         student,
         catalog: catalogById[student.studentId],

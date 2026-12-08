@@ -433,6 +433,32 @@ void main() {
       });
     });
 
+    // R9(㉕-c): 새 런처가 필요한 릴리스 — 사유 글 한 줄만(좁은 창에서도 넘침 없이, 전문은 툴팁).
+    for (final size in const [Size(1280, 720), Size(800, 600)]) {
+      testWidgets('launcher_too_old says a new launcher is needed at $size', (
+        tester,
+      ) async {
+        final temp = _temp();
+        _writeResult(
+          temp,
+          utf8.encode(_record({'reason': 'launcher_too_old'})),
+        );
+        await _pumpSettings(tester, _preferences(temp), size: size);
+        final expected =
+            '${_local(DateTime.utc(2026, 11, 24, 13, 10, 14))} · '
+            '새 런처가 필요합니다 — 릴리스에서 앱 ZIP을 받아 새 폴더에 풀어 주세요';
+        expect(_description(tester).data, expected);
+        expect(_description(tester).style?.color, AppTones.danger.foreground);
+        expect(
+          find.byWidgetPredicate(
+            (widget) => widget is Tooltip && widget.message == expected,
+          ),
+          findsOneWidget,
+        );
+        expect(tester.takeException(), isNull);
+      });
+    }
+
     test('outcome lines without a version keep the generic wording', () {
       final at = DateTime.utc(2026, 11, 24, 13, 10, 14);
       String line(UpdateOutcome outcome, [UpdateFailureReason? reason]) =>
@@ -451,7 +477,13 @@ void main() {
       );
       for (final reason in UpdateFailureReason.values) {
         final text = line(UpdateOutcome.failed, reason);
-        expect(text, '확인하지 못했습니다 — ${settingsUpdateReasonText[reason]}');
+        // R9(㉕-c): 새 런처가 필요하면 사유 글만(앞의 '확인하지 못했습니다' 없이).
+        expect(
+          text,
+          reason == UpdateFailureReason.launcherTooOld
+              ? '새 런처가 필요합니다 — 릴리스에서 앱 ZIP을 받아 새 폴더에 풀어 주세요'
+              : '확인하지 못했습니다 — ${settingsUpdateReasonText[reason]}',
+        );
         expect(text, isNot(contains(reason.wire)));
       }
     });
