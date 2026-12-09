@@ -18,7 +18,7 @@ from core.skill_material_labels import is_skill_book_label
 from tools.student_completeness import check_all, max_goal
 
 _NINTH = ('the secret-note (ninth) row is {}: the catalog rule gives "<first school> Note T5", but the field is filled, '
-          'so a replace needs its own review; the shortage resolves no secret note today (alpha 1.1 decision)')
+          'so a replace needs its own review; until then their calculator shows no 비의서 at skill M (gate 25-d U9)')
 # student id -> {check: reason}. Filled by MMC 12-08 from tools.student_completeness on the candidate tree. The Korean
 # search tags of 16 students are the user's answer of 12-08 11:51 (U3, relayed by UA), so no student waits on tags.
 PENDING: dict[str, dict[str, str]] = {
@@ -56,7 +56,7 @@ class StudentCompletenessTests(unittest.TestCase):
         for student_id in FILLED_12_08:
             with self.subTest(student=student_id):
                 result = derive_plan_shortages({}, GrowthPlan(goals=[max_goal(student_id)]), [])
-                warnings = [w for w in result['warnings'] if not w.endswith(' Note T5')]
+                warnings = result['warnings']  # gate 25-d U9: the secret note resolves; no warning is skipped
                 self.assertEqual([], warnings)
                 required = {row['resource_key']: row['required'] for row in result['rows'] if row['resolved']}
                 expected: dict[str, int] = {}
@@ -64,7 +64,7 @@ class StudentCompletenessTests(unittest.TestCase):
                                     (student_meta.mapped_skill_material_rows(student_id), 3)):
                     for row in rows:
                         for label, amount in row.items():
-                            if is_skill_book_label(label) and not label.endswith(' Note T5'):
+                            if is_skill_book_label(label):  # the secret note too (gate 25-d U9)
                                 key = resolve_planning_resource(label).resource_key
                                 expected[key] = expected.get(key, 0) + amount * times
                 self.assertTrue(expected)

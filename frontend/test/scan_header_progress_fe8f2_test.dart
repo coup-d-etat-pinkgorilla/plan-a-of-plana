@@ -469,15 +469,6 @@ void main() {
         await _settle(tester);
         expect(_progressLabel(tester), '학생 스캔 35');
 
-        // 백엔드 끊김이 스캔 진행보다 앞선다.
-        service.setConnection(BackendConnection.disconnected);
-        await _settle(tester);
-        expect(_progressChip, findsNothing);
-        expect(_connectionLabel(tester), '백엔드 끊김');
-        service.setConnection(BackendConnection.connected);
-        await _settle(tester);
-        expect(_progressLabel(tester), '학생 스캔 35');
-
         // 다른 탭(홈)에서도 같은 칩, 누르면 스캔 탭. 스캔 탭에서도 진행 중이면 점이 있다(시안 Scan-Student-Run).
         await _openTab(tester, 'home');
         expect(_progressLabel(tester), '학생 스캔 35');
@@ -494,6 +485,17 @@ void main() {
         expect(find.byKey(const ValueKey('scan-run')), findsOneWidget);
         expect(_dot, findsOneWidget);
         expect(_progressLabel(tester), '학생 스캔 35');
+        expect(tester.takeException(), isNull);
+
+        // 백엔드 끊김이 스캔 진행보다 앞선다. ㉕-d V4: 끊긴 엔진의 학생 세션은 새 엔진에 없으므로(R-25b-UI1) 끊기는
+        // 순간 실패로 끝난다 — 다시 붙어도 진행 칩은 돌아오지 않는다.
+        service.setConnection(BackendConnection.disconnected);
+        await _settle(tester);
+        expect(_progressChip, findsNothing);
+        expect(_connectionLabel(tester), '백엔드 끊김');
+        service.setConnection(BackendConnection.connected);
+        await _settle(tester);
+        expect(_progressChip, findsNothing);
         expect(tester.takeException(), isNull);
       },
     );

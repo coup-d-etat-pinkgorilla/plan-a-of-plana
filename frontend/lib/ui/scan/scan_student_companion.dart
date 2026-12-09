@@ -119,6 +119,10 @@ ScanCompanionState? scanStudentCompanionStateFor(
 /// ㉓ B3 · 판 7: 학생 진행 창 읽은 목록 — 지금 세션에서 읽은 학생(후보가 온 순서 · 오래된 것 먼저). 이름은 카탈로그에서,
 /// 없으면 학생 id다. 오른쪽은 상태 칩([scanStudentFeedStatus]) · 확인이 필요한 카드는 호박 테두리. 그림은 사람 모양 자리표(판 7
 /// 그대로 — 학생 초상은 사용자가 정하지 않았다).
+///
+/// ㉕-d V2(UA 12-09 B2): 전체 스캔은 후보가 끝에 한꺼번에 온다(백엔드가 다 돈 뒤 가족 보정을 하고 보낸다). 그래서 도는 동안은
+/// 방문마다 오는 `feedback`(field `student_id`, [ScanSessionController.visitedStudentIds] — 처음 본 순서)으로 줄을 먼저 쌓고(칩
+/// 없음), 그 학생의 후보가 오면 같은 줄(같은 id)이 상태 칩을 단다. 관측이 없는 스캔(한 명)은 예전 그대로 후보 순서다.
 List<ScanCompanionFeedRow> scanStudentFeed(ScanSessionController controller) {
   final session = controller.session;
   if (session == null) return const [];
@@ -126,26 +130,72 @@ List<ScanCompanionFeedRow> scanStudentFeed(ScanSessionController controller) {
   final current = state == null
       ? null
       : {for (final student in state.students) student.studentId: student};
-  return [
+  final ordered = <(String, ScannerCandidate)>[
     for (final candidate in controller.candidates.values)
       if (candidate.kind == ScannerKind.student &&
           candidate.sessionId == session.id &&
           candidate.generation == session.generation)
         if (candidate.payload['student_id'] case final String studentId)
-          _studentFeedRow(
-            candidate,
-            controller.studentCatalog[studentId]?.displayName ?? studentId,
-            scanStudentFeedStatus(candidate, current),
-          ),
+          (studentId, candidate),
   ];
+  final byStudent = <String, List<ScannerCandidate>>{};
+  for (final (studentId, candidate) in ordered) {
+    byStudent.putIfAbsent(studentId, () => []).add(candidate);
+  }
+  String nameOf(String studentId) =>
+      controller.studentCatalog[studentId]?.displayName ?? studentId;
+  final visited = <String>{};
+  final rows = <ScanCompanionFeedRow>[];
+  for (final studentId in controller.visitedStudentIds) {
+    if (!visited.add(studentId)) continue;
+    final matched = byStudent[studentId];
+    if (matched == null) {
+      rows.add(_visitFeedRow(studentId, nameOf(studentId)));
+      continue;
+    }
+    for (final (index, candidate) in matched.indexed) {
+      rows.add(
+        _studentFeedRow(
+          candidate,
+          nameOf(studentId),
+          scanStudentFeedStatus(candidate, current),
+          id: index == 0 ? _visitFeedRowId(studentId) : null,
+        ),
+      );
+    }
+  }
+  for (final (studentId, candidate) in ordered) {
+    if (visited.contains(studentId)) continue;
+    rows.add(
+      _studentFeedRow(
+        candidate,
+        nameOf(studentId),
+        scanStudentFeedStatus(candidate, current),
+      ),
+    );
+  }
+  return rows;
 }
+
+/// ㉕-d V2: 방문 줄 id — 그 학생의 첫 후보 줄도 이 id를 써서 카드가 제자리에서 칩만 단다.
+String _visitFeedRowId(String studentId) => 'visit-$studentId';
+
+/// ㉕-d V2: 후보가 아직 오지 않은 방문 줄(칩 없음 · 후보 줄과 같은 꼴).
+ScanCompanionFeedRow _visitFeedRow(String studentId, String name) =>
+    ScanCompanionFeedRow(
+      id: _visitFeedRowId(studentId),
+      text: name,
+      tone: AppTones.ok,
+      placeholderIcon: Icons.person_outline_rounded,
+    );
 
 ScanCompanionFeedRow _studentFeedRow(
   ScannerCandidate candidate,
   String name,
-  ScanCompanionStudentStatus? status,
-) => ScanCompanionFeedRow(
-  id: candidate.id,
+  ScanCompanionStudentStatus? status, {
+  String? id,
+}) => ScanCompanionFeedRow(
+  id: id ?? candidate.id,
   text: name,
   status: status,
   tone: status == ScanCompanionStudentStatus.needsReview

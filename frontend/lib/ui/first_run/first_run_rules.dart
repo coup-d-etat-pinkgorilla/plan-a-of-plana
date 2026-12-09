@@ -288,6 +288,23 @@ String firstRunShownActivity(AssetPrepareStage stage) =>
         ? AssetPrepareStage.complete
         : stage]!;
 
+/// ㉕-d D4(CF 12-08 21:20): 같은 진행 값(단계 · 수 · 전체)이 이만큼 그대로면 진행 글에 지금 하는 일과 초를 덧붙인다.
+const firstRunStallAfter = Duration(seconds: 5);
+
+/// ㉕-d D4: 진행 글 — [stalled]가 [firstRunStallAfter] 이상이면 '같은 단계를 처리하는 중 · N초'(1분부터 'M분 S초', S가
+/// 0이면 'M분')를 덧붙인다(멈춘 것처럼 보이지 않게 — 실패 글이 아니다). 초는 내림이다.
+String firstRunStallCaption(String caption, Duration stalled) {
+  if (stalled < firstRunStallAfter) return caption;
+  final minutes = stalled.inMinutes;
+  final seconds = stalled.inSeconds % 60;
+  final elapsed = minutes == 0
+      ? '$seconds초'
+      : seconds == 0
+      ? '$minutes분'
+      : '$minutes분 $seconds초';
+  return '$caption · 같은 단계를 처리하는 중 · $elapsed';
+}
+
 /// 진행 수를 보이는가(스위치가 꺼져 있으면 catalog 단계의 파일 수를 숨긴다).
 bool firstRunShowsStageCount(AssetPrepareStage stage) =>
     stage != AssetPrepareStage.catalog || firstRunShowsNative;

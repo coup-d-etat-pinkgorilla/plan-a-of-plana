@@ -52,6 +52,20 @@ Status exact fields:
   evidence only; it cannot prove a JP table update is needed. Network latest
   lookup and app/data update choice belong to the release updater.
 
+While a job is `running` or `cancelling`, `game_dir`, `cache`, `native`,
+`metadata`, `plana` and `ui_images` are the values of the last status taken
+after the previous job ended and before this job started (or of this job's
+first status when none was taken in between); `busy`, `scanner_busy`, `job` and
+`last_result` stay live. The files are read again once the job is terminal.
+`scanner.recognition.status` answers the same way during a job, a refusal
+included; no scan can start then (gate 25-d B1).
+
+Discovery reads (`assets.prepare.status`, `scanner.recognition.status`,
+`scanner.target.list`, `plana.assets.status`, empty payload) run in order on
+one worker. Account reads and the empty-payload catalog reads
+`planning.student.catalog` and `planning.inventory.catalog` answer beside them;
+every other request waits for the earlier discovery reads (gate 25-d B2).
+
 Folder settings/result are separate atomic JSON files under the existing
 resolved repository user-data root (`asset-preparation.json`,
 `asset-preparation-result.json`). They survive ZIP replacement. Recognition
@@ -78,7 +92,10 @@ The `catalog` stage uses `unit:"files"`, with done/total counting required and
 optional specification entries examined, including unresolved recipes. It is
 not a count of newly created images. The four extraction stages retain
 `unit:"bundles"`; terminal complete retains the last stage's unit. Do not show
-one combined percentage across bundle and catalog work.
+one combined percentage across bundle and catalog work. Inside the student scan
+portrait and public portrait recipes `done` also advances once per portrait,
+staying below the recipe's own end (gate 25-d B3); it still counts
+specification entries, not newly created images.
 
 Before completion `created/reused/failed` may be null; `available` counts only
 validated published assets (initially zero). At success/partial, available is

@@ -12,6 +12,17 @@ def is_discovery_read(request):
     return request['method'] in _DISCOVERY_METHODS and not request['payload']
 
 
+# Gate 25-d B2 (MMC, CM 2026-12-08 23:15): reads of the tables loaded once at process start (warm_backend_data). They
+# change no state, so they answer at once instead of queueing behind a slow discovery read (12-08 21:03: the student
+# list waited over 10 s behind assets.prepare.status while assets were being prepared).
+_STATIC_READ_METHODS = frozenset({'planning.student.catalog', 'planning.inventory.catalog'})
+
+
+def is_static_read(request):
+    """Only these empty-payload catalog reads pass the FIFO barrier and the native-work lock, like account reads."""
+    return request['method'] in _STATIC_READ_METHODS and not request['payload']
+
+
 def is_account_read(request):
     method, payload = request['method'], request['payload']
     if method in {'repository.profile.list', 'repository.profile.current'}:

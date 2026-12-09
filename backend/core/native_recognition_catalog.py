@@ -623,7 +623,12 @@ class NativeCatalogBuilder:
             stamp = fingerprint(group, members)
             recovered = reuse_group(self.cache_root, root, stamp, members, _member)
             if recovered is None:
-                result, produced = self._render_group(members, rows, assets, sources, font, public_medium, root, cancelled)
+                # Gate 25-d B3 (MMC, CM 2026-12-08 23:15): a group reports while it renders (each portrait of the two
+                # portrait groups), below its own end, so the count does not stand at 521 and 800 while they draw.
+                def within(drawn, start=len(completed), size=len(members)):
+                    notify(start + min(drawn, size - 1))
+                result, produced = self._render_group(members, rows, assets, sources, font, public_medium, root,
+                                                      cancelled, progress=within)
                 if all(_member(root, r['path']).is_file() for r in result):
                     save_group(self.cache_root, stamp, key, generation, result, produced, _member)
             else:
@@ -686,7 +691,7 @@ class NativeCatalogBuilder:
             return row['path']
         return row['purpose']
 
-    def _render_group(self, rows, all_rows, assets, sources, font, public_medium, root, cancelled):
+    def _render_group(self, rows, all_rows, assets, sources, font, public_medium, root, cancelled, progress=None):
         generated = []
         output = []
         checked = set()
@@ -708,7 +713,8 @@ class NativeCatalogBuilder:
                         if stem in recipe['rows'] and recipe['rows'][stem]['student_id'] == row.get('student_id')}
             game = self.game_finder() if selected else None
             if game is not None:
-                pictures = render(game, selected, assets.manifest['catalog_sha256'], checkpoint=checkpoint)
+                pictures = render(game, selected, assets.manifest['catalog_sha256'], checkpoint=checkpoint,
+                                  progress=progress)
         asset_root = _checked(assets.root)
         def read_input(group, key, relative):
             record = assets.manifest.get(group, {}).get(key, {})
@@ -776,7 +782,8 @@ class NativeCatalogBuilder:
                 recipe = native_student_portraits.read_recipe(
                     _member(self.source_root.parent, native_student_portraits.RECIPE).read_bytes())
                 extra.update(native_student_portraits.render(game, recipe, portraits, _member, checkpoint,
-                                                            sources.get(native_student_portraits.INDEX)))
+                                                            sources.get(native_student_portraits.INDEX),
+                                                            progress=progress))
         combat = {}
         ranks = {}
         menu = {}

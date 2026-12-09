@@ -150,6 +150,9 @@ void main() {
 
     test('파일 경로로 isolate에서 읽고 시간 · 메모리를 잰다', () async {
       final dir = Directory.systemTemp.createTempSync('x2z_plana_v1_');
+      addTearDown(() {
+        if (dir.existsSync()) dir.deleteSync(recursive: true);
+      });
       final fake = FakeV1Bundle();
       String write(String name, Uint8List bytes) {
         final file = File('${dir.path}${Platform.pathSeparator}$name')

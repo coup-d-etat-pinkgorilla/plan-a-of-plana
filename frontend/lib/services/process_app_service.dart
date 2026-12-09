@@ -24,6 +24,13 @@ import 'tactical_v2_service.dart';
 /// 첫 화면에 경고가 떴다. 정리 요청만 기한을 늘린다(정리 자체는 1초 안 · 실제 실패는 지금처럼 안내).
 const practiceRecoverTimeout = Duration(seconds: 60);
 
+/// ㉕-d D1(CM 12-08 21:20 ② · 23:15): 학생 목록(`planning.student.catalog`)은 학생 · 계획 · 통계 · 인벤토리 · 스캔 화면이
+/// 저마다 부른다. 게임 업데이트 뒤 그림 준비처럼 백엔드가 바쁠 때 같은 요청이 한꺼번에 줄 서서 10초를 넘겼고, 늦은 답은
+/// 버려진 채 백엔드는 그것을 다 처리해야 했다(12-08 21:00 기록: 늦은 답 8개 버림 → 학생 탭이 id 카드로 굳음). 그래서 목록
+/// 요청만 기한을 늘리고, 시간 초과면 잠깐 쉬고 한 번만 다시 묻는다. 다른 요청의 기한은 기본(10초) 그대로다.
+const studentCatalogTimeout = Duration(seconds: 30);
+const studentCatalogRetryDelay = Duration(seconds: 2);
+
 class ProcessAppService
     with WidgetsBindingObserver
     implements
@@ -69,6 +76,8 @@ class ProcessAppService
     this._backendPids,
     bool proposeSessionInput = true,
     bool proposeInventoryEvents = true,
+    this.catalogTimeout = studentCatalogTimeout,
+    this.catalogRetryDelay = studentCatalogRetryDelay,
   }) : _state = ValueNotifier(
          const AppServiceState(
            connection: BackendConnection.disconnected,
@@ -168,6 +177,13 @@ class ProcessAppService
   Future<void>? _reconnectFlight;
   Future<void>? _restartFlight;
 
+  /// ㉕-d D1: 학생 목록 요청 기한 · 시간 초과 뒤 다시 묻기까지 쉬는 시간(시험만 바꾼다).
+  final Duration catalogTimeout;
+  final Duration catalogRetryDelay;
+
+  /// ㉕-d D1: 지금 가는 학생 목록 요청. 있으면 새로 묻지 않고 그 답을 같이 받는다(끝나면 비운다 — 오래 보관하지 않는다).
+  Future<List<StudentCatalogEntry>>? _studentCatalogFlight;
+
   @override
   ValueListenable<AppServiceState> get state => _state;
 
@@ -218,9 +234,44 @@ class ProcessAppService
     return student == null ? null : Map<String, dynamic>.from(student as Map);
   }
 
+  /// ㉕-d D1: 한 번에 하나만 묻고, 그 사이 부른 화면은 같은 답(또는 같은 실패)을 받는다. 성공한 목록을 보관하지는 않는다
+  /// — 편집기 저장 · 업데이트 뒤에는 다음 요청이 새 목록을 받는다.
   @override
-  Future<List<StudentCatalogEntry>> listStudents() async {
-    final payload = await _client.send('planning.student.catalog', {});
+  Future<List<StudentCatalogEntry>> listStudents() {
+    final current = _studentCatalogFlight;
+    if (current != null) return current;
+    final flight = _fetchStudentCatalog();
+    _studentCatalogFlight = flight;
+    unawaited(
+      flight
+          .then<void>((_) {}, onError: (Object _) {})
+          .whenComplete(() {
+            if (identical(_studentCatalogFlight, flight)) {
+              _studentCatalogFlight = null;
+            }
+          }),
+    );
+    return flight;
+  }
+
+  /// 시간 초과만 한 번 더 묻는다(끊김 · 백엔드 오류는 그대로 올린다).
+  Future<List<StudentCatalogEntry>> _fetchStudentCatalog() async {
+    try {
+      return await _requestStudentCatalog();
+    } on TimeoutException {
+      if (_disposed) rethrow;
+      await Future<void>.delayed(catalogRetryDelay);
+      if (_disposed) rethrow;
+      return _requestStudentCatalog();
+    }
+  }
+
+  Future<List<StudentCatalogEntry>> _requestStudentCatalog() async {
+    final payload = await _client.send(
+      'planning.student.catalog',
+      {},
+      timeout: catalogTimeout,
+    );
     final students = payload['students'];
     if (students is! List) {
       throw const FormatException('Invalid student catalog');

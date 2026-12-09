@@ -113,6 +113,9 @@ class AssetPreparationService:
         self._future = None
         self._cancel = Event()
         self._closed = False
+        # Gate 25-d B1: (generation, taken during a job, value) of the last status file check and recognition check.
+        self._status_memo = None
+        self._recognition_memo = None
 
     def set_event_sink(self, sink):
         with self._lock:
@@ -191,21 +194,50 @@ class AssetPreparationService:
                 'jp_update_required': None}
 
     def status(self):
-        game = self._game()
-        cache, prepared = self._cache(game)
+        # Gate 25-d B1 (MMC, CM 2026-12-08 23:15): while a job runs, the file parts are the check taken before it
+        # started (see _memo); busy, scanner_busy, job and last_result stay live and the key order stays.
+        with self._lock:
+            generation, active, files = self._memo('_status_memo')
+        if files is None:
+            game = self._game()
+            cache, prepared = self._cache(game)
+            native = (self.native_builder.status(prepared) if self.native_builder is not None
+                      else unknown_native_status())
+            files = {'game_dir': game, 'cache': cache, 'native': native, 'metadata': self._metadata(game)}
+            if self.plana_assets is not None and self.plana_assets.enabled():
+                files['plana'] = self.plana_assets.status()
+            if self.display_art is not None:
+                files['ui_images'] = self.display_art.status(game)
+            with self._lock:
+                self._remember('_status_memo', generation, active, files)
         with self._lock:
             job = deepcopy(self._job)
         owner = self.gate.owner()
-        native = (self.native_builder.status(prepared) if self.native_builder is not None
-                  else unknown_native_status())
-        result = {'game_dir': game, 'cache': cache, 'native': native, 'busy': owner == 'prepare',
-                'scanner_busy': owner == 'scanner', 'job': job,
-                'last_result': self._last_result(), 'metadata': self._metadata(game)}
-        if self.plana_assets is not None and self.plana_assets.enabled():
-            result['plana']=self.plana_assets.status()
-        if self.display_art is not None:
-            result['ui_images'] = self.display_art.status(game)
+        result = {'game_dir': files['game_dir'], 'cache': files['cache'], 'native': files['native'],
+                  'busy': owner == 'prepare', 'scanner_busy': owner == 'scanner', 'job': job,
+                  'last_result': self._last_result(), 'metadata': files['metadata']}
+        result.update((key, files[key]) for key in ('plana', 'ui_images') if key in files)
         return result
+
+    def _memo(self, slot):
+        """Gate 25-d B1: (generation, job active, value to reuse or None). Call under self._lock.
+
+        While a job is running or cancelling, a status check answers with the check taken after the previous job
+        ended and before this one started, or with this job's first check when none was taken in between, instead
+        of reading the files the job is writing beside it (12-08 21:03: one status during preparation took over
+        10 s and the student list queued behind it). No scan can start during a job (the gate), and once the job is
+        terminal the next check reads the files again.
+        """
+        active = self._job is not None and self._job['state'] in ('running', 'cancelling')
+        memo = getattr(self, slot)
+        if active and memo is not None and memo[:2] in ((self._generation - 1, False), (self._generation, True)):
+            return self._generation, active, deepcopy(memo[2])
+        return self._generation, active, None
+
+    def _remember(self, slot, generation, active, value):
+        """Keep value as slot's last check unless a job started while it was taken. Call under self._lock."""
+        if self._generation == generation:
+            setattr(self, slot, (generation, active, deepcopy(value)))
 
     def _last_result(self):
         value = self._read(self.last_path)
@@ -256,9 +288,24 @@ class AssetPreparationService:
         return cache
 
     def recognition_status(self):
-        """Use the same catalog selection as native scans, without loading decoders."""
-        _, status = self._inspect_scanner_catalog()
-        return status
+        """Use the same catalog selection as native scans, without loading decoders. While a job runs, the check
+        taken before it, a refusal included (gate 25-d B1, see _memo)."""
+        with self._lock:
+            generation, active, memo = self._memo('_recognition_memo')
+        if memo is None:
+            try:
+                _, status = self._inspect_scanner_catalog()
+            except ScannerError as error:
+                with self._lock:
+                    self._remember('_recognition_memo', generation, active,
+                                   ('refused', error.code, error.message, error.details))
+                raise
+            with self._lock:
+                self._remember('_recognition_memo', generation, active, ('status', status))
+            return status
+        if memo[0] == 'refused':
+            raise ScannerError(memo[1], memo[2], details=memo[3])
+        return memo[1]
 
     def scanner_catalog_root(self):
         root, status = self._inspect_scanner_catalog()

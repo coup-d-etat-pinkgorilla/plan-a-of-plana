@@ -1,4 +1,5 @@
 """Alpha1.1 cold readiness timed out while constructing unused native decoders."""
+from threading import RLock
 import unittest
 from unittest.mock import Mock,patch
 
@@ -55,6 +56,8 @@ class ScannerReadinessX2RTests(unittest.TestCase):
 
     def test_preparation_verifies_the_selected_root_without_decoders(self):
         preparation=object.__new__(AssetPreparationService)
+        # Gate 25-d B1: recognition_status reads the job state and its memo under the lock; no job runs here.
+        preparation._lock=RLock();preparation._job=None;preparation._generation=0;preparation._recognition_memo=None
         preparation.native_builder=None
         preparation.selected_game_path=Mock()
         with patch('core.recognition_assets.RecognitionAssetCatalog') as catalog:

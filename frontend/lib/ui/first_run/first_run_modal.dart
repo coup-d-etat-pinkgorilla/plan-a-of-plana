@@ -343,6 +343,11 @@ class _FirstRunPanelState extends State<FirstRunPanel> {
   bool _creating = false;
   String? _createError;
 
+  /// ㉕-d D4: 마지막 진행 값(작업 · 단계 · 수 · 전체)과 그 값이 그대로인 초(1초 타이머가 센다 — 시험의 가짜 시간을 따른다).
+  int? _progressKey;
+  int _stallSeconds = 0;
+  Timer? _stallTicker;
+
   AssetPreparationController get _preparation => widget.preparation;
 
   @override
@@ -382,6 +387,8 @@ class _FirstRunPanelState extends State<FirstRunPanel> {
   @override
   void dispose() {
     _preparation.removeListener(_preparationChanged);
+    _stallTicker?.cancel();
+    _stallTicker = null;
     _folderInput.dispose();
     _nameInput.dispose();
     super.dispose();
@@ -390,6 +397,16 @@ class _FirstRunPanelState extends State<FirstRunPanel> {
   void _recordProgress() {
     final job = _preparation.value.job;
     if (job == null || job.state.isTerminal) return;
+    // ㉕-d D4: 진행 값이 바뀌면 초를 0부터 다시 센다. 타이머는 작업이 있는 동안만 돈다([_stallTick]이 멈춘다).
+    final key = Object.hash(job.ref, job.stage, job.done, job.total);
+    if (key != _progressKey) {
+      _progressKey = key;
+      _stallSeconds = 0;
+    }
+    _stallTicker ??= Timer.periodic(
+      const Duration(seconds: 1),
+      (_) => _stallTick(),
+    );
     if (_seenJob != job.ref) {
       _seenJob = job.ref;
       _seen.clear();
@@ -411,6 +428,22 @@ class _FirstRunPanelState extends State<FirstRunPanel> {
         total: job.total,
         unit: job.unit,
       );
+    }
+  }
+
+  /// ㉕-d D4: 1초마다 — 준비가 끝났으면 멈추고, 같은 값이 [firstRunStallAfter] 이상이면 진행 글을 다시 그린다.
+  void _stallTick() {
+    if (!mounted) return;
+    if (!_preparation.value.preparing) {
+      _stallTicker?.cancel();
+      _stallTicker = null;
+      _progressKey = null;
+      _stallSeconds = 0;
+      return;
+    }
+    _stallSeconds += 1;
+    if (Duration(seconds: _stallSeconds) >= firstRunStallAfter) {
+      setState(() {});
     }
   }
 
@@ -1103,9 +1136,13 @@ class _FirstRunPanelState extends State<FirstRunPanel> {
         : firstRunPrepareErrorText(code, value.errorReason);
     final current = value.progress;
     if (current != null) {
+      // ㉕-d D4: 같은 진행 값이 오래 그대로면 '같은 단계를 처리하는 중 · N초'를 덧붙인다.
       final activity = value.cancelRequested
           ? '취소하는 중'
-          : firstRunShownActivity(current.stage);
+          : firstRunStallCaption(
+              firstRunShownActivity(current.stage),
+              Duration(seconds: _stallSeconds),
+            );
       // F2N 스위치가 꺼져 있으면 catalog 단계의 파일 수 대신 마지막으로 본 추출 단계의 번들 수를 둔다.
       final progress = firstRunShowsStageCount(current.stage)
           ? current

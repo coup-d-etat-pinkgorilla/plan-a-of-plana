@@ -49,6 +49,7 @@ import '../kit/diagonal_scroll_viewport.dart';
 import '../kit/game_assets.dart';
 import '../kit/game_image.dart';
 import '../kit/info_popover.dart';
+import '../kit/item_background_rule.dart';
 import '../kit/item_icon_tile.dart';
 import '../kit/kit_overlay.dart' show KitOverlayAlign, KitOverlayPlacement;
 import '../kit/kit_pressable.dart';
@@ -2527,6 +2528,8 @@ Widget _itemIcon(InventoryItemView view, Size size) {
   final name = view.item.displayName;
   return ItemIconTile(
     iconAsset: icon,
+    // ㉕-d V6(UA 12-09 01:04): 계획 화면과 같은 등급 배경(최상급 BD · 노트는 보라).
+    background: itemBackgroundFor(view.item.itemId),
     size: size,
     label: icon == null ? name.substring(0, math.min(4, name.length)) : null,
     semanticLabel: name,
@@ -2578,6 +2581,8 @@ class InventoryItemTile extends StatelessWidget {
     final item = ItemTile(
       quantity: owned == null ? '—' : inventoryAmount(owned),
       iconAsset: icon,
+      // ㉕-d V6: 계획 화면과 같은 등급 배경.
+      background: itemBackgroundFor(view.item.itemId),
       label: icon == null ? name.substring(0, math.min(4, name.length)) : null,
       tone: bar?.tone,
       fraction: bar?.fraction,

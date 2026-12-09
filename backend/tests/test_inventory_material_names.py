@@ -45,7 +45,9 @@ class InventoryMaterialNameTests(unittest.TestCase):
             key=f'Item_Icon_WorkBook_Potential{suffix}'
             self.assertEqual(key,resolve_planning_resource(key+' T1').resource_key)
             self.assertIsNone(resolve_planning_resource(key+' T2'))
-        self.assertIsNone(resolve_planning_resource('Millennium Note T5'))
+        # Gate 25-d U9: the ninth skill row is the secret note, one 비의서 row for all schools (None until 0.99.2).
+        self.assertEqual('Item_Icon_SkillBook_Ultimate', resolve_planning_resource('Millennium Note T5').resource_key)
+        self.assertIsNone(resolve_planning_resource('Millennium Note T6'))
         self.assertIsNone(resolve_planning_resource('Item_Icon_WorkBook_Unknown T1'))
 
     def test_source_binding_is_closed_and_reproducible(self):

@@ -8,7 +8,7 @@ from contextlib import ExitStack
 from typing import TextIO
 
 from core.jsonl_multiplexer import JsonlMultiplexer
-from core.protocol_envelope_v1 import is_account_read, is_discovery_read, trusted_request
+from core.protocol_envelope_v1 import is_account_read, is_discovery_read, is_static_read, trusted_request
 
 
 def serve(
@@ -68,8 +68,9 @@ def serve(
                         pending.pop(key).result()
                 discovery = request is not None and is_discovery_read(request)
                 if pending and (request is None or request['id'] in pending or
-                                not (discovery or is_account_read(request))):
-                    # A mutation, control message, unknown request or reused ID is a FIFO barrier.
+                                not (discovery or is_account_read(request) or is_static_read(request))):
+                    # A mutation, control message, unknown request or reused ID is a FIFO barrier. Account reads
+                    # and the start-loaded catalog reads (gate 25-d B2) answer beside a slow discovery read.
                     drain()
                 if discovery:
                     if len(pending) >= 16:

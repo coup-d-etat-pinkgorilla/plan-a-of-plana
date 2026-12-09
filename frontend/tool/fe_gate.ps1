@@ -21,13 +21,17 @@
 .PARAMETER UpdateGoldens
   Regenerates golden PNGs under test\goldens (first creation or an approved visual change), then compares again.
 
+.PARAMETER KeepUserDir
+  Keeps the per-run user dir (%TEMP%\ba-planner-fe-gate-<stamp>) after a GREEN run. A RED run always keeps it.
+
 .EXAMPLE
   cd "<path to the v7 folder (holds frontend\ and backend\)>"
   powershell -ExecutionPolicy Bypass -File .\frontend\tool\fe_gate.ps1
 #>
 [CmdletBinding()]
 param(
-  [switch]$UpdateGoldens
+  [switch]$UpdateGoldens,
+  [switch]$KeepUserDir
 )
 
 # Windows PowerShell 5.1: with 'Stop', native stderr becomes a terminating error.
@@ -139,6 +143,40 @@ function Get-StageDetail {
   return ''
 }
 
+# The per-run user dir used to stay in %TEMP% after every gate (2026-12-08: 16 dirs, 0.29 GB).
+# Remove only our own dir: the exact name directly under %TEMP%, not a link, and no link inside.
+# Windows PowerShell 5.1 Remove-Item -Recurse can follow a junction out of the folder, so the walk
+# below never descends into a reparse point and any link found keeps the whole dir.
+function Remove-GateUserDir {
+  param([string]$Path, [string]$Stamp)
+  $tempRoot = [System.IO.Path]::GetFullPath([System.IO.Path]::GetTempPath()).TrimEnd('\')
+  $full = [System.IO.Path]::GetFullPath($Path).TrimEnd('\')
+  $expected = Join-Path $tempRoot "ba-planner-fe-gate-$Stamp"
+  if (-not [string]::Equals($full, $expected, [System.StringComparison]::OrdinalIgnoreCase)) {
+    return 'kept (unexpected path)'
+  }
+  if (-not [System.IO.Directory]::Exists($full)) { return 'already gone' }
+  $rootInfo = New-Object System.IO.DirectoryInfo($full)
+  if ($rootInfo.Attributes -band [System.IO.FileAttributes]::ReparsePoint) { return 'kept (link)' }
+  try {
+    $stack = New-Object System.Collections.Generic.Stack[System.IO.DirectoryInfo]
+    $stack.Push($rootInfo)
+    while ($stack.Count -gt 0) {
+      $dir = $stack.Pop()
+      foreach ($entry in $dir.GetFileSystemInfos()) {
+        if ($entry.Attributes -band [System.IO.FileAttributes]::ReparsePoint) { return 'kept (link inside)' }
+        if ($entry -is [System.IO.DirectoryInfo]) { $stack.Push($entry) }
+      }
+    }
+    [System.IO.Directory]::Delete($full, $true)
+  }
+  catch {
+    return "kept (delete failed: $($_.Exception.GetType().Name))"
+  }
+  if ([System.IO.Directory]::Exists($full)) { return 'kept (still present)' }
+  return 'removed'
+}
+
 Write-Host "FE gate $stamp  v7=$v7  UpdateGoldens=$UpdateGoldens"
 Write-Host "logs: $outDir"
 
@@ -225,11 +263,22 @@ $flutterVersion = (& flutter --version 2>&1 | Select-Object -First 1 | Out-Strin
 # --- summary.txt -------------------------------------------------------------------
 $failedStages = @($results | Where-Object { $_.exit -ne 0 })
 $overall = $(if ($failedStages.Count -eq 0) { 'GREEN' } else { 'RED' })
+# A RED run keeps the user dir (backend logs for diagnosis). A failed delete never changes the result.
+if ($KeepUserDir) {
+  $userDirNote = 'kept (-KeepUserDir)'
+}
+elseif ($overall -ne 'GREEN') {
+  $userDirNote = 'kept (RED)'
+}
+else {
+  $userDirNote = Remove-GateUserDir -Path $gateUserDir -Stamp $stamp
+}
 $summary = New-Object System.Collections.Generic.List[string]
 $summary.Add("FE gate summary")
 $summary.Add("result         : $overall")
 $summary.Add("stamp          : $stamp")
 $summary.Add("user dir       : $gateUserDir (BA_PLANNER_USER_DIR for test backends)")
+$summary.Add("user dir after : $userDirNote")
 $summary.Add("mode           : $(if ($UpdateGoldens) { 'update-goldens' } else { 'compare' })")
 $summary.Add("v7             : $v7")
 $summary.Add("git            : $branch $head")

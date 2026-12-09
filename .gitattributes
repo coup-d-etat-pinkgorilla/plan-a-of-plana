@@ -48,8 +48,10 @@ backend/core/asset_preparation_cache.py -text
 backend/core/inventory_order_rules.py -text
 backend/core/inventory_quantity_reader/rtl_reader.py -text
 backend/core/jp_portrait_supplement.py -text
+backend/core/native_recognition_catalog.py -text
 backend/core/plan_shortages.py -text
 backend/core/recognition_diagnostics.py -text
+backend/core/stdio_server.py -text
 backend/core/studio_numeric_bank.py -text
 backend/tests/fixtures/inventory_material_names_baseline.json -text
 backend/tests/fixtures/inventory_names_kr_v1.json -text
@@ -103,4 +105,5 @@ frontend/test/planning_protocol_client_test.dart -text
 frontend/test/r42_auto_resume_ui_test.dart -text
 frontend/test/scan_companion_dock_test.dart -text
 frontend/test/widget_test.dart -text
+frontend/tool/fe_gate.ps1 -text
 frontend/windows/runner/CMakeLists.txt -text

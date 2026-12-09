@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart' show mapEquals;
@@ -87,6 +88,10 @@ class _StudentPageState extends State<StudentPage> {
   String? _selectedId;
   String? _message;
   bool _loading = true;
+
+  /// ㉕-d D2: 학생 목록을 한 번이라도 받았는가. 못 받았으면 계정을 읽어도 이름 없는 id 카드를 만들지 않고, 탭에 다시
+  /// 들어오거나 연결이 돌아오면 목록부터 다시 읽는다(목록 시간 초과 뒤 보유 학생 전부가 id 카드로 굳던 12-08 21:00 사례).
+  bool _catalogLoaded = false;
   int _warmupRequest = 0;
 
   /// 성장 계산기 모드(FE3-f2a, FD-160 (a)). 열려 있으면 null이 아니다. 목표는 저장하지 않는다.
@@ -184,7 +189,9 @@ class _StudentPageState extends State<StudentPage> {
           return;
         }
         try {
-          if (_profile == null) {
+          if (!_catalogLoaded) {
+            await _loadCatalog();
+          } else if (_profile == null) {
             await _loadSelectedProfile();
           } else {
             // 내용이 같으면(같은 계정 · 같은 revision) 화면을 다시 그리지 않는다(그리드 움직임이 다시 돌지 않게).
@@ -446,7 +453,7 @@ class _StudentPageState extends State<StudentPage> {
 
   void _connectionChanged() {
     if (widget.service.state.value.connection == BackendConnection.connected &&
-        _catalog.isEmpty &&
+        (!_catalogLoaded || _catalog.isEmpty) &&
         !_loading) {
       _loadCatalog();
     } else if (mounted) {
@@ -473,6 +480,7 @@ class _StudentPageState extends State<StudentPage> {
       if (!mounted) return;
       setState(() {
         _catalog = catalog;
+        _catalogLoaded = true;
         if (_selectedId == null && catalog.isNotEmpty) {
           _select(catalog.first.studentId);
         }
@@ -485,7 +493,9 @@ class _StudentPageState extends State<StudentPage> {
       if (mounted) {
         setState(() {
           _loading = false;
-          _message = 'Could not load students: $error';
+          _message = error is TimeoutException
+              ? studentCatalogTimeoutMessage
+              : 'Could not load students: $error';
         });
       }
     }
@@ -548,9 +558,17 @@ class _StudentPageState extends State<StudentPage> {
       }
       final known = _catalog.map((student) => student.studentId).toSet();
       // U5(㉕-c): 둘째 꼴 행(`hoshino_battle#2`)은 기본 학생 카드에 묶는다 — 원문 id 카드를 만들지 않는다.
-      final fallback = state.students
-          .where((student) => !known.contains(studentBaseId(student.studentId)))
-          .map((student) => StudentCatalogEntry.fallback(student.studentId));
+      // ㉕-d D2: 목록을 아직 못 받았으면 id 카드를 만들지 않는다(목록이 비어 있어 보유 학생 전부가 id 카드가 됐다).
+      final fallback = _catalogLoaded
+          ? state.students
+                .where(
+                  (student) =>
+                      !known.contains(studentBaseId(student.studentId)),
+                )
+                .map(
+                  (student) => StudentCatalogEntry.fallback(student.studentId),
+                )
+          : const <StudentCatalogEntry>[];
       _recentCalculations.syncProfile(profile.id);
       setState(() {
         _profile = profile;
@@ -560,7 +578,8 @@ class _StudentPageState extends State<StudentPage> {
         if (_selectedId == null && _catalog.isNotEmpty) {
           _select(_catalog.first.studentId);
         }
-        _message = null;
+        // 목록 실패 글은 목록을 받을 때까지 둔다(계정만 읽혀도 '다시 시도'가 남게).
+        if (_catalogLoaded) _message = null;
       });
       _syncEditors();
       _refreshCalculatorCurrent();
@@ -797,6 +816,10 @@ class _StudentPageState extends State<StudentPage> {
     );
   }
 }
+
+/// ㉕-d D2: 학생 목록 시간 초과 때 학생 탭에 보이는 한 줄(원문은 프로토콜 진단 기록에 남는다).
+const studentCatalogTimeoutMessage =
+    '학생 목록을 시간 안에 받지 못했습니다. 앱이 그림을 준비하는 중이면 끝난 뒤 다시 시도해 주세요.';
 
 class _StatusPane extends StatelessWidget {
   const _StatusPane({required this.message, required this.onRetry});

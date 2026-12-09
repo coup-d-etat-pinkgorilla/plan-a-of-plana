@@ -50,6 +50,14 @@ const scanRevalidateUnchangedText = '재검증 결과가 바뀌지 않았습니�
 const scanSessionExpiredText =
     '계산 엔진이 다시 연결되어 이 스캔 결과는 더 바꿀 수 없습니다. 다시 스캔해 주십시오(검토 대기에 넣은 학생은 검토 대기에서 다시 엽니다)';
 
+/// ㉕-d V4: 스캔 중 계산 엔진 연결이 끊겼을 때의 세션 글. 끊긴 엔진의 세션은 다시 뜬 엔진에 없다(R-25b-UI1). 끝의 영어 표지는
+/// 진단 · 옛 시험이 찾는 말이다.
+const scanBackendLostText =
+    '계산 엔진 연결이 끊겨 이번 스캔은 끝나지 못했습니다. 다시 연결되면 처음부터 다시 스캔해 주십시오 (Backend disconnected)';
+
+/// ㉕-d V4: 위 경우 학생 세션을 끝낼 때 쓰는 끝 코드([scanEndCodeText]).
+const scanBackendLostCode = 'backend_disconnected';
+
 /// 스캔 세션 단계. 이름(`name`)은 스캔 화면 칩과 dock 단계 글자로 그대로 보인다.
 enum ScanSessionStage { idle, starting, running, cancelling, terminal }
 
@@ -289,6 +297,9 @@ class ScanSessionController extends ChangeNotifier {
 
   /// FB-10 `feedback`(field `student_id`)로 관측한 학생(최근 먼저, 같은 학생은 한 번).
   final List<String> _observedStudentIds = [];
+
+  /// ㉕-d V2: 같은 관측의 처음 본 순서(오래된 것 먼저, 같은 학생은 한 번 — 다시 봐도 자리를 옮기지 않는다).
+  final List<String> _visitedStudentIds = [];
   ScannerSession? _lastEndedSession;
   ScanPick _pick = const ScanPick.student(StudentScanMode.full);
   final Map<String, ScanRecentDetail> _recentDetails = {};
@@ -393,6 +404,9 @@ class ScanSessionController extends ChangeNotifier {
   );
   late final List<String> _observedStudentIdsView = UnmodifiableListView(
     _observedStudentIds,
+  );
+  late final List<String> _visitedStudentIdsView = UnmodifiableListView(
+    _visitedStudentIds,
   );
 
   // ---- 읽기 ----
@@ -603,6 +617,9 @@ class ScanSessionController extends ChangeNotifier {
 
   /// 지금 세션에서 관측한 학생 id(최근 먼저, 같은 학생은 한 번 — 진행 화면 `방금 읽은 학생`). 관측값일 뿐이다.
   List<String> get observedStudentIds => _observedStudentIdsView;
+
+  /// ㉕-d V2: 지금 세션에서 관측한 학생 id(처음 본 순서 · 오래된 것 먼저, 같은 학생은 한 번). 진행 창 읽은 목록이 쓴다.
+  List<String> get visitedStudentIds => _visitedStudentIdsView;
 
   /// 지금 세션(또는 연 최근 기록)의 후보. id → 가장 높은 revision.
   Map<String, ScannerCandidate> get candidates => _candidatesView;
@@ -1064,11 +1081,28 @@ class ScanSessionController extends ChangeNotifier {
       if (!connected &&
           (_stage == ScanSessionStage.running ||
               _stage == ScanSessionStage.cancelling)) {
-        _sessionError =
-            'Backend disconnected. Reconnect, then recover the active snapshot.';
+        // ㉕-d V4(UA 12-09 B2): 끊긴 엔진의 세션은 다시 뜬 엔진에 없다(R-25b-UI1 — 스냅숏 · 일시정지가 `session_not_found`).
+        // '다시 연결한 뒤 복구'는 될 수 없으므로 학생 세션은 여기서 실패로 끝낸다(끊김 덮개 · 되풀이 대신 끝 줄과 다시 스캔).
+        // 아이템 큐는 큐 정리 길이 따로라 글만 바꾼다.
+        _sessionError = scanBackendLostText;
+        if (_session?.kind == ScannerKind.student && !itemQueueRunning) {
+          _endLostSession();
+        }
       }
     });
     if (closeCompanion) unawaited(_closeCompanion());
+  }
+
+  /// ㉕-d V4: 끊긴 엔진의 학생 세션을 실패(`backend_disconnected`)로 끝낸다(_update 안에서). 받은 후보 · 진행 수는 그대로 두고
+  /// 최근 스캔에 실패로 남긴다(진행 중으로 남지 않는다).
+  void _endLostSession() {
+    _outcome = 'failed';
+    _terminalError = const {'code': scanBackendLostCode};
+    _inputSection = null;
+    _armingLeaseId = null;
+    _resumeEffect = null;
+    _stage = ScanSessionStage.terminal;
+    _recordRecent();
   }
 
   /// R-25b-UI1: 끊긴 엔진이 들고 있던 세션(지금 · 최근 · 아이템 큐 · 복원)을 만료로 적는다(_update 안에서).
@@ -1260,21 +1294,21 @@ class ScanSessionController extends ChangeNotifier {
             : profile;
       }
     });
-    if (repository == null || current) return;
+    if (repository == null) return;
+    if (current) {
+      // ㉕-d D3: state는 있어도 이름 목록을 놓쳤으면(바쁜 백엔드의 시간 초과) 빈 목록만 다시 읽는다.
+      if (_studentCatalog.isEmpty || _inventoryCatalog.isEmpty) {
+        await _loadNameLists(profile.id, onlyMissing: true);
+      }
+      return;
+    }
     try {
-      final results = await Future.wait<Object>([
-        retryRepositoryBusy(() => repository.loadRepositoryState(profile.id)),
-        _service.listStudents(),
-        _service.listInventoryItems(),
-      ]);
+      final state = await retryRepositoryBusy(
+        () => repository.loadRepositoryState(profile.id),
+      );
       if (_disposed || _profile?.id != profile.id) return;
-      final state = results[0] as RepositoryState;
-      final catalog = results[1] as List<StudentCatalogEntry>;
-      final inventoryCatalog = results[2] as InventoryCatalogResult;
       _update(() {
         _acceptRepositoryState(state);
-        _studentCatalog = {for (final item in catalog) item.studentId: item};
-        _inventoryCatalog = inventoryCatalog.items;
       });
     } catch (error) {
       if (!_disposed && _profile?.id == profile.id) {
@@ -1291,7 +1325,44 @@ class ScanSessionController extends ChangeNotifier {
               : '$previous\n$failure';
         });
       }
+      return;
     }
+    await _loadNameLists(profile.id, onlyMissing: false);
+  }
+
+  /// ㉕-d D3(CF 12-08 21:20): 학생 · 아이템 이름 목록은 프로필 현재값(state)과 따로 읽는다. 예전에는 셋을 한 `Future.wait`로
+  /// 읽어 목록 하나가 시간 초과면 받은 state까지 버려졌다. 목록마다 따로 받고, 못 받은 목록은 가진 값을 그대로 둔다 —
+  /// 같은 계정이 다시 넘어올 때([selectProfile]의 current 길) 빈 목록만 다시 읽는다. [onlyMissing]이면 빈 목록만 읽는다.
+  Future<void> _loadNameLists(
+    String profileId, {
+    required bool onlyMissing,
+  }) async {
+    Future<T?> attempt<T>(Future<T> Function() read) async {
+      try {
+        return await read();
+      } catch (_) {
+        return null;
+      }
+    }
+
+    final students = !onlyMissing || _studentCatalog.isEmpty
+        ? attempt(_service.listStudents)
+        : Future<List<StudentCatalogEntry>?>.value(null);
+    final items = !onlyMissing || _inventoryCatalog.isEmpty
+        ? attempt(_service.listInventoryItems)
+        : Future<InventoryCatalogResult?>.value(null);
+    final catalog = await students;
+    final inventoryCatalog = await items;
+    if (_disposed || _profile?.id != profileId) return;
+    if (catalog == null && inventoryCatalog == null) return;
+    _update(() {
+      if (catalog != null) {
+        _studentCatalog = {for (final item in catalog) item.studentId: item};
+      }
+      if (inventoryCatalog != null) {
+        _inventoryCatalog = inventoryCatalog.items;
+      }
+    });
   }
 
   /// state 응답을 cache·권위 revision·profile 표시에 반영한다(_update 안에서 부른다). 같은 계정의 더 낮은
@@ -2151,6 +2222,9 @@ class ScanSessionController extends ChangeNotifier {
           _observedStudentIds
             ..remove(studentId)
             ..insert(0, studentId);
+          if (!_visitedStudentIds.contains(studentId)) {
+            _visitedStudentIds.add(studentId);
+          }
         }
         break;
       case ScannerEventKind.diagnostic:
@@ -3486,6 +3560,7 @@ class ScanSessionController extends ChangeNotifier {
     _candidates.clear();
     _liveFeedbackStudentId = null;
     _observedStudentIds.clear();
+    _visitedStudentIds.clear();
     _candidateErrors.clear();
     _pruneItemReviewState();
   }

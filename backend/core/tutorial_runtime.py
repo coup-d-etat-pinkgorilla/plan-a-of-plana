@@ -6,7 +6,7 @@ from contextlib import nullcontext
 from threading import RLock
 
 from core.application_protocol_v1 import ApplicationProtocolV1
-from core.protocol_envelope_v1 import is_account_read, is_discovery_read, trusted_request
+from core.protocol_envelope_v1 import is_account_read, is_discovery_read, is_static_read, trusted_request
 from core.repository_store import JsonRepository, RepositoryError
 from core.scanner_protocol_v1 import METHODS as SCANNER_METHODS, ScannerProtocolV1
 from core.tutorial_practice_store import CLEANUP_MESSAGE, METHODS, TutorialPracticeStore
@@ -100,7 +100,10 @@ class TutorialApplicationProtocol:
         request = trusted_request(message)
         if request is None:
             return None
-        barrier = nullcontext() if is_account_read(request) else self._non_account_lock
+        # Gate 25-d B2: the start-loaded catalog reads pass the native-work barrier like account reads; they still
+        # route under self._lock, which a discovery read holds only while it picks its owner.
+        barrier = (nullcontext() if is_account_read(request) or is_static_read(request)
+                   else self._non_account_lock)
         with barrier:
             try:
                 with self._lock:

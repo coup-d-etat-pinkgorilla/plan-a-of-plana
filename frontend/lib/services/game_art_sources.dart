@@ -9,6 +9,7 @@
 //   (자리 표시로) 계속한다.
 import 'dart:async';
 import 'dart:io';
+import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:flutter/foundation.dart';
@@ -17,6 +18,7 @@ import 'package:flutter/painting.dart';
 import '../ui/kit/game_image.dart';
 import 'asset_preparation_service.dart';
 import 'first_migration_notice.dart';
+import 'planning_protocol_client.dart' show BackendDisconnectedException;
 import 'ui_asset_generation.dart';
 
 /// 개발용 사본 폴더 환경 변수(결정 ④ — 배포 실행에는 없다).
@@ -131,6 +133,19 @@ class GameArtController extends ChangeNotifier {
   GeneratedGameArtSource? _generated;
   GameArtSource _source = GameArtScope.fallback;
 
+  /// ㉕-d V3: 시간 초과 · 연결 끊김 뒤 다시 묻는 타이머와 횟수(성공 · 다른 실패면 0).
+  Timer? _retry;
+  int _retries = 0;
+
+  /// ㉕-d V3: 다시 묻는 간격(마지막 값을 되풀이한다).
+  static const retryDelays = [
+    Duration(seconds: 2),
+    Duration(seconds: 5),
+    Duration(seconds: 10),
+    Duration(seconds: 20),
+    Duration(seconds: 30),
+  ];
+
   /// 지금 출처.
   GameArtSource get source => _source;
 
@@ -142,8 +157,11 @@ class GameArtController extends ChangeNotifier {
     final service = preparation;
     final root = userRoot;
     if (service == null || root == null) return;
+    _retry?.cancel();
+    _retry = null;
     final generation = ++_generation;
     GeneratedGameArtSource? next;
+    var transient = false;
     try {
       final status = await service.assetPrepareStatus();
       final images = status.uiImages;
@@ -164,10 +182,26 @@ class GameArtController extends ChangeNotifier {
           }
         }
       }
+    } on TimeoutException {
+      transient = true;
+    } on BackendDisconnectedException {
+      transient = true;
     } catch (_) {
       next = null;
     }
     if (_disposed || generation != _generation) return;
+    if (transient) {
+      // ㉕-d V3(UA 12-09 B1): 시작 때 백엔드가 바빠 status가 10초를 넘으면 예전에는 세대 없이(모두 이름 판) 멈췄고, 준비
+      // 작업이 끝나야(사용자가 '그림 다시 준비'를 눌러야) 다시 읽었다. 지금 건 세대는 그대로 두고 잠시 뒤 다시 묻는다.
+      final delay = retryDelays[math.min(_retries, retryDelays.length - 1)];
+      _retries += 1;
+      _retry = Timer(delay, () {
+        _retry = null;
+        if (!_disposed && generation == _generation) unawaited(refresh());
+      });
+      return;
+    }
+    _retries = 0;
     if (identical(next, _generated)) return;
     _generated = next;
     _rebuild();
@@ -186,6 +220,8 @@ class GameArtController extends ChangeNotifier {
   @override
   void dispose() {
     _disposed = true;
+    _retry?.cancel();
+    _retry = null;
     unawaited(_events?.cancel());
     super.dispose();
   }

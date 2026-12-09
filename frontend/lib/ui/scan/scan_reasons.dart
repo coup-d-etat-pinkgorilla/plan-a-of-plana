@@ -304,6 +304,8 @@ String? scanEndCodeText(String code) => switch (code) {
   'form_unconfirmed' => '다른 옷을 확정하지 못했습니다',
   'invalid_candidate' => '읽은 결과의 꼴이 맞지 않습니다',
   'matcher_failed' => '인식 중 내부 오류가 났습니다',
+  // ㉕-d V4: 스캔 중 계산 엔진이 끊겨 화면이 세션을 끝냈다(백엔드 코드가 아니다).
+  'backend_disconnected' => '계산 엔진 연결이 끊겨 끝나지 못했습니다 — 다시 스캔해 주십시오',
   _ => null,
 };
 

@@ -16,6 +16,27 @@ import 'scenario_service.dart';
 import 'tactical_service.dart';
 import 'tactical_v2_service.dart';
 
+/// ㉕-d V1(UA 12-09 B2): 거절한 이벤트의 모양 — 메서드 · 이벤트 종류 · (후보면) 후보 payload 키 이름만 적는다. 값 · 문구 ·
+/// id는 남기지 않는다(닫힌 이름 꼴이 아니면 `?`). 진단 기록 한 줄에 쓴다.
+String rejectedEventShape(Map<String, dynamic> message) {
+  String name(Object? value) =>
+      value is String && _shapeNamePattern.hasMatch(value) ? value : '?';
+  final parts = [name(message['method'])];
+  final payload = message['payload'];
+  if (payload is Map) {
+    parts.add(name(payload['event_kind']));
+    final candidate = payload['candidate'];
+    final inner = candidate is Map ? candidate['payload'] : null;
+    if (inner is Map) {
+      final keys = [for (final key in inner.keys) name(key)]..sort();
+      parts.add('payload keys ${keys.join(',')}');
+    }
+  }
+  return parts.join(' ');
+}
+
+final _shapeNamePattern = RegExp(r'^[a-z][a-z0-9_.]{0,47}$');
+
 class BackendProtocolException implements Exception {
   BackendProtocolException(this.message);
 
@@ -704,6 +725,11 @@ class PlanningProtocolClient {
         return;
       }
       if (!_validEventEnvelope(decoded)) {
+        // ㉕-d V1: 어느 이벤트를 거절했는지 진단에 남긴다(닫힌 이름 · 키 이름만).
+        _recordLifecycle(
+          'rejected event: ${rejectedEventShape(decoded)}',
+          generation: generation,
+        );
         _fatalProtocolError('Invalid protocol event envelope', generation);
         return;
       }

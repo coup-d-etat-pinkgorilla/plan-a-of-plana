@@ -28,7 +28,7 @@ def load_recipe():
     return recipe
 
 
-def render(game, rows, catalog_sha256, *, checkpoint=lambda: None):
+def render(game, rows, catalog_sha256, *, checkpoint=lambda: None, progress=None):
     resources = resource_dir(game)
     catalog_path = resources / "Catalog/Windows/catalog_Windows.bytes"
     original = catalog_path.read_bytes()
@@ -66,6 +66,8 @@ def render(game, rows, catalog_sha256, *, checkpoint=lambda: None):
                 with BytesIO() as stream:
                     image.save(stream, format="PNG")
                     pictures[stem] = stream.getvalue()
+            if progress is not None:
+                progress(len(pictures))  # gate 25-d B3: portraits read so far
     if pictures.keys() != rows.keys() or original != catalog_path.read_bytes():
         raise ValueError("Incomplete or changing public portrait catalog")
     return pictures

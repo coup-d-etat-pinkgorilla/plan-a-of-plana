@@ -1233,6 +1233,14 @@ class ScannerSessionService:
 
     def _attach_reconciliation(self, item, result, *, independent_review=None):
         from core.student_reconciliation_review import reconciliation, zero_bonus_validation
+        if item.payload.get('student_id') is None:
+            # Gate 25-d V1 (MMC, CM 2026-12-09 09:55): an unidentified student keeps the exact scanner-only payload
+            # {version: 1, student_id: null, values: {}, provenance: {}} (contracts/student-scan-review-v1.md); its
+            # family result is always not_applicable. A full scan put that receipt in as a fifth key, and the app
+            # refused the candidate event and ended the backend at the end of the scan (0.99.2, 242/242).
+            item.payload.pop('reconciliation', None)
+            item.reconciliation_context = None
+            return
         rec = reconciliation(result['reconciliation'])
         # Old pending candidates can carry an applied inverse from before R-32.
         # Recomputed review fields cannot keep their former grade or inferred input.

@@ -236,6 +236,11 @@ def _planning_aliases(catalog: tuple[InventoryCatalogRow, ...]) -> dict[str, str
         if row.profile_id in {"tech_notes", "tactical_bd"} and row.school is not None and row.tier is not None:
             kind = "Note" if row.profile_id == "tech_notes" else "BD"
             aliases[f"{row.school} {kind} T{row.tier}"] = row.resource_key
+    # Gate 25-d U9 (MMC, CM 2026-12-09 00:55): the ninth skill row "<School> Note T5" is the secret note, 비의서
+    # (ExcelDB 9999), one item for every school; v6 drew Note tier 5 as it (gui/viewer_shared.py). Until 0.99.2 the
+    # label stayed unresolved and the growth calculator showed it raw.
+    for school in (*_SCHOOLS, *_PLANNING_ONLY_SCHOOLS):
+        aliases[f"{school} Note T5"] = "Item_Icon_SkillBook_Ultimate"
     # Preserve historical calculation/input labels after localizing display names.
     for display_base, icon_key in _OPARTS:
         for tier in range(4):

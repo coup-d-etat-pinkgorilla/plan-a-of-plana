@@ -92,7 +92,7 @@ def paint(layers, images, background):
         return output.getvalue(),sha256(image.tobytes()).hexdigest()
 
 
-def render(game, recipe, rows, member, checkpoint, index_raw):
+def render(game, recipe, rows, member, checkpoint, index_raw, progress=None):
     import UnityPy
 
     if (rows.keys() != recipe["items"].keys() or not index_raw
@@ -144,8 +144,10 @@ def render(game, recipe, rows, member, checkpoint, index_raw):
         with effect.getchannel("A") as alpha,alpha.point(lambda v:round(v*.35)) as faded:
             effect.putalpha(faded)
         backgrounds = {}
-        for identity,r in recipe["items"].items():
+        for drawn,(identity,r) in enumerate(recipe["items"].items()):
             checkpoint()
+            if progress is not None:
+                progress(drawn)  # gate 25-d B3: portraits drawn before this one
             address = r["background"]
             if address not in backgrounds:
                 source = texture(address)
