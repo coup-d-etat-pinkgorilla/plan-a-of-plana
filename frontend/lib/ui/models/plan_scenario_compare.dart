@@ -25,6 +25,7 @@ import 'plan_scenario_detail.dart' show PlanDetailStageStates;
 import 'plan_scenario_preview.dart';
 import 'planning_growth_rules.dart';
 import 'planning_models.dart';
+import 'resource_label.dart';
 
 /// 활성 계획 열 id(2-pane 비교 화면과 같은 값).
 const planCompareActiveId = 'active-plan';
@@ -519,10 +520,7 @@ class PlanCompareTable {
           PlanScenarioPreviewShortage(
             resourceKey: key,
             itemId: row['item_id']?.toString(),
-            name:
-                row['display_name']?.toString() ??
-                row['item_id']?.toString() ??
-                '알 수 없는 재화',
+            name: wireResourceLabel(row),
             category: category,
             shortage: shortage,
             delta: isBase

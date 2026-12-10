@@ -56,7 +56,7 @@ class SecretNoteU9Tests(unittest.TestCase):
     def test_every_school_t5_is_the_one_secret_note(self):
         schools = {label.rsplit(' ', 2)[0] for sid in student_meta.all_ids() for label in (ninth(sid) or {})}
         self.assertIn('RedWinter', schools)
-        self.assertIn('Odyssey', schools)  # a planning-only school (Kokoro, Kotone) resolves too
+        self.assertIn('Odyssey', schools)  # Odyssey (Kokoro, Kotone), a catalog school since B3, resolves too
         for school in sorted(schools):
             with self.subTest(school=school):
                 row = resolve_planning_resource(f'{school} Note T5')

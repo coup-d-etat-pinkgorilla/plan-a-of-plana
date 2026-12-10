@@ -200,8 +200,14 @@ class DiagonalScrollbarFramePainter extends CustomPainter {
       oldDelegate.frame != frame;
 }
 
-class _FrameClipper extends CustomClipper<Path> {
-  const _FrameClipper(this.frame);
+class _FrameClipper extends DiagonalScrollbarFrameClipper {
+  const _FrameClipper(super.frame);
+}
+
+/// [frame] 모양으로 자르는 clipper(틀 없음이면 상자 전체). 틀을 그리지 않고 포그만 레일 모양으로 자를 때
+/// [DiagonalScrollbar.fogClipper]에 준다(1.0.1 A3 I-G1 — 성장 계산기 재화 목록).
+class DiagonalScrollbarFrameClipper extends CustomClipper<Path> {
+  const DiagonalScrollbarFrameClipper(this.frame);
 
   final DiagonalScrollbarFrame frame;
 
@@ -211,7 +217,8 @@ class _FrameClipper extends CustomClipper<Path> {
       (Path()..addRect(Offset.zero & size));
 
   @override
-  bool shouldReclip(_FrameClipper oldClipper) => oldClipper.frame != frame;
+  bool shouldReclip(DiagonalScrollbarFrameClipper oldClipper) =>
+      oldClipper.frame != frame;
 }
 
 /// 트랙과 썸의 색·두께.

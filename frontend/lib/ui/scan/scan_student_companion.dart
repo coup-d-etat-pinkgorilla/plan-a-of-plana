@@ -174,8 +174,27 @@ List<ScanCompanionFeedRow> scanStudentFeed(ScanSessionController controller) {
       ),
     );
   }
+  // 1.0.1 A4(CF 10:05 · CM 12:00 '미식별 학생 진행 줄'): 알아보지 못한 학생 후보는 `student_id`가 없어 위 두 갈래에 들지 않아
+  // 진행 창에 줄이 없었다. 후보가 온 순서대로 끝에 '알아보지 못한 학생 · 미식별' 줄을 단다. 전체 스캔은 후보가 끝에
+  // 한꺼번에 오므로 이 줄도 그때 생긴다(도는 동안의 방문 알림은 백엔드 몫 — MMC에 물음).
+  for (final candidate in controller.candidates.values) {
+    if (candidate.sessionId == session.id &&
+        candidate.generation == session.generation &&
+        candidate.unidentifiedStudent) {
+      rows.add(
+        _studentFeedRow(
+          candidate,
+          scanStudentFeedUnidentifiedName,
+          ScanCompanionStudentStatus.unidentified,
+        ),
+      );
+    }
+  }
   return rows;
 }
+
+/// 1.0.1 A4: 진행 창의 알아보지 못한 학생 줄 이름.
+const scanStudentFeedUnidentifiedName = '알아보지 못한 학생';
 
 /// ㉕-d V2: 방문 줄 id — 그 학생의 첫 후보 줄도 이 id를 써서 카드가 제자리에서 칩만 단다.
 String _visitFeedRowId(String studentId) => 'visit-$studentId';

@@ -51,9 +51,9 @@ class LegacyEditorSaveTests(unittest.TestCase):
                                            'jp_only': shown['jp_only'] if jp_only is None else jp_only})
 
     def test_a_save_keeps_the_field_the_form_does_not_show(self):
-        before = self.call('metadata.get', {'student_id': 'kokoro'})['result']['metadata']
+        before = self.call('metadata.get', {'student_id': 'anna'})['result']['metadata']  # B1 (1.0.1): kokoro's flag is true now; anna (JP-only) keeps false
         self.assertIs(False, before.get('kr_scan_portrait_available'))
-        reply = self.save('kokoro')
+        reply = self.save('anna')
         self.assertTrue(reply['ok'], reply.get('error'))
         after = reply['result']['metadata']
         self.assertIs(False, after.get('kr_scan_portrait_available'))

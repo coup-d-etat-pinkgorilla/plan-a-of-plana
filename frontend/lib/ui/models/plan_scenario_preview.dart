@@ -17,6 +17,7 @@ import 'package:flutter/foundation.dart';
 import '../../services/scenario_service.dart';
 import 'planning_growth_rules.dart';
 import 'planning_models.dart';
+import 'resource_label.dart';
 
 /// 미리보기 캐시 키(FD-089). 활성 revision은 저장된 활성 계획이 없으면 null이다.
 typedef PlanScenarioPreviewKey = ({
@@ -390,10 +391,7 @@ class PlanScenarioPreview {
         PlanScenarioPreviewShortage(
           resourceKey: key,
           itemId: raw['item_id']?.toString(),
-          name:
-              raw['display_name']?.toString() ??
-              raw['item_id']?.toString() ??
-              '알 수 없는 재화',
+          name: wireResourceLabel(raw),
           category: category,
           shortage: shortageB,
           delta: planScenarioShortageDelta(

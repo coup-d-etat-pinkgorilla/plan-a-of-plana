@@ -72,7 +72,10 @@ enum ScanCompanionStudentStatus {
   changed('바뀜', AppTones.pink),
   unchanged('그대로', AppTones.gray),
   newStudent('새 학생', AppTones.ok),
-  needsReview('확인 필요', AppTones.warn);
+  needsReview('확인 필요', AppTones.warn),
+
+  /// 1.0.1 A4(CF 10:05 '미식별 학생 진행 줄'): 알아보지 못한 학생 후보(검토 보드의 '미식별' 묶음과 같은 갈래).
+  unidentified('미식별', AppTones.gray);
 
   const ScanCompanionStudentStatus(this.label, this.tone);
 

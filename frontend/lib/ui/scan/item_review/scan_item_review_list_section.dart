@@ -43,6 +43,13 @@ class _TileRowItem extends _ListItem {
           : ScanItemReviewMetrics.tileGap);
 }
 
+/// 1.0.1 I-C1(EV K3 · CM 12:00 A4): 적용 단추 옆 기본 안내 — 맞게 읽힌 칸도 대부분 '확인 필요'로 나오므로, 게임 화면과
+/// 같으면 왼쪽 일괄 승인 단추(`읽힌 n줄 모두 승인`)로 한 번에 승인하라고 먼저 말한다. 남긴 칸이 이전 값으로 남는다는 것은
+/// 그대로다. 두 줄(`maxLines: 2`) 안에 들도록 짧게 쓴다(첫 판은 둘째 줄 끝이 잘렸다).
+const scanItemApplyNoteText =
+    "맞게 읽힌 칸도 대부분 '확인 필요'로 나옵니다. 게임 화면과 같으면 왼쪽 단추로 한 번에 승인하고, "
+    '남긴 칸은 이전 값으로 둡니다.';
+
 /// R-30 미관측 줄 높이 · 줄 사이 · 한 줄 글자(접힌 묶음 · 제안 안 함 이유) 높이.
 const _absenceRowHeight = 58.0;
 const _absenceRowGap = 8.0;
@@ -423,7 +430,7 @@ class _ListSection extends StatelessWidget {
                     child: Text(
                       outcome?.text ??
                           notice ??
-                          "확인 필요 칸을 남겨 두고 적용해도 됩니다. 남은 칸은 인벤토리에 이전 값으로 남고 '확인 필요'로 표시됩니다.",
+                          scanItemApplyNoteText,
                       key: const ValueKey('scan-item-apply-note'),
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
@@ -795,7 +802,21 @@ class _FilterButton extends StatelessWidget {
   }
 }
 
-/// 칸 타일(시안 `ItemCellTile` 124×150, 바탕 skewX(−10°)): 아이콘 89×72 · 이름 · 값.
+/// R-B1 판 3(사용자 12-10 아티팩트 통과): 칸 안의 그림 · 이름 · 값은 기울이지 않고, 각자 세로 가운데 높이에서 칸 왼쪽
+/// 변(80°)이 가운데보다 들어간 만큼 옆으로 민다(위는 오른쪽, 아래는 왼쪽 — 그림 +4.4 · 이름 −4.2 · 값 −8.3).
+double _tileSlantShift(double centerY) =>
+    diagonalCutDepth(ScanItemReviewMetrics.tileHeight) *
+    (0.5 - centerY / ScanItemReviewMetrics.tileHeight);
+
+/// 칸 안 세로 가운데: 그림(위 14 + 72/2) · 이름 · 값.
+const _tileIconCenterY = 50.0;
+const _tileNameCenterY = 99.0;
+const _tileValueCenterY = 122.0;
+
+/// 이름 · 값 줄 폭(평행사변형 가로 폭 124 − 26.4 안).
+const _tileTextMaxWidth = 90.0;
+
+/// 칸 타일(시안 `ItemCellTile` 124×150, 바탕 80° 평행사변형 — R-B1 판 3): 아이콘 89×72 · 이름 · 값.
 class _CellTile extends StatelessWidget {
   const _CellTile({
     required this.cell,
@@ -838,30 +859,48 @@ class _CellTile extends StatelessWidget {
           padding: const EdgeInsets.fromLTRB(4, 14, 4, 12),
           child: Column(
             children: [
-              _ItemIcon(
-                cell: cell,
-                size: const Size(
-                  ScanItemReviewMetrics.tileIconWidth,
-                  ScanItemReviewMetrics.tileIconHeight,
+              Transform.translate(
+                offset: Offset(_tileSlantShift(_tileIconCenterY), 0),
+                child: _ItemIcon(
+                  cell: cell,
+                  size: const Size(
+                    ScanItemReviewMetrics.tileIconWidth,
+                    ScanItemReviewMetrics.tileIconHeight,
+                  ),
                 ),
               ),
               const SizedBox(height: 6),
-              Text(
-                cell.name,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: _body(AppType.bodySmallSize, weight: FontWeight.w600),
+              Transform.translate(
+                offset: Offset(_tileSlantShift(_tileNameCenterY), 0),
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(
+                    maxWidth: _tileTextMaxWidth,
+                  ),
+                  child: Text(
+                    cell.name,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: _body(
+                      AppType.bodySmallSize,
+                      weight: FontWeight.w600,
+                    ),
+                  ),
+                ),
               ),
               const SizedBox(height: 4),
-              SizedBox(
-                height: 20,
-                child: Center(
-                  // 좁은 글꼴 폭에서도 칸 밖으로 나가지 않게 줄인다(넓으면 그대로).
-                  child: FittedBox(
-                    fit: BoxFit.scaleDown,
-                    child: KeyedSubtree(
-                      key: ValueKey('scan-item-cell-value-${cell.id}'),
-                      child: _value(),
+              Transform.translate(
+                offset: Offset(_tileSlantShift(_tileValueCenterY), 0),
+                child: SizedBox(
+                  width: _tileTextMaxWidth,
+                  height: 20,
+                  child: Center(
+                    // 좁은 글꼴 폭에서도 칸 밖으로 나가지 않게 줄인다(넓으면 그대로).
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: KeyedSubtree(
+                        key: ValueKey('scan-item-cell-value-${cell.id}'),
+                        child: _value(),
+                      ),
                     ),
                   ),
                 ),
@@ -1088,14 +1127,13 @@ class _TilePainter extends CustomPainter {
   final bool approved;
   final bool hovered;
 
-  /// ㉖ I-B1(사용자 12-10 0.99.3 실기): 칸은 칸 상자 안의 둥근 사각형이다. 전에는 10° 평행사변형이 칸 상자 밖으로(위
-  /// 오른쪽 · 아래 왼쪽) 삐져나와 노란 테두리가 그림 칸과 비껴 보였다.
+  /// R-B1 판 3(사용자 12-10 아티팩트 통과): 칸은 칸 상자(124×150) 안의 80° 평행사변형이다 — 왼쪽 변이 목록 틀 사선과
+  /// 나란히 선다. ㉖의 곧은 둥근 사각형은 위 왼쪽 모서리가 사선 틀 밖으로 약 22 튀어나왔고, 그 전의 10° 평행사변형은
+  /// 칸 상자 밖으로(위 오른쪽 · 아래 왼쪽) 삐져나왔다. 테두리는 모양 안쪽에만 그린다(path로 잘라 두께 두 배 stroke).
   static const double _radius = 8;
 
-  RRect _shape(Size size, double inset) => RRect.fromRectAndRadius(
-    (Offset.zero & size).deflate(inset),
-    Radius.circular(math.max(0, _radius - inset)),
-  );
+  static Path _shape(Size size) =>
+      diagonalRowPath(size, DiagonalRowVariant.row, radius: _radius);
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -1104,7 +1142,8 @@ class _TilePainter extends CustomPainter {
         : hovered
         ? const Color.fromRGBO(30, 45, 62, 0.75)
         : _tileFill;
-    canvas.drawRRect(_shape(size, 0), Paint()..color = fill);
+    final shape = _shape(size);
+    canvas.drawPath(shape, Paint()..color = fill);
     final (Color? color, double width) = selected
         ? (AppColors.accent, 2.0)
         : review
@@ -1114,13 +1153,17 @@ class _TilePainter extends CustomPainter {
           )
         : (null, 0.0);
     if (color == null) return;
-    canvas.drawRRect(
-      _shape(size, width / 2),
-      Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = width
-        ..color = color,
-    );
+    canvas
+      ..save()
+      ..clipPath(shape)
+      ..drawPath(
+        shape,
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = width * 2
+          ..color = color,
+      )
+      ..restore();
   }
 
   @override

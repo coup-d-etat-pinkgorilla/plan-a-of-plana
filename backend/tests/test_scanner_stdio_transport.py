@@ -94,7 +94,7 @@ class ScannerStdioTransportTests(VersionedCatalogCase, unittest.TestCase):
         responses = [json.loads(line) for line in stdout.splitlines()]
         self.assertEqual(["assets", "targets"], [item["id"] for item in responses])
         self.assertTrue(responses[0]["payload"]["ready"])
-        self.assertEqual(3380, responses[0]["payload"]["asset_count"])  # ⑱ 2: + Erika's eleph detail template (student_elephs 264 -> 265)
+        self.assertEqual(3382, responses[0]["payload"]["asset_count"])  # ⑱ 2: + Erika's eleph detail template (student_elephs 264 -> 265); B1 (1.0.1): + kokoro, kotone scan portraits (student-template 272 -> 274)
         self.assertIsInstance(responses[1]["payload"]["targets"], list)
 
 

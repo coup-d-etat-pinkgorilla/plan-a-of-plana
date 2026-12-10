@@ -1,5 +1,5 @@
 {
-  "source": "Steam BlueArchive ExcelDB.db (ItemDBSchema 2159 rows, EquipmentDBSchema 200 rows), decoded 2026-09-27",
+  "source": "Steam BlueArchive ExcelDB.db (ItemDBSchema 2159 rows, EquipmentDBSchema 200 rows), decoded 2026-09-27; + 8 Odyssey rows (ids 3120-3123, 4120-4123) from JP 1.75.0 ItemExcel and LocalizeEtcExcel (MMC 2026-12-10, B3)",
   "rarity_enum": {
     "0": "N",
     "1": "R",
@@ -1438,6 +1438,42 @@
       "name_jp": "最上級戦術教育BD\n（SRT）",
       "icon_path": "UIs/01_Common/03_NonEquipment/Item_Icon_Material_ExSkill_Wildhunt_3"
     },
+    "Item_Icon_Material_ExSkill_Odyssey_0": {
+      "id": 3120,
+      "rarity": "N",
+      "category": "Material",
+      "quality": 1,
+      "name_kr": "기초 전술 교육 BD\n(오디세이아)",
+      "name_jp": "初級戦術教育BD\n（オデュッセイア）",
+      "icon_path": "UIs/01_Common/03_NonEquipment/Item_Icon_Material_ExSkill_Odyssey_0"
+    },
+    "Item_Icon_Material_ExSkill_Odyssey_1": {
+      "id": 3121,
+      "rarity": "R",
+      "category": "Material",
+      "quality": 2,
+      "name_kr": "일반 전술 교육 BD\n(오디세이아)",
+      "name_jp": "中級戦術教育BD\n（オデュッセイア）",
+      "icon_path": "UIs/01_Common/03_NonEquipment/Item_Icon_Material_ExSkill_Odyssey_1"
+    },
+    "Item_Icon_Material_ExSkill_Odyssey_2": {
+      "id": 3122,
+      "rarity": "SR",
+      "category": "Material",
+      "quality": 3,
+      "name_kr": "상급 전술 교육 BD\n(오디세이아)",
+      "name_jp": "上級戦術教育BD\n（オデュッセイア）",
+      "icon_path": "UIs/01_Common/03_NonEquipment/Item_Icon_Material_ExSkill_Odyssey_2"
+    },
+    "Item_Icon_Material_ExSkill_Odyssey_3": {
+      "id": 3123,
+      "rarity": "SSR",
+      "category": "Material",
+      "quality": 4,
+      "name_kr": "최상급 전술 교육 BD\n(오디세이아)",
+      "name_jp": "最上級戦術教育BD\n（オデュッセイア）",
+      "icon_path": "UIs/01_Common/03_NonEquipment/Item_Icon_Material_ExSkill_Odyssey_3"
+    },
     "Item_Icon_SkillBook_Hyakkiyako_0": {
       "id": 4000,
       "rarity": "N",
@@ -1833,6 +1869,42 @@
       "name_kr": "최상급 기술 노트\n(와일드헌트)",
       "name_jp": "最上級技術ノート\n（SRT）",
       "icon_path": "UIs/01_Common/03_NonEquipment/Item_Icon_SkillBook_Wildhunt_3"
+    },
+    "Item_Icon_SkillBook_Odyssey_0": {
+      "id": 4120,
+      "rarity": "N",
+      "category": "Material",
+      "quality": 1,
+      "name_kr": "기초 기술 노트\n(오디세이아)",
+      "name_jp": "初級技術ノート\n（オデュッセイア）",
+      "icon_path": "UIs/01_Common/03_NonEquipment/Item_Icon_SkillBook_Odyssey_0"
+    },
+    "Item_Icon_SkillBook_Odyssey_1": {
+      "id": 4121,
+      "rarity": "R",
+      "category": "Material",
+      "quality": 2,
+      "name_kr": "일반 기술 노트\n(오디세이아)",
+      "name_jp": "中級技術ノート\n（オデュッセイア）",
+      "icon_path": "UIs/01_Common/03_NonEquipment/Item_Icon_SkillBook_Odyssey_1"
+    },
+    "Item_Icon_SkillBook_Odyssey_2": {
+      "id": 4122,
+      "rarity": "SR",
+      "category": "Material",
+      "quality": 3,
+      "name_kr": "상급 기술 노트\n(오디세이아)",
+      "name_jp": "上級技術ノート\n（オデュッセイア）",
+      "icon_path": "UIs/01_Common/03_NonEquipment/Item_Icon_SkillBook_Odyssey_2"
+    },
+    "Item_Icon_SkillBook_Odyssey_3": {
+      "id": 4123,
+      "rarity": "SSR",
+      "category": "Material",
+      "quality": 4,
+      "name_kr": "최상급 기술 노트\n(오디세이아)",
+      "name_jp": "最上級技術ノート\n（オデュッセイア）",
+      "icon_path": "UIs/01_Common/03_NonEquipment/Item_Icon_SkillBook_Odyssey_3"
     },
     "Item_Icon_Favor_0": {
       "id": 5000,

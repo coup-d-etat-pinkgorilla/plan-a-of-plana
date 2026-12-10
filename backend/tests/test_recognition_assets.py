@@ -39,7 +39,7 @@ class RecognitionAssetTests(VersionedCatalogCase, unittest.TestCase):
         catalog = RecognitionAssetCatalog(self.asset_dir, game_finder=lambda: self.game_dir)
         status = catalog.verify()
         self.assertTrue(status["ready"])
-        self.assertEqual(272, len(catalog.assets("student", "student-template")))
+        self.assertEqual(274, len(catalog.assets("student", "student-template")))  # B1 (1.0.1): + kokoro, kotone scan portraits
         self.assertEqual(497, len(catalog.assets("inventory", "inventory-template")))
         self.assertEqual(10, len(catalog.assets("inventory", "inventory-count-template")))
         self.assertEqual(17, len(catalog.assets("student", "student-basic-skill-template")))
@@ -70,7 +70,7 @@ class RecognitionAssetTests(VersionedCatalogCase, unittest.TestCase):
         self.assertEqual(["reference"], [r.identity for r in catalog.assets("student", "student-weapon-basic-star-template")])
         rejected_stars = catalog.assets("student", "student-weapon-menu-star-rejection")
         self.assertEqual(["5"], [asset.identity for asset in rejected_stars])
-        self.assertEqual(3380, status["asset_count"])  # ⑱ 2: + Erika's eleph detail template (student_elephs 264 -> 265)
+        self.assertEqual(3382, status["asset_count"])  # ⑱ 2: + Erika's eleph detail template (student_elephs 264 -> 265); B1 (1.0.1): + kokoro, kotone scan portraits (student-template 272 -> 274)
         self.assertEqual(
             "generated:static-00-idle-zero-v1",
             next(

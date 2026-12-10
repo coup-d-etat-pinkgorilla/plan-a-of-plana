@@ -92,6 +92,10 @@ class RelationshipReviewRecoveryTests(unittest.TestCase):
     def test_real_mika_normal_and_restored_review_revalidate_approve_apply(self):
         for restore in (False, True):
             with self.subTest(restore=restore):
+                # Q-P15 (MMC 12-10): each pass on its own profile. The first pass confirms these same Mika values, and
+                # a saved row that would apply nothing is not reopened.
+                self.pid = self.repo.create_profile(f'Synthetic R7 R5 {restore}', f'fixture-{restore}')['profile'][
+                    'profile_id']
                 s, item = self.start()
                 self.assertEqual('dependency_missing', self.stat(item)['status'])
                 if restore:

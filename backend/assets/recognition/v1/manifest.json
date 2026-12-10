@@ -8331,12 +8331,32 @@
       "student_id": "ibuki_swimsuit"
     },
     {
+      "path": "templates/generated/student_static/v1/images/kokoro.png",
+      "scan_kind": "student",
+      "purpose": "student-template",
+      "required": true,
+      "bytes": 84780,
+      "sha256": "504b4e48d41e476647d69b0dfa023c0ef34125998e2dc4a06246a0b3b08eb156",
+      "source_path": "generated:static-00-idle-zero-v1",
+      "student_id": "kokoro"
+    },
+    {
+      "path": "templates/generated/student_static/v1/images/kotone.png",
+      "scan_kind": "student",
+      "purpose": "student-template",
+      "required": true,
+      "bytes": 87902,
+      "sha256": "03c037b2ca7a01f7efc5d3469bf87d6261a2c4c09b256a0ab05f465e6eae8466",
+      "source_path": "generated:static-00-idle-zero-v1",
+      "student_id": "kotone"
+    },
+    {
       "path": "templates/generated/student_static/v1/manifest.json",
       "scan_kind": "student",
       "purpose": "student-static-pack-index",
       "required": true,
-      "bytes": 88102,
-      "sha256": "8019ffca69a9f9e096b8359987cb5104852aa99e6b9a024765482690d3cb3a46",
+      "bytes": 88724,
+      "sha256": "1423b05546ecf0efecad304acb30923fc585272f91cbfdcc3c68308cbe5fa49c",
       "source_path": "generated:static-00-idle-zero-v1"
     },
     {
@@ -8345,7 +8365,7 @@
       "purpose": "student-static-pack-index",
       "required": true,
       "bytes": 65,
-      "sha256": "ae2947c67ae8ecee21b49b5b12bcc23e91c89b657bcbd2c16af7bee52f432095",
+      "sha256": "edafdc2eb1859b2d7ee737bc9e3e7ca6e9b79c6b497ee964d8e7a73d03ddca96",
       "source_path": "generated:static-00-idle-zero-v1"
     },
     {

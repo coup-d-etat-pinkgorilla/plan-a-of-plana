@@ -110,7 +110,8 @@ bool firstRunUiImagesOnlyStale({
 const firstRunTitle = '첫 실행 준비';
 const firstRunInfoText =
     '플래너를 처음 열 때 한 번만 나옵니다. 언제든 건너뛸 수 있고, 설정에서 다시 열 수 있습니다.';
-const firstRunUpdateTitle = '게임이 업데이트되어 이미지를 다시 준비합니다';
+// 1.0.1(MMC 14:54 R2): 플래너 업데이트(인식 그림 PIN · 레시피 · rarity)도 같은 다시 준비를 부른다 — 1.0.1이 그 첫 판이다.
+const firstRunUpdateTitle = '게임이나 플래너가 업데이트되어 이미지를 다시 준비합니다';
 const firstRunUpdateInfoText =
     '바뀐 그림만 다시 만듭니다. 기다리는 동안 다른 탭은 열리지 않지만 건너뛸 수 있습니다.';
 const firstRunSkipNote = '설정에서 다시 열 수 있습니다';

@@ -52,9 +52,9 @@ class InventoryCatalogRow:
 _SCHOOLS = (
     "Hyakkiyako", "RedWinter", "Trinity", "Gehenna", "Abydos",
     "Millennium", "Arius", "Shanhaijing", "Valkyrie", "Highlander",
-    "Wildhunt",
+    "Wildhunt", "Odyssey",
 )
-_SCHOOL_NAMES_KR = {'Hyakkiyako': '백귀야행', 'RedWinter': '붉은겨울', 'Trinity': '트리니티', 'Gehenna': '게헨나', 'Abydos': '아비도스', 'Millennium': '밀레니엄', 'Arius': '아리우스', 'Shanhaijing': '산해경', 'Valkyrie': '발키리', 'Highlander': '하이랜더', 'Wildhunt': '와일드헌트'}
+_SCHOOL_NAMES_KR = {'Hyakkiyako': '백귀야행', 'RedWinter': '붉은겨울', 'Trinity': '트리니티', 'Gehenna': '게헨나', 'Abydos': '아비도스', 'Millennium': '밀레니엄', 'Arius': '아리우스', 'Shanhaijing': '산해경', 'Valkyrie': '발키리', 'Highlander': '하이랜더', 'Wildhunt': '와일드헌트', 'Odyssey': '오디세이아'}
 _MATERIAL_TIER_NAMES_KR = ('초급', '일반', '상급', '최상급')
 @lru_cache(maxsize=1)
 def _material_names_ko() -> dict[str, str]:
@@ -281,10 +281,10 @@ def _planning_only_rows(
     return rows
 
 
-# MMC 12-08 (U1): the Odyssey school (code 17; Kokoro and Kotone, KR release 2026-12-08) has no inventory scan rows
-# yet. Its notes and BDs resolve for planning only, like the ㉕ JP-only elephs: not catalog rows (payload, revision
-# and scan order stay), owned quantity unknown.
-_PLANNING_ONLY_SCHOOLS = {"Odyssey": "오디세이아"}
+# MMC 12-08 (U1), 12-10 (B3): a school listed here has notes and BDs that resolve for planning only, like the ㉕
+# JP-only elephs: not catalog rows (payload, revision and scan order stay), owned quantity unknown. Empty since B3:
+# Odyssey (code 17; Kokoro, Kotone) is a catalog school after Wildhunt (rows 44-47, 비의서 48; ExcelDB 3120, 4120).
+_PLANNING_ONLY_SCHOOLS: dict[str, str] = {}
 
 
 def _planning_only_school_rows() -> dict[str, InventoryCatalogRow]:

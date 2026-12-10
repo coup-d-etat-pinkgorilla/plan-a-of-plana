@@ -17,7 +17,7 @@
       530
     ]
   ],
-  "catalog_sha256": "03b9462fc89e7e33ff79caa0c83558eaf795db82c0656c75306142894dc22822",
+  "catalog_sha256": "493b14adad60d018c1ee6197df7d0d7cae001109856fdfcfcf8f0f75d5772b3a",
   "entries": [
     {
       "bytes": 79220,
@@ -2194,10 +2194,26 @@
       "sha256": "a92e959705c7b0dcae333ef55829c35d5f91c40f4946532a676ac96eef7165cd",
       "source_receipt_sha256": "c0f45ea5ec23e0c9f8f253bbdbc1a0fcb5452145d9b37c1048fd91558c0c4e6a",
       "student_ref": "ibuki_swimsuit"
+    },
+    {
+      "bytes": 84780,
+      "identity": "kokoro",
+      "path": "images/kokoro.png",
+      "sha256": "504b4e48d41e476647d69b0dfa023c0ef34125998e2dc4a06246a0b3b08eb156",
+      "source_receipt_sha256": "8dbe5d54b586c779897c7c7fe4fbcf9f264eaa15160ba9bb81d37260d763f69e",
+      "student_ref": "kokoro"
+    },
+    {
+      "bytes": 87902,
+      "identity": "kotone",
+      "path": "images/kotone.png",
+      "sha256": "03c037b2ca7a01f7efc5d3469bf87d6261a2c4c09b256a0ab05f465e6eae8466",
+      "source_receipt_sha256": "8dbe5d54b586c779897c7c7fe4fbcf9f264eaa15160ba9bb81d37260d763f69e",
+      "student_ref": "kotone"
     }
   ],
   "format": "ba-student-static-portraits",
-  "metadata_sha256": "7b08f2815205d73f8b9f919f4d2954fd1fa4d91f707d74e6431505871debd710",
+  "metadata_sha256": "445b1570d07b721175565cb9c2eb10651d801f4dbd3e7aa32a974c59955c04b0",
   "recipe": "static-00-idle-zero-v1",
   "roi_size": [
     323,

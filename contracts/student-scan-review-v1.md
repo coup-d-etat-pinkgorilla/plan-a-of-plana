@@ -17,6 +17,13 @@ approval, training, current-state application or a scan-history entry. Response:
 `disposition: "pending_review"`. Profile revision advances atomically. Existing
 revision-conflict and idempotency protections apply. Use a distinct idempotency
 key for each candidate/action; retry the identical request after a write error.
+A profile keeps one pending row per student (Q-P15). Saving one replaces the saved
+rows of that student (rows keep no time, so the last saved reading stands) and
+drops saved rows that would apply nothing, every value they carry being already
+the student's confirmed value, and unidentified rows an earlier build saved (no
+values, never applicable); the saved row itself is kept as sent. Committing any
+scan candidate of a student drops that student's pending rows, the rows that then
+apply nothing and unidentified rows, in the same current/history transaction.
 
 The UI applies normal students individually and defers unapproved review rows.
 It must continue past a review row and report separate applied/pending/failed
@@ -92,7 +99,10 @@ repository `revision`, `session`, and a normal `snapshot`. The session is a new
 completed capture-free student session. Its candidates retain IDs, revisions,
 payload/evidence/audit, require review and are unapproved. They can be edited,
 explicitly approved and committed through existing methods. Committing that
-candidate removes its pending row in the **same** current/history transaction.
+candidate removes its pending row in the **same** current/history transaction,
+with the other rows Q-P15 drops (above). The session reopens only the last row of
+each student that would still apply something; reading writes nothing, so rows an
+earlier build saved stay stored until the next save or commit drops them.
 No account names, full frames or specimen/training images are persisted here.
 
 An unidentified student has the exact scanner-only payload

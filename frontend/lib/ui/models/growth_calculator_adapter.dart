@@ -25,6 +25,7 @@ import '../../services/repository_service.dart';
 import 'growth_calculator_state.dart';
 import 'planning_models.dart';
 import 'repository_plan_snapshot.dart';
+import 'resource_label.dart';
 
 /// 목표를 바꾼 뒤 다시 계산할 때까지 기다리는 시간.
 const growthCalculatorDebounce = Duration(milliseconds: 250);
@@ -370,7 +371,11 @@ class GrowthCalculatorResourceRow {
     return GrowthCalculatorResourceRow(
       resourceKey: resourceKey,
       itemId: itemId as String?,
-      displayName: displayName,
+      displayName: resourceLabel(
+        category: category,
+        resourceKey: resourceKey,
+        displayName: displayName,
+      ),
       category: category,
       amount: amount,
       holding: holding,

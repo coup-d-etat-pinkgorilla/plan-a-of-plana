@@ -1724,6 +1724,10 @@ class ScannerSessionService:
             if self._active is not None and self._active.terminal is None:
                 raise ScannerError('scanner_busy', 'another scanner session is active')
             saved = self._repository.get_student_scan_review(profile_id)
+            from core.student_scan_review import open_rows
+            # Q-P15 (MMC 12-10, CM 10:50): only the last row of each student that would still apply something reopens.
+            # The read writes nothing: rows earlier builds saved stay stored until the next save or apply drops them.
+            rows = open_rows(saved['candidates'], self._repository.get_state(profile_id)['students'])
             self._generation += 1
             session = _Session(self._id_factory(), self._generation, 'student',
                                {'target_id': 'pending-review'}, profile_id)
@@ -1732,7 +1736,7 @@ class ScannerSessionService:
             session.terminal = 'completed'
             session.restored_review = True
             session.control.finish('completed')
-            for row in saved['candidates']:
+            for row in rows:
                 if (row.get('payload') or {}).get('student_id') is None:
                     # Gate 26 W1 (MMC, CM 2026-12-10 00:40): an unidentified row holds no values and cannot be
                     # approved, and only its commit (or deleting the profile) removes a pending row, so reopening

@@ -50,6 +50,7 @@ import '../inventory/inventory_history.dart'
 import '../inventory/inventory_view_model.dart';
 import '../kit/ba_chip.dart';
 import '../kit/diagonal_row.dart';
+import '../kit/item_background_rule.dart';
 import '../kit/item_icon_tile.dart';
 import '../kit/portrait_strip.dart';
 import '../kit/section_frame.dart';
@@ -631,6 +632,8 @@ Widget _resourceIcon(InventoryItemView view, Size size) {
   final name = view.item.displayName;
   return ItemIconTile(
     iconAsset: icon,
+    // 1.0.1 A2 V6′: 인벤토리와 같은 등급 배경.
+    background: itemBackgroundFor(view.item.itemId),
     size: size,
     label: icon == null ? name.substring(0, math.min(4, name.length)) : null,
     semanticLabel: name,

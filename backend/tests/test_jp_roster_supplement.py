@@ -25,7 +25,7 @@ class JpRosterSupplementTests(TestCase):
                 self.assertNotIn(sid, student_meta.JP_ONLY_STUDENT_IDS)
             else:
                 self.assertIn(sid, student_meta.JP_ONLY_STUDENT_IDS)
-            self.assertNotIn(sid, scan)
+            self.assertEqual(cid in kr_released, sid in scan)  # B1 (1.0.1): the KR-released kokoro and kotone have scan portraits
         self.assertNotIn(10155, [character_id(sid) for sid in student_meta.all_ids()])
 
     def test_display_generation_tracks_install_corruption_and_removal(self):

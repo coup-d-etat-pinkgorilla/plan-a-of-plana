@@ -161,8 +161,9 @@ class X2ScanPersistenceTests(unittest.TestCase):
         self.assertEqual(1,len(self.repo.get_student_scan_review(self.pid)['candidates']))
 
     def test_full_review_queue_returns_reason_without_losing_saved_or_new_candidates(self):
+        # A5 (MMC 12-10): the fillers are distinct unconfirmed students, which no rule drops before the 1000-row cap.
         rows=[{'candidate_id':f'pending-{i}','revision':1,
-               'payload':{'version':1,'student_id':None,'values':{},'provenance':{}},
+               'payload':{'version':1,'student_id':f'synthetic_filler_{i}','values':{},'provenance':{}},
                'evidence':[],'audit':[]} for i in range(1000)]
         self.repo._catalog_mutation(self.pid,0,'seed-full-review','synthetic-test-queue',
             lambda _c,p:p.update(student_scan_review={'version':1,'candidates':rows}))

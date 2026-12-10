@@ -38,6 +38,11 @@ import 'app_service.dart';
 import 'planning_protocol_client.dart';
 
 const assetPrepareStatusMethod = 'assets.prepare.status';
+
+/// 1.0.1 A4 '1-30 기한'(I-T1 진단 요청 1-30 · MMC 02:07 · 03:20): `assets.prepare.status`는 설치본 발견 읽기라 느린 PC의
+/// 첫 호출이 약 10초 걸려 기본 기한(10초)에 걸렸다. 읽기만 하는 요청이므로 기한을 30초로 둔다(부르는 세 갈래 — 그림 출처 ·
+/// 준비 컨트롤러 · 프라나 자동 — 의 스스로 다시 시도는 그대로).
+const assetPrepareStatusTimeout = Duration(seconds: 30);
 const assetPrepareGameDirSetMethod = 'assets.prepare.game_dir.set';
 const assetPrepareStartMethod = 'assets.prepare.start';
 const assetPrepareCancelMethod = 'assets.prepare.cancel';
@@ -2043,11 +2048,15 @@ class AssetPreparationProtocolClient
     _filter.add(AssetPrepareEvent.fromWire(envelope['payload']));
   }
 
-  Future<Object> _send(String method, Map<String, dynamic> payload) async {
+  Future<Object> _send(
+    String method,
+    Map<String, dynamic> payload, {
+    Duration? timeout,
+  }) async {
     validateAssetPrepareRequestPayload(method, payload);
     return parseAssetPrepareSuccessPayload(
       method,
-      await _client.send(method, payload),
+      await _client.send(method, payload, timeout: timeout),
     );
   }
 
@@ -2063,7 +2072,12 @@ class AssetPreparationProtocolClient
 
   @override
   Future<AssetPrepareStatus> assetPrepareStatus() async =>
-      await _send(assetPrepareStatusMethod, const {}) as AssetPrepareStatus;
+      await _send(
+            assetPrepareStatusMethod,
+            const {},
+            timeout: assetPrepareStatusTimeout,
+          )
+          as AssetPrepareStatus;
 
   @override
   Future<AssetPrepareStatus> setAssetGameDir(String? path) async =>

@@ -318,6 +318,13 @@ class ReadModel:
 
     def overview(self, params):
         groups = self.overview_groups()
+        report = self.base.completeness()
+        if report:
+            # V7: the students group shows tools.student_completeness, computed for this read (not a check run). Its
+            # items, which acknowledge and the release dry run read through overview_groups(), stay as they were.
+            group = next(group for group in groups if group['id'] == 'students')
+            group['kpis'], coverage, group['top_issue'] = a.completeness_overview(report)
+            group['coverage'].append(coverage)
         return self.page(dict(groups=groups, runs=self.check_runs(), base_release=None, checked_at=None,
                               duration_ms=None, acknowledged=self.applied_acknowledged(groups)),
                          ['check_history_unavailable'])

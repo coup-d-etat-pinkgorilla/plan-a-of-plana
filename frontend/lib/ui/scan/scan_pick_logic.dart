@@ -391,11 +391,17 @@ String scanRecentTitle(
 }
 
 /// 최근 스캔 행 칩. [pending]은 아직 적용 · 폐기하지 않은 후보, [applied]는 그중 하나라도 적용했는가(스캔 화면 · 다른 탭).
-/// 끝났고 남은 후보가 없으면 적용한 것이 있을 때 `확정`, 모두 폐기했으면 `폐기`, 읽은 결과가 없으면 `결과 없음`.
+/// 끝났고 남은 후보가 없으면 적용한 것이 있을 때 `확정`, 검토 대기에만 남았으면 `대기 n`, 알아보지 못한 학생만 남았으면
+/// `미식별 n`, 모두 폐기했으면 `폐기`, 읽은 결과가 없으면 `결과 없음`.
+///
+/// 1.0.1 A4(CM 12-10 10:50 · 12:00): [pending]에는 검토 보드가 '할 일'로 세지 않는 후보 — 알아보지 못한 학생([waiting]이 아닌
+/// [unidentified])과 검토 대기에 저장한 후보([waiting]) — 를 넣지 않는다. 그래서 검토 마침 뒤에 `확인 n`이 남지 않는다.
 (String, AppTone) scanRecentChip(
   ScannerRecentSummary item,
   List<ScannerCandidate> pending, {
   bool applied = false,
+  int waiting = 0,
+  int unidentified = 0,
 }) {
   switch (item.outcome) {
     case 'failed':
@@ -409,7 +415,10 @@ String scanRecentTitle(
             ? ('확인 ${pending.length}', AppTones.warn)
             : ('검토 ${pending.length}', AppTones.pink);
       }
+      // EV 14:09: 대기는 사용자가 미룬 할 일이라 적용한 것과 함께 남아도 `대기 n`이 먼저다.
+      if (waiting > 0) return ('대기 $waiting', AppTones.warn);
       if (applied) return ('확정', AppTones.ok);
+      if (unidentified > 0) return ('미식별 $unidentified', AppTones.gray);
       return item.candidateCount > 0
           ? ('폐기', AppTones.gray)
           : ('결과 없음', AppTones.gray);

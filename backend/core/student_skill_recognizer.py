@@ -124,6 +124,16 @@ class StudentSkillRecognizer:
                     result[field] = Observation(None,1,"skipped","skill_star_gate",f"student_star={star.value};unlock={minimum}")
         unresolved = tuple(f for f in SKILL_REGIONS if f not in result or
                           (not result[f].confirmed and result[f].status != "skipped" and result[f].source != "panel_value_conflict"))
+        if menu is not None and lock_checks and not unresolved:
+            # W3 (MMC 12-10): the basic sheet has no locked tile, so a locked passive/sub skill reads as a
+            # confirmed Lv.1 there. A certain star already decides the lock (SKILL_UNLOCKS); do not open the
+            # skill panel only to confirm it. When another field opens the panel anyway, the lock check below
+            # still reads the locked tile.
+            for f in lock_checks:
+                result[f] = Observation(None, star.confidence, "skipped", "skill_star_gate",
+                                        f"student_star={star.value};unlock={SKILL_UNLOCKS[f]};"
+                                        "basic_level=1;menu=not_opened")
+            lock_checks = set()
         if menu is not None and (unresolved or lock_checks):
             fields = tuple(f for f in SKILL_REGIONS if f in unresolved or f in lock_checks)
             def read(frame):

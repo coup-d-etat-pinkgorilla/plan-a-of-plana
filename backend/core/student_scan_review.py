@@ -64,6 +64,46 @@ def pending_from_wire(value):
     return result
 
 
+def applies_nothing(row, confirmed):
+    """Q-P15 (MMC 12-10, CM 10:50): applying this pending row would leave the confirmed record as it is.
+
+    Applying lays the row's values over the saved record (AW-64), so that is the case when every value the row carries
+    is already the student's confirmed value. An unidentified row, or a row of a student not confirmed yet, applies
+    something.
+    """
+    student_id = row['payload'].get('student_id')
+    saved = confirmed.get(student_id) if student_id is not None else None
+    if saved is None:
+        return False
+    current = saved.get('values') or {}
+    return all(key in current and current[key] == value for key, value in row['payload']['values'].items())
+
+
+def open_rows(rows, students):
+    """Q-P15: the saved rows a restored review reopens - the last row of each student (rows keep no time, so the order
+    of saving decides), unless it would apply nothing. Builds before 1.0.1 saved more; reading them writes nothing."""
+    confirmed = {row['student_id']: row for row in students}
+    last = {row['payload']['student_id']: row['candidate_id'] for row in rows}
+    return [row for row in rows if row['payload']['student_id'] is None
+            or (last[row['payload']['student_id']] == row['candidate_id'] and not applies_nothing(row, confirmed))]
+
+
+def prune(profile, applied_student_ids=()):
+    """Q-P15: after an applied scan, drop the saved rows of the students it applied (older readings), the rows that
+    now apply nothing and unidentified rows (A5: only builds before 1.0.0 saved them; they carry no values)."""
+    if 'student_scan_review' not in profile:
+        return
+    pending = pending_from_wire(profile['student_scan_review'])
+    confirmed = {row['student_id']: row for row in profile.get('students', [])}
+    applied = set(applied_student_ids)
+    pending['candidates'] = [row for row in pending['candidates'] if row['payload']['student_id'] is not None
+                             and row['payload']['student_id'] not in applied and not applies_nothing(row, confirmed)]
+    if pending['candidates']:
+        profile['student_scan_review'] = pending
+    else:
+        profile.pop('student_scan_review', None)
+
+
 def save_pending(repository, profile_id, candidate, expected_revision, idempotency_key):
     from core.repository_store import RepositoryError
     try:
@@ -75,7 +115,15 @@ def save_pending(repository, profile_id, candidate, expected_revision, idempoten
         old = next((r for r in pending['candidates'] if r['candidate_id'] == row['candidate_id']), None)
         if old is not None and old['revision'] > row['revision']:
             raise RepositoryError('candidate_revision_conflict', 'a newer pending student review is already saved')
-        pending['candidates'] = [r for r in pending['candidates'] if r['candidate_id'] != row['candidate_id']] + [row]
+        # Q-P15 (MMC 12-10, CM 10:50 and 12:00 A5): one row per student. This newer reading replaces the saved rows of
+        # its student (a row per scan piled up); saved rows that would apply nothing and unidentified rows an earlier
+        # build saved go. The row itself is kept as sent.
+        student_id = row['payload']['student_id']
+        confirmed = {r['student_id']: r for r in profile.get('students', [])}
+        pending['candidates'] = [r for r in pending['candidates'] if r['candidate_id'] != row['candidate_id']
+                                 and r['payload']['student_id'] is not None
+                                 and r['payload']['student_id'] != student_id
+                                 and not applies_nothing(r, confirmed)] + [row]
         try:
             profile['student_scan_review'] = pending_from_wire(pending)
         except ValueError as exc:

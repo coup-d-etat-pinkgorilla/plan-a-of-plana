@@ -29,10 +29,13 @@ import '../kit/ba_chip.dart';
 import '../kit/buttons.dart';
 import '../kit/diagonal_row.dart';
 import '../kit/diagonal_scroll_viewport.dart';
+import '../kit/diagonal_scrollbar.dart'
+    show DiagonalScrollbarFrame, DiagonalScrollbarFrameClipper;
 import '../kit/focus_ring.dart';
 import '../kit/game_assets.dart';
 import '../kit/hatch.dart';
 import '../kit/info_popover.dart';
+import '../kit/item_background_rule.dart';
 import '../kit/item_icon_tile.dart';
 import '../kit/kit_overlay.dart';
 import '../kit/kit_pressable.dart';
@@ -813,6 +816,11 @@ class _GrowthCalculatorSectionState extends State<GrowthCalculatorSection> {
                   key: ValueKey('calculator-resources-${_sort.name}-$_expanded'),
                   keyPrefix: 'calculator-resources',
                   minItemWidth: 340,
+                  // 1.0.1 A3 I-G1: 포그를 행이 따라가는 80° 레일 모양으로 자른다(상자 전체 포그는 레일 왼쪽 — 목표 열
+                  // 위 — 에 옅은 띠로 보였다). 틀은 그리지 않는다.
+                  fogClipper: const DiagonalScrollbarFrameClipper(
+                    DiagonalScrollbarFrame.parallelogram,
+                  ),
                   itemCount: shown.length + (showMore ? 1 : 0),
                   itemHeight: (index) => index < shown.length
                       ? growthCalculatorResourceRowHeight
@@ -2034,6 +2042,8 @@ class _ResourceRow extends StatelessWidget {
               category: row.category,
               itemId: row.itemId,
             ),
+            // 1.0.1 A2 V6′: 인벤토리와 같은 등급 배경(사용자 12-10 00:25 '재화 계산기 · 통계 창만 다름').
+            background: itemBackgroundFor(row.itemId),
             size: const Size(49, 40),
             semanticLabel: row.displayName,
           ),

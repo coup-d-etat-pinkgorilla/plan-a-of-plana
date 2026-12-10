@@ -25,6 +25,7 @@ import 'plan_flow_save.dart' show PlanFlowSaveTarget;
 import 'planning_growth_rules.dart';
 import 'planning_models.dart';
 import 'repository_plan_snapshot.dart';
+import 'resource_label.dart';
 
 /// 초안이 바뀐 뒤 계산을 부를 때까지 기다리는 시간.
 const planFlowCalculationDebounce = Duration(milliseconds: 250);
@@ -1297,10 +1298,7 @@ class PlanFlowStageCost {
                 raw['resource_key']?.toString() ??
                 raw['item_id']?.toString() ??
                 '',
-            name:
-                raw['display_name']?.toString() ??
-                raw['item_id']?.toString() ??
-                '알 수 없는 재화',
+            name: wireResourceLabel(raw),
             itemId: raw['item_id']?.toString(),
             category: raw['category']?.toString() ?? 'unresolved',
             required: raw['required'] as int,
@@ -1410,7 +1408,7 @@ class PlanFlowCalculation {
       shortages.add(
         PlanFlowShortage(
           resourceKey: row['resource_key']?.toString() ?? itemId ?? '',
-          name: row['display_name']?.toString() ?? itemId ?? '알 수 없는 재화',
+          name: wireResourceLabel(row),
           itemId: itemId,
           category: row['category']?.toString() ?? 'unresolved',
           shortage: shortage,
@@ -1444,7 +1442,7 @@ class PlanFlowCalculation {
         PlanFlowBottleneck(
           resourceKey: resourceKey.toString(),
           stageId: stageId,
-          name: raw['display_name']?.toString() ?? resourceKey.toString(),
+          name: wireResourceLabel(raw, fallback: resourceKey.toString()),
           shortage: shortage is int ? shortage : 0,
         ),
       );
@@ -1499,10 +1497,7 @@ Map<String, List<PlanFlowStageResource>> planFlowPhaseResources(
                 row['resource_key']?.toString() ??
                 row['item_id']?.toString() ??
                 '',
-            name:
-                row['display_name']?.toString() ??
-                row['item_id']?.toString() ??
-                '알 수 없는 재화',
+            name: wireResourceLabel(row),
             itemId: row['item_id']?.toString(),
             category: row['category']?.toString() ?? 'unresolved',
             required: row['required'] as int,

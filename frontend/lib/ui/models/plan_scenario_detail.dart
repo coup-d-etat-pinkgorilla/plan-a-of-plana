@@ -32,6 +32,7 @@ import 'package:flutter/foundation.dart';
 import 'plan_flow_save.dart' show planFlowFulfillment;
 import 'plan_scenario_preview.dart';
 import 'planning_models.dart';
+import 'resource_label.dart';
 
 List<Map<String, dynamic>> _rows(Object? raw) => [
   for (final row in raw is List ? raw : const <Object?>[])
@@ -837,10 +838,7 @@ class PlanDetailData {
           PlanDetailCardResource(
             resourceKey: bottleneck['resource_key']?.toString() ?? '',
             itemId: bottleneck['item_id']?.toString(),
-            name:
-                bottleneck['display_name']?.toString() ??
-                bottleneck['item_id']?.toString() ??
-                '알 수 없는 재화',
+            name: wireResourceLabel(bottleneck),
             category: bottleneck['category']?.toString() ?? 'unresolved',
             required: _int(bottleneck['required_at_entry']) ?? 0,
             ownedAtEntry: _int(bottleneck['remaining_at_entry']),
@@ -867,10 +865,7 @@ class PlanDetailData {
           PlanDetailCardResource(
             resourceKey: row['resource_key']?.toString() ?? '',
             itemId: row['item_id']?.toString(),
-            name:
-                row['display_name']?.toString() ??
-                row['item_id']?.toString() ??
-                '알 수 없는 재화',
+            name: wireResourceLabel(row),
             category: row['category']?.toString() ?? 'unresolved',
             required: _int(row['required']) ?? 0,
             ownedAtEntry: _int(row['owned_at_entry']),
@@ -1035,10 +1030,7 @@ class PlanDetailData {
       return PlanDetailResourceTile(
         resourceKey: key,
         itemId: row['item_id']?.toString(),
-        name:
-            row['display_name']?.toString() ??
-            row['item_id']?.toString() ??
-            '알 수 없는 재화',
+        name: wireResourceLabel(row),
         category: row['category']?.toString() ?? 'unresolved',
         required: required,
         owned: owned,

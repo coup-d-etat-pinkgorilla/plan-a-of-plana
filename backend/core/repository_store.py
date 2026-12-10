@@ -621,8 +621,11 @@ class JsonRepository:
                 profile["current_history"] = append_history(history, before, after, source=source, recorded_at=utc_timestamp(self._clock()), revision_before=profile["revision"], revision_after=profile["revision"] + 1, catalog_revision=CATALOG_REVISION, context=history_context, applied_scope=scope, quantity_reviews=(flat_context or {}).get('quantity_reviews'))
                 profile[bucket] = canonical
                 if bucket == "students" and flat_context is not None:
-                    from core.student_scan_review import remove_applied
+                    from core.student_scan_review import prune, remove_applied
                     remove_applied(profile, flat_context["candidate_id"])
+                    # Q-P15 (MMC 12-10, CM 10:50): the applied scan also drops the older pending rows of its student and
+                    # the rows that now apply nothing, in this transaction.
+                    prune(profile, history_context.to_wire()["applied_scope"]["student_ids"])
                     if "review_answers" in flat_context:
                         # R-88 (3): the answers this application closed, for the next scan, in this transaction.
                         from core.student_scan_answers import record

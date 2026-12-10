@@ -97,6 +97,19 @@ bool inventorySaveRetryable(Object error) =>
 /// 응답은 늦게 온다) 이만큼 뒤 한 번 스스로 다시 읽는다.
 const inventoryTimeoutRetryDelay = Duration(seconds: 5);
 
+/// 1.0.1 A4(EV B2 · approval-26 '시간 초과 알림 한국어'): 읽기 실패 알림의 까닭. 시간 초과 · 연결 끊김은 영어 원문
+/// (`TimeoutException after 0:00:10…`) 대신 한국어로 쓴다. [retrying]이면 [inventoryTimeoutRetryDelay] 뒤 스스로 다시
+/// 읽는다고 알린다. 그 밖의 오류는 원문 그대로다(무엇이 틀렸는지 사용자가 알려 줄 수 있게).
+String inventoryReadFailureReason(Object error, {bool retrying = false}) =>
+    switch (error) {
+      TimeoutException() =>
+        retrying
+            ? '응답이 늦습니다. ${inventoryTimeoutRetryDelay.inSeconds}초 뒤 스스로 다시 읽습니다'
+            : '응답이 시간 안에 오지 않았습니다. 다시 읽기를 눌러 주십시오',
+      BackendDisconnectedException() => '백엔드 연결이 끊겼습니다',
+      _ => '$error',
+    };
+
 /// 확인 필요 표시를 읽지 못했을 때의 문구(빈 표시로 바꾸지 않는다).
 String inventoryReviewLoadErrorText(Object error) =>
     switch (_repositoryErrorCode(error)) {
@@ -550,9 +563,11 @@ class InventoryController extends ChangeNotifier {
       _catalogRevision = catalog.catalogRevision;
     } catch (error) {
       if (!_current(generation)) return;
-      _catalogError = '인벤토리 목록을 불러오지 못했습니다: $error';
+      final retrying = _retryAfterTimeout(generation, error);
+      _catalogError =
+          '인벤토리 목록을 불러오지 못했습니다: '
+          '${inventoryReadFailureReason(error, retrying: retrying)}';
       _finishLoad();
-      _retryAfterTimeout(generation, error);
       return;
     }
 
@@ -627,9 +642,11 @@ class InventoryController extends ChangeNotifier {
     } catch (error) {
       if (!_current(generation)) return;
       _reviewKeys = const {};
-      _profileError = '계정 상태를 불러오지 못했습니다: $error';
+      final retrying = _retryAfterTimeout(generation, error);
+      _profileError =
+          '계정 상태를 불러오지 못했습니다: '
+          '${inventoryReadFailureReason(error, retrying: retrying)}';
       _finishLoad();
-      _retryAfterTimeout(generation, error);
       return;
     }
 
@@ -643,21 +660,27 @@ class InventoryController extends ChangeNotifier {
       // 이름이 없으면 학생 id로 보인다.
     }
 
-    await _calculate(generation);
+    // 1.0.1 A4(EV B1): 활성 계획 읽기가 시간 초과면 목록 · 계정 상태처럼 한 번 스스로 다시 읽는다. 그래서 그 경우에는
+    // 다시 읽기 횟수를 되돌리지 않는다(다시 읽어도 늦으면 '다시 읽기' 단추를 기다린다).
+    final planError = _planError;
+    final planRetrying =
+        planError != null && _retryAfterTimeout(generation, planError);
+    await _calculate(generation, planRetrying: planRetrying);
     if (!_current(generation)) return;
-    _timeoutRetries = 0;
+    if (planError == null) _timeoutRetries = 0;
     _finishLoad();
     await _loadHistory(generation);
   }
 
   /// ㉖ I-T1: 읽기가 시간 초과로 끝났으면 [inventoryTimeoutRetryDelay] 뒤 한 번만 스스로 다시 읽는다(그 사이 다른 읽기가
-  /// 시작됐거나 화면이 닫혔으면 하지 않는다). 시간 초과가 아닌 실패는 '다시 읽기' 단추를 기다린다.
-  void _retryAfterTimeout(int generation, Object error) {
-    if (error is! TimeoutException || _timeoutRetries >= 1) return;
+  /// 시작됐거나 화면이 닫혔으면 하지 않는다). 시간 초과가 아닌 실패는 '다시 읽기' 단추를 기다린다. 다시 읽기를 잡았으면 true.
+  bool _retryAfterTimeout(int generation, Object error) {
+    if (error is! TimeoutException || _timeoutRetries >= 1) return false;
     _timeoutRetries += 1;
     Future<void>.delayed(inventoryTimeoutRetryDelay, () {
       if (_current(generation) && !_loading && !_saving) load();
     });
+    return true;
   }
 
   /// 이력(지금 − 28일)과 마지막 스캔을 읽는다. 같은 계정 · 같은 revision이면 다시 읽지 않는다.
@@ -761,8 +784,11 @@ class InventoryController extends ChangeNotifier {
   Future<void> refreshIfChanged() async {
     if (_loading || _saving || !_loaded) return;
     // ㉖ I-T1: 앞 읽기가 실패한 채(목록 · 계정 상태 없음)면 탭을 다시 열 때 다시 읽는다.
+    // 1.0.1 A4(EV B1): 활성 계획을 못 읽은 채여도 다시 읽는다.
     if (!_disconnected &&
-        (_catalogError != null || (_state == null && _profileError != null))) {
+        (_catalogError != null ||
+            (_state == null && _profileError != null) ||
+            (_plan == null && _planError != null))) {
       await load();
       return;
     }
@@ -790,7 +816,7 @@ class InventoryController extends ChangeNotifier {
   }
 
   /// 부족 계산(목표 v1)과 활성 문서 계산(사용 학생). 실패는 각자 알리고 나머지는 계속한다.
-  Future<void> _calculate(int generation) async {
+  Future<void> _calculate(int generation, {bool planRetrying = false}) async {
     final state = _state;
     _shortages = null;
     _uses = const {};
@@ -828,7 +854,11 @@ class InventoryController extends ChangeNotifier {
     final plan = _plan;
     if (calculator == null || _planService == null) return;
     if (plan == null) {
-      _usesError = '활성 계획을 읽지 못했습니다: $_planError';
+      final planError = _planError;
+      _usesError = planError == null
+          ? '활성 계획을 읽지 못했습니다'
+          : '활성 계획을 읽지 못했습니다: '
+                '${inventoryReadFailureReason(planError, retrying: planRetrying)}';
       return;
     }
     try {

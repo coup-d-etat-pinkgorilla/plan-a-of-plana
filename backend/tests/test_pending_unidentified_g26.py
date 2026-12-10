@@ -94,7 +94,8 @@ class PendingUnidentifiedTests(unittest.TestCase):
         # The read writes nothing: the unidentified row stays stored as it was, and the revision stays.
         self.assertEqual(before, self.repo.get_student_scan_review(self.pid))
         self.assertEqual(before['revision'], pending['revision'])
-        # The identified row goes on as before: approve and commit remove its pending row; the other stays stored.
+        # The identified row goes on as before: approve and commit remove its pending row. Since A5 (MMC 12-10)
+        # the unidentified row goes in the same commit (it carries no values and can never be applied).
         session = pending['session']
         reviewed = restored.review(session['session_id'], session['generation'], reopened[0]['candidate_id'],
                                    reopened[0]['revision'], reopened[0]['payload'], approve=True,
@@ -104,8 +105,7 @@ class PendingUnidentifiedTests(unittest.TestCase):
                         profile_id=self.pid, expected_repository_revision=before['revision'],
                         idempotency_key='apply-known')
         self.assertEqual(['shiroko'], [row['student_id'] for row in self.repo.get_state(self.pid)['students']])
-        left, = self.repo.get_student_scan_review(self.pid)['candidates']
-        self.assertEqual(unknown['candidate_id'], left['candidate_id'])
+        self.assertEqual([], self.repo.get_student_scan_review(self.pid)['candidates'])
         self.assertEqual([], self.restart().pending_students(self.pid)['snapshot']['candidates'])
 
     def test_only_unidentified_rows_reopen_an_empty_review_and_a_new_scan_starts(self):

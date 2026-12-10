@@ -18,6 +18,7 @@ import '../kit/ba_chip.dart';
 import '../kit/diagonal_row.dart';
 import '../kit/hatch.dart';
 import '../kit/info_popover.dart';
+import '../kit/item_background_rule.dart';
 import '../kit/item_icon_tile.dart';
 import '../kit/kit_glyph.dart';
 import '../kit/kit_overlay.dart';
@@ -681,6 +682,8 @@ class _GiftRow extends StatelessWidget {
                 category: 'present',
                 itemId: gift.resourceKey,
               ),
+              // 1.0.1 A2 V6′: 선물 등급 배경(T3 보라 · 그 밖 노랑 — 인벤토리와 같은 규칙).
+              background: itemBackgroundFor(gift.resourceKey),
               size: const Size(40, 40),
               semanticLabel: gift.displayName,
             ),

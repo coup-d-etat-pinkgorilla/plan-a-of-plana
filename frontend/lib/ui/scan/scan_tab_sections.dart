@@ -856,15 +856,31 @@ class _RecentRow extends StatelessWidget {
     final detail = controller.recentDetail(item.session);
     bool appliedElsewhere(ScannerCandidate candidate) =>
         view.appliedElsewhere.contains(scanCandidateKey(candidate));
-    final pending = [
+    final open = [
       for (final candidate in item.candidates)
         if (controller.candidateResolution(candidate) == null &&
             !appliedElsewhere(candidate))
           candidate,
     ];
+    // 1.0.1 A4: 검토 보드가 할 일로 세지 않는 후보(미식별 학생 · 검토 대기에 저장)는 `확인 n`에 넣지 않는다.
+    final unidentified = open.where((c) => c.unidentifiedStudent).length;
+    final waiting = open
+        .where(
+          (c) =>
+              !c.unidentifiedStudent && controller.isPendingReviewSaved(c),
+        )
+        .length;
+    final pending = [
+      for (final candidate in open)
+        if (!candidate.unidentifiedStudent &&
+            !controller.isPendingReviewSaved(candidate))
+          candidate,
+    ];
     final (chipLabel, chipTone) = scanRecentChip(
       item,
       pending,
+      waiting: waiting,
+      unidentified: unidentified,
       applied: item.candidates.any(
         (candidate) =>
             controller.candidateResolution(candidate) == true ||

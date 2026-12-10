@@ -381,7 +381,7 @@ class AssetTests(VersionedCatalogCase, unittest.TestCase):
         status=catalog.verify()
         self.assertTrue(status['ready'])
         # Includes the generated basic-card weapon star alongside the inventory assets.
-        self.assertEqual(3380,status['asset_count'])  # ⑱ 2: + Erika's eleph detail template (student_elephs 264 -> 265)
+        self.assertEqual(3382,status['asset_count'])  # ⑱ 2: + Erika's eleph detail template (student_elephs 264 -> 265); B1 (1.0.1): + kokoro, kotone scan portraits (student-template 272 -> 274)
         expected_navigation = {
             'regions/inventory_navigation_f10_regions.json': 'e151f099b94c7c1e9a30c0267c27993b8b08d5f5848a361d534e95b5c076a864',
             'templates/inventory_f10/eq_sort_rule_check_001.png': '28c92f242014f24524b502699335bf2f40d53920bc9eca7ea64e054455fb79fd',

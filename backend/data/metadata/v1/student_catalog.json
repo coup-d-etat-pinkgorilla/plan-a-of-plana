@@ -34587,7 +34587,7 @@
       "growth_material_main": "Disco Colgante",
       "growth_material_sub": "Wolfsegg Steel",
       "has_favorite_item": "no",
-      "kr_scan_portrait_available": false,
+      "kr_scan_portrait_available": true,
       "kr_search_tags": [
         "다이빙부"
       ],
@@ -35559,7 +35559,7 @@
       "growth_material_main": "Istanbul Rocket",
       "growth_material_sub": "Voynich Manuscript",
       "has_favorite_item": "no",
-      "kr_scan_portrait_available": false,
+      "kr_scan_portrait_available": true,
       "kr_search_tags": [
         "다이빙부"
       ],

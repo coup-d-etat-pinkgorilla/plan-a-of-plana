@@ -108,6 +108,7 @@ class DiagonalScrollViewport extends StatefulWidget {
     this.fog = ScrollFogSpec.standard,
     this.scrollbarStyle,
     this.frame = DiagonalScrollbarFrame.none,
+    this.fogClipper,
   });
 
   /// [mode] 행 가장자리에 맞는 외곽 틀: translate = 평행사변형, resize = rail(왼쪽 수직).
@@ -137,6 +138,11 @@ class DiagonalScrollViewport extends StatefulWidget {
 
   /// 외곽 틀([DiagonalScrollbar.frame], IV1). 기본 없음. 보통 [frameFor]`(mode)`를 준다.
   final DiagonalScrollbarFrame frame;
+
+  /// 포그를 이 모양으로 자른다([DiagonalScrollbar.fogClipper]). 기본 없음(틀이 있으면 틀 모양, 없으면 상자 전체).
+  /// 1.0.1 A3 I-G1: 틀 없이 넓은 상자 안에서 행만 레일을 따라가는 목록은 [DiagonalScrollbarFrameClipper]로 포그를 행
+  /// 쪽에만 둔다 — 상자 전체 포그는 레일 왼쪽(다른 열 위)에 옅은 직사각형 띠로 보였다.
+  final CustomClipper<Path>? fogClipper;
 
   @override
   State<DiagonalScrollViewport> createState() => _DiagonalScrollViewportState();
@@ -173,6 +179,7 @@ class _DiagonalScrollViewportState extends State<DiagonalScrollViewport> {
         fog: widget.fog,
         style: widget.scrollbarStyle,
         frame: widget.frame,
+        fogClipper: widget.fogClipper,
         child: SingleChildScrollView(
           key: ValueKey('${widget.keyPrefix}-scroll'),
           controller: controller,

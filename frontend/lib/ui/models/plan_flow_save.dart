@@ -27,6 +27,7 @@ import '../../services/scenario_service.dart';
 import 'plan_flow_draft.dart';
 import 'planning_models.dart';
 import 'repository_plan_snapshot.dart';
+import 'resource_label.dart';
 
 /// 4단계 저장 위치(시안 C "어디에 넣으시겠습니까").
 enum PlanFlowSaveTarget {
@@ -832,10 +833,7 @@ class PlanFlowSaveComparison {
                   row['resource_key']?.toString() ??
                   row['item_id']?.toString() ??
                   '',
-              name:
-                  row['display_name']?.toString() ??
-                  row['item_id']?.toString() ??
-                  '알 수 없는 재화',
+              name: wireResourceLabel(row),
               itemId: row['item_id']?.toString(),
               category: row['category']?.toString() ?? 'unresolved',
               delta: delta,

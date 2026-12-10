@@ -144,7 +144,7 @@ class AttributeCandidateTests(unittest.TestCase):
         self.assertNotIn('hoshino_battle', result.after)
         self.assertIn('hoshino_battle#2', result.after)
         self.assertNotIn('hoshino_swimsuit', result.after)
-        self.assertEqual(expected_student_forms(), result.before)
+        self.assertEqual(expected_student_forms() | {'kokoro', 'kotone'}, result.before)  # B1 (1.0.1): KR scan portraits
         self.assertFalse(result.issues)
         self.assertEqual((2,), StudentIdentityRecognizer.matching_forms('hoshino_battle', {'role':'dealer'}))
         self.assertEqual((1,2), StudentIdentityRecognizer.matching_forms('shun_swimsuit', {'role':'dealer'}))

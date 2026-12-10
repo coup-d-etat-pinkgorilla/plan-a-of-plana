@@ -19,6 +19,8 @@ import 'package:ba_planner_v7/ui/kit/item_icon_tile.dart';
 import 'package:ba_planner_v7/ui/scan/scan_reasons.dart';
 import 'package:ba_planner_v7/ui/scan/scan_session_controller.dart';
 import 'package:ba_planner_v7/ui/scan/scan_student_companion.dart';
+import 'package:ba_planner_v7/ui/widgets/scan_companion_dock.dart'
+    show ScanCompanionStudentStatus;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -325,6 +327,43 @@ void main() {
       expect([for (final row in scanStudentFeed(controller)) row.id], [
         'candidate-noa',
       ]);
+    });
+
+    // 1.0.1 A4(CF 10:05 · CM 12:00): 알아보지 못한 학생 후보는 `student_id`가 없어 줄이 없었다. 이제 끝에 '미식별' 줄이 붙는다.
+    testWidgets('알아보지 못한 학생 후보는 끝에 미식별 줄로 보인다', (tester) async {
+      final (controller, service) = await _prepared(tester);
+      final id = await _startStudent(tester, controller, StudentScanMode.full);
+      service
+        ..feedback(id, 'noa')
+        ..candidate(id, 'noa')
+        ..emit(id, ScannerEventKind.candidate, {
+          'candidate': {
+            'candidate_id': 'candidate-unknown-1',
+            'session_id': id,
+            'generation': 1,
+            'revision': 1,
+            'scan_kind': 'student',
+            'payload': {
+              'version': 1,
+              'student_id': null,
+              'values': <String, dynamic>{},
+              'provenance': <String, dynamic>{},
+            },
+            'evidence': const <dynamic>[],
+            'review_required': true,
+            'approved': false,
+            'audit': const <dynamic>[],
+          },
+        });
+      await _settle(tester);
+      final rows = scanStudentFeed(controller);
+      expect([for (final row in rows) row.id], [
+        'visit-noa',
+        'candidate-unknown-1',
+      ]);
+      expect(rows.last.text, scanStudentFeedUnidentifiedName);
+      expect(rows.last.status, ScanCompanionStudentStatus.unidentified);
+      expect(rows.last.status!.label, '미식별');
     });
   });
 

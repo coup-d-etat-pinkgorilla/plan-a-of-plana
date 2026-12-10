@@ -32,6 +32,16 @@ ALIAS_REF = 'backend/data/metadata/v1/overrides/student-aliases.json'
 # 2026-11-17) until the CM follow-up (supplement list, verified_by, catalog SHA) lands.
 BLOCKED_STANDALONE_VERIFIED = False
 SLOTS = ('stats', 'gifts', 'growth', 'portrait', 'eleph', 'recognition')
+# V7 (MMC 12-10): tools.student_completeness checks (in its CHECKS order) -> students-list labels and slots. name_kr and
+# search_tags_kr have no slot (problems only); gifts and recognition have no check (left unknown, not a problem).
+CHECK_LABELS = {'skill_ex_rows': 'EX 스킬 재료 행', 'skill_rows': '스킬 재료 행', 'growth_materials': '능력 개방 재료',
+    'name_kr': '한국어 이름', 'search_tags_kr': '한국어 검색 태그', 'portrait_recipe': '초상 화면 그림 행',
+    'eleph_recipe': '엘레프 화면 그림 행', 'eleph_identity': '엘레프 인벤토리 행', 'base_stats': '기본 스탯 행',
+    'plan_warnings': '최대 계획 경고', 'plan_unresolved': '재료 이름 풀이', 'plan_error': '최대 계획 계산'}
+CHECK_SLOT = {'base_stats': 'stats', 'skill_ex_rows': 'growth', 'skill_rows': 'growth', 'growth_materials': 'growth',
+    'plan_warnings': 'growth', 'plan_unresolved': 'growth', 'plan_error': 'growth', 'portrait_recipe': 'portrait',
+    'eleph_recipe': 'eleph', 'eleph_identity': 'eleph'}
+UI_CHECKS = ('portrait_recipe', 'eleph_recipe')  # the tool skips them for JP-only students (their art is the JP pack)
 FIELD_LABELS = dict(display_name='이름', template_name='초상화 파일', group='캐릭터', variant='복장',
     schaledb_id='기존 참조 ID', favor_item_tags='선물 선호 태그', favor_item_unique_tags='고유 선물 태그',
     search_tags='검색 태그', kr_search_tags='한국어 검색 태그', school='학교', rarity='희귀도',
@@ -85,10 +95,63 @@ def capabilities():
     return {name: {'enabled': False, 'disabled_reason': '읽기 전용 단계입니다.'} for name in WRITES}
 
 
+def checked_slots(sid, failed, jp_only):
+    """V7: (completeness, problems, row status) of one student from its failed tools.student_completeness checks."""
+    order = [c for c in CHECK_LABELS if c in failed] + sorted(c for c in failed if c not in CHECK_LABELS)
+    completeness = []
+    for slot in SLOTS:
+        checks = [c for c, s in CHECK_SLOT.items() if s == slot and not (jp_only and c in UI_CHECKS)]
+        missed = [CHECK_LABELS[c] for c in checks if c in failed]
+        if missed:
+            verdict = status('warn', 'completeness_failed', '완결성 미달: ' + ' · '.join(missed))
+        elif jp_only and slot in ('portrait', 'eleph'):
+            verdict = status('unknown', 'jp_only_art_outside_check', 'JP 전용 학생의 그림은 JP 초상 팩 몫이라 완결성 점검 밖입니다.')
+        elif checks:
+            verdict = status('ok', 'completeness_passed', '완결성 점검 통과: ' + ' · '.join(CHECK_LABELS[c] for c in checks))
+        else:
+            verdict = status('unknown', 'not_checked', '완결성 점검이 보지 않는 칸입니다.')
+        completeness.append({'slot': slot, 'status': verdict})
+    problems = []
+    for check in order:
+        text = CHECK_LABELS.get(check, check) + ' — 완결성 점검 미달'
+        code = 'ui_file_missing' if check in UI_CHECKS else 'completeness_failed'  # the missing_ui facet (listing)
+        problems.append({'id': check, 'status': status('warn', code, text), 'text': text,
+                         'target_tab_id': 2, 'target_id': sid})
+    if order:
+        row = status('warn', 'completeness_failed',
+                     f'완결성 미달 {len(order)}개: ' + ' · '.join(CHECK_LABELS.get(c, c) for c in order))
+    else:
+        passed = len(CHECK_LABELS) - (len(UI_CHECKS) if jp_only else 0)
+        row = status('ok', 'completeness_passed', f'완결성 점검 {passed}개 통과 · 선물 · 인식 템플릿은 점검 밖')
+    return completeness, problems, row
+
+
+def completeness_overview(report):
+    """V7: (kpis, coverage row, top issue) of the overview's students group from a completeness report."""
+    total = len(report)
+    done = sum(1 for failed in report.values() if not failed)
+    counts = {}
+    for failed in report.values():
+        for check in failed:
+            counts[check] = counts.get(check, 0) + 1
+    note = '목록을 읽을 때 계산한 값이며 점검 실행 기록은 아닙니다.'
+    if done == total:
+        issue = status('ok', 'completeness_passed', f'학생 {total}명 모두 완결성 점검 통과 — {note}')
+    else:
+        detail = ' · '.join(f'{CHECK_LABELS.get(c, c)} {n}명'
+                            for c, n in sorted(counts.items(), key=lambda pair: (-pair[1], pair[0])))
+        issue = status('warn', 'completeness_failed', f'완결성 미달 {total - done}명({detail}) — {note}')
+    return ([{'label': '완결성 통과', 'value': f'{done}/{total}'}],
+            {'label': '완결성 통과 비율', 'percent': round(100 * done / total, 1)}, issue)
+
+
 class ReadModel:
-    def __init__(self, *, catalog, items, refs, stats, assets, aliases, store, pins):
+    def __init__(self, *, catalog, items, refs, stats, assets, aliases, store, pins, check_all=None):
         self.catalog, self.items, self.refs, self.stats = catalog, deepcopy(items), deepcopy(refs), stats
         self.assets, self.store, self.pins = frozenset(assets), deepcopy(store), dict(pins)
+        # V7 (MMC 12-10): tools.student_completeness for the students list and the overview. load_model gives a loader
+        # for this repository only; it runs on first use (no other read runs it) and stays out of the snapshot.
+        self._check_all, self._report = check_all, None
         self.alias_revision, self.aliases, self.alias_valid = 0, {}, True
         try:
             if aliases is not None:
@@ -139,37 +202,56 @@ class ReadModel:
         return {'id': ref, 'role': 'ui', 'relative_path': ref,
                 'availability': 'present' if ref in self.assets else 'missing'}
 
+    def completeness(self):
+        """V7: {student id: {failed check: text}} of tools.student_completeness, or None (no loader, another root or
+        catalog, or the check failed). Computed once per model."""
+        if self._report is None:
+            report = None
+            if self._check_all is not None:
+                try:
+                    report = self._check_all()
+                except Exception:
+                    report = None
+            self._report = report if isinstance(report, dict) and report else False
+        return self._report or None
+
     def basic_rows(self):
         rows = []
+        report = self.completeness()  # None: the slot rules below, as before V7 (synthetic models, other roots)
         for sid, meta in self.catalog.students.items():
             template = meta.get('template_name')
             safe_template = type(template) is str and re.fullmatch(r'[a-zA-Z0-9_-]+\.png', template)
             portrait = self.asset('assets/student_portraits/'+template) if safe_template else None
             eleph = self.asset(f'assets/student_elephs/Item_Icon_SecretStone_{sid}.png')
-            bound = self.refs.get(sid, [])
-            stat_ok = bool(bound) and self.stats is not None and all(n in self.stats.students for n in bound)
-            completeness = []
-            for slot in SLOTS:
-                verdict = status()
-                if slot == 'stats' and stat_ok:
-                    verdict = status('ok', 'catalog_association_valid', '정적 스탯 연결을 확인했습니다.')
-                if slot in ('portrait', 'eleph'):
-                    asset = portrait if slot == 'portrait' else eleph
-                    if asset and asset['availability'] == 'missing':
-                        verdict = status('warn', 'ui_file_missing', 'UI 자산 파일이 없습니다.')
-                    elif asset:
-                        verdict = status('unknown', 'local_present_mapping_unverified', '로컬 UI 파일 있음 · 원본 매핑 미검증')
-                completeness.append({'slot': slot, 'status': verdict})
-            problems = [{'id': c['slot'], 'status': c['status'], 'text': c['status']['text'],
-                'target_tab_id': 2, 'target_id': sid} for c in completeness if c['status']['kind'] != 'ok']
             jp_only = sid in self.catalog.jp_only_student_ids
+            failed = report.get(sid) if report is not None else None
+            if failed is not None:
+                completeness, problems, row_status = checked_slots(sid, failed, jp_only)
+            else:
+                bound = self.refs.get(sid, [])
+                stat_ok = bool(bound) and self.stats is not None and all(n in self.stats.students for n in bound)
+                completeness = []
+                for slot in SLOTS:
+                    verdict = status()
+                    if slot == 'stats' and stat_ok:
+                        verdict = status('ok', 'catalog_association_valid', '정적 스탯 연결을 확인했습니다.')
+                    if slot in ('portrait', 'eleph'):
+                        asset = portrait if slot == 'portrait' else eleph
+                        if asset and asset['availability'] == 'missing':
+                            verdict = status('warn', 'ui_file_missing', 'UI 자산 파일이 없습니다.')
+                        elif asset:
+                            verdict = status('unknown', 'local_present_mapping_unverified', '로컬 UI 파일 있음 · 원본 매핑 미검증')
+                    completeness.append({'slot': slot, 'status': verdict})
+                problems = [{'id': c['slot'], 'status': c['status'], 'text': c['status']['text'],
+                    'target_tab_id': 2, 'target_id': sid} for c in completeness if c['status']['kind'] != 'ok']
+                row_status = status('warn' if any(p['status']['kind'] == 'warn' for p in problems) else 'unknown')
             rows.append({'student_id': sid, 'name': meta.get('display_name') or None, 'tag': None,
                 'school': meta.get('school'), 'aliases': self.aliases.get(sid, []) if self.alias_valid else None,
                 'attack': meta.get('attack_type'), 'defense': meta.get('defense_type'),
                 'form_count': len(self.catalog.forms.get(sid, ())) or 1,
                 'kr': 'unreleased' if jp_only else 'released', 'jp': 'released' if jp_only else 'unknown',
                 'completeness': completeness, 'last_change_at': None, 'last_change_fields': None,
-                'status': status('warn' if any(p['status']['kind'] == 'warn' for p in problems) else 'unknown'),
+                'status': row_status,
                 'portrait': portrait, 'group_label': meta.get('group'), 'source': self.catalog_source(),
                 'flags': [p['id'] for p in problems], 'problems': problems})
         return rows
@@ -407,6 +489,8 @@ def load_model(root, catalog_path):
         refs = {}
     aliases = read('aliases', root/ALIAS_REF, optional=True)
     read('lock', root/'ba-data.lock')
+    # V7: the completeness check reads the display-art recipe; its pin keeps a list cursor honest when it changes.
+    read('display_art', root/'backend/assets/ui/display-art-v1.json', optional=True)
     try:
         raw_store = ClientDataStore(root/'ba-data.lock').status()
         store = {key: raw_store[key] for key in ('state', 'pins', 'extracts')}
@@ -418,7 +502,23 @@ def load_model(root, catalog_path):
         lambda sid: catalog.students[sid].get('display_name') or sid, lambda sid: sid in catalog.jp_only_student_ids)]
     pins['inventory'] = digest(items)
     return ReadModel(catalog=catalog, items=items, refs=refs, stats=stats, assets=assets,
-                     aliases=aliases, store=store, pins=pins)
+                     aliases=aliases, store=store, pins=pins, check_all=completeness_loader(root, catalog))
+
+
+def completeness_loader(root, catalog):
+    """V7: a loader for tools.student_completeness.check_all(), or None. The tool reads the catalog through
+    core.student_meta (loaded once per process) and its tables from the backend it is imported from, so a loader exists
+    only for this repository and answers only while core.student_meta holds an equal catalog (a long-lived MCP server
+    keeps the catalog of its first import)."""
+    if catalog is None or Path(root).resolve() != Path(__file__).resolve().parents[2]:
+        return None
+    def run():
+        from core import student_meta
+        if student_meta._catalog != catalog:  # frozen dataclass equality (core/canonical_metadata.py:72-81)
+            return None
+        from tools import student_completeness
+        return student_completeness.check_all()
+    return run
 
 
 def dispatch(request, factory):

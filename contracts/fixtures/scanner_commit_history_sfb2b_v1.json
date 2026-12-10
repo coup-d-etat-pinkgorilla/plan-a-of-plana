@@ -325,7 +325,7 @@
             "quantity": "0",
             "item_id": "Item_Icon_SkillBook_Ultimate",
             "name": "old 비의서",
-            "index": 44,
+            "index": 48,
             "profile_id": "tech_notes",
             "observed_slot": 42
           }
@@ -356,7 +356,7 @@
             "quantity": null,
             "item_id": null,
             "name": null,
-            "index": 44,
+            "index": 48,
             "profile_id": "tech_notes",
             "observed_slot": 77
           }
@@ -448,7 +448,7 @@
             "quantity": "7",
             "item_id": null,
             "name": null,
-            "index": 44,
+            "index": 48,
             "profile_id": "tech_notes"
           }
         ],

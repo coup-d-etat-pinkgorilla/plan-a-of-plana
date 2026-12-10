@@ -63,10 +63,10 @@ class LiveCacheTests(unittest.TestCase):
     def test_hit_miss_change_and_damage(self):
         with tempfile.TemporaryDirectory() as root:
             first = SynthCache(Path(root)).templates(self.assets, self.rarity, profile="tech_notes", glyph_sizes=())
-            self.assertEqual(54, len(first.tiles))
+            self.assertEqual(58, len(first.tiles))
             cache = SynthCache(Path(root))
             second = cache.templates(self.assets, self.rarity, profile="tech_notes", glyph_sizes=())
-            self.assertEqual({"hit": 54, "built": 0, "repaired": 0}, cache.stats)
+            self.assertEqual({"hit": 58, "built": 0, "repaired": 0}, cache.stats)
             direct = synthesize(self.assets, self.rarity, profile="tech_notes", identities=["Item_Icon_SkillBook_Abydos_2"], glyph_sizes=())
             self.assertEqual(direct.tiles["Item_Icon_SkillBook_Abydos_2"].tobytes(), second.tiles["Item_Icon_SkillBook_Abydos_2"].tobytes())
             self.assertEqual(direct.details["Item_Icon_SkillBook_Abydos_2"].tobytes(), second.details["Item_Icon_SkillBook_Abydos_2"].tobytes())
@@ -77,7 +77,7 @@ class LiveCacheTests(unittest.TestCase):
             patched = AssetCache(self.assets.root, manifest)
             cache = SynthCache(Path(root))
             cache.templates(patched, self.rarity, profile="tech_notes", glyph_sizes=())
-            self.assertEqual({"hit": 53, "built": 1, "repaired": 0}, cache.stats)
+            self.assertEqual({"hit": 57, "built": 1, "repaired": 0}, cache.stats)
 
             # A damaged blob is rebuilt; a damaged index rebuilds everything.
             directory = Path(root) / "kr" / "1.0.0"
@@ -95,7 +95,7 @@ class LiveCacheTests(unittest.TestCase):
             (directory / "index.json").write_text("{", encoding="utf-8")
             cache = SynthCache(Path(root))
             cache.templates(patched, self.rarity, profile="tech_notes", glyph_sizes=())
-            self.assertEqual(54, cache.stats["built"])
+            self.assertEqual(58, cache.stats["built"])
 
     def test_glyphs_follow_the_window(self):
         with tempfile.TemporaryDirectory() as root:

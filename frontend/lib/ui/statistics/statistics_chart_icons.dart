@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 
 import '../inventory/inventory_view_model.dart';
 import '../kit/game_image.dart';
+import '../kit/item_background_rule.dart';
 import '../kit/item_icon_tile.dart';
 import '../models/planning_resource_assets.dart';
 
@@ -64,6 +65,8 @@ class StatisticsChartWithIcons extends StatelessWidget {
               child: IgnorePointer(
                 child: ItemIconTile(
                   iconAsset: icon.asset,
+                  // 1.0.1 A2 V6′: 인벤토리와 같은 등급 배경.
+                  background: itemBackgroundForIconAsset(icon.asset),
                   size: icon.rect.size * scale,
                 ),
               ),

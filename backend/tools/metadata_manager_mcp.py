@@ -60,7 +60,7 @@ NOT_EXPOSED = ('checks_acknowledge', 'changes_approve', 'changes_hold', 'release
                'update_candidates_student_approve', 'update_candidates_student_hold')
 
 PLACEHOLDER_TOOLS = (
-    ('overview_get', '점검 실행 기록이 없습니다'),
+    ('overview_get', '점검 실행 기록이 없습니다 — 학생 묶음의 완결성 수(통과/전체)는 읽을 때 계산한 값입니다'),
     ('changes_get', '새 JP 버전이 적재되기 전에는 비교 기준이 없어 빈 목록이고, 적재 뒤에도 아이템 추가 후보만 나옵니다'),
     ('release_plan_get', '배포 기록이 없습니다'),
     ('release_build_dry_run', '점검 기록이 없어 늘 막힘입니다'),

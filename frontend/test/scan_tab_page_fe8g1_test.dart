@@ -245,6 +245,24 @@ void main() {
         AppTones.ok,
       ));
       expect(scanRecentChip(item, const []), ('폐기', AppTones.gray));
+      // 1.0.1 A4: 검토 마침 뒤 남은 미식별 학생 · 검토 대기 후보는 `확인 n`이 아니다.
+      expect(scanRecentChip(item, const [], unidentified: 2), (
+        '미식별 2',
+        AppTones.gray,
+      ));
+      expect(scanRecentChip(item, const [], waiting: 1, unidentified: 2), (
+        '대기 1',
+        AppTones.warn,
+      ));
+      expect(
+        scanRecentChip(item, const [], applied: true, unidentified: 2),
+        ('확정', AppTones.ok),
+      );
+      // EV 14:09: 적용한 것과 검토 대기가 함께 남으면 미룬 할 일(`대기 n`)이 먼저다.
+      expect(scanRecentChip(item, const [], applied: true, waiting: 1), (
+        '대기 1',
+        AppTones.warn,
+      ));
       expect(scanRecentChip(_recent(session: items), const []), (
         '결과 없음',
         AppTones.gray,
