@@ -639,7 +639,8 @@ class _TitleRow extends StatelessWidget {
     return Row(
       children: [
         Text(
-          '아이템 스캔 결과 검토',
+          scanItemReviewTitle(kinds),
+          key: const ValueKey('scan-item-review-title'),
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
           style: kitDisplayStyle(AppType.headlineSize),
@@ -1087,22 +1088,14 @@ class _TilePainter extends CustomPainter {
   final bool approved;
   final bool hovered;
 
-  static final double _skew = math.tan(10 * math.pi / 180);
+  /// ㉖ I-B1(사용자 12-10 0.99.3 실기): 칸은 칸 상자 안의 둥근 사각형이다. 전에는 10° 평행사변형이 칸 상자 밖으로(위
+  /// 오른쪽 · 아래 왼쪽) 삐져나와 노란 테두리가 그림 칸과 비껴 보였다.
+  static const double _radius = 8;
 
-  Path _shape(Size size, double inset) {
-    final shift = size.height / 2 * _skew;
-    final l = inset;
-    final r = size.width - inset;
-    final t = inset;
-    final b = size.height - inset;
-    final ratio = (size.height / 2 - inset) / (size.height / 2);
-    return Path()
-      ..moveTo(l + shift * ratio, t)
-      ..lineTo(r + shift * ratio, t)
-      ..lineTo(r - shift * ratio, b)
-      ..lineTo(l - shift * ratio, b)
-      ..close();
-  }
+  RRect _shape(Size size, double inset) => RRect.fromRectAndRadius(
+    (Offset.zero & size).deflate(inset),
+    Radius.circular(math.max(0, _radius - inset)),
+  );
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -1111,7 +1104,7 @@ class _TilePainter extends CustomPainter {
         : hovered
         ? const Color.fromRGBO(30, 45, 62, 0.75)
         : _tileFill;
-    canvas.drawPath(_shape(size, 0), Paint()..color = fill);
+    canvas.drawRRect(_shape(size, 0), Paint()..color = fill);
     final (Color? color, double width) = selected
         ? (AppColors.accent, 2.0)
         : review
@@ -1121,7 +1114,7 @@ class _TilePainter extends CustomPainter {
           )
         : (null, 0.0);
     if (color == null) return;
-    canvas.drawPath(
+    canvas.drawRRect(
       _shape(size, width / 2),
       Paint()
         ..style = PaintingStyle.stroke

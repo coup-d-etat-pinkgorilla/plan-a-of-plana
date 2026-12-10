@@ -1733,6 +1733,11 @@ class ScannerSessionService:
             session.restored_review = True
             session.control.finish('completed')
             for row in saved['candidates']:
+                if (row.get('payload') or {}).get('student_id') is None:
+                    # Gate 26 W1 (MMC, CM 2026-12-10 00:40): an unidentified row holds no values and cannot be
+                    # approved, and only its commit (or deleting the profile) removes a pending row, so reopening
+                    # it kept a pending review for good (0.99.3, Kokoro). The row stays stored as it is.
+                    continue
                 answers = row.get('relationship_inputs', {'ranks': {}, 'unowned_ids': []})
                 ranks, unowned = relationship_inputs(answers['ranks'], answers['unowned_ids'])
                 item = SessionCandidate(row['candidate_id'], session.session_id, session.generation,

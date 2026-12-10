@@ -58,6 +58,12 @@ abstract interface class ScanStudentReviewKeepActions {
   Future<void> keepUnchanged(ScannerCandidate candidate);
 }
 
+/// W1(㉖ · CM 12-10 00:40): '검토 마침' — 남은 할 일이 없는 학생 결과 검토를 닫고 스캔 고르기로 돌아간다(최근 스캔 기록은
+/// 남는다). [ScanStudentReviewBoardActions]를 깨지 않게 따로 둔다 — 구현하지 않은 actions면 보드에 '검토 마침' 줄이 없다.
+abstract interface class ScanStudentReviewFinishActions {
+  void finishReview();
+}
+
 /// ㉓ 7 D(CM 12-06 06:50): 묶음 저장([runScanReviewVerifiedSave]) 동안 현재값 다시 읽기를 끝에 한 번만 하게 하는 actions.
 /// [ScanStudentReviewBoardActions]를 깨지 않게 따로 둔다 — 구현하지 않은 actions면 지금처럼 commit마다 다시 읽는다.
 abstract interface class ScanStudentReviewBatchActions {

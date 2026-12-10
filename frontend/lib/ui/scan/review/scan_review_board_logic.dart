@@ -407,13 +407,41 @@ List<ScanReviewEntry> scanReviewEntries({
     ),
 ];
 
-/// 분류 버튼 숫자.
+/// 분류 버튼 숫자. W1(㉖ · CM 12-10 00:40): 미식별 학생은 '확인 필요'로 세지 않는다(따로 묶음 —
+/// [scanReviewUnidentifiedTitle]). '전체'에는 든다.
 Map<ScanReviewFilter, int> scanReviewCounts(List<ScanReviewEntry> entries) => {
   for (final filter in ScanReviewFilter.values)
     filter: scanReviewStudentCount(
-      entries.where((entry) => filter.includes(entry.category)),
+      entries.where(
+        (entry) =>
+            filter.includes(entry.category) &&
+            (filter != ScanReviewFilter.needsReview ||
+                !entry.candidate.unidentifiedStudent),
+      ),
     ),
 };
+
+/// W1(㉖ · CM 12-10 00:40 권장안): 미식별 학생 묶음 머리. '확인 필요'와 따로 한 줄로 알리고, 검토 마침 · 다시 스캔을 막지
+/// 않는다. 미식별 후보는 학생 id가 없어 [scanReviewStudentCount]로 세면 한 명으로 합쳐지므로 줄 수를 그대로 쓴다.
+/// 미식별 후보는 검토 대기에 저장하지 않는다(MMC 12-10: 학생 id가 없어 승인도 폐기도 거절되므로, 저장하면 켤 때마다
+/// '검토 대기'로 남고 스캔마다 늘어난다 — CF · MMC (가)).
+String scanReviewUnidentifiedTitle(int count) => '학생 $count명을 알아보지 못했습니다';
+const scanReviewUnidentifiedNote = '플래너 업데이트 뒤 다시 스캔하세요 · 저장하지 않으며 검토를 마치는 데 걸리지 않습니다';
+
+/// W1: 미식별 행의 폐기를 끈 까닭(백엔드가 `invalid_candidate`로 거절한다 — MMC 12-10).
+const scanReviewUnidentifiedDiscardReason =
+    '알아보지 못한 학생은 폐기할 수 없습니다. 저장되지 않으며 검토 마침으로 닫으면 됩니다.';
+
+/// W1: 미식별 행의 '보류' — 저장하지 않고 넘어간다.
+String scanReviewUnidentifiedSkipNotice(String name) =>
+    '$name 후보는 저장하지 않습니다 · 플래너 업데이트 뒤 다시 스캔하세요. 이 검토에서는 넘어갑니다.';
+
+/// W1: 남은 할 일이 없을 때(적용 · 폐기 · 그대로 둠 · 검토 대기 · 미식별만 남음) 목록 맨 위 '검토 마침' 줄.
+const scanReviewFinishTitle = '검토를 마쳤습니다';
+const scanReviewFinishLabel = '검토 마침';
+String scanReviewFinishNote(int unidentified) => unidentified > 0
+    ? '알아보지 못한 학생 $unidentified명은 저장하지 않고 닫습니다 · 플래너 업데이트 뒤 다시 스캔하세요'
+    : '남은 학생이 없습니다 · 닫으면 스캔 고르기로 돌아갑니다';
 
 /// U5(㉕-c): 학생 수 — 둘째 꼴 후보(`hoshino_battle#2`)는 기본 학생 후보와 함께 있으면 한 명으로 센다.
 int scanReviewStudentCount(Iterable<ScanReviewEntry> entries) =>
@@ -492,7 +520,7 @@ bool scanReviewSameAfterSiblingBump(
 
 /// X2S D3: 미식별 학생의 승인 · 적용 · 재검증 버튼을 끈 이유(툴팁).
 const scanReviewUnidentifiedReason =
-    '학생을 알아보지 못해 고치거나 적용할 수 없습니다. 보류로 검토 대기에 저장해 두십시오.';
+    '학생을 알아보지 못해 고치거나 적용할 수 없습니다. 플래너 업데이트 뒤 다시 스캔하세요.';
 
 /// 행 칩 글자(X2S): 지금 revision 그대로 검토 대기에 저장했으면 `검토 대기`, 저장 전 미식별 학생은 `미식별`, 그 밖은 분류 칩.
 String scanReviewRowChipLabel(ScanReviewEntry entry, {required bool saved}) {
@@ -502,7 +530,8 @@ String scanReviewRowChipLabel(ScanReviewEntry entry, {required bool saved}) {
 }
 
 /// X2S D1 (a): 일괄 실행이 검토 대기로 저장할 학생 — 백엔드가 검토를 요구했고(`review_required`) 승인되지 않았으며, 이 revision을
-/// 아직 저장하지 않은 후보(미식별 포함), 목록 순서. [saved]는 이미 검토 대기에 저장된 후보 id(같은 revision)다.
+/// 아직 저장하지 않은 후보, 목록 순서. [saved]는 이미 검토 대기에 저장된 후보 id(같은 revision)다.
+/// W1(㉖ · CF · MMC (가)): 미식별 학생은 넣지 않는다(저장하면 지울 길이 없다 — [scanReviewUnidentifiedTitle]).
 List<ScanReviewEntry> scanReviewDeferTargets(
   List<ScanReviewEntry> entries, {
   Set<String> saved = const {},
@@ -510,6 +539,7 @@ List<ScanReviewEntry> scanReviewDeferTargets(
   for (final entry in entries)
     if (entry.candidate.reviewRequired &&
         !entry.candidate.approved &&
+        !entry.candidate.unidentifiedStudent &&
         !saved.contains(entry.id))
       entry,
 ];

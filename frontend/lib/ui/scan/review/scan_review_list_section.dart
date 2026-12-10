@@ -38,6 +38,24 @@ class _HeaderItem extends _ListItem {
   };
 }
 
+/// W1(㉖ · CM 12-10 00:40): 미식별 학생 묶음 머리(`학생 n명을 알아보지 못했습니다` + 흐린 설명). '확인 필요'로 세지 않는다.
+class _UnidentifiedHeaderItem extends _ListItem {
+  const _UnidentifiedHeaderItem(this.rows);
+
+  final List<ScanReviewEntry> rows;
+
+  @override
+  double get height => ScanReviewMetrics.subHeaderItemHeight;
+}
+
+/// W1: 남은 할 일이 없을 때 목록 맨 위 '검토 마침' 줄.
+class _FinishItem extends _ListItem {
+  const _FinishItem();
+
+  @override
+  double get height => ScanReviewMetrics.changedRowHeight;
+}
+
 /// 바뀐 학생 일괄 행(시안 `6명 모두 계산값이 화면과 일치합니다` + `6명 한 번에 적용`).
 class _BulkItem extends _ListItem {
   const _BulkItem();
@@ -297,7 +315,8 @@ class _ListSection extends StatelessWidget {
       _HeaderItem(category: ScanReviewCategory.needsReview) =>
         TutorialTargets.studentReviewUncertainGroup,
       _RowItem(:final entry)
-          when entry.category == ScanReviewCategory.needsReview =>
+          when entry.category == ScanReviewCategory.needsReview &&
+              !entry.candidate.unidentifiedStudent =>
         TutorialTargets.studentReviewUncertainGroup,
       _ => null,
     },
@@ -319,6 +338,20 @@ class _ListSection extends StatelessWidget {
         note: item.note,
       ),
     ),
+    _UnidentifiedHeaderItem(:final rows) => Padding(
+      padding: const EdgeInsets.fromLTRB(
+        ScanReviewMetrics.subHeaderExtraInset,
+        ScanReviewMetrics.subHeaderTopPad,
+        ScanReviewMetrics.subHeaderExtraInset,
+        ScanReviewMetrics.subHeaderBottomPad,
+      ),
+      child: _GroupHeader(
+        key: const ValueKey('scan-review-group-unidentified'),
+        title: scanReviewUnidentifiedTitle(rows.length),
+        note: scanReviewUnidentifiedNote,
+      ),
+    ),
+    _FinishItem() => _FinishRow(board: board, view: view),
     _BulkItem() => _BulkRow(board: board, view: view),
     _VerifiedBulkItem() => _BulkRow(board: board, view: view, verified: true),
     _KeepBulkItem() => _KeepBulkRow(board: board, view: view),
@@ -1130,6 +1163,83 @@ class _KeepBulkRow extends StatelessWidget {
                   variant: TonalButtonVariant.primary,
                   height: 38,
                   onPressed: canKeep ? () => board._keepAll(view) : null,
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// W1(㉖ · CM 12-10 00:40): '검토 마침' 줄 — 남은 할 일이 없다는 제목 · 아래 줄(미식별 수) · `검토 마침`(스캔 고르기로
+/// 돌아간다 · 미식별 학생은 저장하지 않는다 — CF · MMC (가)).
+class _FinishRow extends StatelessWidget {
+  const _FinishRow({required this.board, required this.view});
+
+  final _ScanStudentReviewBoardState board;
+  final _BoardView view;
+
+  @override
+  Widget build(BuildContext context) {
+    const title = scanReviewFinishTitle;
+    final note = scanReviewFinishNote(view.unidentified.length);
+    return ClipPath(
+      clipper: const DiagonalRowClipper(DiagonalRowVariant.row),
+      child: CustomPaint(
+        painter: DiagonalRowPainter(
+          variant: DiagonalRowVariant.row,
+          look: DiagonalRowLook.of(DiagonalRowVariant.row),
+        ),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(
+            horizontal: ScanReviewMetrics.changedRowPadding,
+          ),
+          child: _MinBox(
+            minWidth: 640,
+            child: Row(
+              children: [
+                const Icon(
+                  Icons.check_circle_outline,
+                  size: 18,
+                  color: _okIcon,
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        title,
+                        key: const ValueKey('scan-review-finish-title'),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: _body(
+                          AppType.titleSmallSize,
+                          weight: AppType.bold,
+                        ),
+                      ),
+                      Text(
+                        note,
+                        key: const ValueKey('scan-review-finish-note'),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: _body(AppType.bodySmallSize, color: _muted),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(width: 12),
+                TonalButton(
+                  key: const ValueKey('scan-review-finish'),
+                  label: scanReviewFinishLabel,
+                  variant: TonalButtonVariant.primary,
+                  height: 38,
+                  onPressed: board._canFinishNow
+                      ? () => board._finish(view)
+                      : null,
                 ),
               ],
             ),

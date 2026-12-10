@@ -885,6 +885,8 @@ class _ScanTabPageState extends State<ScanTabPage>
       },
       // ㉕-c S4: 다시 연 결과의 이미 다룬 후보는 읽기 전용(칩 글자만).
       resolvedLabels: scanReviewResolvedLabels(_controller, candidates),
+      // W1(㉖): 복원한 검토 대기 보드는 '검토 마침' 대신 레일 `검토 대기 닫기`.
+      finishEnabled: !restored,
     );
   }
 

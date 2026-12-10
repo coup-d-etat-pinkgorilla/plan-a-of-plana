@@ -59,6 +59,14 @@ part 'scan_item_review_list_section.dart';
 
 const _muted = AppColors.textMuted;
 
+/// ㉖(CM 12-10 01:30 · 사용자 0.99.3 실기): 보드 제목. 장비만 검토하면 `장비 스캔 결과 검토`, 그 밖(다른 종류 · 섞임)은
+/// `아이템 스캔 결과 검토`다.
+String scanItemReviewTitle(List<ScanItemReviewKind> kinds) =>
+    kinds.isNotEmpty &&
+        kinds.every((kind) => kind.profile == InventoryScanProfile.equipment)
+    ? '장비 스캔 결과 검토'
+    : '아이템 스캔 결과 검토';
+
 /// 시안 글자색: `+n` `#7fe3bd`, 확인 필요 숫자 · `읽지 못함` `#ffd08a`.
 const _plus = Color(0xff7fe3bd);
 const _warnText = Color(0xffffd08a);
@@ -1228,7 +1236,7 @@ class _ScanItemReviewBoardState extends State<ScanItemReviewBoard> {
     );
     return Semantics(
       container: true,
-      label: '아이템 스캔 결과 검토',
+      label: scanItemReviewTitle(widget.kinds),
       child: LayoutBuilder(
         builder: (context, constraints) {
           final size = constraints.biggest;

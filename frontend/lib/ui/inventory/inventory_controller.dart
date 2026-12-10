@@ -93,6 +93,10 @@ bool inventorySaveRetryable(Object error) =>
       'persistence_failed',
     }.contains(_repositoryErrorCode(error));
 
+/// ㉖ I-T1(CM 12-10 01:30 · 사용자 0.99.3 실기): 읽기가 시간 초과로 끝나면(백엔드가 시작 직후 다른 요청에 잡혀 있을 때 —
+/// 응답은 늦게 온다) 이만큼 뒤 한 번 스스로 다시 읽는다.
+const inventoryTimeoutRetryDelay = Duration(seconds: 5);
+
 /// 확인 필요 표시를 읽지 못했을 때의 문구(빈 표시로 바꾸지 않는다).
 String inventoryReviewLoadErrorText(Object error) =>
     switch (_repositoryErrorCode(error)) {
@@ -209,6 +213,9 @@ class InventoryController extends ChangeNotifier {
   final Map<String, InventoryAcquisition> _acquisitions = {};
   int _generation = 0;
   bool _disposed = false;
+
+  /// ㉖ I-T1: 시간 초과 뒤 스스로 다시 읽은 횟수(성공하면 0으로 — 한 번 실패에 한 번만).
+  int _timeoutRetries = 0;
 
   // 이력(FE6-f).
   InventoryHistory? _history;
@@ -545,6 +552,7 @@ class InventoryController extends ChangeNotifier {
       if (!_current(generation)) return;
       _catalogError = '인벤토리 목록을 불러오지 못했습니다: $error';
       _finishLoad();
+      _retryAfterTimeout(generation, error);
       return;
     }
 
@@ -621,6 +629,7 @@ class InventoryController extends ChangeNotifier {
       _reviewKeys = const {};
       _profileError = '계정 상태를 불러오지 못했습니다: $error';
       _finishLoad();
+      _retryAfterTimeout(generation, error);
       return;
     }
 
@@ -636,8 +645,19 @@ class InventoryController extends ChangeNotifier {
 
     await _calculate(generation);
     if (!_current(generation)) return;
+    _timeoutRetries = 0;
     _finishLoad();
     await _loadHistory(generation);
+  }
+
+  /// ㉖ I-T1: 읽기가 시간 초과로 끝났으면 [inventoryTimeoutRetryDelay] 뒤 한 번만 스스로 다시 읽는다(그 사이 다른 읽기가
+  /// 시작됐거나 화면이 닫혔으면 하지 않는다). 시간 초과가 아닌 실패는 '다시 읽기' 단추를 기다린다.
+  void _retryAfterTimeout(int generation, Object error) {
+    if (error is! TimeoutException || _timeoutRetries >= 1) return;
+    _timeoutRetries += 1;
+    Future<void>.delayed(inventoryTimeoutRetryDelay, () {
+      if (_current(generation) && !_loading && !_saving) load();
+    });
   }
 
   /// 이력(지금 − 28일)과 마지막 스캔을 읽는다. 같은 계정 · 같은 revision이면 다시 읽지 않는다.
@@ -740,6 +760,12 @@ class InventoryController extends ChangeNotifier {
   /// 다시 읽지 않는다(계산 0).
   Future<void> refreshIfChanged() async {
     if (_loading || _saving || !_loaded) return;
+    // ㉖ I-T1: 앞 읽기가 실패한 채(목록 · 계정 상태 없음)면 탭을 다시 열 때 다시 읽는다.
+    if (!_disconnected &&
+        (_catalogError != null || (_state == null && _profileError != null))) {
+      await load();
+      return;
+    }
     final repository = _repository;
     final profile = _profile;
     final state = _state;

@@ -3524,6 +3524,32 @@ class ScanSessionController extends ChangeNotifier {
     });
   }
 
+  /// W1(㉖ · CM 12-10 00:40): 학생 결과 검토 보드의 '검토 마침'. 끝난 학생 세션을 닫고 고르기로 돌아간다 — 남은 후보가
+  /// 적용 · 폐기 · 그대로 둠 · 검토 대기 저장 · 미식별뿐일 때 보드가 부른다(이 실행에서 이미 다룬 후보가 다시 보여
+  /// 스캔 탭이 검토 화면에 머무는 경우도). 최근 스캔 기록은 그대로라 다시 열 수 있다. 복원한 검토 대기 보드는
+  /// [closePendingReview]와 같다. 스캔 · 아이템 차례가 돌고 있으면 아무것도 하지 않는다.
+  void finishStudentReview() {
+    if (pendingReviewShown) {
+      closePendingReview();
+      return;
+    }
+    final session = _session;
+    if (_disposed ||
+        session == null ||
+        session.kind != ScannerKind.student ||
+        _stage != ScanSessionStage.terminal ||
+        itemQueueRunning) {
+      return;
+    }
+    _update(() {
+      _syncShownToRecent();
+      _session = null;
+      _stage = ScanSessionStage.idle;
+      _resetProjection();
+      _sessionError = null;
+    });
+  }
+
   /// 복원 세션을 보고 있으면 지금 후보 사본을 남겨 둔다(_update 안에서 — 세션을 바꾸기 전에 부른다).
   void _stashPendingReview() {
     final session = _session;

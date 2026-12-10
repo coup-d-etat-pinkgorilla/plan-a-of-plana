@@ -23,11 +23,18 @@ def is_static_read(request):
     return request['method'] in _STATIC_READ_METHODS and not request['payload']
 
 
+# Gate 26 I-T1 (MMC, CM 2026-12-10 01:30): the plan read answers beside a slow discovery read, like the state read.
+# 12-10 00:42 (user, 0.99.3): opening the inventory tab right after the app connected, repository.plan.get waited for
+# the app's connect-time scanner.recognition.status (still checking the prepared files) and, as a FIFO barrier, held
+# the catalog and profile reads sent after it past the app's 10 s deadline.
+_PROFILE_READ_METHODS = frozenset({'repository.state.get', 'repository.plan.get'})
+
+
 def is_account_read(request):
     method, payload = request['method'], request['payload']
     if method in {'repository.profile.list', 'repository.profile.current'}:
         return not payload
-    return (method == 'repository.state.get' and set(payload) == {'profile_id'}
+    return (method in _PROFILE_READ_METHODS and set(payload) == {'profile_id'}
             and isinstance(payload['profile_id'], str) and bool(payload['profile_id']))
 
 

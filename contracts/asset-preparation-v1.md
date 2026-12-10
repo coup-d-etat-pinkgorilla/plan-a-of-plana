@@ -62,9 +62,12 @@ included; no scan can start then (gate 25-d B1).
 
 Discovery reads (`assets.prepare.status`, `scanner.recognition.status`,
 `scanner.target.list`, `plana.assets.status`, empty payload) run in order on
-one worker. Account reads and the empty-payload catalog reads
-`planning.student.catalog` and `planning.inventory.catalog` answer beside them;
-every other request waits for the earlier discovery reads (gate 25-d B2).
+one worker. Account reads (`repository.profile.list` and
+`repository.profile.current` with an empty payload, `repository.state.get` and
+`repository.plan.get` with only `profile_id`) and the empty-payload catalog
+reads `planning.student.catalog` and `planning.inventory.catalog` answer beside
+them; every other request waits for the earlier discovery reads (gate 25-d B2;
+`repository.plan.get` from gate 26 I-T1).
 
 Folder settings/result are separate atomic JSON files under the existing
 resolved repository user-data root (`asset-preparation.json`,

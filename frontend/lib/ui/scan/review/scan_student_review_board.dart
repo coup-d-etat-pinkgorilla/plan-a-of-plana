@@ -129,7 +129,12 @@ class ScanStudentReviewBoard extends StatefulWidget {
     this.discardLockedIds = const {},
     this.expiredCandidateIds = const {},
     this.resolvedLabels = const {},
+    this.finishEnabled = true,
   });
+
+  /// W1(㉖): 남은 할 일이 없을 때 '검토 마침' 줄을 단다(actions가 [ScanStudentReviewFinishActions]일 때만). 복원한 검토 대기
+  /// 보드는 저장된 행이 곧 할 일이고 레일에 `검토 대기 닫기`가 있어 끈다.
+  final bool finishEnabled;
 
   /// R-102: 끊긴 엔진의 세션 후보(보내면 `session_not_found`). 아이템 보드의 R-25b-UI1처럼 고치기 · 재검증 · 직접 고르기 ·
   /// 적용 · 보류를 끈다(처리 중과 같은 잠금). 안내 글자는 바깥이 [candidateErrors]로 넘긴다(그래서 일괄 대상에서도 빠진다).
@@ -276,9 +281,17 @@ class _BoardView {
     required this.selected,
     this.resolved = const {},
     this.keepTargets = const [],
+    this.unidentified = const [],
+    this.finishable = false,
   });
 
   final List<ScanReviewEntry> entries;
+
+  /// W1(㉖): 미식별 학생(읽기 전용 제외) — '확인 필요'와 따로 묶는다.
+  final List<ScanReviewEntry> unidentified;
+
+  /// W1: '검토 마침' 줄을 단다 — finish actions가 있고 남은 할 일이 없다([_ScanStudentReviewBoardState._openEntry]).
+  final bool finishable;
 
   /// ㉕-c S4: 읽기 전용(이미 다룬) 후보 id.
   final Set<String> resolved;
@@ -456,6 +469,24 @@ class _ScanStudentReviewBoardState extends State<ScanStudentReviewBoard> {
       !_saved(entry) &&
       _discardLockReason(entry) == null;
 
+  /// W1(㉖): '검토 마침' actions(없으면 null — 보드에 마침 줄이 없다).
+  ScanStudentReviewFinishActions? get _finishActions {
+    final actions = widget.actions;
+    return actions is ScanStudentReviewFinishActions
+        ? actions as ScanStudentReviewFinishActions
+        : null;
+  }
+
+  /// W1: 아직 할 일이 남은 행 — 이미 다룬(읽기 전용) · 검토 대기에 저장한 · 끊긴 엔진의 · 미식별 행이 아니다. 이런 행이
+  /// 하나도 없으면 '검토 마침'을 단다(미식별 행은 저장하지 않고 닫는다 — CF · MMC (가)).
+  bool _openEntry(ScanReviewEntry entry) =>
+      !widget.resolvedLabels.containsKey(entry.id) &&
+      !_saved(entry) &&
+      !entry.candidate.unidentifiedStudent &&
+      !widget.expiredCandidateIds.contains(entry.id);
+
+  bool get _canFinishNow => !_applying && !_keepRunning && _busyLocal.isEmpty;
+
   bool _canKeepNow(ScanReviewEntry entry) =>
       _keepable(entry) &&
       !_busy(entry.id) &&
@@ -495,11 +526,14 @@ class _ScanStudentReviewBoardState extends State<ScanStudentReviewBoard> {
       widget.pendingReviewIds.contains(entry.id) ||
       _deferredLocal[entry.id] == entry.candidate.revision;
 
-  /// 폐기를 끄는 이유(검토 대기에 저장된 적이 있음). 없으면 null.
+  /// 폐기를 끄는 이유(검토 대기에 저장된 적이 있음 · 미식별). 없으면 null.
+  /// W1(㉖ · MMC 12-10): 백엔드는 미식별 후보의 폐기를 `invalid_candidate`로 거절한다 — 누르기 전에 끄고 까닭을 보인다.
   String? _discardLockReason(ScanReviewEntry entry) =>
       widget.discardLockedIds.contains(entry.id) ||
           _deferredLocal.containsKey(entry.id)
       ? '검토 대기에 저장된 후보는 폐기로 지울 수 없습니다. 적용하거나 검토 대기로 두십시오.'
+      : entry.candidate.unidentifiedStudent
+      ? scanReviewUnidentifiedDiscardReason
       : null;
 
   Map<String, dynamic> _draft(ScannerCandidate candidate) =>
@@ -529,7 +563,21 @@ class _ScanStudentReviewBoardState extends State<ScanStudentReviewBoard> {
       for (final entry in scanReviewKeepTargets(entries))
         if (_keepable(entry)) entry,
     ];
-    final items = _listItems(entries, keepTargets);
+    final unidentified = [
+      for (final entry in entries)
+        if (entry.candidate.unidentifiedStudent && !resolved.contains(entry.id))
+          entry,
+    ];
+    final finishable =
+        widget.finishEnabled &&
+        _finishActions != null &&
+        !entries.any(_openEntry);
+    final items = _listItems(
+      entries,
+      keepTargets,
+      unidentified: unidentified,
+      finishable: finishable,
+    );
     final rowOrder = [
       for (final item in items)
         if (item is _RowItem) item.entry.id,
@@ -555,18 +603,35 @@ class _ScanStudentReviewBoardState extends State<ScanStudentReviewBoard> {
       selected: selected,
       resolved: resolved,
       keepTargets: keepTargets,
+      unidentified: unidentified,
+      finishable: finishable,
     );
   }
 
   /// 목록 항목: 전체 = 확인 필요 · 바뀐 학생(일괄 행, 4행 + `나머지`) · 새 학생(시안 — 그대로는 그대로 버튼에서),
   /// 분류 버튼 = 그 분류 전부(바뀐 학생은 일괄 행 포함).
+  /// W1(㉖ · CM 12-10 00:40): 미식별 학생은 '확인 필요' 묶음에서 빼 따로 묶는다(머리 한 줄 + 그 행, 전체 · 확인 필요
+  /// 보기에서 확인 필요 묶음 바로 뒤). 남은 할 일이 없으면([finishable]) 어느 보기든 맨 위에 '검토 마침' 줄을 둔다.
   List<_ListItem> _listItems(
     List<ScanReviewEntry> entries,
-    List<ScanReviewEntry> keepTargets,
-  ) {
-    final items = <_ListItem>[];
+    List<ScanReviewEntry> keepTargets, {
+    List<ScanReviewEntry> unidentified = const [],
+    bool finishable = false,
+  }) {
+    final items = <_ListItem>[if (finishable) const _FinishItem()];
+    void unidentifiedGroup() {
+      if (unidentified.isEmpty) return;
+      items.add(_UnidentifiedHeaderItem(unidentified));
+      for (final entry in unidentified) {
+        items.add(_RowItem(entry, expanded: false));
+      }
+    }
+
     void group(ScanReviewCategory category, {bool always = false, int? cap}) {
-      final rows = scanReviewEntriesIn(entries, category);
+      final rows = [
+        for (final entry in scanReviewEntriesIn(entries, category))
+          if (!entry.candidate.unidentifiedStudent) entry,
+      ];
       final bulk =
           category == ScanReviewCategory.changed &&
           (rows.isNotEmpty ||
@@ -598,6 +663,7 @@ class _ScanStudentReviewBoardState extends State<ScanStudentReviewBoard> {
     switch (_filter) {
       case ScanReviewFilter.all:
         group(ScanReviewCategory.needsReview);
+        unidentifiedGroup();
         group(
           ScanReviewCategory.changed,
           cap: ScanReviewMetrics.allViewChangedRows,
@@ -605,6 +671,7 @@ class _ScanStudentReviewBoardState extends State<ScanStudentReviewBoard> {
         group(ScanReviewCategory.newStudent);
       case ScanReviewFilter.needsReview:
         group(ScanReviewCategory.needsReview, always: true);
+        unidentifiedGroup();
       case ScanReviewFilter.changed:
         group(ScanReviewCategory.changed, always: true);
       case ScanReviewFilter.newStudent:
@@ -653,6 +720,14 @@ class _ScanStudentReviewBoardState extends State<ScanStudentReviewBoard> {
   /// 사유를 행 오류에 둔다(다시 시도하지 않는다). 이미 이 revision을 저장했으면 다시 보내지 않는다.
   Future<void> _hold(_BoardView view, ScanReviewEntry entry) async {
     final id = entry.id;
+    if (entry.candidate.unidentifiedStudent && !_saved(entry)) {
+      // W1(㉖ · CF · MMC (가)): 미식별 학생은 저장하지 않는다 — 보류는 안내 + 다음 학생(넘어간 것으로 보인다).
+      setState(
+        () => _notice = scanReviewUnidentifiedSkipNotice(_entryName(entry)),
+      );
+      _selectNext(view, id);
+      return;
+    }
     final defer = _deferActions;
     if (defer != null) {
       await _deferOne(view, entry, defer);
@@ -677,20 +752,35 @@ class _ScanStudentReviewBoardState extends State<ScanStudentReviewBoard> {
     final id = entry.id;
     final name = _entryName(entry);
     if (_saved(entry)) {
-      setState(() => _notice = '$name 후보는 이미 검토 대기에 저장되어 있습니다.');
+      // W1(㉖): 이미 저장한 행의 보류는 넘어간 것으로 보인다(안내 + 다음 학생).
+      setState(
+        () => _notice = '$name 후보는 이미 검토 대기에 저장되어 있습니다 · 이 검토에서는 넘어갑니다.',
+      );
       _selectNext(view, id);
       return;
     }
-    final start = _startRevision;
-    if (start == null) {
+    if (_startRevision == null) {
       setState(() => _notice = '검토 대기 저장에 필요한 저장소 상태가 없습니다.');
       return;
     }
+    setState(() => _notice = null);
+    if (!await _deferEntry(entry, defer) || !mounted) return;
+    setState(() => _notice = '$name 후보를 검토 대기로 저장했습니다.');
+    _selectNext(view, id);
+  }
+
+  /// 한 학생을 검토 대기로 저장한다(X2S). 실패하면 사유를 행 오류에 두고 false(다시 시도하지 않는다).
+  Future<bool> _deferEntry(
+    ScanReviewEntry entry,
+    ScanStudentReviewDeferActions defer,
+  ) async {
+    final id = entry.id;
+    final start = _startRevision;
+    if (start == null) return false;
     final candidate = entry.candidate;
     setState(() {
       _busyLocal.add(id);
       _applyErrors.remove(id);
-      _notice = null;
     });
     int? revision;
     String? failure;
@@ -704,18 +794,25 @@ class _ScanStudentReviewBoardState extends State<ScanStudentReviewBoard> {
     } finally {
       if (mounted) setState(() => _busyLocal.remove(id));
     }
-    if (!mounted) return;
+    if (!mounted) return false;
     final saved = revision;
     if (saved == null) {
       setState(() => _applyErrors[id] = '검토 대기 저장 실패: $failure');
-      return;
+      return false;
     }
     setState(() {
       _deferredLocal[id] = candidate.revision;
       _chainRevision = saved;
-      _notice = '$name 후보를 검토 대기로 저장했습니다.';
     });
-    _selectNext(view, id);
+    return true;
+  }
+
+  /// W1(㉖ · CM 12-10 00:40): '검토 마침' — 보드를 닫고 스캔 고르기로 돌아간다. 미식별 학생은 저장하지 않는다(CF · MMC (가)).
+  void _finish(_BoardView view) {
+    final finish = _finishActions;
+    if (finish == null || !view.finishable || !_canFinishNow) return;
+    setState(() => _notice = null);
+    finish.finishReview();
   }
 
   /// ㉕-c S6: 한 명을 그대로 둔다(성공하면 바깥 목록에서 빠질 때까지 숨긴다). 실패하면 행 오류에 두고 false.
@@ -1146,8 +1243,8 @@ class _ScanStudentReviewBoardState extends State<ScanStudentReviewBoard> {
     });
   }
 
-  /// `n명 한 번에 적용`(X2S D1 (a)): 바뀐 학생은 approve → commit, 이 보드의 승인되지 않은 확인 필요 학생(미식별 포함)은
-  /// 검토 대기 저장(지원할 때만, 이미 저장한 revision은 빼고) — 목록 순서로 하나씩 하고 실패하면 그 학생에서 멈춘다.
+  /// `n명 한 번에 적용`(X2S D1 (a)): 바뀐 학생은 approve → commit, 이 보드의 승인되지 않은 확인 필요 학생(미식별 제외 —
+  /// W1 · CF · MMC (가))은 검토 대기 저장(지원할 때만, 이미 저장한 revision은 빼고) — 목록 순서로 하나씩 하고 실패하면 그 학생에서 멈춘다.
   Future<void> _applyBulk(_BoardView view) {
     final defer = _deferActions;
     final commitIds = {for (final entry in view.bulkTargets) entry.id};

@@ -98,9 +98,16 @@ No account names, full frames or specimen/training images are persisted here.
 An unidentified student has the exact scanner-only payload
 `{version:1, student_id:null, values:{}, provenance:{}}`, `review_required:true`,
 `approved:false`, with uncertain `student_id` evidence. Its ID is unknown;
-the UI shows "미식별 · 검토 대기" and never invents a catalog ID. It can be
-deferred, but cannot be approved/applied until a real student identity and valid
-payload are supplied. A full walk continues past it; eight consecutive
+the UI shows it as "미식별" in its own group ("학생 n명을 알아보지 못했습니다"),
+apart from the needs-review count, and never invents a catalog ID. From 1.0.0
+the UI does not defer it (hold, bulk apply and "검토 마침" save nothing for it;
+discard is off), and the review can be finished with it left; it cannot be
+approved/applied until a real student identity and valid payload are supplied.
+The backend still accepts its deferral (builds before 1.0.0 saved such rows),
+but `scanner.review.pending` does not reopen a saved unidentified row
+(gate 26 W1): it holds no values and cannot be committed, so it stays stored as
+it is, outside the restored session.
+A full walk continues past it; eight consecutive
 unidentified screens stop collection normally with incomplete coverage, rather
 than loop indefinitely. Capture/input/navigation errors keep their fail-stop
 behavior. Catalogue absence versus recognition failure remains unknown unless

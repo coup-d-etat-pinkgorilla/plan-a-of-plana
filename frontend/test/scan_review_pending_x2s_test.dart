@@ -1378,30 +1378,37 @@ void main() {
 
   group('board (D1 · D3)', () {
     testWidgets(
-      'bulk applies normal students, defers review and unidentified rows, then shows counts',
+      'bulk applies normal students, defers review rows (not unidentified ones), then shows counts',
       (tester) async {
         final (actions, harness) = await _pumpHarness(tester);
         await tester.tap(_key('scan-review-bulk-apply'));
         await tester.pumpAndSettle();
+        // ㉖ W1 (가): 미식별 학생은 검토 대기에 저장하지 않는다(승인도 폐기도 거절돼 지울 길이 없다).
         expect(actions.calls.where((call) => call.startsWith('defer:')), [
           'defer:c-mika-review:40',
-          'defer:c-unknown:47',
         ]);
         expect(
           actions.calls.where((call) => call.startsWith('commit:')),
           hasLength(6),
         );
-        expect(_label(tester, 'scan-review-bulk-title'), '적용 6명 · 검토 대기 2명');
+        expect(_label(tester, 'scan-review-bulk-title'), '적용 6명 · 검토 대기 1명');
         expect(_label(tester, 'scan-review-chip-c-mika-review'), '검토 대기');
-        expect(_label(tester, 'scan-review-chip-c-unknown'), '검토 대기');
+        expect(_label(tester, 'scan-review-chip-c-unknown'), '미식별');
         // 이미 저장한 revision은 다시 보내지 않는다(누르면 안내만).
+        await tester.tap(_key('scan-review-hold-c-mika-review'));
+        await tester.pumpAndSettle();
+        // 미식별 줄의 보류는 저장 없이 넘어간다.
         await tester.tap(_key('scan-review-hold-c-unknown'));
         await tester.pumpAndSettle();
         expect(
           actions.calls.where((call) => call.startsWith('defer:')),
-          hasLength(2),
+          hasLength(1),
         );
-        // 저장한 후보는 폐기를 끈다.
+        // 저장한 후보는 폐기를 끈다. 미식별 후보도 폐기를 끈다(백엔드가 거절한다).
+        await tester.tap(_key('scan-review-row-c-mika-review'));
+        await tester.pumpAndSettle();
+        expect(_enabled(tester, 'scan-review-discard'), isFalse);
+        expect(_key('scan-review-discard-tip'), findsOneWidget);
         await tester.tap(_key('scan-review-row-c-unknown'));
         await tester.pumpAndSettle();
         expect(_enabled(tester, 'scan-review-discard'), isFalse);
@@ -1430,7 +1437,8 @@ void main() {
       expect(
         _label(tester, 'scan-review-bulk-note'),
         '히마리(무장)에서 멈췄습니다: Bad state: repository revision conflict · 적용 1명 · '
-        '검토 대기 1명 · 실패 1명 · 남은 6명은 그대로 둡니다',
+        // ㉖ W1 (가): 미식별 학생은 일괄 대상이 아니라 남은 수에서 빠진다(6 → 5).
+        '검토 대기 1명 · 실패 1명 · 남은 5명은 그대로 둡니다',
       );
       expect(tester.takeException(), isNull);
     });
@@ -1438,16 +1446,12 @@ void main() {
     testWidgets('hold defers one student; a failure stays on that row', (
       tester,
     ) async {
-      final actions = _DeferFake()..failDeferIds.add('c-unknown');
+      final actions = _DeferFake()..failDeferIds.add('c-mika-review');
       await _pumpHarness(tester, actions: actions);
       await tester.tap(_key('scan-review-hold-c-mika-review'));
       await tester.pumpAndSettle();
       expect(actions.calls, ['defer:c-mika-review:40']);
-      expect(_label(tester, 'scan-review-chip-c-mika-review'), '검토 대기');
-      await tester.tap(_key('scan-review-hold-c-unknown'));
-      await tester.pumpAndSettle();
-      expect(actions.calls.last, 'defer:c-unknown:41');
-      await tester.tap(_key('scan-review-row-c-unknown'));
+      await tester.tap(_key('scan-review-row-c-mika-review'));
       await tester.pumpAndSettle();
       expect(
         _label(tester, 'scan-review-status'),
@@ -1457,7 +1461,15 @@ void main() {
         _label(tester, 'scan-review-status'),
         contains('(review_queue_full)'),
       );
-      expect(_label(tester, 'scan-review-chip-c-unknown'), isNot('검토 대기'));
+      expect(
+        _label(tester, 'scan-review-chip-c-mika-review'),
+        isNot('검토 대기'),
+      );
+      // ㉖ W1 (가): 미식별 줄의 보류는 저장하지 않는다(보내는 것 0).
+      await tester.tap(_key('scan-review-hold-c-unknown'));
+      await tester.pumpAndSettle();
+      expect(actions.calls, ['defer:c-mika-review:40']);
+      expect(_label(tester, 'scan-review-chip-c-unknown'), '미식별');
       expect(tester.takeException(), isNull);
     });
 
@@ -1608,13 +1620,14 @@ void main() {
         await tester.tap(_key('scan-review-bulk-apply'));
         await _settle(tester);
         expect(service.commits.map((item) => item.candidateId), ['a']);
-        expect(service.defers.map((item) => item.candidateId).toSet(), {
-          'r',
-          'u',
-        });
-        // 남은 일이 없어 고르기로 돌아오고, 다시 읽은 검토 대기 수가 보인다.
+        // ㉖ W1 (가): 미식별 'u'는 저장하지 않는다 — 보드에 남고 맨 위 '검토 마침'으로 닫는다.
+        expect(service.defers.map((item) => item.candidateId).toSet(), {'r'});
+        expect(_key('scan-review'), findsOneWidget);
+        await tester.tap(_key('scan-review-finish'));
+        await _settle(tester);
+        // 고르기로 돌아오고, 다시 읽은 검토 대기 수가 보인다.
         expect(_key('scan-review'), findsNothing);
-        expect(_label(tester, 'scan-pick-pending-review'), '검토 대기 2명');
+        expect(_label(tester, 'scan-pick-pending-review'), '검토 대기 1명');
         expect(tester.takeException(), isNull);
       },
     );
@@ -1651,10 +1664,12 @@ void main() {
               'b',
               studentId: owned[1].studentId,
               values: _changedLevel(owned[1]),
+              review: true,
             )
             ..candidate('u', unknown: true)
             ..candidate('v', unknown: true);
-          service.failDefer['v'] = BackendRemoteException(
+          // ㉖ W1 (가): 미식별은 저장하지 않으므로 멈춤 줄은 검토 필요 'b'의 저장 실패로 만든다.
+          service.failDefer['b'] = BackendRemoteException(
             code: 'review_queue_full',
             message: 'full',
           );
@@ -1665,7 +1680,7 @@ void main() {
           expect(_key('scan-review'), findsOneWidget);
           expect(
             _label(tester, 'scan-review-bulk-title'),
-            contains('미식별에서 멈췄습니다'),
+            contains('에서 멈췄습니다'),
           );
           expect(tester.takeException(), isNull);
           await tester.tap(_key('scan-review-row-u'));
