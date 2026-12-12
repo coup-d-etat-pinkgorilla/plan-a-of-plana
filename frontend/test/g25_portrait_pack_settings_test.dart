@@ -52,7 +52,7 @@ String _update(Directory temp, String name) =>
     _p([temp.path, 'user', 'update', name]);
 
 File _pack(Directory temp) => File(
-  _p([temp.path, 'user', 'ui-assets', 'packs', 'jp-portrait-eleven.zip']),
+  _p([temp.path, 'user', 'ui-assets', 'packs', 'jp-portrait-eleph.zip']),
 );
 
 class _NoPicker implements FirstRunFolderPicker {
@@ -130,9 +130,9 @@ void main() {
   test('constants match the launcher and the backend reader', () {
     expect(portraitPackFlagName, 'portrait_pack.flag');
     expect(portraitPackResultName, 'portrait_pack_last_result.json');
-    expect(portraitPackRelativePath, 'ui-assets/packs/jp-portrait-eleven.zip');
-    expect(portraitPackBytes, 675005);
-    expect(portraitPackStudentCount, 11);
+    expect(portraitPackRelativePath, 'ui-assets/packs/jp-portrait-eleph.zip');
+    expect(portraitPackBytes, 1178008);
+    expect(portraitPackStudentCount, 9);
   });
 
   test('preferences: request · pending · present (size only) · last outcome', () {

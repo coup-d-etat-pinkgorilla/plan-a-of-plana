@@ -310,7 +310,7 @@ void main() {
 
       // 프라나 04(바탕: 학생 결과 검토) — 대사 2가 확인 필요 묶음을 밝힌다.
       expect(session.flow!.scene!.id, 'plana-04');
-      // F3c-11: 대사 1 · 2 · 5의 수 = 검토 보드 분류 버튼 · 일괄 행이 그린 수(치환자 없음).
+      // F3c-11: 대사 1 · 2는 고정 문구, 5의 수는 검토 보드 일괄 행과 같다.
       int reviewCount(String filter) => int.parse(
         tester
             .widget<Text>(find.byKey(ValueKey('scan-review-count-$filter')))
@@ -325,19 +325,17 @@ void main() {
       expect(hooks.facts.values.studentReview, reviewCounts);
       expect(find.text('${reviewCounts.applicable}명 한 번에 적용'), findsOneWidget);
       final reviewValues = TutorialScriptValues(studentReview: reviewCounts);
-      for (final (index, template) in const [
-        (0, tutorialLineReviewCounts),
-        (1, tutorialLineReviewUncertain),
-        (4, tutorialLineReviewApply),
-      ]) {
-        final text = _shownLines(tester)[index].text;
-        expect(text, tutorialScriptText(template, reviewValues));
-        expect(text, isNot(contains('{')));
-      }
+      final lines = _shownLines(tester);
+      expect(lines[0].text, '스캔이 완료되면, 다음과 같이 기록과 달라진 학생, 새로 인식된 학생이 표시됩니다.');
       expect(
-        _shownLines(tester)[0].text,
-        contains('달라진 학생은 ${reviewCounts.changed}명'),
+        lines[1].text,
+        "다만, 제가 싯딤의 상자와 연결이 불안정하거나 os 업데이트를 놓칠 경우, 학생들의 능력치를 잘못 읽을 수도 있습니다. 이런 경우에는 '확인 필요'등으로 불확실한 학생들을 분류해놓도록 하겠습니다.",
       );
+      expect(
+        lines[4].text,
+        tutorialScriptText(tutorialLineReviewApply, reviewValues),
+      );
+      expect(lines[4].text, contains('맞는 ${reviewCounts.applicable}명만'));
       session.flow!.advanceLine();
       await _frames(tester, 3);
       expect(

@@ -67,7 +67,12 @@ class DisplayArt:
                 raise ValueError('invalid display key')
             if not isinstance(address, str) or not re.fullmatch(r'uis/[a-z0-9_/.-]+', address) or '..' in address:
                 raise ValueError('invalid public address')
-        portraits = jp_portrait_supplement.read_pack(safe_child(self.user_root, jp_portrait_supplement.PACK))
+        jp = jp_portrait_supplement
+        portraits = jp.read_pack(safe_child(self.user_root, jp.PACK2), with_elephs=True)
+        pin = jp.SHA256_2
+        if not portraits:
+            portraits = jp.read_pack(safe_child(self.user_root, jp.PACK))
+            pin = jp.SHA256
         # ㉕ (12-07): a recipe row wins over the pack for the same key (a student released after the pack was
         # made); the pack only fills keys the recipe lacks, so one released student never voids the generation.
         recipe_keys = {key.lower() for key in rules}
@@ -76,7 +81,7 @@ class DisplayArt:
             rules[key] = key
         fingerprint = sha256(raw)
         if portraits:
-            fingerprint.update(bytes.fromhex(jp_portrait_supplement.SHA256))
+            fingerprint.update(bytes.fromhex(pin))
         return rules, fingerprint.hexdigest(), portraits
 
     def rules(self):

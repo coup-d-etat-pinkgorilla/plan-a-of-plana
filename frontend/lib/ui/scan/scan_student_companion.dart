@@ -8,12 +8,12 @@
 // - 이 파일은 진행 창의 값만 만든다(그리기는 [ScanCompanionDock] 그대로). 머리글 제목은 '학생 스캔'이다(CM 12-05 02:15 ②).
 import 'dart:async';
 
-import 'package:flutter/material.dart' show Icons;
-
 import '../../app/theme.dart';
 import '../../services/repository_service.dart';
 import '../../services/scanner_service.dart';
+import '../kit/game_assets.dart';
 import '../widgets/scan_companion_dock.dart';
+import '../widgets/student_form_cycle.dart' show studentPortraitAssetAt;
 import 'review/scan_review_board_logic.dart'
     show ScanReviewCategory, scanReviewEntryFor;
 import 'scan_item_queue.dart' show scanQueuePausedCard;
@@ -21,7 +21,7 @@ import 'scan_reasons.dart' show scanAutoResumeStatusText;
 import 'scan_run_logic.dart';
 import 'scan_session_controller.dart';
 import 'scan_student_review_logic.dart'
-    show scanStudentCandidateHasProblem, scanStudentId;
+    show scanStudentCandidateHasProblem, scanStudentId, scanStudentValues;
 
 /// 학생 스캔 진행 창 단계. 끝(terminal)은 창을 바로 닫으므로 그리지 않는다.
 ScanCompanionPhase scanStudentCompanionPhase(
@@ -69,6 +69,7 @@ ScanCompanionState? scanStudentCompanionStateFor(
   final row = ScanCompanionKind(
     id: ScannerKind.student.wireName,
     label: mode == StudentScanMode.full ? '학생 전체' : '학생 1명',
+    fullStudentScan: mode == StudentScanMode.full,
     chipLabel: scanRunCountText(numbers.current, numbers.total, mode),
     chipTone: AppTones.pink,
   );
@@ -117,8 +118,7 @@ ScanCompanionState? scanStudentCompanionStateFor(
 }
 
 /// ㉓ B3 · 판 7: 학생 진행 창 읽은 목록 — 지금 세션에서 읽은 학생(후보가 온 순서 · 오래된 것 먼저). 이름은 카탈로그에서,
-/// 없으면 학생 id다. 오른쪽은 상태 칩([scanStudentFeedStatus]) · 확인이 필요한 카드는 호박 테두리. 그림은 사람 모양 자리표(판 7
-/// 그대로 — 학생 초상은 사용자가 정하지 않았다).
+/// 없으면 학생 id다. 초상은 학생 탭과 같은 자산을 쓰고, 후보가 도착한 뒤 그 후보에서 읽은 값만 붙인다.
 ///
 /// ㉕-d V2(UA 12-09 B2): 전체 스캔은 후보가 끝에 한꺼번에 온다(백엔드가 다 돈 뒤 가족 보정을 하고 보낸다). 그래서 도는 동안은
 /// 방문마다 오는 `feedback`(field `student_id`, [ScanSessionController.visitedStudentIds] — 처음 본 순서)으로 줄을 먼저 쌓고(칩
@@ -142,22 +142,43 @@ List<ScanCompanionFeedRow> scanStudentFeed(ScanSessionController controller) {
   for (final (studentId, candidate) in ordered) {
     byStudent.putIfAbsent(studentId, () => []).add(candidate);
   }
-  String nameOf(String studentId) =>
-      controller.studentCatalog[studentId]?.displayName ?? studentId;
+  (String, String?) identityOf(String id) {
+    final student = controller.studentCatalog[id.split('#').first];
+    if (student == null) {
+      return (id, id.contains('#') ? null : GameAssets.studentPortrait(id));
+    }
+    final form = student.forms.indexWhere((form) => form.formId == id);
+    if (id != student.studentId && form < 0) return (id, null);
+    return (
+      student.displayName,
+      studentPortraitAssetAt(student, form < 0 ? 0 : form),
+    );
+  }
+
   final visited = <String>{};
   final rows = <ScanCompanionFeedRow>[];
   for (final studentId in controller.visitedStudentIds) {
     if (!visited.add(studentId)) continue;
+    final (name, portrait) = identityOf(studentId);
     final matched = byStudent[studentId];
     if (matched == null) {
-      rows.add(_visitFeedRow(studentId, nameOf(studentId)));
+      rows.add(
+        ScanCompanionFeedRow(
+          id: _visitFeedRowId(studentId),
+          text: name,
+          iconAsset: portrait,
+          tone: AppTones.ok,
+          student: const ScanCompanionStudentPreview(),
+        ),
+      );
       continue;
     }
     for (final (index, candidate) in matched.indexed) {
       rows.add(
         _studentFeedRow(
           candidate,
-          nameOf(studentId),
+          name,
+          portrait,
           scanStudentFeedStatus(candidate, current),
           id: index == 0 ? _visitFeedRowId(studentId) : null,
         ),
@@ -166,10 +187,12 @@ List<ScanCompanionFeedRow> scanStudentFeed(ScanSessionController controller) {
   }
   for (final (studentId, candidate) in ordered) {
     if (visited.contains(studentId)) continue;
+    final (name, portrait) = identityOf(studentId);
     rows.add(
       _studentFeedRow(
         candidate,
-        nameOf(studentId),
+        name,
+        portrait,
         scanStudentFeedStatus(candidate, current),
       ),
     );
@@ -185,6 +208,7 @@ List<ScanCompanionFeedRow> scanStudentFeed(ScanSessionController controller) {
         _studentFeedRow(
           candidate,
           scanStudentFeedUnidentifiedName,
+          null,
           ScanCompanionStudentStatus.unidentified,
         ),
       );
@@ -199,29 +223,30 @@ const scanStudentFeedUnidentifiedName = '알아보지 못한 학생';
 /// ㉕-d V2: 방문 줄 id — 그 학생의 첫 후보 줄도 이 id를 써서 카드가 제자리에서 칩만 단다.
 String _visitFeedRowId(String studentId) => 'visit-$studentId';
 
-/// ㉕-d V2: 후보가 아직 오지 않은 방문 줄(칩 없음 · 후보 줄과 같은 꼴).
-ScanCompanionFeedRow _visitFeedRow(String studentId, String name) =>
-    ScanCompanionFeedRow(
-      id: _visitFeedRowId(studentId),
-      text: name,
-      tone: AppTones.ok,
-      placeholderIcon: Icons.person_outline_rounded,
-    );
-
 ScanCompanionFeedRow _studentFeedRow(
   ScannerCandidate candidate,
   String name,
+  String? portrait,
   ScanCompanionStudentStatus? status, {
   String? id,
-}) => ScanCompanionFeedRow(
-  id: id ?? candidate.id,
-  text: name,
-  status: status,
-  tone: status == ScanCompanionStudentStatus.needsReview
-      ? AppTones.warn
-      : AppTones.ok,
-  placeholderIcon: Icons.person_outline_rounded,
-);
+}) {
+  final values = scanStudentValues(candidate);
+  final detail = [
+    if (values['student_star'] case final int stars) '★$stars',
+    if (values['level'] case final int level) 'Lv $level',
+    if (values['bond_rank'] case final int bond) '인연 $bond',
+  ].join(' · ');
+  return ScanCompanionFeedRow(
+    id: id ?? candidate.id,
+    text: name,
+    status: status,
+    tone: status == ScanCompanionStudentStatus.needsReview
+        ? AppTones.warn
+        : AppTones.ok,
+    iconAsset: portrait,
+    student: ScanCompanionStudentPreview(detail: detail),
+  );
+}
 
 /// 판 7(CM 12-07 20:10 물음 — 학생 상태를 스캔 중에 아는가): 학생 검토 보드와 **같은 분류**(`scanReviewEntryFor`)를 후보가 올
 /// 때마다 한다. 쓰는 것은 후보의 값 · 근거(이미 받은 것)와 저장된 확정값(`repositoryState` — 스캔 탭이 검토 보드에 넘기는 것과

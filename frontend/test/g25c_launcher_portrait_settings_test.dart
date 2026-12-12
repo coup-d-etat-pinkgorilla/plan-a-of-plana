@@ -232,7 +232,7 @@ void main() {
   testWidgets('R7: a pack already in place still shows 받음', (tester) async {
     final temp = _temp();
     final pack = File(
-      _p([temp.path, 'user', 'ui-assets', 'packs', 'jp-portrait-eleven.zip']),
+      _p([temp.path, 'user', 'ui-assets', 'packs', 'jp-portrait-eleph.zip']),
     )..createSync(recursive: true);
     pack.writeAsBytesSync(List.filled(portraitPackBytes, 0));
     await _pumpSettings(tester, _prefs(temp));

@@ -27,6 +27,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'fixtures/f3d_seeded_account.dart';
 
 class _Service extends MockAppService with F3dScannedHistory {
+  _Service({super.fullStudentCatalog});
   final StreamController<ScannerEvent> events = StreamController.broadcast();
   final Map<String, int> _sequence = {};
   final Map<String, ScannerKind> _kinds = {};
@@ -85,26 +86,31 @@ class _Service extends MockAppService with F3dScannedHistory {
         'values': <String, dynamic>{},
       });
 
-  void candidate(String sessionId, String studentId) =>
-      emit(sessionId, ScannerEventKind.candidate, {
-        'candidate': {
-          'candidate_id': 'candidate-$studentId',
-          'session_id': sessionId,
-          'generation': 1,
-          'revision': 1,
-          'scan_kind': 'student',
-          'payload': {
-            'version': 1,
-            'student_id': studentId,
-            'values': <String, dynamic>{},
-            'provenance': <String, dynamic>{},
-          },
-          'evidence': const <dynamic>[],
-          'review_required': false,
-          'approved': false,
-          'audit': const <dynamic>[],
-        },
-      });
+  void candidate(
+    String sessionId,
+    String studentId, {
+    Map<String, dynamic> values = const {},
+    int revision = 1,
+    bool review = false,
+  }) => emit(sessionId, ScannerEventKind.candidate, {
+    'candidate': {
+      'candidate_id': 'candidate-$studentId',
+      'session_id': sessionId,
+      'generation': 1,
+      'revision': revision,
+      'scan_kind': 'student',
+      'payload': {
+        'version': 1,
+        'student_id': studentId,
+        'values': values,
+        'provenance': <String, dynamic>{},
+      },
+      'evidence': const <dynamic>[],
+      'review_required': review,
+      'approved': false,
+      'audit': const <dynamic>[],
+    },
+  });
 
   @override
   Future<void> dispose() async {
@@ -128,9 +134,10 @@ class _Dock implements WindowDockService {
 }
 
 Future<(ScanSessionController, _Service)> _prepared(
-  WidgetTester tester,
-) async {
-  final service = _Service();
+  WidgetTester tester, {
+  bool fullCatalog = false,
+}) async {
+  final service = _Service(fullStudentCatalog: fullCatalog);
   addTearDown(service.dispose);
   final controller = ScanSessionController(service: service)
     ..windowDockService = _Dock();
@@ -188,8 +195,7 @@ class _Prep implements AssetPreparationService {
   }
 
   @override
-  dynamic noSuchMethod(Invocation invocation) =>
-      super.noSuchMethod(invocation);
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
 
 void main() {
@@ -289,7 +295,9 @@ void main() {
   });
 
   group('V2 학생 진행 창 읽은 목록', () {
-    testWidgets('전체 스캔: 방문 feedback으로 줄을 먼저 쌓고, 후보가 오면 같은 줄이 된다', (tester) async {
+    testWidgets('전체 스캔: 방문 feedback으로 줄을 먼저 쌓고, 후보가 오면 같은 줄이 된다', (
+      tester,
+    ) async {
       final (controller, service) = await _prepared(tester);
       final id = await _startStudent(tester, controller, StudentScanMode.full);
       service
@@ -300,19 +308,67 @@ void main() {
       var rows = scanStudentFeed(controller);
       expect([for (final row in rows) row.id], ['visit-noa', 'visit-hina']);
       expect([for (final row in rows) row.status], [null, null]);
+      expect(rows.map((row) => row.student!.detail), [null, null]);
+      expect(
+        scanStudentCompanionStateFor(controller)!.kinds.single.fullStudentScan,
+        isTrue,
+      );
       expect(controller.visitedStudentIds, ['noa', 'hina']);
       expect(controller.observedStudentIds, ['noa', 'hina']);
 
       service
-        ..candidate(id, 'hina')
-        ..candidate(id, 'mika'); // 방문 feedback 없이 온 후보는 뒤에 붙는다.
+        ..candidate(
+          id,
+          'hina',
+          values: {'student_star': 5, 'level': 90, 'bond_rank': 30},
+        )
+        ..candidate(
+          id,
+          'mika',
+          values: {'level': 78, 'weapon_star': 3},
+        ); // 방문 feedback 없이 온 후보는 뒤에 붙는다.
       await _settle(tester);
       rows = scanStudentFeed(controller);
-      expect([for (final row in rows) row.id], [
-        'visit-noa',
-        'visit-hina',
-        'candidate-mika',
+      expect(
+        [for (final row in rows) row.id],
+        ['visit-noa', 'visit-hina', 'candidate-mika'],
+      );
+      expect(rows.map((row) => row.student!.detail), [
+        null,
+        '★5 · Lv 90 · 인연 30',
+        'Lv 78',
       ]);
+      expect(rows[1].iconAsset, GameAssets.studentPortrait('hina'));
+    });
+
+    testWidgets('W2-B 같은 방문에서 복장 초상을 유지하고 수정된 후보의 값만 보입니다', (tester) async {
+      final (controller, service) = await _prepared(tester, fullCatalog: true);
+      final id = await _startStudent(tester, controller, StudentScanMode.full);
+      const form = 'hoshino_battle#2';
+      service.feedback(id, form);
+      await _settle(tester);
+      final visit = scanStudentFeed(controller).single;
+      expect(visit.iconAsset, 'assets/student_portraits/hoshino_battle_1.png');
+      expect(visit.student!.detail, isNull);
+      service.candidate(id, form, values: {'level': 77, 'bond_rank': 12});
+      await _settle(tester);
+      expect(
+        scanStudentFeed(controller).single.student!.detail,
+        'Lv 77 · 인연 12',
+      );
+      service.candidate(
+        id,
+        form,
+        revision: 2,
+        review: true,
+        values: {'level': 78},
+      );
+      await _settle(tester);
+      final updated = scanStudentFeed(controller).single;
+      expect(updated.id, visit.id);
+      expect(updated.iconAsset, visit.iconAsset);
+      expect(updated.status, ScanCompanionStudentStatus.needsReview);
+      expect(updated.student!.detail, 'Lv 78');
     });
 
     testWidgets('한 명 스캔(feedback 없음)은 예전처럼 후보 순서', (tester) async {
@@ -322,11 +378,16 @@ void main() {
         controller,
         StudentScanMode.single,
       );
+      expect(
+        scanStudentCompanionStateFor(controller)!.kinds.single.fullStudentScan,
+        isFalse,
+      );
       service.candidate(id, 'noa');
       await _settle(tester);
-      expect([for (final row in scanStudentFeed(controller)) row.id], [
-        'candidate-noa',
-      ]);
+      expect(
+        [for (final row in scanStudentFeed(controller)) row.id],
+        ['candidate-noa'],
+      );
     });
 
     // 1.0.1 A4(CF 10:05 · CM 12:00): 알아보지 못한 학생 후보는 `student_id`가 없어 줄이 없었다. 이제 끝에 '미식별' 줄이 붙는다.
@@ -357,11 +418,13 @@ void main() {
         });
       await _settle(tester);
       final rows = scanStudentFeed(controller);
-      expect([for (final row in rows) row.id], [
-        'visit-noa',
-        'candidate-unknown-1',
-      ]);
+      expect(
+        [for (final row in rows) row.id],
+        ['visit-noa', 'candidate-unknown-1'],
+      );
       expect(rows.last.text, scanStudentFeedUnidentifiedName);
+      expect(rows.last.iconAsset, isNull);
+      expect(rows.last.student!.detail, isEmpty);
       expect(rows.last.status, ScanCompanionStudentStatus.unidentified);
       expect(rows.last.status!.label, '미식별');
     });

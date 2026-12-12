@@ -1063,6 +1063,17 @@ class ScannerCandidate {
   bool get unidentifiedStudent =>
       kind == ScannerKind.student && isUnidentifiedStudentPayload(payload);
 
+  ScannerFieldEvidence? get selectedIdentity => evidence
+      .where(
+        (row) =>
+            kind == ScannerKind.student &&
+            row.field == 'student_id' &&
+            row.source == 'user_selected_student' &&
+            row.details?['selected_student_id'] == payload['student_id'] &&
+            payload['student_id'] is String,
+      )
+      .firstOrNull;
+
   /// R-30: 인벤토리 후보의 QPV1 짝이 계약대로다([scannerInventoryQuantityReviewValid]). 다른 종류는 늘 true.
   bool get quantityReviewValid =>
       kind != ScannerKind.inventory ||
@@ -4826,6 +4837,14 @@ Map<String, dynamic> scannerRelationshipAnswerWire(
 /// '10초 만료'가 떴다(자료는 준비 완료). 이 두 읽기만 기한을 늘린다 — 다른 요청은 10초 그대로.
 const scannerPreparationReadTimeout = Duration(seconds: 60);
 
+abstract interface class NamedStudentScanner {
+  Future<ScannerSession> startNamedStudentScan(
+    String targetId,
+    String studentId, {
+    required String profileId,
+  });
+}
+
 abstract interface class ScannerService {
   Stream<ScannerEvent> get scannerEvents;
   Future<List<ScannerTarget>> listScannerTargets();
@@ -4949,6 +4968,7 @@ class ScannerProtocolClient
         ScannerInventoryDetailService,
         ScannerQuantityCropService,
         ScannerService,
+        NamedStudentScanner,
         ScannerReportService,
         ScannerReviewQueueService,
         ScannerRelationshipReviewService,
@@ -5132,6 +5152,34 @@ class ScannerProtocolClient
     String? profileId,
     StudentScanMode studentScanMode = StudentScanMode.single,
     InventoryScanProfile? inventoryScanProfile,
+  }) => _start(
+    kind,
+    targetId,
+    profileId: profileId,
+    studentScanMode: studentScanMode,
+    inventoryScanProfile: inventoryScanProfile,
+  );
+
+  @override
+  Future<ScannerSession> startNamedStudentScan(
+    String targetId,
+    String studentId, {
+    required String profileId,
+  }) => _start(
+    ScannerKind.student,
+    targetId,
+    profileId: profileId,
+    studentScanMode: StudentScanMode.single,
+    namedStudent: studentId,
+  );
+
+  Future<ScannerSession> _start(
+    ScannerKind kind,
+    String targetId, {
+    String? profileId,
+    required StudentScanMode studentScanMode,
+    InventoryScanProfile? inventoryScanProfile,
+    String? namedStudent,
   }) async {
     // CP1b(사용자 결정 11-03): 실제 백엔드의 학생 스캔만 입력 전용 구간을 협상한다. 아이템 · 전술 로비는 옵션 없이
     // 지금과 같은 요청이다. 옛 서버가 옵션을 거부하면 오류 그대로 — 옵션을 빼고 다시 시작하지 않는다.
@@ -5156,6 +5204,8 @@ class ScannerProtocolClient
         'profile_id': ?profileId,
         if (kind == ScannerKind.student)
           'student_scan_mode': studentScanMode.name,
+        if (namedStudent != null)
+          'student_identity_override': {'student_id': namedStudent},
         if (kind == ScannerKind.inventory && inventoryScanProfile != null)
           'inventory_scan_profile': inventoryScanProfile.wireName,
         // X2V: 학생 terminal 이벤트에 `termination`을 받는다(scanner-diagnostics-v1 — 학생 스캔에만 있다).

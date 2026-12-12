@@ -381,6 +381,9 @@ ScanReviewEntry scanReviewEntryFor(
           : ScanReviewReason.reviewRequired,
     );
   }
+  if (candidate.selectedIdentity != null) {
+    return entry(ScanReviewCategory.needsReview);
+  }
   if (current == null) return entry(ScanReviewCategory.newStudent);
   if (changes.isEmpty) return entry(ScanReviewCategory.unchanged);
   if (calcMatched) return entry(ScanReviewCategory.changed);
@@ -621,11 +624,17 @@ String scanReviewNewStudentScope(ScanReviewEntry entry) {
 /// 상세 주 버튼을 누를 수 있는가. 바뀐 학생은 바로, 새 학생은 이 보드에서 재검증한 revision이 계산 일치일 때만
 /// (시안 `확정값이 없어 먼저 재검증합니다`), 확인 필요 · 그대로는 누를 수 없다(고쳐서 재검증하면 분류가 바뀐다).
 bool scanReviewCanApply(ScanReviewEntry entry, {required bool revalidated}) =>
-    switch (entry.category) {
-      ScanReviewCategory.changed => true,
-      ScanReviewCategory.newStudent => revalidated && entry.calcMatched,
-      ScanReviewCategory.needsReview || ScanReviewCategory.unchanged => false,
-    };
+    entry.candidate.selectedIdentity != null
+    ? entry.candidate.selectedIdentity!.status == 'verified' &&
+          entry.calcMatched &&
+          !entry.candidate.reviewRequired &&
+          !entry.lowConfidence &&
+          entry.reason != ScanReviewReason.invalidEdit
+    : switch (entry.category) {
+        ScanReviewCategory.changed => true,
+        ScanReviewCategory.newStudent => revalidated && entry.calcMatched,
+        ScanReviewCategory.needsReview || ScanReviewCategory.unchanged => false,
+      };
 
 /// X2AB: 계산 검증이 다른 복장 인연 랭크를 몰라 멈춘 확인 필요 행의 이유(X2AC: 고치기에 입력 길이 생겨 할 일을 적는다).
 const scanReviewAlternateRankReason =
@@ -752,7 +761,10 @@ String? scanReviewApplyBlockedReason(
 }) {
   final candidate = entry.candidate;
   if (entry.category != ScanReviewCategory.needsReview ||
-      candidate.unidentifiedStudent) {
+      candidate.unidentifiedStudent ||
+      (candidate.selectedIdentity != null &&
+          (candidate.selectedIdentity!.status != 'verified' ||
+              scanReviewCanApply(entry, revalidated: revalidated)))) {
     return null;
   }
   if (scanReviewNeedsAlternateRank(candidate)) {

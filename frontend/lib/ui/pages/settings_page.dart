@@ -66,11 +66,11 @@ const settingsAutoUpdateVersionLabel = '지금 버전';
 
 /// CM 12-07 10:40: 설정 '일본 서버 선행 학생 초상' 줄(본체 · 자동 업데이트와 따로 받는 팩 — 11-15 · 11-22 결정).
 const settingsPortraitPackDisabledReason = '개발 실행에서는 초상 받기를 쓰지 않습니다';
-const settingsPortraitPackTitle = '일본 서버 선행 학생 초상';
-const settingsPortraitPackDescription = '한국 서버에 아직 없는 학생 11명의 초상을 따로 받습니다';
+const settingsPortraitPackTitle = '일본 서버 선행 학생 초상 · 엘레프';
+const settingsPortraitPackDescription = '한국 서버에 아직 없는 학생 9명의 초상 · 엘레프를 따로 받습니다';
 const settingsPortraitPackPending =
     '다음에 앱을 시작할 때 받습니다 · 받은 뒤 그림 다시 준비 전까지 게임 그림이 이름 판으로 보입니다';
-const settingsPortraitPackPresent = '받음 · 11명 · 그림 다시 준비 뒤 보입니다';
+const settingsPortraitPackPresent = '받음 · 9명 · 그림 다시 준비 뒤 보입니다';
 const settingsPortraitPackFailed = '지난번에 받지 못했습니다 · 다시 받을 수 있습니다';
 const settingsPortraitPackWriteFailed = '받기 요청을 저장하지 못했습니다';
 

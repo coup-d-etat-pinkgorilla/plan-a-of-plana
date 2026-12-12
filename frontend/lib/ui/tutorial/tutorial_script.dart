@@ -562,7 +562,7 @@ const tutorialScenes = <String, PlanaScene>{
     lines: [
       PlanaLine('연결을 확인했습니다. 이제 학생 정보를 읽어 오겠습니다.', expression: _n),
       PlanaLine(
-        '학생 스캔 동안 게임 창이 앞으로 나옵니다. 끝날 때까지 기다려 주십시오.',
+        '학생 스캔 동안 게임 창이 앞으로 나옵니다. 끝날 때까지 기다려 주십시오. 이 가상공간에서는 즉시 결과가 보이지만, 일반적인 상황에서는 학생 1명당 약 1초 정도가 걸립니다.',
         expression: _n,
         figureLeft: 1500,
       ),
@@ -575,19 +575,22 @@ const tutorialScenes = <String, PlanaScene>{
     context: '2단계 뒤 · 3단계 전 · 학생 결과 검토 · 바탕 Scan-Student-Review',
     nextStepId: '3',
     lines: [
-      PlanaLine(tutorialLineReviewCounts, expression: _n),
       PlanaLine(
-        tutorialLineReviewUncertain,
+        '스캔이 완료되면, 다음과 같이 기록과 달라진 학생, 새로 인식된 학생이 표시됩니다.',
+        expression: _n,
+      ),
+      PlanaLine(
+        "다만, 제가 싯딤의 상자와 연결이 불안정하거나 os 업데이트를 놓칠 경우, 학생들의 능력치를 잘못 읽을 수도 있습니다. 이런 경우에는 '확인 필요'등으로 불확실한 학생들을 분류해놓도록 하겠습니다.",
         expression: _th,
         revealKeys: [TutorialTargets.studentReviewUncertainGroup],
         figureLeft: 1950,
       ),
       PlanaLine(
-        '글자가 흐리거나 가려졌을 때, 또는 읽은 값으로 계산한 능력치가 화면과 맞지 않을 때 이렇게 표시합니다.',
+        '또한 모종의 이유로 싯딤의 상자에서 제가 데이터를 정확하게 읽을 수 없거나, 아로나 선배의 서랍에서 확인한 학생부 작성 양식과 다를 경우에도 이렇게 표시합니다.',
         expression: _se,
       ),
       PlanaLine(
-        '오른쪽에 그 부분을 찍어 둔 화면이 있습니다. 읽은 값과 비교해 맞으면 확정하고, 다르면 고쳐 주십시오.',
+        '저는 잘 읽지 못한 부분을 기억해 놓도록 하겠습니다. 검토가 필요할 경우 선생님이 정정해주시면 됩니다.',
         expression: _n,
         revealKeys: [TutorialTargets.studentReviewFallbackCheck],
         figureLeft: 900,
@@ -604,7 +607,7 @@ const tutorialScenes = <String, PlanaScene>{
     lines: [
       PlanaLine('반영을 마쳤습니다. 이제 학생 한 명을 자세히 보겠습니다.', expression: _n),
       PlanaLine(
-        '목표를 정하면 그 학생에게 무엇이 얼마나 필요한지 바로 계산됩니다.',
+        '목표를 정하면 그 학생에게 어떤 성장재화가 얼마나 필요한지 바로 계산해 볼 수 있습니다.',
         expression: _n,
         figureLeft: 1000,
       ),
@@ -618,7 +621,7 @@ const tutorialScenes = <String, PlanaScene>{
     nextStepId: '5',
     lines: [
       PlanaLine(
-        '이번에는 아이템을 읽습니다. 아이템 스캔 중에는 게임 창이 앞으로 나옵니다.',
+        '싯딤의 상자의 아이템 저장공간을 읽어오는 기능입니다. 이 프로토콜 또한 마찬가지로, 저에게 잠시 싯딤의 상자의 조작 권한이 넘어갑니다.',
         expression: _n,
         figureLeft: 1100,
       ),
@@ -637,7 +640,7 @@ const tutorialScenes = <String, PlanaScene>{
     lines: [
       PlanaLine('아이템을 다 읽었습니다. 칸마다 지난 수량과 비교해 두었습니다.', expression: _n),
       PlanaLine(
-        '읽기 어려웠던 칸은 확인이 필요하다고 표시했습니다. 승인한 칸만 인벤토리에 들어갑니다.',
+        '읽기 어려웠던 칸은 확인이 필요하다고 표시하지만, 이 부분은 제가 보수적으로 대답하는 경우가 많습니다. 저를 믿으신다면 일괄적으로 승인하시면 됩니다.',
         expression: _th,
         figureLeft: 1500,
       ),
@@ -659,7 +662,7 @@ const tutorialScenes = <String, PlanaScene>{
         figureLeft: 1000,
       ),
       PlanaLine(
-        '비나전에 쓸 일곱 명을 골라 주십시오. 아카네, 칸나(수영복), 마키, 미카, 히마리(무장), 시로코(수영복), 네루(교복)입니다.',
+        '선생님의 기존 전투 통계를 바탕으로 모조 성장 절차를 준비하였습니다. 비나전에 쓸 일곱 명을 골라 주십시오. 아카네, 칸나(수영복), 마키, 미카, 히마리(무장), 시로코(수영복), 네루(교복)입니다.',
         expression: _n,
         // F3c-12: 고를 곳은 그리드다(고른 학생 판이 아니라 — 그 판은 작업 공간 전체에 등록돼 있었다).
         revealKeys: [TutorialTargets.planStudentGrid],
@@ -735,7 +738,7 @@ const tutorialScenes = <String, PlanaScene>{
     nextStepId: '7-4',
     lines: [
       PlanaLine(
-        '아카네는 칸나(수영복)의 대체 학생으로, 더 높은 난이도에서 쓰입니다.',
+        '아카네는 칸나(수영복)의 대체 학생으로, 더 높은 난이도에서 쓰입니다. 특정 학생을 육성하는 것이 다른 학생의 육성의 조건이 될 경우 또한 준비하였습니다.',
         expression: _th,
         revealKeys: [
           TutorialTargets.planOrderCardKannaSwimsuit,
@@ -743,10 +746,7 @@ const tutorialScenes = <String, PlanaScene>{
         ],
         figureLeft: 1500,
       ),
-      PlanaLine(
-        '그래서 칸나(수영복)를 다 키운 다음에 아카네를 키우도록 두 카드를 이어 두겠습니다.',
-        expression: _se,
-      ),
+      PlanaLine('칸나(수영복)의 성장을 아카네의 성장 육성 조건으로 설정해 보겠습니다.', expression: _se),
       PlanaLine(
         '이어 두면 칸나(수영복)의 목표가 끝나기 전에는 아카네가 앞 칸으로 올라가지 않습니다.',
         expression: _n,
@@ -859,7 +859,7 @@ const tutorialScenes = <String, PlanaScene>{
     lines: [
       PlanaLine('비교를 확인했습니다. 남은 것은 두 가지입니다.', expression: _n),
       PlanaLine(
-        '계획에 비해 무엇이 부족한지, 그리고 지난 스캔보다 무엇이 늘었는지 확인하겠습니다.',
+        '계획에 비해 무엇이 부족한지, 그리고 지난 스캔보다 무엇이 늘었는지 등은 이곳에서 확인하실 수 있습니다.',
         expression: _se,
         figureLeft: 900,
       ),
@@ -1093,14 +1093,6 @@ TutorialStep tutorialStepForCalculator(
 // 방향이면 그에 맞는 문장이다(워커 문구 — status F3c-11 종료 기록). 사용자에게 시키는 계획 지시(순위 · 마키 단계 · 일곱 명 ·
 // n / 10)는 대본 그대로다.
 
-/// 프라나 04 대사 1(바뀐 학생 · 새 학생 수).
-const tutorialLineReviewCounts =
-    '스캔을 마쳤습니다. 지난 기록과 달라진 학생은 {changedStudents}명, 새 학생은 {newStudents}명입니다.';
-
-/// 프라나 04 대사 2(확인 필요 학생 수).
-const tutorialLineReviewUncertain =
-    "다만 {uncertainStudents}명은 읽은 값을 확신할 수 없어, '확인 필요'로 따로 모아 두었습니다.";
-
 /// 프라나 04 대사 5(한 번에 적용할 학생 수).
 const tutorialLineReviewApply =
     '지금은 그대로 두셔도 괜찮습니다. 계산이 화면과 맞는 {applyStudents}명만 먼저 한 번에 적용하겠습니다.';
@@ -1233,11 +1225,9 @@ class TutorialScriptValues {
   int get hashCode => Object.hash(studentReview, itemReview, compare);
 }
 
-/// 치환자 줄([tutorialLineReviewCounts] 등)이면 [values]로 채운 문장, 아니면 [text] 그대로.
+/// 치환자 줄([tutorialLineReviewApply] 등)이면 [values]로 채운 문장, 아니면 [text] 그대로.
 String tutorialScriptText(String text, TutorialScriptValues values) =>
     switch (text) {
-      tutorialLineReviewCounts => _reviewCountsLine(values.studentReview),
-      tutorialLineReviewUncertain => _reviewUncertainLine(values.studentReview),
       tutorialLineReviewApply => _reviewApplyLine(values.studentReview),
       tutorialLineCompareResult => _compareLine(values.compare),
       tutorialStepApplyStudentsTitle =>
@@ -1258,25 +1248,6 @@ String tutorialScriptText(String text, TutorialScriptValues values) =>
         final count => '확인 필요 $count칸 승인',
       },
       _ => text,
-    };
-
-String _reviewCountsLine(TutorialStudentReviewCounts? counts) {
-  const lead = '스캔을 마쳤습니다. 지난 기록과';
-  if (counts == null) return '$lead 달라진 학생과 새 학생을 나눠 두었습니다.';
-  return switch ((counts.changed, counts.newStudents)) {
-    (0, 0) => '$lead 달라진 학생도, 새 학생도 없습니다.',
-    (final changed, 0) => '$lead 달라진 학생은 $changed명이고, 새 학생은 없습니다.',
-    (0, final fresh) => '$lead 달라진 학생은 없고, 새 학생은 $fresh명입니다.',
-    (final changed, final fresh) =>
-      '$lead 달라진 학생은 $changed명, 새 학생은 $fresh명입니다.',
-  };
-}
-
-String _reviewUncertainLine(TutorialStudentReviewCounts? counts) =>
-    switch (counts?.uncertain) {
-      null => "다만 읽은 값을 확신할 수 없는 학생은 '확인 필요'로 따로 모아 두었습니다.",
-      0 => "이번에는 읽은 값을 확신할 수 없는 학생이 없어, '확인 필요'는 비어 있습니다.",
-      final count => "다만 $count명은 읽은 값을 확신할 수 없어, '확인 필요'로 따로 모아 두었습니다.",
     };
 
 String _reviewApplyLine(TutorialStudentReviewCounts? counts) {

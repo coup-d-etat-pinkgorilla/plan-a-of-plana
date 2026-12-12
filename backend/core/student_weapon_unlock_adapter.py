@@ -10,6 +10,8 @@ from core.scanner_session import ScannerError
 from core.student_scan_recognizer import Observation, ratio_crop
 from core.student_weapon_unlock import WAIT_SECONDS, should_recapture, recapture_same_student
 from core.student_scan_resilience import StudentScanResilience
+from core import student_skill_plus as r108
+from core import student_identity_override as identity_override
 
 
 from core.recognition_diagnostic_adapter import RecognitionDiagnosticsMixin
@@ -17,18 +19,25 @@ from core.recognition_diagnostic_adapter import RecognitionDiagnosticsMixin
 class _WeaponUnlockStudentMatcher(StudentScanResilience, StudentMatcherAdapter):
     def _basic_crops(self, frame):
         lock = None
+        labels = {}
         try:
             region = self.weapon_recognizer.regions.get('basic_weapon_lock_region')
             if isinstance(region, dict):
                 lock = ratio_crop(frame, region)
+            # R-108: the two skill-name bands, cut before the inherited method closes the frame.
+            labels = r108.crop_bands(frame)
             crops = super()._basic_crops(frame)
         except BaseException:
             if lock is not None:
                 lock.close()
+            for label in labels.values():
+                label.close()
             frame.close()
             raise
         if lock is not None:
             crops.images['basic_weapon_lock_region'] = lock
+        if labels:
+            crops.images.update(labels)
         return crops
 
     def _weapon_basic_state(self, crops, observations):
@@ -52,10 +61,17 @@ class _WeaponUnlockStudentMatcher(StudentScanResilience, StudentMatcherAdapter):
             return crops, observations, []
         selection = ({'selected_filters': target['student_identity_filters']}
                      if 'student_identity_filters' in target else {})
+        selected = target.get('student_identity_override')
         def identify(frame):
-            return self.identity_recognizer.identify(
+            found = self.identity_recognizer.identify(
                 frame, self.matcher, self.texture_region, self._canonical_student_ref,
                 self.threshold, self.margin, **selection)
+            if selected is None:
+                return found
+            # N1 (1.0.1): the first capture's five-axis check; a failure ends the scan with its own code.
+            return identity_override.selected_identity(
+                selected['student_id'], found,
+                getattr(self.identity_recognizer, 'last_attribute_observations', None) or {})[0]
         try:
             frame = recapture_same_student(self.capture, identify, identity.student_ref, target, cancel)
             replacement = self._basic_crops(frame)  # closes the full frame
@@ -107,6 +123,7 @@ class _WeaponUnlockStudentMatcher(StudentScanResilience, StudentMatcherAdapter):
         """Basic fields, then level/star/skill/potential with their own panel fallbacks, in that order."""
         self._unlock_evidence = []
         self._favorite_slot_fingerprint = None
+        self._r108_rows = []
         observations = self.basic_recognizer.recognize(crops)
         replacement, observations, self._unlock_evidence = self._recapture_weapon_unlock(
             crops, observations, SimpleNamespace(student_ref=student_ref), target, cancel)
@@ -191,6 +208,9 @@ class _WeaponUnlockStudentMatcher(StudentScanResilience, StudentMatcherAdapter):
 
     def _resolve_equipment(self, crops, observations, *args, **kwargs):
         super()._resolve_equipment(crops, observations, *args, **kwargs)
+        # R-108 (next-version candidate): read both skill names' '+' and the favorite's label place while the crops
+        # are open. Only a dot-only empty may change (to a read empty); a clash with R-83 is a review row.
+        self._r108_rows = r108.apply_r108(crops, observations)
         # R-88 (3): while the crops are open, keep a small picture of the favorite's tier area beside a
         # dot-only read, so an answer the user gives can be carried to a later scan of the same picture.
         if self._favorite_read_from_dot(observations.get('equip4')):
@@ -200,7 +220,8 @@ class _WeaponUnlockStudentMatcher(StudentScanResilience, StudentMatcherAdapter):
     def _assemble_student(self, identity, student_ref, observations, fallback_evidence,
                           answer_specimen, *args, **kwargs):
         unlock = getattr(self, '_unlock_evidence', [])
-        checks = [*fallback_evidence, *unlock]
+        r108_rows, self._r108_rows = getattr(self, '_r108_rows', []), []
+        checks = [*fallback_evidence, *unlock, *r108_rows]
         dot_only = self._favorite_read_from_dot(observations.get('equip4'))
         fingerprint, self._favorite_slot_fingerprint = getattr(self, '_favorite_slot_fingerprint', None), None
         if dot_only:
@@ -212,7 +233,7 @@ class _WeaponUnlockStudentMatcher(StudentScanResilience, StudentMatcherAdapter):
         result = super()._assemble_student(
             identity, student_ref, observations, checks, answer_specimen,
             *args, **kwargs)
-        if dot_only or any(row['status'] == 'uncertain' for row in unlock):
+        if dot_only or any(row['status'] == 'uncertain' for row in (*unlock, *r108_rows)):
             result['review_required'] = True
         return result
 

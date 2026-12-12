@@ -380,14 +380,17 @@ Future<int> _walkToPlan(
   await _waitDone(tester, session, '스캔을 마쳤습니다');
   _expectClean(tester, 'walk 2');
 
-  // 프라나 04 · 3단계(①): 대사 1 · 5의 수 = 분류 버튼 '바뀐 학생' = 일괄 버튼.
+  // 프라나 04 · 3단계(①): 대사 5의 수 = 분류 버튼 '바뀐 학생' = 일괄 버튼.
   expect(session.flow!.scene!.id, 'plana-04');
   final changed = int.parse(
     tester
         .widget<Text>(find.byKey(const ValueKey('scan-review-count-changed')))
         .data!,
   );
-  expect(_shownLines(tester)[0].text, contains('달라진 학생은 $changed명'));
+  expect(
+    _shownLines(tester)[0].text,
+    '스캔이 완료되면, 다음과 같이 기록과 달라진 학생, 새로 인식된 학생이 표시됩니다.',
+  );
   expect(_shownLines(tester)[4].text, contains('맞는 $changed명만'));
   expect(find.text('$changed명 한 번에 적용'), findsOneWidget);
   await _finishScene(tester, session);

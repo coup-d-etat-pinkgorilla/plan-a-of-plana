@@ -34,6 +34,8 @@ MIGRATED = (
     "core/student_scan_recognizer.py",
     "core/student_equipment_recognizer.py",
     "core/recognition_image_ops.py",
+    "core/student_skill_plus.py",
+    "core/student_favorite_tier_reader.py",
 )
 NAMES = ("threshold", "margin", "floor", "minimum", "min_score", "min_margin", "score", "tolerance")
 # (file, value, detector) -> reason. Not thresholds: neutral defaults, blend weights, geometry.

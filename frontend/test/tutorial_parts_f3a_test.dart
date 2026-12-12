@@ -1006,7 +1006,9 @@ void main() {
       );
       await tester.pumpAndSettle();
       expect(
-        find.text("다만 2명은 읽은 값을 확신할 수 없어, '확인 필요'로 따로 모아 두었습니다."),
+        find.text(
+          "다만, 제가 싯딤의 상자와 연결이 불안정하거나 os 업데이트를 놓칠 경우, 학생들의 능력치를 잘못 읽을 수도 있습니다. 이런 경우에는 '확인 필요'등으로 불확실한 학생들을 분류해놓도록 하겠습니다.",
+        ),
         findsOneWidget,
       );
       expect(find.text('튜토리얼 · 학생 검토 · 대사 2 / 5'), findsOneWidget);

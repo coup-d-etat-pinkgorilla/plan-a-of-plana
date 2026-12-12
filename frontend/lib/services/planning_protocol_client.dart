@@ -5,6 +5,7 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 
 import 'app_service.dart';
+import 'theory_shortages.dart';
 import 'asset_preparation_service.dart';
 import 'backend_process.dart';
 import 'diagnostics_service.dart';
@@ -215,6 +216,10 @@ class PlanningProtocolClient {
     'planning.inventory.catalog': {
       'invalid_payload',
       'inventory_catalog_failed',
+    },
+    'planning.theory.shortages': {
+      'invalid_payload',
+      'shortage_calculation_failed',
     },
     'planning.plan.shortages': {
       'invalid_payload',
@@ -860,6 +865,10 @@ class PlanningProtocolClient {
       _ when method.startsWith('repository.scenario.') =>
         isValidScenarioSuccessPayload(method, payload),
       'planning.inventory.catalog' => _validInventoryCatalog(payload),
+      'planning.theory.shortages' => _validInventoryShortages(
+        payload,
+        theory: true,
+      ),
       'planning.plan.shortages' => _validInventoryShortages(payload),
       'planning.inventory.acquisition.get' => _validResourceAcquisition(
         payload,
@@ -950,9 +959,16 @@ class PlanningProtocolClient {
     }
   }
 
-  bool _validInventoryShortages(Map<String, dynamic> payload) {
+  bool _validInventoryShortages(
+    Map<String, dynamic> payload, {
+    bool theory = false,
+  }) {
     try {
-      InventoryShortageResult.fromWire(payload);
+      if (theory) {
+        TheoryShortages.fromWire(payload);
+      } else {
+        InventoryShortageResult.fromWire(payload);
+      }
       return true;
     } on Object {
       return false;
@@ -1127,13 +1143,28 @@ class PlanningProtocolClient {
         value.keys.toSet().difference({...baseKeys, 'phase'}).isEmpty &&
             value['phase'] is String &&
             (value['phase'] as String).isNotEmpty,
+      // ㉘ (MMC 12-11 19:11): N1 — 학생 전체 스캔의 미식별 방문은 `scanner.student.full.collected` 진행에
+      // `student_id: null` · `outcome: 'unidentified'` 두 열쇠를 더한다(화면에는 쓰지 않는다).
       'progress' =>
-        value.keys.toSet().difference({
-              ...baseKeys,
-              'current',
-              'total',
-              'message_key',
-            }).isEmpty &&
+        (value.keys.toSet().difference({
+                  ...baseKeys,
+                  'current',
+                  'total',
+                  'message_key',
+                }).isEmpty ||
+            (value.keys.toSet().difference({
+                  ...baseKeys,
+                  'current',
+                  'total',
+                  'message_key',
+                  'student_id',
+                  'outcome',
+                }).isEmpty &&
+                value.containsKey('student_id') &&
+                value['student_id'] == null &&
+                value['outcome'] == 'unidentified' &&
+                value['scan_kind'] == 'student' &&
+                value['message_key'] == 'scanner.student.full.collected')) &&
             value['current'] is int &&
             ((value['total'] is int && (value['total'] as int) >= 0) ||
                 value['total'] == null) &&

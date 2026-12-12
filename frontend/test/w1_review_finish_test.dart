@@ -283,6 +283,124 @@ class _W1Service extends MockAppService with F3dScannedHistory {
   }
 }
 
+class _NamedService extends _W1Service implements NamedStudentScanner {
+  final reads = <String>[];
+  final reviews = <String>[];
+
+  @override
+  Future<ScannerSession> startNamedStudentScan(
+    String targetId,
+    String studentId, {
+    required String profileId,
+  }) {
+    reads.add(studentId);
+    return startScannerSession(
+      ScannerKind.student,
+      targetId,
+      profileId: profileId,
+    );
+  }
+
+  void selectedCandidate(String studentId) {
+    emit(ScannerEventKind.candidate, {
+      'candidate': {
+        'candidate_id': 'child',
+        'session_id': session!.id,
+        'generation': session!.generation,
+        'revision': 1,
+        'scan_kind': 'student',
+        'approved': false,
+        'review_required': true,
+        'payload': {
+          'version': 1,
+          'student_id': studentId,
+          'values': {'level': 78, 'student_star': 3, 'bond_rank': 8},
+          'provenance': {'student_id': 'user_selected_student'},
+        },
+        'evidence': [
+          {
+            'field': 'student_id',
+            'status': 'uncertain',
+            'source': 'user_selected_student',
+            'details': {
+              'selected_student_id': studentId,
+              'portrait_ref': null,
+              'axes': {},
+            },
+          },
+          {
+            'field': 'student_stat_validation',
+            'status': 'verified',
+            'source': 'fixture',
+          },
+        ],
+      },
+    });
+  }
+
+  @override
+  Future<ScannerCandidate> reviewScannerCandidate(
+    ScannerSession session,
+    ScannerCandidate candidate,
+    Map<String, dynamic> payload, {
+    required bool approve,
+    required String reason,
+    Map<int, int>? relationshipRanks,
+    Set<String>? confirmedFields,
+  }) async {
+    expect(session.id, this.session!.id);
+    expect(candidate.sessionId, session.id);
+    expect(candidate.generation, session.generation);
+    expect(candidate.id, 'child');
+    expect(payload, candidate.payload);
+    if (approve) {
+      expect(candidate.selectedIdentity?.status, 'verified');
+      expect(reason, 'applied_in_scan_page');
+    } else {
+      expect(confirmedFields, {'student_id'});
+      expect(reason, 'edited_and_revalidated_in_scan_page');
+    }
+    reviews.add(approve ? 'approve' : 'confirm');
+    return ScannerCandidate(
+      id: candidate.id,
+      sessionId: session.id,
+      generation: session.generation,
+      revision: candidate.revision + 1,
+      kind: ScannerKind.student,
+      payload: payload,
+      reviewRequired: false,
+      approved: approve,
+      evidence: [
+        for (final e in candidate.evidence)
+          if (e.field == 'student_id')
+            ScannerFieldEvidence(
+              field: e.field,
+              status: 'verified',
+              source: e.source,
+              confidence: 1,
+              details: e.details,
+            )
+          else
+            e,
+      ],
+    );
+  }
+
+  @override
+  Future<Map<String, dynamic>> commitScannerCandidate(
+    ScannerSession session,
+    ScannerCandidate candidate, {
+    required String profileId,
+    required int expectedRepositoryRevision,
+    required String idempotencyKey,
+  }) async {
+    expect(session.id, this.session!.id);
+    expect(candidate.approved, isTrue);
+    commits.add(candidate.id);
+    return {'revision': expectedRepositoryRevision + 1};
+  }
+}
+
 const _target = ScannerTarget(
   id: 'mock-window',
   title: 'Mock Blue Archive',
@@ -492,6 +610,202 @@ void main() {
       },
     );
   });
+
+  testWidgets(
+    'N1 original review, named read, failure help, retry, explicit confirmation and save',
+    (tester) async {
+      final service = _NamedService();
+      addTearDown(service.dispose);
+      final controller = await _openShellScanTab(tester, service);
+      await tester.tap(_key('scan-pick-start'));
+      await _settle(tester);
+      final parent = controller.session!;
+      service.candidate('u1', unknown: true);
+      service.candidate('u2', unknown: true);
+      service.emit(ScannerEventKind.terminal, {'outcome': 'completed'});
+      await _settle(tester);
+      final source = controller.candidates['u1']!;
+      final aru = controller.studentCatalog['aru']!;
+      expect(controller.canReadNamedStudent(source), isTrue);
+      Future<void> help(String label, String sentence) async {
+        final content = find.textContaining(sentence, findRichText: true);
+        expect(content, findsNothing);
+        final info = find.bySemanticsLabel('$label 도움말');
+        await tester.tap(info);
+        await _settle(tester);
+        expect(content, findsOneWidget);
+        await tester.tap(info);
+        await _settle(tester);
+      }
+
+      await help('알아보지 못한 학생', '스캔이 이 학생들을 알아보지 못했습니다.');
+      Future<void> choose({bool detail = false}) async {
+        if (detail) {
+          await tester.tap(find.text('학생 고르기…'));
+        } else {
+          await tester.tap(
+            find.descendant(
+              of: _key('scan-review-row-u1'),
+              matching: find.text('학생 고르기'),
+            ),
+          );
+        }
+        await _settle(tester);
+        expect(find.text('이 학생은 누구인가요?'), findsOneWidget);
+        final dialog = find.byType(Dialog);
+        expect(
+          tester.getSize(
+            find.descendant(of: dialog, matching: find.byType(Material)).first,
+          ),
+          const Size(560, 560),
+        );
+        final search = find.descendant(
+          of: dialog,
+          matching: find.byType(TextField),
+        );
+        if (!detail) {
+          final grid = tester.widget<GridView>(
+            find.descendant(of: dialog, matching: find.byType(GridView)),
+          );
+          final layout =
+              grid.gridDelegate as SliverGridDelegateWithFixedCrossAxisCount;
+          expect(
+            (
+              layout.crossAxisCount,
+              layout.crossAxisSpacing,
+              layout.mainAxisSpacing,
+            ),
+            (6, 8, 10),
+          );
+          expect(tester.getSize(search).height, 34);
+          await help('학생 고르기', '목록에는 한국 서버에 출시되었고 복장이 하나인 학생만 나옵니다.');
+          final students = controller.studentCatalog.values;
+          for (final excluded in [
+            students.firstWhere((s) => s.jpOnly),
+            students.firstWhere((s) => s.isMultiForm),
+          ]) {
+            await tester.enterText(search, excluded.displayName);
+            await tester.pump();
+            expect(
+              find.descendant(
+                of: dialog,
+                matching: find.widgetWithText(
+                  KitPressable,
+                  excluded.displayName,
+                ),
+              ),
+              findsNothing,
+            );
+          }
+        }
+        await tester.enterText(search, aru.displayName);
+        await tester.pump();
+        await tester.tap(
+          find
+              .descendant(
+                of: dialog,
+                matching: find.widgetWithText(KitPressable, aru.displayName),
+              )
+              .first,
+        );
+        await tester.pump();
+        if (!detail) {
+          final tile = find.descendant(
+            of: dialog,
+            matching: find.widgetWithText(KitPressable, aru.displayName),
+          );
+          final face = find.descendant(
+            of: tile,
+            matching: find.byWidgetPredicate(
+              (w) => w is Container && w.foregroundDecoration != null,
+            ),
+          );
+          expect(tester.getSize(face), const Size(66, 52));
+          final outline =
+              tester.widget<Container>(face).foregroundDecoration!
+                  as BoxDecoration;
+          expect(
+            (outline.border! as Border).top,
+            const BorderSide(color: AppColors.accent, width: 2),
+          );
+        }
+        await tester.tap(find.text('아루로 다시 읽기'));
+        await _settle(tester);
+        expect(find.text('아루로 다시 읽는 중…'), findsOneWidget);
+        expect(controller.session!.id, isNot(parent.id));
+        expect(controller.session!.studentScanMode, StudentScanMode.single);
+      }
+
+      await choose();
+      for (final (code, label, sentence) in [
+        (
+          'identity_override_mismatch',
+          '속성 다름',
+          '고른 학생과 속성이 다릅니다(예: 공격 타입). 다른 학생을 골라 다시 읽을 수 있습니다.',
+        ),
+        (
+          'identity_override_unverified',
+          '속성 못 읽음',
+          '속성을 읽지 못했습니다. 기본 탭을 띄운 채 다시 읽을 수 있습니다.',
+        ),
+        (
+          'identity_override_conflict',
+          '다른 학생으로 읽힘',
+          '화면의 초상이 다른 학생으로 읽힙니다. 고른 학생이 맞는지 확인해야 합니다.',
+        ),
+        (
+          'panel_wrong_start',
+          '기본 탭 아님',
+          '게임 화면이 그 학생의 기본 탭이 아닙니다. 기본 탭을 띄운 뒤 다시 읽을 수 있습니다.',
+        ),
+      ]) {
+        service.emit(ScannerEventKind.terminal, {
+          'outcome': 'failed',
+          'error': {'code': code, 'message': 'fixture'},
+        });
+        await _settle(tester);
+        expect(controller.session!.id, parent.id);
+        expect(controller.candidates['u1'], same(source));
+        expect(find.text(label), findsOneWidget);
+        await help(label, sentence);
+        await choose(detail: true);
+      }
+      service.selectedCandidate(aru.studentId);
+      service.emit(ScannerEventKind.terminal, {'outcome': 'completed'});
+      await _settle(tester);
+      expect(service.reads, List.filled(5, 'aru'));
+      expect(controller.candidates.keys, unorderedEquals(['u2', 'child']));
+      expect(find.text('학생 1명을 알아보지 못했습니다'), findsOneWidget);
+      expect(find.text('직접 고른 학생 · ★3 · Lv 78 · 인연 8'), findsOneWidget);
+      expect(find.text('직접 고름'), findsOneWidget);
+      expect(_enabled(tester, 'scan-review-apply'), isFalse);
+      expect(service.reviews, isEmpty);
+      await help('직접 고른 학생', '이 학생이 맞습니다를 체크해야 승인할 수 있습니다.');
+      await tester.tap(find.text('이 학생이 맞습니다'));
+      await _settle(tester);
+      expect(service.reviews, ['confirm']);
+      expect(service.commits, isEmpty);
+      expect(_enabled(tester, 'scan-review-apply'), isTrue);
+      controller.openRecent(controller.recent.single);
+      await _settle(tester);
+      expect(
+        controller.candidates['child']?.selectedIdentity?.status,
+        'verified',
+      );
+      await tester.tap(_key('scan-review-row-child'));
+      await _settle(tester);
+      await tester.tap(_key('scan-review-apply'));
+      await _settle(tester);
+      expect(service.reviews, ['confirm', 'approve']);
+      expect(service.commits, ['child']);
+      expect(controller.candidates.keys, ['u2']);
+      expect(controller.recent.single.candidates.map((c) => c.id), [
+        'u1',
+        'u2',
+      ]);
+      expect(tester.takeException(), isNull);
+    },
+  );
 
   group('scan tab (CM test order)', () {
     testWidgets(

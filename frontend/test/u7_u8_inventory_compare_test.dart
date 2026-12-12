@@ -1,12 +1,9 @@
 // CM 12-08 02:00 U7 · U8 — 인벤토리 분석 사이드바 '비교 기준' 줄.
 //
 // - U7: '계획 요구량'(좌측 트림) 칸의 사선 모서리를 자르는 ClipRect가 없다(㉔ FU1이 목록 줄만 고쳤다).
-// - U8: '이론상 전체 요구량'은 FD-097로 일부러 꺼 둔 칸이다 — 꺼진 채로 두고, 마우스를 올리면 까닭이 보인다.
+// - M5: 비교 기준 설명은 (i)로 옮기고 이론상 보기를 연다.
 import 'package:ba_planner_v7/app/app.dart';
 import 'package:ba_planner_v7/services/mock_app_service.dart';
-import 'package:ba_planner_v7/ui/inventory/inventory_workspace.dart';
-import 'package:ba_planner_v7/ui/kit/skew_controls.dart';
-import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -53,26 +50,26 @@ void main() {
     });
   }
 
-  testWidgets('U8 이론상 전체 요구량: 꺼진 채 까닭이 보인다', (tester) async {
+  testWidgets('M5 비교 기준 도움말을 열고 이론상 보기와 계획을 오간다', (tester) async {
     await _openAnalysis(tester, const Size(1920, 1080));
-    final theory = tester.widget<SkewSegmented<String>>(
-      find.byKey(const ValueKey('inventory-compare-theory')),
-    );
-    expect(theory.onChanged, isNull);
-    final tip = tester.widget<Tooltip>(
-      find.byKey(const ValueKey('inventory-compare-theory-reason')),
-    );
-    expect(tip.message, inventoryCompareTheoryReason);
-    expect(inventoryCompareTheoryReason, contains('이론상 전체 요구량'));
-    final gesture = await tester.createGesture(kind: PointerDeviceKind.mouse);
-    addTearDown(gesture.removePointer);
-    await gesture.addPointer(location: Offset.zero);
-    await gesture.moveTo(
-      tester.getCenter(find.byKey(const ValueKey('inventory-compare-theory'))),
-    );
-    await tester.pump(const Duration(seconds: 1));
-    expect(find.text(inventoryCompareTheoryReason), findsOneWidget);
-    await gesture.moveTo(Offset.zero);
+    final info = find.byKey(const ValueKey('inventory-compare-info'));
+    const explanation =
+        '보유한 학생은 지금 값부터, 보유하지 않은 학생은 처음부터 셉니다. 인연과 모집은 셈에 넣지 않습니다.';
+    expect(find.text(explanation), findsNothing);
+    await tester.tap(info);
     await tester.pumpAndSettle();
+    expect(find.text(explanation, findRichText: true), findsOneWidget);
+    await tester.tap(info);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('inventory-compare-theory')));
+    await tester.pumpAndSettle();
+    expect(find.text('이론상 · 전 학생 최대'), findsNWidgets(4));
+    await tester.tap(find.text('보유 학생 최대'));
+    await tester.pumpAndSettle();
+    expect(find.text('이론상 · 보유 학생 최대'), findsNWidgets(4));
+    await tester.tap(find.byKey(const ValueKey('inventory-compare-plan')));
+    await tester.pumpAndSettle();
+    expect(find.text('이론상 · 보유 학생 최대'), findsNothing);
+    expect(tester.takeException(), isNull);
   });
 }

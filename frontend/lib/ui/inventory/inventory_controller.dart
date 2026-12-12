@@ -53,6 +53,7 @@ import '../../services/idempotency_keys.dart';
 import '../../services/planning_protocol_client.dart'
     show BackendDisconnectedException, BackendRemoteException;
 import '../../services/repository_service.dart';
+import '../../services/theory_shortages.dart';
 import 'inventory_analysis.dart';
 import 'inventory_history.dart';
 import 'inventory_tiers.dart';
@@ -166,6 +167,11 @@ class InventoryController extends ChangeNotifier {
   RepositoryPlanState? _plan;
   Object? _planError;
   InventoryShortageResult? _shortages;
+  TheoryScope? _theoryScope;
+  TheoryShortages? _theory;
+  InventoryBoard? _theoryBoard;
+  String? _theoryError;
+  int _theoryRequest = 0;
   Map<String, List<InventoryStageUse>> _uses = const {};
   Map<String, String> _studentNames = const {};
   InventoryBoard _board = InventoryBoard.build(
@@ -253,6 +259,85 @@ class InventoryController extends ChangeNotifier {
   RepositoryState? get repositoryState => _state;
   InventoryShortageResult? get shortages => _shortages;
   InventoryBoard get board => _board;
+  TheoryScope? get theoryScope => _theoryScope;
+  TheoryShortages? get theory => _theory;
+  String? get theoryError => _theoryError;
+  bool get theoryLoading =>
+      _theoryScope != null && _theory == null && _theoryError == null;
+  bool get canCompareTheory =>
+      service is TheoryShortageService &&
+      _state != null &&
+      !_loading &&
+      !_disconnected &&
+      _catalogError == null &&
+      _profileError == null;
+
+  InventoryBoard get _comparisonBoard => _theoryBoard ?? _board;
+  Map<String, List<InventoryStageUse>> get _comparisonUses =>
+      _theoryScope == null ? _uses : const {};
+
+  List<InventoryItemView> get theoryTopShortages {
+    final board = _theoryBoard;
+    if (board == null) return const [];
+    final top =
+        board.items
+            .where((view) => view.key != 'credits' && view.knownShortage)
+            .toList()
+          ..sort((a, b) {
+            final amount = b.shortageAmount!.compareTo(a.shortageAmount!);
+            if (amount != 0) return amount;
+            final count = b.studentCount.compareTo(a.studentCount);
+            return count != 0 ? count : a.order.compareTo(b.order);
+          });
+    final credits = board['credits'];
+    return [
+      if (credits != null && credits.planned) credits,
+      ...top.take(inventoryTopShortageCount),
+    ];
+  }
+
+  void _clearTheoryResult() {
+    _theoryRequest++;
+    _theory = null;
+    _theoryBoard = null;
+    _theoryError = null;
+  }
+
+  Future<void> setTheoryScope(TheoryScope? scope) async {
+    if (scope != null && !canCompareTheory) return;
+    if (_theoryScope == scope && _theoryError == null) return;
+    _theoryScope = scope;
+    _clearTheoryResult();
+    _notify();
+    if (scope != null) await _readTheory(scope);
+  }
+
+  Future<void> _readTheory(TheoryScope scope) async {
+    final state = _state!;
+    final request = _theoryRequest;
+    try {
+      final result = await (service as TheoryShortageService)
+          .calculateTheoryShortages(
+            scope: scope,
+            currentStudents: [
+              for (final s in state.students)
+                confirmedStudentPlanningCurrent(s),
+            ],
+            inventory: state.inventory.toWire(),
+          );
+      if (_disposed || request != _theoryRequest) return;
+      _theory = result;
+      _theoryBoard = InventoryBoard.build(
+        catalog: _catalog,
+        inventory: state.inventory,
+        shortages: result.shortages,
+      );
+    } catch (error) {
+      if (_disposed || request != _theoryRequest) return;
+      _theoryError = '부족 재화를 계산하지 못했습니다: $error';
+    }
+    _notify();
+  }
 
   bool get loading => _loading;
 
@@ -300,11 +385,12 @@ class InventoryController extends ChangeNotifier {
       _tierValues[kind] ?? InventoryHeatmapValue.fulfillment;
 
   void _syncAnalysis() {
-    if (identical(_analysisBoard, _board) && identical(_analysisUses, _uses)) {
+    if (identical(_analysisBoard, _comparisonBoard) &&
+        identical(_analysisUses, _comparisonUses)) {
       return;
     }
-    _analysisBoard = _board;
-    _analysisUses = _uses;
+    _analysisBoard = _comparisonBoard;
+    _analysisUses = _comparisonUses;
     _schoolRows = null;
     _oopartAnalysis = null;
     _heatmaps.clear();
@@ -317,8 +403,8 @@ class InventoryController extends ChangeNotifier {
   List<InventorySchoolRow> get schoolRows {
     _syncAnalysis();
     return _schoolRows ??= inventorySchoolRows(
-      _board,
-      _uses,
+      _comparisonBoard,
+      _comparisonUses,
       studentName: studentName,
     );
   }
@@ -326,7 +412,10 @@ class InventoryController extends ChangeNotifier {
   /// S2 오파츠 산점도 값.
   InventoryOopartAnalysis get oopartAnalysis {
     _syncAnalysis();
-    return _oopartAnalysis ??= inventoryOopartAnalysis(_board, _uses);
+    return _oopartAnalysis ??= inventoryOopartAnalysis(
+      _comparisonBoard,
+      _comparisonUses,
+    );
   }
 
   /// S2 "확장"(FE6-d): 분석 모드에서 티어 화면이 닫혀 있을 때만 참이다.
@@ -365,8 +454,8 @@ class InventoryController extends ChangeNotifier {
     return _oopartDetails.putIfAbsent(
       family,
       () => inventoryOopartDetail(
-        _board,
-        _uses,
+        _comparisonBoard,
+        _comparisonUses,
         family,
         analysis: oopartAnalysis,
         studentName: studentName,
@@ -377,15 +466,18 @@ class InventoryController extends ChangeNotifier {
   /// 티어별 충족률 화면 값(FD-099 Tiers: 카탈로그 전부).
   InventoryTiersAnalysis get tiersAnalysis {
     _syncAnalysis();
-    return _tiersAnalysis ??= inventoryTiersAnalysis(_board, _uses);
+    return _tiersAnalysis ??= inventoryTiersAnalysis(
+      _comparisonBoard,
+      _comparisonUses,
+    );
   }
 
   /// S4 지금 종류의 히트맵.
   InventoryHeatmap get heatmap {
     _syncAnalysis();
     return _heatmaps[_heatmapKind] ??= inventoryHeatmap(
-      _board,
-      _uses,
+      _comparisonBoard,
+      _comparisonUses,
       _heatmapKind,
     );
   }
@@ -400,10 +492,11 @@ class InventoryController extends ChangeNotifier {
   String? get historyError => _historyError;
 
   void _syncHistory() {
-    if (identical(_historyBoard, _board) && identical(_historyMemo, _history)) {
+    if (identical(_historyBoard, _comparisonBoard) &&
+        identical(_historyMemo, _history)) {
       return;
     }
-    _historyBoard = _board;
+    _historyBoard = _comparisonBoard;
     _historyMemo = _history;
     _kpiDeltas = null;
     _sparklines.clear();
@@ -439,9 +532,11 @@ class InventoryController extends ChangeNotifier {
   /// S5 "이 추세라면" 행(FD-042). 이력이 없으면 빈 목록.
   List<InventoryForecast> get forecasts {
     final history = _history;
-    if (history == null) return const [];
+    if (history == null || (_theoryScope != null && _theoryBoard == null)) {
+      return const [];
+    }
     _syncHistory();
-    return _forecasts ??= inventoryForecasts(history, _board);
+    return _forecasts ??= inventoryForecasts(history, _comparisonBoard);
   }
 
   InventoryListMode get mode => _mode;
@@ -535,6 +630,7 @@ class InventoryController extends ChangeNotifier {
   /// 카탈로그·계정 상태·부족 계산·문서 계산을 다시 읽는다. 보기 상태와 선택은 그대로 둔다.
   Future<void> load() async {
     final generation = ++_generation;
+    _clearTheoryResult();
     if (service.state.value.connection != BackendConnection.connected) {
       _disconnected = true;
       _loading = false;
@@ -669,6 +765,8 @@ class InventoryController extends ChangeNotifier {
     if (!_current(generation)) return;
     if (planError == null) _timeoutRetries = 0;
     _finishLoad();
+    final scope = _theoryScope;
+    if (scope != null && canCompareTheory) unawaited(_readTheory(scope));
     await _loadHistory(generation);
   }
 
@@ -925,6 +1023,8 @@ class InventoryController extends ChangeNotifier {
     if (_screenMode == mode) return;
     _screenMode = mode;
     if (mode == InventoryScreenMode.list) {
+      _theoryScope = null;
+      _clearTheoryResult();
       _tiersOpen = false;
       _oopartExpanded = false;
       _tiersOopartExpanded = false;

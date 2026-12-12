@@ -123,6 +123,32 @@ than loop indefinitely. Capture/input/navigation errors keep their fail-stop
 behavior. Catalogue absence versus recognition failure remains unknown unless
 separate evidence identifies the screen.
 
+The user may name the student of an unidentified screen (N1, 1.0.1):
+`scanner.session.start` takes `student_identity_override: {student_id}` with a
+base student ID, only in a single student scan without
+`student_identity_filters`; another scan, an explicit null or any other key is
+`invalid_payload`. A student the catalog does not know, one not released on the
+KR server or one with several forms is refused with
+`identity_override_not_allowed` (`details.reason` `unknown_student`,
+`not_kr_released` or `multi_form`, with `details.student_id`) before any game
+input. Each such read is a new session and generation; the earlier unidentified
+candidate is neither changed nor saved. The basic tab must already be on screen
+(`panel_wrong_start`, no entry input). The named student replaces only the
+portrait match: a confident portrait of another base student fails the scan with
+`identity_override_conflict`; each of the five attribute axes (attack, defense,
+role, position, combat class) must be read and equal the named student's
+runtime and canonical metadata, else `identity_override_mismatch` (an axis
+differs) or `identity_override_unverified` (an axis is unread or unknown).
+Growth panels return only to a basic tab showing the same five attributes. The
+candidate's `student_id` evidence is one `uncertain` `user_selected_student` row
+with `details: {selected_student_id, portrait_ref, axes}`; it requires review,
+and approving it is refused with `review_required` until a revalidation
+(`edited_and_revalidated_in_scan_page`) lists `student_id` in
+`confirmed_fields` for the same student, which makes that row `verified`
+(confidence 1.0, same source). `student_id` stays refused in `confirmed_fields`
+everywhere else. The named student is never a training label and no portrait
+sample is stored.
+
 Pending rows live in optional `student_scan_review` metadata in the existing
 profile transaction, separate from the five data buckets. Legacy profiles need
 no eager migration; pending rows survive restart and are removed with their
@@ -133,3 +159,5 @@ available; selected-window DPI is measured read-only. Unavailable measurements
 remain null, and caller paths/titles are never included. Native focus restoration
 is bounded cleanup even on capture failure/cancellation; background full scans
 restore focus only when the game took it, preserving a new user selection.
+
+Full student scans add one progress event per collected unidentified visit. The existing scanner.student.full.collected event carries student_id=null and outcome="unidentified" together, never for retries, identified visits, or terminal events. Its current counts collected rows. This does not count as an identified student.

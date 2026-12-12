@@ -28,6 +28,7 @@ from core.resource_acquisition import (
     load_packaged_resource_acquisition, resource_acquisition_payload,
 )
 from core.plan_shortages import derive_plan_shortages
+from core.planning_theoretical_max import THEORY_SCOPES, TheoreticalMaxMemo
 from core.planning_document import (
     PlanningDocumentError,
     calculate_document_projection,
@@ -49,11 +50,13 @@ METHOD_INVENTORY_ACQUISITION = "planning.inventory.acquisition.get"
 METHOD_PLAN_SHORTAGES = "planning.plan.shortages"
 METHOD_DOCUMENT_CALCULATE = "planning.document.calculate"
 METHOD_SCENARIO_COMPARE = "planning.scenario.compare"
+# M-5 (CM 2026-12-10 16:00): the inventory compare seg 'theoretical total', core/planning_theoretical_max.py.
+METHOD_THEORY_SHORTAGES = "planning.theory.shortages"
 KNOWN_METHODS = frozenset(
     {
         METHOD_STUDENT_GET, METHOD_STUDENT_CATALOG, METHOD_PLAN_VALIDATE,
         METHOD_PLAN_CALCULATE, METHOD_INVENTORY_CATALOG, METHOD_INVENTORY_ACQUISITION, METHOD_PLAN_SHORTAGES,
-        METHOD_DOCUMENT_CALCULATE, METHOD_SCENARIO_COMPARE, METHOD_STUDENT_CALCULATE,
+        METHOD_DOCUMENT_CALCULATE, METHOD_SCENARIO_COMPARE, METHOD_STUDENT_CALCULATE, METHOD_THEORY_SHORTAGES,
     }
 )
 _ENVELOPE_KEYS = {"protocol", "id", "type", "method", "payload"}
@@ -244,6 +247,7 @@ class PlanningProtocolV1:
             [dict[str, object], GrowthPlan, list[dict[str, Any]]], dict[str, object]
         ] = derive_plan_shortages,
         diagnostic: Callable[[str], None] | None = None,
+        theory_deriver: Callable[..., dict[str, Any]] | None = None,
     ) -> None:
         self._student_lookup = student_lookup
         self._student_ids = student_ids
@@ -254,6 +258,8 @@ class PlanningProtocolV1:
         self._resource_acquisition = resource_acquisition
         self._shortage_deriver = shortage_deriver
         self._diagnostic = diagnostic or (lambda _message: None)
+        # M-5: one memo per protocol object, that is per backend process (its key: TheoreticalMaxMemo).
+        self._theory_deriver = theory_deriver if theory_deriver is not None else TheoreticalMaxMemo()
 
     def handle(self, message: object) -> dict[str, Any] | None:
         request = self._trusted_request(message)
@@ -284,6 +290,8 @@ class PlanningProtocolV1:
                 return self._document_calculate(request)
             if request["method"] == METHOD_SCENARIO_COMPARE:
                 return self._scenario_compare(request)
+            if request["method"] == METHOD_THEORY_SHORTAGES:
+                return self._theory_shortages(request)
             return self._plan_shortages(request)
         except (InvalidPayload, PlanningDocumentError) as error:
             return error_response(request, "invalid_payload", str(error))
@@ -428,6 +436,31 @@ class PlanningProtocolV1:
             self._diagnostic(traceback.format_exc())
             return error_response(
                 request, "shortage_calculation_failed", "Plan shortage calculation failed"
+            )
+        return _success(request, result)
+
+    def _theory_shortages(self, request: dict[str, Any]) -> dict[str, Any]:
+        # M-5: the shortages of the app MAX for every catalog student (all_students) or for the owned students
+        # (owned_students). The same current_students and inventory as planning.plan.shortages, and no plan.
+        payload = request["payload"]
+        if set(payload) != {"scope", "current_students", "inventory"}:
+            raise InvalidPayload("payload must contain scope, current_students, and inventory")
+        scope = payload["scope"]
+        if scope not in THEORY_SCOPES:
+            raise InvalidPayload("scope must be all_students or owned_students")
+        records = _current_students_from_wire(payload["current_students"])
+        try:
+            inventory = InventorySnapshot.from_dict(payload["inventory"])
+        except RepositoryDTOError as error:
+            raise InvalidPayload(str(error)) from error
+        try:
+            result = self._theory_deriver(records, [entry.to_dict() for entry in inventory.entries], scope=scope)
+        except ValueError as error:
+            raise InvalidPayload(str(error)) from error
+        except Exception:
+            self._diagnostic(traceback.format_exc())
+            return error_response(
+                request, "shortage_calculation_failed", "Theoretical shortage calculation failed"
             )
         return _success(request, result)
 

@@ -325,6 +325,7 @@ class ScannerSessionService:
         student_identity_filters: dict[str, str | None] | None = None,
         *, include_diagnostics: bool = False, input_policy: str | None = None, resume_effect_version: int | None = None,
         inventory_events_version: int | None = None,
+        student_identity_override: dict[str, str] | None = None,
     ) -> dict[str, Any]:
         from core.cooperative_input import POLICY
         from core.scanner_session_input import SESSION_POLICY
@@ -362,6 +363,16 @@ class ScannerSessionService:
         else:
             # Target discovery is not a trusted source of user selections.
             target.pop("student_identity_filters", None)
+        if student_identity_override is not None:
+            # N1 (1.0.1): one named student, for a single student scan without filters; refused before game input.
+            if scan_kind != "student" or student_scan_mode != "single" or student_identity_filters is not None:
+                raise ScannerError("invalid_payload",
+                                   "student_identity_override needs a single student scan without filters")
+            from core.student_identity_override import override_payload
+            target["student_identity_override"] = {"student_id": override_payload(student_identity_override)}
+        else:
+            # Target discovery is not a trusted source of a named student either.
+            target.pop("student_identity_override", None)
         target["student_scan_mode"] = student_scan_mode if scan_kind == "student" else "single"
         target["profile_id"] = profile_id
         if inventory_scan_profile is not None:
@@ -871,7 +882,21 @@ class ScannerSessionService:
                     discard_reconciliation = bool(changed_answers - {e['details']['field'] for e in applied})
                 except ValueError as exc:
                     raise ScannerError('invalid_candidate', str(exc)) from exc
-            fields = self._confirmed_fields(item.scan_kind, payload, confirmed_fields)
+            named = False
+            if item.scan_kind == 'student':
+                # N1 (1.0.1): in a revalidation, 'student_id' in confirmed_fields confirms the student the user
+                # named for this candidate (its user_selected_student row). It is no value field and no training
+                # label, and stays refused elsewhere; approval waits for that confirmation.
+                from core.student_identity_override import is_selected_row
+                selected = [row for row in item.evidence if is_selected_row(row)]
+                named = bool(selected and reason == 'edited_and_revalidated_in_scan_page'
+                             and isinstance(confirmed_fields, (list, tuple))
+                             and list(confirmed_fields).count('student_id') == 1
+                             and payload.get('student_id') == item.payload.get('student_id'))
+                if approve and not named and any(row.get('status') != 'verified' for row in selected):
+                    raise ScannerError('review_required', 'confirm the selected student before approving')
+            fields = self._confirmed_fields(item.scan_kind, payload, tuple(
+                name for name in confirmed_fields if name != 'student_id') if named else confirmed_fields)
             inferred_fields = {row['details']['field'] for row in applied}
             fields = tuple(f for f in fields if f not in inferred_fields)
             report = self._train_answer_sample(session, item, payload, reason, approve, fields)
@@ -885,6 +910,9 @@ class ScannerSessionService:
                 and reason == "edited_and_revalidated_in_scan_page"
             ):
                 self._mark_user_verified(item, payload, fields, blocked)
+                if named:
+                    from core.student_identity_override import confirm_selected
+                    item.evidence = confirm_selected(item.evidence)
                 item.evidence = [e for e in item.evidence if not (
                     e.get("source") == "recognition_sample_safety" and e.get("field") in blocked
                 )]
@@ -2072,9 +2100,11 @@ class _SessionProgress:
         session = self._session
         if session.cancel.is_set():
             return
-        self._service._emit(session, "progress", {
-            "current": current, "total": total, "message_key": message_key,
-        })
+        data = {"current": current, "total": total, "message_key": message_key}
+        if (message_key == "scanner.student.full.collected" and session.scan_kind == "student"
+                and feedback == {"student_id": None, "outcome": "unidentified"}):
+            data.update(student_id=None, outcome="unidentified")
+        self._service._emit(session, "progress", data)
         if feedback is None:
             return
         student_id = feedback.get("student_id")

@@ -139,24 +139,40 @@ class _DetailSection extends StatelessWidget {
             ScanReviewMetrics.detailHeaderHeight,
             title,
           ),
-          _DetailHeader(
-            title: '$name · 학생 정보',
-            chip: resolvedLabel != null
-                ? (resolvedLabel, AppTones.gray)
-                : board._saved(entry) || unidentified
-                ? (
-                    scanReviewRowChipLabel(entry, saved: board._saved(entry)),
-                    AppTones.warn,
-                  )
-                : _headerChip(entry),
-            // B-5: 계산 일치(`일치` 칩) 옆에 계산이 맞춰 보는 칸 한 줄.
-            note:
-                entry.category == ScanReviewCategory.changed &&
-                    !board._saved(entry) &&
-                    !unidentified
-                ? scanReviewCalcScopeNote
-                : null,
-          ),
+          candidate.selectedIdentity != null
+              ? _NamedIdentityHeader(
+                  name: name,
+                  confirmed: candidate.selectedIdentity!.status == 'verified',
+                  onConfirm: busy || editing
+                      ? null
+                      : () => board._sendDirectAnswer(
+                          entry,
+                          values: scanStudentValues(candidate),
+                          confirmed: const {'student_id'},
+                          notice: '',
+                        ),
+                )
+              : _DetailHeader(
+                  title: '$name · 학생 정보',
+                  chip: resolvedLabel != null
+                      ? (resolvedLabel, AppTones.gray)
+                      : board._saved(entry) || unidentified
+                      ? (
+                          scanReviewRowChipLabel(
+                            entry,
+                            saved: board._saved(entry),
+                          ),
+                          AppTones.warn,
+                        )
+                      : _headerChip(entry),
+                  // B-5: 계산 일치(`일치` 칩) 옆에 계산이 맞춰 보는 칸 한 줄.
+                  note:
+                      entry.category == ScanReviewCategory.changed &&
+                          !board._saved(entry) &&
+                          !unidentified
+                      ? scanReviewCalcScopeNote
+                      : null,
+                ),
           key: const ValueKey('scan-review-detail-header'),
         ),
         placed(
@@ -311,7 +327,18 @@ class _DetailSection extends StatelessWidget {
             ScanReviewMetrics.applyFromBottom,
             ScanReviewMetrics.applyHeight,
           ),
-          unidentified
+          unidentified && widget.onNamedRead != null
+              ? Align(
+                  alignment: Alignment.centerLeft,
+                  child: _NamedButton(
+                    '학생 고르기…',
+                    primary: true,
+                    onPressed: board._canPick(entry)
+                        ? () => board._pickStudent(entry)
+                        : null,
+                  ),
+                )
+              : unidentified
               ? Tooltip(
                   key: const ValueKey('scan-review-apply-tip'),
                   message: scanReviewUnidentifiedReason,

@@ -57,6 +57,7 @@ class SkewSegmented<T> extends StatelessWidget {
     this.horizontalPadding = 16,
     this.spacing = 6,
     this.trimFirstLeft = false,
+    this.surfaceStyle = false,
   });
 
   final List<SkewSegment<T>> segments;
@@ -71,6 +72,9 @@ class SkewSegmented<T> extends StatelessWidget {
 
   /// 첫 칸의 왼쪽 변을 수직(좌측 트림)으로 그린다(IV1).
   final bool trimFirstLeft;
+
+  /// Solid surface and thin accent outline used by inventory comparison controls.
+  final bool surfaceStyle;
 
   /// 세그먼트 바탕 색(시안 `rgba(16,24,35,.9)` / on `#3a2a44`).
   static final idleFill = AppColors.rowSurface.withValues(alpha: 0.9);
@@ -102,6 +106,7 @@ class SkewSegmented<T> extends StatelessWidget {
                   fontSize: fontSize,
                   horizontalPadding: horizontalPadding,
                   trimLeft: trimFirstLeft && index == 0,
+                  surfaceStyle: surfaceStyle,
                 ),
               ),
             ),
@@ -120,8 +125,10 @@ class _SkewSegmentButton<T> extends StatelessWidget {
     required this.fontSize,
     required this.horizontalPadding,
     required this.trimLeft,
+    required this.surfaceStyle,
   });
 
+  final bool surfaceStyle;
   final SkewSegment<T> segment;
   final bool selected;
   final VoidCallback? onPressed;
@@ -141,14 +148,19 @@ class _SkewSegmentButton<T> extends StatelessWidget {
         height: height,
         child: SkewBox(
           fill: selected
-              ? SkewSegmented.selectedFill
-              : SkewSegmented.idleFill,
+              ? (surfaceStyle
+                    ? AppTones.pink.background
+                    : SkewSegmented.selectedFill)
+              : (surfaceStyle ? AppColors.surface : SkewSegmented.idleFill),
           border: state.focused
               ? kitFocusColor
               : selected
               ? AppColors.accent
+              : surfaceStyle
+              ? AppColors.outline
               : SkewSegmented.idleBorder,
-          borderWidth: selected ? 1.5 : 1,
+          borderWidth: selected && !surfaceStyle ? 1.5 : 1,
+          radius: surfaceStyle ? 4 : AppRadii.skew,
           trimLeft: trimLeft,
           child: Padding(
             padding: EdgeInsets.symmetric(horizontal: horizontalPadding),

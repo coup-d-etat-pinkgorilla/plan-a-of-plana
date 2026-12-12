@@ -1,10 +1,12 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://baplanner.local/contracts/planning-plan-shortages-v1.schema.json",
-  "title": "planning.plan.shortages request and success response",
+  "title": "planning.plan.shortages and planning.theory.shortages requests and success responses",
   "oneOf": [
     { "$ref": "#/$defs/request" },
-    { "$ref": "#/$defs/response" }
+    { "$ref": "#/$defs/response" },
+    { "$ref": "#/$defs/theoryRequest" },
+    { "$ref": "#/$defs/theoryResponse" }
   ],
   "$defs": {
     "request": {
@@ -52,6 +54,94 @@
             "properties": {
               "rows": { "type": "array", "items": { "$ref": "#/$defs/row" } },
               "warnings": { "type": "array", "items": { "type": "string" } }
+            },
+            "additionalProperties": false
+          }
+        } }
+      ]
+    },
+    "theoryRequest": {
+      "allOf": [
+        { "$ref": "protocol-envelope-v1.schema.json" },
+        { "properties": {
+          "protocol": { "const": 1 }, "id": { "type": "string", "minLength": 1 },
+          "type": { "const": "request" }, "method": { "const": "planning.theory.shortages" },
+          "payload": {
+            "type": "object", "required": ["scope", "current_students", "inventory"],
+            "properties": {
+              "scope": { "$ref": "#/$defs/theoryScope" },
+              "current_students": { "type": "array", "items": { "$ref": "planning-types-v1.schema.json#/$defs/currentStudent" } },
+              "inventory": { "$ref": "repository-protocol-v1.schema.json#/$defs/inventorySnapshot" }
+            },
+            "additionalProperties": false
+          }
+        } }
+      ]
+    },
+    "theoryScope": { "enum": ["all_students", "owned_students"] },
+    "theoryCounts": {
+      "type": "object",
+      "required": ["catalog", "students", "owned", "unowned", "jp_only", "at_max"],
+      "properties": {
+        "catalog": { "type": "integer", "minimum": 0 },
+        "students": { "type": "integer", "minimum": 0 },
+        "owned": { "type": "integer", "minimum": 0 },
+        "unowned": { "type": "integer", "minimum": 0 },
+        "jp_only": { "type": "integer", "minimum": 0 },
+        "at_max": { "type": "integer", "minimum": 0 }
+      },
+      "additionalProperties": false
+    },
+    "incompleteStudent": {
+      "type": "object",
+      "required": ["student_id", "display_name", "missing"],
+      "properties": {
+        "student_id": { "type": "string", "minLength": 1 },
+        "display_name": { "type": "string", "minLength": 1 },
+        "missing": {
+          "type": "array", "minItems": 1, "uniqueItems": true,
+          "items": { "enum": ["skill_ex_rows", "skill_rows", "growth_materials", "plan_warnings", "plan_unresolved"] }
+        }
+      },
+      "additionalProperties": false
+    },
+    "excludedStudent": {
+      "type": "object",
+      "required": ["student_id", "display_name", "reason"],
+      "properties": {
+        "student_id": { "type": "string", "minLength": 1 },
+        "display_name": { "type": "string", "minLength": 1 },
+        "reason": { "enum": ["not_in_catalog", "calculation_failed"] }
+      },
+      "additionalProperties": false
+    },
+    "theoryBasis": {
+      "type": "object",
+      "required": ["fingerprint", "catalog_revision", "memo_hit"],
+      "properties": {
+        "fingerprint": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "catalog_revision": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "memo_hit": { "type": "boolean" }
+      },
+      "additionalProperties": false
+    },
+    "theoryResponse": {
+      "allOf": [
+        { "$ref": "protocol-envelope-v1.schema.json" },
+        { "properties": {
+          "protocol": { "const": 1 }, "id": { "type": "string", "minLength": 1 },
+          "type": { "const": "response" }, "method": { "const": "planning.theory.shortages" },
+          "payload": {
+            "type": "object",
+            "required": ["scope", "rows", "warnings", "counts", "incomplete_students", "excluded_students", "basis"],
+            "properties": {
+              "scope": { "$ref": "#/$defs/theoryScope" },
+              "rows": { "type": "array", "items": { "$ref": "#/$defs/row" } },
+              "warnings": { "type": "array", "items": { "type": "string" } },
+              "counts": { "$ref": "#/$defs/theoryCounts" },
+              "incomplete_students": { "type": "array", "items": { "$ref": "#/$defs/incompleteStudent" } },
+              "excluded_students": { "type": "array", "items": { "$ref": "#/$defs/excludedStudent" } },
+              "basis": { "$ref": "#/$defs/theoryBasis" }
             },
             "additionalProperties": false
           }

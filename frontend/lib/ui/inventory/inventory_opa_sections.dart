@@ -63,7 +63,7 @@ extension _InventoryOpaSections on _InventoryAnalysisSections {
       selectedFamily: controller.selectedOopartFamily,
       studentName: controller.studentName,
       onSelect: controller.selectOopart,
-      onOpenPlan: () =>
+      onOpenPlan: controller.theoryScope != null ? null : () =>
           onOpenPlan(inventoryOopartPlanResource(controller.selectedOopartDetail)),
     );
     return Positioned(
@@ -103,7 +103,7 @@ class _SelectedOopartPanel extends StatelessWidget {
   final String? selectedFamily;
   final String Function(String) studentName;
   final ValueChanged<String> onSelect;
-  final VoidCallback onOpenPlan;
+  final VoidCallback? onOpenPlan;
 
   @override
   Widget build(BuildContext context) {
@@ -132,8 +132,8 @@ class _SelectedOopartPanel extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                const Text(
-                  '티어별 보유 / 필요 (계획 요구량)',
+                Text(
+                  onOpenPlan == null ? '티어별 보유 / 필요' : '티어별 보유 / 필요 (계획 요구량)',
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: _opaCaption,
@@ -154,8 +154,8 @@ class _SelectedOopartPanel extends StatelessWidget {
           _students(detail),
           gap,
           _ranks(),
-          gap,
-          Row(
+          if (onOpenPlan != null) gap,
+          if (onOpenPlan != null) Row(
             children: [
               TonalButton(
                 key: const ValueKey('inventory-oopart-open-plan'),

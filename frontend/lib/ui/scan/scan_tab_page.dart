@@ -653,7 +653,7 @@ class _ScanTabPageState extends State<ScanTabPage>
 
   /// 학생 결과 검토 보드 제목 칩의 범위 · 시각(시각은 이 컨트롤러로 시작한 세션만, 아니면 '—').
   ({String scope, String? time}) _reviewLabels() {
-    final session = _controller.session;
+    final session = _controller.namedReadParent ?? _controller.session;
     final mode = session?.studentScanMode ?? _controller.studentScanMode;
     final startedAt = session == null
         ? null
@@ -679,12 +679,25 @@ class _ScanTabPageState extends State<ScanTabPage>
       appliedElsewhere: widget.appliedElsewhere,
     );
     final sessionShown = view == ScanTabView.session;
-    final runShown = sessionShown && scanRunVisible(_controller);
+    final namedRows = _controller.namedReadRows;
+    final needsControl =
+        _controller.control == ScannerControlState.paused ||
+        _controller.canAnswerInputSection;
+    final runShown =
+        sessionShown &&
+        scanRunVisible(_controller) &&
+        (namedRows == null || needsControl);
     final studentReview = sessionShown && !runShown
-        ? scanReviewStudentCandidates(
-            _controller,
-            appliedElsewhere: widget.appliedElsewhere,
-          )
+        ? namedRows
+                  ?.where(
+                    (c) =>
+                        !widget.appliedElsewhere.contains(scanCandidateKey(c)),
+                  )
+                  .toList() ??
+              scanReviewStudentCandidates(
+                _controller,
+                appliedElsewhere: widget.appliedElsewhere,
+              )
         : const <ScannerCandidate>[];
     final reviewShown = studentReview.isNotEmpty;
     // R-89 ②: 신청한 아이템 세션이 게임 입력을 끝냈고(`input_finished`) 아직 끝나지 않았으면 옛 개발 화면 대신 '분석 중' 보드다.
@@ -859,6 +872,13 @@ class _ScanTabPageState extends State<ScanTabPage>
       actions: _controller.pendingReviewAvailable
           ? ScanReviewBoardControllerDeferActions(_controller)
           : ScanReviewBoardControllerActions(_controller),
+      onNamedRead: !restored && _controller.supportsNamedRead
+          ? _controller.readNamedStudent
+          : null,
+      canReadNamed: _controller.canReadNamedStudent,
+      namedReadSource: _controller.namedReadSource,
+      namedStudentId: _controller.namedStudentId,
+      namedFailure: _controller.namedFailure,
       busyCandidateIds: _controller.busyCandidateIds,
       // R-102: 끊긴 엔진의 세션 후보는 잠그고 만료 안내를 보인다(아이템 보드 R-25b-UI1과 같은 글자).
       candidateErrors: {
@@ -886,7 +906,7 @@ class _ScanTabPageState extends State<ScanTabPage>
       // ㉕-c S4: 다시 연 결과의 이미 다룬 후보는 읽기 전용(칩 글자만).
       resolvedLabels: scanReviewResolvedLabels(_controller, candidates),
       // W1(㉖): 복원한 검토 대기 보드는 '검토 마침' 대신 레일 `검토 대기 닫기`.
-      finishEnabled: !restored,
+      finishEnabled: !restored && _controller.namedReadSource == null,
     );
   }
 

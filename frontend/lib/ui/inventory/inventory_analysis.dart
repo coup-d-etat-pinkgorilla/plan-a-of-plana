@@ -30,10 +30,10 @@ enum InventoryScreenMode {
 
 /// 분석 사이드바 "이 화면에 보이는 분석" 버튼. 누르면 그 섹션을 강조한다(다시 누르면 푼다).
 enum InventoryAnalysisFocus {
-  schools('학교별 BD·노트'),
-  ooparts('오파츠 균형'),
-  blueprints('장비 설계도'),
-  changes('변화 추이');
+  schools('학교별 BD · 기술 노트'),
+  ooparts('오파츠 · 보유율 × 수요'),
+  blueprints('종류 × 티어 충족률'),
+  changes('최근 변화');
 
   const InventoryAnalysisFocus(this.label);
 

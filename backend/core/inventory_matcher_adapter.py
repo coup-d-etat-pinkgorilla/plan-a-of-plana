@@ -22,6 +22,7 @@ from core.scanner_matching import (
     ratio_crop,
 )
 from core.slot_count_matcher import CountMatch, SlotCountMatcher
+from core import inventory_scroll_recovery as scroll_recovery
 from core.inventory_tile_bank import TileBank
 from core.inventory_equipment_layout import EquipmentLayout, reference_patches
 from core.inventory_order_rules import increasing_run
@@ -838,6 +839,10 @@ class InventoryMatcherAdapter:
         if rescued is not None:
             scan.bank_stats["order_prior"] += 1
             return rescued
+        aligned = self._aligned_equipment(scan, index, crop, guess, overall, between, low, high, outside)
+        if aligned is not None:
+            scan.bank_stats["order_prior"] += 1
+            return aligned
         # D23: the prior only narrows. A tile that confidently looks like a banked item (any profile) which
         # cannot sit between its neighbours is an order conflict; either way the detail panel decides.
         full = scan.bank.match(
@@ -851,6 +856,60 @@ class InventoryMatcherAdapter:
         ):
             scan.bank_stats["order_conflict"] += 1
         return None
+
+    def _aligned_equipment(self, scan, index, crop, first, overall, between, low, high, outside):
+        """IE1: recheck the same equipment artwork after vertical jitter, without adding anchors.
+
+        Keep the original colour veto and full roster of competitors. Only an independent
+        full-score match can confirm; no order-only identity or cross-scan voting.
+        """
+        if (getattr(scan, "source_kind", None) != "equipment"
+                or getattr(scan, "source_size", None) != (1280, 720)
+                or getattr(scan, "identity_state", None) != "fitted"
+                or getattr(scan, "identity_columns", None) is None
+                or not scan.allow_synth or not scan.allowed_ids or low is None or high is None
+                or getattr(scan.prepared, "profile_id", None) != "equipment"
+                or not getattr(scan.prepared, "sort_verified", False)
+                or not getattr(scan.prepared, "filter_verified", False)):
+            return None
+        identity = first.identity
+        order = scan.order.get(identity)
+        margin = rt.value("inventory.tile_bank.margin")
+        if (not identity or order is None or not low < order < high
+                or any(g.identity != identity or g.tier != "synth" or not g.colour_confirmed
+                       or g.score < rt.value("inventory.tile_bank.rescue_score") or g.margin < margin
+                       for g in (first, overall, between))
+                or first.confident or index in getattr(scan, "outside_like", ())
+                or self._looks_outside(scan, index, crop, outside, first, margin)):
+            return None
+        # The original runner-up still competes, even if another slot has since claimed it.
+        pool = set(scan.allowed_ids) | set(outside)
+        width, height = crop.size
+        reach = int(rt.value("inventory.tile_bank.shift"))
+        if not 0 < reach < height:
+            return None
+        best = None
+        runner = first.score - first.margin
+        for distance in range(1, reach + 1):
+            for dy in (-distance, distance):
+                with crop.crop((0, dy, width, height + dy)) as moved:
+                    # Extend just the outer edge, never sample the next row or another capture.
+                    edge = 0 if dy < 0 else height - 1
+                    with crop.crop((0, edge, width, edge + 1)) as line:
+                        for y in range(distance):
+                            moved.paste(line, (0, y if dy < 0 else height - 1 - y))
+                    trial = scan.bank.match(moved, pool, allow_synth=True)
+                if trial.identity != identity or trial.tier != "synth" or not trial.colour_confirmed:
+                    return None
+                runner = max(runner, trial.score - trial.margin)
+                if trial.confident and (best is None or trial.score > best.score):
+                    best = trial
+        if best is None or best.score - runner < margin:
+            return None
+        scan.evidence.append(dict(field=f"order_rescue[{index}]", status="ok",
+                                  source="tile_bank_order_rescue", confidence=best.score,
+                                  note=f"aligned_y;original={first.score:.6f};margin={best.score-runner:.6f}"))
+        return best
 
     @staticmethod
     def _outside_ids(scan) -> frozenset[str]:
@@ -1532,15 +1591,25 @@ class InventoryMatcherAdapter:
             raise ScannerError("cancelled", "inventory scan cancelled")
         if navigation is None:
             return self._wheel_page(scan, cancel)
-        moved = navigation.advance(
-            scan.target,
-            cancel,
-            scan.frame,
-            scan.source_kind,
-            self.navigation.page_distance(
-                scan.source_kind, scan.offset, scan.rows_per_move, scan.row_centering
-            ),
-        )
+        recovered = False
+        try:
+            moved = navigation.advance(
+                scan.target,
+                cancel,
+                scan.frame,
+                scan.source_kind,
+                self.navigation.page_distance(
+                    scan.source_kind, scan.offset, scan.rows_per_move, scan.row_centering
+                ),
+            )
+            if scroll_recovery.lost_overlap(navigation, scan, moved):
+                moved.frame.close()
+                raise scroll_recovery.UnmatchedPageShift("alias")
+        except scroll_recovery.UnmatchedPageShift as failure:
+            from core.inventory_navigation import PageMove
+            frame, shift = scroll_recovery.rejoin(navigation, scan, cancel, failure)
+            moved = PageMove(frame, shift)
+            recovered = True
         shift_px = round(moved.shift * scan.source_size[1])
         requested = getattr(moved, "requested", None)
         requested_note = (
@@ -1567,6 +1636,14 @@ class InventoryMatcherAdapter:
         scan.frame = moved.frame
         self._align_to_gutters(scan, cancel)
         self._verify_overlap(scan)
+        if recovered:
+            # Verify after phase correction, including any replacement frame it requested.
+            visible = navigation.page_slots(scan.source_kind, scan.offset)
+            overlap = scan.evidence[-1]
+            if (overlap.get("field") != "overlap_identity" or overlap.get("status") != "ok"
+                    or scan.read_until + 1 not in visible):
+                raise ScannerError("inventory_scroll_unverified", "rejoin did not verify the next row")
+            navigation.trace.append(dict(rejoined_after=scan.read_until, first_unread=scan.read_until+1))
         return True
 
     def _require_tail_read(self, scan: "_InventoryScan") -> None:

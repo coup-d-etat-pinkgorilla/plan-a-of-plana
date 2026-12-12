@@ -7,6 +7,7 @@ import 'package:flutter/widgets.dart';
 import '../ui/models/planning_models.dart';
 
 import 'app_service.dart';
+import 'theory_shortages.dart';
 import 'asset_preparation_service.dart';
 import 'backend_process.dart';
 import 'diagnostics_service.dart';
@@ -42,6 +43,7 @@ class ProcessAppService
         PlanningStudentBondCalculationService,
         PlanningDocumentService,
         ResourceAcquisitionService,
+        TheoryShortageService,
         PlanningScenarioRepositoryService,
         PlanningScenarioComparisonService,
         RepositoryService,
@@ -51,6 +53,7 @@ class ProcessAppService
         RepositoryInventoryReviewService,
         RepositoryPracticeService,
         ScannerService,
+        NamedStudentScanner,
         ScannerInventoryDetailService,
         ScannerQuantityCropService,
         ScannerReportService,
@@ -304,6 +307,27 @@ class ProcessAppService
     if (result.resourceKey != historyCanonicalResourceKey(query.resourceKey)) {
       throw const FormatException(
         'Resource acquisition response is for another resource',
+      );
+    }
+    return result;
+  }
+
+  @override
+  Future<TheoryShortages> calculateTheoryShortages({
+    required TheoryScope scope,
+    required List<Map<String, dynamic>> currentStudents,
+    required Map<String, dynamic> inventory,
+  }) async {
+    final result = TheoryShortages.fromWire(
+      await _client.send('planning.theory.shortages', {
+        'scope': scope.wire,
+        'current_students': currentStudents,
+        'inventory': inventory,
+      }),
+    );
+    if (result.scope != scope) {
+      throw const FormatException(
+        'Theoretical shortage response is for another scope',
       );
     }
     return result;
@@ -1466,6 +1490,14 @@ class ProcessAppService
     int slot, {
     ScannerDetailReadToken? token,
   }) => _scanner.readInventoryDetail(session, candidate, slot, token: token);
+
+  @override
+  Future<ScannerSession> startNamedStudentScan(
+    String targetId,
+    String studentId, {
+    required String profileId,
+  }) =>
+      _scanner.startNamedStudentScan(targetId, studentId, profileId: profileId);
 
   @override
   Future<ScannerSession> startScannerSession(

@@ -2,6 +2,7 @@
 // 목록 카드(새 카드가 맨 위 · 140ms마다 한 장 · 빠진 카드는 바로 뺌) · 학생 상태 칩 · 호박 카드 · 값 글자, 그리고 CM 물음
 // '학생 상태를 스캔 중에 아는가' — 진행 창 칩은 검토 보드와 같은 분류다(확정값을 못 읽었으면 문제 있는 후보만 칩).
 import 'package:ba_planner_v7/app/theme.dart';
+import 'package:ba_planner_v7/ui/kit/info_popover.dart';
 import 'package:ba_planner_v7/ui/scan/review/scan_review_board_logic.dart';
 import 'package:ba_planner_v7/ui/scan/scan_student_companion.dart';
 import 'package:ba_planner_v7/ui/scan/scan_student_review_logic.dart';
@@ -16,6 +17,7 @@ Finder _key(String key) => find.byKey(ValueKey(key));
 const _kind = ScanCompanionKind(
   id: 'student',
   label: '학생 전체',
+  fullStudentScan: true,
   chipLabel: '3 / 24명',
   chipTone: AppTones.pink,
 );
@@ -114,7 +116,7 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('student chips, amber card and value styles', (tester) async {
+  testWidgets('item cards keep their quantity styles', (tester) async {
     await _pump(tester, const [
       ScanCompanionFeedRow(
         id: 'quantity',
@@ -128,51 +130,83 @@ void main() {
         value: '수량 미판독',
         tone: AppTones.warn,
       ),
-      ScanCompanionFeedRow(
-        id: 'noa',
-        text: '노아',
-        status: ScanCompanionStudentStatus.needsReview,
-        tone: AppTones.warn,
-        placeholderIcon: Icons.person_outline_rounded,
-      ),
-      ScanCompanionFeedRow(
-        id: 'rio',
-        text: '리오(무장)',
-        status: ScanCompanionStudentStatus.changed,
-        tone: AppTones.ok,
-        placeholderIcon: Icons.person_outline_rounded,
-      ),
-      ScanCompanionFeedRow(id: 'plain', text: '아루', tone: AppTones.ok),
     ]);
-    expect(
-      tester
-          .widget<Text>(
-            find.descendant(
-              of: _key('scan-dock-feed-chip-noa'),
-              matching: find.byType(Text),
-            ),
-          )
-          .data,
-      '확인 필요',
-    );
-    expect(find.text('바뀜'), findsOneWidget);
-    // 상태를 모르는 카드는 칩이 없다(지어내지 않는다).
-    expect(_key('scan-dock-feed-chip-plain'), findsNothing);
-    expect(_key('scan-dock-feed-value-plain'), findsNothing);
-    BoxDecoration card(String id) =>
-        tester.widget<DecoratedBox>(_key('scan-dock-feed-card-$id')).decoration
-            as BoxDecoration;
-    expect(card('noa').border, isNotNull);
-    expect(card('noa').boxShadow, isNull);
-    expect(card('rio').border, isNull);
-    expect(card('rio').boxShadow, hasLength(4));
     TextStyle style(String id) =>
         tester.widget<Text>(_key('scan-dock-feed-value-$id')).style!;
     expect(style('quantity').fontSize, 17);
     expect(style('quantity').color, AppColors.text);
     expect(style('unread').fontSize, 14);
     expect(style('unread').color, AppTones.warn.foreground);
-    expect(find.byIcon(Icons.person_outline_rounded), findsNWidgets(2));
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('W2-B student plates, readings, chip colors and spacing', (
+    tester,
+  ) async {
+    await _pump(tester, const [
+      ScanCompanionFeedRow(
+        id: 'noa',
+        text: '노아',
+        tone: AppTones.ok,
+        status: ScanCompanionStudentStatus.changed,
+        iconAsset: 'assets/student_portraits/noa.png',
+        student: ScanCompanionStudentPreview(detail: '★5 · Lv 90 · 인연 20'),
+      ),
+      ScanCompanionFeedRow(
+        id: 'yuuka',
+        text: '유우카',
+        tone: AppTones.warn,
+        status: ScanCompanionStudentStatus.needsReview,
+        student: ScanCompanionStudentPreview(detail: 'Lv 85'),
+      ),
+      ScanCompanionFeedRow(
+        id: 'aru',
+        text: '아루',
+        tone: AppTones.ok,
+        student: ScanCompanionStudentPreview(),
+      ),
+      ScanCompanionFeedRow(
+        id: 'unknown',
+        text: '알아보지 못한 학생',
+        tone: AppTones.gray,
+        status: ScanCompanionStudentStatus.unidentified,
+        student: ScanCompanionStudentPreview(detail: ''),
+      ),
+    ]);
+    await tester.pumpAndSettle();
+    expect(tester.getSize(_key('scan-dock-feed-noa')).height, 44);
+    expect(_top(tester, 'noa') - _top(tester, 'yuuka'), 52);
+    expect(tester.getSize(_key('scan-dock-portrait-noa')), const Size(50, 38));
+    expect(
+      tester.getSize(_key('scan-dock-full-student-plate')),
+      const Size(41, 33),
+    );
+    expect(find.text('?'), findsNWidgets(2));
+    expect(find.text('노'), findsOneWidget);
+    expect(find.text('★5 · Lv 90 · 인연 20'), findsOneWidget);
+    expect(tester.widget<Text>(find.text('Lv 85')).style!.fontSize, 11);
+    expect(find.text('읽음'), findsOneWidget);
+    expect(find.text('확인 필요'), findsOneWidget);
+    expect(find.text('미식별'), findsOneWidget);
+    expect(_key('scan-dock-feed-chip-aru'), findsNothing);
+    BoxDecoration decoration(String key) =>
+        tester.widget<DecoratedBox>(_key(key)).decoration as BoxDecoration;
+    for (final (id, tone) in [
+      ('noa', AppTones.ok),
+      ('yuuka', AppTones.warn),
+      ('unknown', AppTones.gray),
+    ]) {
+      expect(decoration('scan-dock-feed-chip-$id').color, tone.background);
+    }
+    expect(
+      (decoration('scan-dock-feed-card-yuuka').border as Border).top.color,
+      const Color.fromRGBO(255, 198, 109, .45),
+    );
+    const help = '업데이트 뒤 다시 스캔합니다.';
+    expect(find.text(help, findRichText: true), findsNothing);
+    await tester.tap(find.byType(InfoPopover));
+    await tester.pumpAndSettle();
+    expect(find.text(help, findRichText: true), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 

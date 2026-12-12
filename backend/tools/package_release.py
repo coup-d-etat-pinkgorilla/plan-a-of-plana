@@ -452,14 +452,17 @@ def channel_bytes(mode, app_url, data_url, portrait_pack_url=None):
     channel = {'latestAppUrl': app_url, 'latestDataUrl': data_url}
     if portrait_pack_url is not None:
         from core import jp_portrait_supplement as pack
-        filename = PurePosixPath(pack.PACK).name
-        if (urlsplit(portrait_pack_url).path.rsplit('/', 1)[-1] != filename
+        filename = urlsplit(portrait_pack_url).path.rsplit('/', 1)[-1]
+        reviewed = {PurePosixPath(pack.PACK).name: (pack.SIZE, pack.SHA256),
+                    PurePosixPath(pack.PACK2).name: (pack.SIZE2, pack.SHA256_2)}
+        size, pin = reviewed.get(filename, (None, None))
+        if (filename not in reviewed
                 or len(filename) > 64 or not re.fullmatch(r'[a-z0-9][a-z0-9_-]*(?:\.[a-z0-9_-]+)*\.zip', filename)
-                or type(pack.SIZE) is not int or not 1 <= pack.SIZE <= 33554432
-                or not re.fullmatch('[a-f0-9]{64}', pack.SHA256)):
+                or type(size) is not int or not 1 <= size <= 33554432
+                or not re.fullmatch('[a-f0-9]{64}', pin)):
             raise ValueError('portrait pack URL and reviewed pack pins must agree')
         channel['portraitPack'] = {'url': portrait_pack_url, 'file': filename,
-                                   'bytes': pack.SIZE, 'sha256': pack.SHA256}
+                                   'bytes': size, 'sha256': pin}
     return json_bytes(channel)
 
 

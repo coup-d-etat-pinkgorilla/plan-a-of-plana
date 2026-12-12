@@ -1,7 +1,7 @@
 // F3c-11: 튜토리얼 대사 · 카드의 결과 수를 화면 값으로(CM 2026-10-24 18:15 — 사용자 승인), 학생 이름 뒤 '씨' 전체 제거
 // (CM 17:40).
 //
-// - 치환: 프라나 04 대사 1 · 2 · 5, 09d 대사 2, 3단계 할 일, 6단계 할 일 · 하위 체크. 값 · 대체 문장(모름) · 0 · 반대 방향.
+// - 치환: 프라나 04 대사 5, 09d 대사 2, 3단계 할 일, 6단계 할 일 · 하위 체크. 값 · 대체 문장(모름) · 0 · 반대 방향.
 // - 렌더 문자열(모든 장면 · 단계 × 값 묶음)에 치환자 `{` · `}` 0, '씨' 0, 이름 뒤 조사가 이름(괄호 앞) 받침에 맞음.
 // - 값 고정([TutorialValueHold]): 대사는 줄이 처음 보일 때, 카드는 단계에서 처음 알게 된 값.
 // - [TutorialScriptFacts]: 화면이 빌드 중에 알려도 듣는 쪽에는 프레임 뒤에 한 번.
@@ -187,8 +187,6 @@ void main() {
         ],
       ];
       expect(raw.where((text) => text.contains('{')).toSet(), {
-        tutorialLineReviewCounts,
-        tutorialLineReviewUncertain,
         tutorialLineReviewApply,
         tutorialLineCompareResult,
         tutorialStepApplyStudentsTitle,
@@ -197,8 +195,6 @@ void main() {
       });
       // 장면 · 단계 자리.
       final review = tutorialScenes['plana-04']!.lines;
-      expect(review[0].text, tutorialLineReviewCounts);
-      expect(review[1].text, tutorialLineReviewUncertain);
       expect(review[4].text, tutorialLineReviewApply);
       expect(
         tutorialScenes['plana-09d']!.lines[1].text,
@@ -268,7 +264,7 @@ void main() {
       );
       expect(
         tutorialScenes['plana-08e']!.lines[1].text,
-        '그래서 칸나(수영복)를 다 키운 다음에 아카네를 키우도록 두 카드를 이어 두겠습니다.',
+        '칸나(수영복)의 성장을 아카네의 성장 육성 조건으로 설정해 보겠습니다.',
       );
     });
   });
@@ -279,54 +275,36 @@ void main() {
       values,
     );
 
-    test('actual counts', () {
-      expect(
-        line(0, tutorialF3aSampleValues),
-        '스캔을 마쳤습니다. 지난 기록과 달라진 학생은 6명, 새 학생은 1명입니다.',
-      );
-      expect(
-        line(1, tutorialF3aSampleValues),
-        "다만 2명은 읽은 값을 확신할 수 없어, '확인 필요'로 따로 모아 두었습니다.",
-      );
-      expect(
-        line(4, tutorialF3aSampleValues),
-        '지금은 그대로 두셔도 괜찮습니다. 계산이 화면과 맞는 6명만 먼저 한 번에 적용하겠습니다.',
-      );
-      expect(line(0, _reverse), '스캔을 마쳤습니다. 지난 기록과 달라진 학생은 3명이고, 새 학생은 없습니다.');
-      expect(line(0, _long), '스캔을 마쳤습니다. 지난 기록과 달라진 학생은 128명, 새 학생은 117명입니다.');
+    test('the approved first two lines are independent of review counts', () {
+      for (final values in _matrix.values) {
+        expect(
+          line(0, values),
+          '스캔이 완료되면, 다음과 같이 기록과 달라진 학생, 새로 인식된 학생이 표시됩니다.',
+        );
+        expect(
+          line(1, values),
+          "다만, 제가 싯딤의 상자와 연결이 불안정하거나 os 업데이트를 놓칠 경우, 학생들의 능력치를 잘못 읽을 수도 있습니다. 이런 경우에는 '확인 필요'등으로 불확실한 학생들을 분류해놓도록 하겠습니다.",
+        );
+      }
     });
 
-    test('unknown counts: sentences without numbers', () {
-      expect(line(0, _none), '스캔을 마쳤습니다. 지난 기록과 달라진 학생과 새 학생을 나눠 두었습니다.');
-      expect(line(1, _none), "다만 읽은 값을 확신할 수 없는 학생은 '확인 필요'로 따로 모아 두었습니다.");
-      expect(
-        line(4, _none),
-        '지금은 그대로 두셔도 괜찮습니다. 계산이 화면과 맞는 학생만 먼저 한 번에 적용하겠습니다.',
-      );
-    });
-
-    test('zero counts', () {
-      expect(line(0, _zero), '스캔을 마쳤습니다. 지난 기록과 달라진 학생도, 새 학생도 없습니다.');
-      expect(
-        line(
-          0,
-          const TutorialScriptValues(
-            studentReview: TutorialStudentReviewCounts(
-              changed: 0,
-              newStudents: 2,
-              uncertain: 0,
-              applicable: 0,
-            ),
-          ),
-        ),
-        '스캔을 마쳤습니다. 지난 기록과 달라진 학생은 없고, 새 학생은 2명입니다.',
-      );
-      expect(line(1, _zero), "이번에는 읽은 값을 확신할 수 없는 학생이 없어, '확인 필요'는 비어 있습니다.");
-      expect(
-        line(4, _zero),
-        '지금은 그대로 두셔도 괜찮습니다. 다만 이번에는 계산이 화면과 맞아 바로 적용할 학생이 없습니다.',
-      );
-    });
+    test(
+      'the fifth line uses the applicable count, including unknown and zero',
+      () {
+        expect(
+          line(4, tutorialF3aSampleValues),
+          '지금은 그대로 두셔도 괜찮습니다. 계산이 화면과 맞는 6명만 먼저 한 번에 적용하겠습니다.',
+        );
+        expect(
+          line(4, _none),
+          '지금은 그대로 두셔도 괜찮습니다. 계산이 화면과 맞는 학생만 먼저 한 번에 적용하겠습니다.',
+        );
+        expect(
+          line(4, _zero),
+          '지금은 그대로 두셔도 괜찮습니다. 다만 이번에는 계산이 화면과 맞아 바로 적용할 학생이 없습니다.',
+        );
+      },
+    );
   });
 
   group('plana-09d (compare)', () {
@@ -457,52 +435,26 @@ void main() {
 
     test('a dialogue line keeps the text it first showed', () {
       final hold = TutorialValueHold();
-      // 줄 1이 보일 때 값을 모른다 → 대체 문장으로 고정.
-      var shown = hold.scene(
-        scene,
-        flowIndex: 5,
-        quit: false,
-        lineIndex: 0,
-        values: _none,
+      String fifth(int flowIndex, int lineIndex, TutorialScriptValues values) =>
+          hold
+              .scene(
+                scene,
+                flowIndex: flowIndex,
+                quit: false,
+                lineIndex: lineIndex,
+                values: values,
+              )
+              .lines[4]
+              .text;
+      // 다섯째 줄을 보기 전에는 최신 값, 본 뒤에는 그때의 값.
+      expect(
+        fifth(5, 0, _none),
+        tutorialScriptText(tutorialLineReviewApply, _none),
       );
-      final fallback = tutorialScriptText(tutorialLineReviewCounts, _none);
-      expect(shown.lines[0].text, fallback);
-      // 늦게 값이 와도 이미 나온 줄 1은 그대로, 아직 안 나온 줄 2는 새 값.
-      shown = hold.scene(
-        scene,
-        flowIndex: 5,
-        quit: false,
-        lineIndex: 0,
-        values: tutorialF3aSampleValues,
-      );
-      expect(shown.lines[0].text, fallback);
-      expect(shown.lines[1].text, contains('2명은'));
-      // 줄 2가 보인 뒤 값이 또 바뀌어도 줄 2는 처음 보인 글.
-      hold.scene(
-        scene,
-        flowIndex: 5,
-        quit: false,
-        lineIndex: 1,
-        values: tutorialF3aSampleValues,
-      );
-      shown = hold.scene(
-        scene,
-        flowIndex: 5,
-        quit: false,
-        lineIndex: 1,
-        values: _reverse,
-      );
-      expect(shown.lines[1].text, contains('2명은'));
-      expect(shown.lines[4].text, contains('3명만'));
-      // 다른 흐름 칸(다시 하기 등)은 새로 잡는다.
-      shown = hold.scene(
-        scene,
-        flowIndex: 40,
-        quit: false,
-        lineIndex: 0,
-        values: _reverse,
-      );
-      expect(shown.lines[0].text, contains('3명이고'));
+      expect(fifth(5, 3, tutorialF3aSampleValues), contains('6명만'));
+      expect(fifth(5, 4, _reverse), contains('3명만'));
+      expect(fifth(5, 4, tutorialF3aSampleValues), contains('3명만'));
+      expect(fifth(40, 4, tutorialF3aSampleValues), contains('6명만'));
     });
 
     test('a card keeps the first known values of its step', () {

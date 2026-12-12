@@ -14,6 +14,8 @@
 // MK 판 7(사용자 12-07 19:55 통과 · CM 20:10 · `debug/mk_mock_20261207/handoff-scan-dock.md`): 설계 크기 375×1000(창과 같은
 // 3:8) · 큰 숫자 +30% · 읽은 목록은 평행사변형 카드가 위에서 한 장씩 붙고 나머지는 아래로 밀린다 · 학생 카드 오른쪽 상태 칩 ·
 // 머리 표지는 앱 아이콘. 창 붙기 · 글자 · 칩 · 알림 · 닫힘은 지금 그대로(움직임 없음).
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -21,6 +23,7 @@ import '../../app/theme.dart';
 import '../kit/ba_chip.dart';
 import '../kit/buttons.dart';
 import '../kit/game_image.dart';
+import '../kit/info_popover.dart';
 import '../kit/item_icon_tile.dart';
 import '../kit/kit_pressable.dart';
 import '../kit/skew_bar.dart';
@@ -28,6 +31,8 @@ import '../kit/titles.dart';
 import '../scan/scan_reasons.dart'
     show scanAutoResumeHoldLabel, scanAutoResumeStatusText;
 import '../studio/scan_studio_layout.dart';
+
+part 'scan_companion_student_card.dart';
 
 /// 진행 창 단계. [starting]은 종류 사이(다음 세션 시작 응답 전)도 포함한다.
 enum ScanCompanionPhase {
@@ -48,6 +53,7 @@ class ScanCompanionKind {
     required this.chipLabel,
     required this.chipTone,
     this.iconAsset,
+    this.fullStudentScan = false,
   });
 
   /// key에 쓰는 종류 wire 이름.
@@ -56,6 +62,7 @@ class ScanCompanionKind {
   final String chipLabel;
   final AppTone chipTone;
   final String? iconAsset;
+  final bool fullStudentScan;
 }
 
 /// `최근 기록` 한 줄(점 색 + 글자).
@@ -93,8 +100,8 @@ class ScanCompanionFeedRow {
     required this.tone,
     this.value,
     this.iconAsset,
-    this.placeholderIcon,
     this.status,
+    this.student,
   });
 
   final String id;
@@ -106,12 +113,20 @@ class ScanCompanionFeedRow {
   /// 오른쪽 값(읽은 수량 `x112` · `수량 미판독` · 종류 끝 `20칸`). 없으면 null.
   final String? value;
 
-  /// 왼쪽 그림(품목 · 종류 아이콘, 바탕 없음). 없으면 [placeholderIcon], 그것도 없으면 빈 자리.
+  /// 품목 · 종류 아이콘 또는 학생 초상.
   final String? iconAsset;
-  final IconData? placeholderIcon;
 
   /// 판 7 학생 상태 칩. 있으면 [value] 대신 그린다. 모르는 상태는 null — 칩을 그리지 않는다(지어내지 않는다).
   final ScanCompanionStudentStatus? status;
+  final ScanCompanionStudentPreview? student;
+}
+
+/// 방문만 관측했으면 [detail]은 null, 후보가 도착했지만 세 수치가 모두 없으면 빈 문자열이다.
+@immutable
+class ScanCompanionStudentPreview {
+  const ScanCompanionStudentPreview({this.detail});
+
+  final String? detail;
 }
 
 /// 일시정지 · 끝 사유(㉓ B2부터 카드가 아니라 버튼 위 알림 두 줄).
@@ -586,12 +601,20 @@ class _KindRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Row(
     children: [
-      ItemIconTile(
-        iconAsset: kind.iconAsset,
-        size: Size(layout.kindIconWidth, layout.kindIconHeight),
-        label: kind.iconAsset == null ? _short(kind.label) : null,
-        semanticLabel: kind.label,
-      ),
+      if (kind.fullStudentScan)
+        _StudentPlate(
+          key: const ValueKey('scan-dock-full-student-plate'),
+          size: Size(layout.kindIconWidth, layout.kindIconHeight),
+          fullScan: true,
+          letter: '?',
+        )
+      else
+        ItemIconTile(
+          iconAsset: kind.iconAsset,
+          size: Size(layout.kindIconWidth, layout.kindIconHeight),
+          label: kind.iconAsset == null ? _short(kind.label) : null,
+          semanticLabel: kind.label,
+        ),
       const SizedBox(width: 10),
       Expanded(
         child: Text(
@@ -682,7 +705,10 @@ class _DockFeedState extends State<_DockFeed>
   @override
   Widget build(BuildContext context) => LayoutBuilder(
     builder: (context, constraints) {
-      const pitch = ScanDockMetrics.feedPitch;
+      final students = widget.rows.firstOrNull?.student != null;
+      final pitch = students
+          ? ScanDockMetrics.studentFeedPitch
+          : ScanDockMetrics.feedPitch;
       final fit = (constraints.maxHeight / pitch).ceil() + 1;
       final rows = _shown.reversed.take(fit).toList();
       return ShaderMask(
@@ -705,9 +731,11 @@ class _DockFeedState extends State<_DockFeed>
                     Positioned(
                       key: ValueKey('scan-dock-feed-${row.id}'),
                       left: ScanDockMetrics.feedCardInset,
-                      right: ScanDockMetrics.feedCardInset,
+                      right: students ? 8 : ScanDockMetrics.feedCardInset,
                       top: index * pitch - pitch * (1 - t),
-                      height: ScanDockMetrics.feedRowHeight,
+                      height: students
+                          ? ScanDockMetrics.studentFeedRowHeight
+                          : ScanDockMetrics.feedRowHeight,
                       child: index == 0 && t < 1
                           ? Opacity(
                               opacity: t,
@@ -750,11 +778,12 @@ class _FeedCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (row.student case final student?) {
+      return _StudentFeedCard(row: row, preview: student);
+    }
     final warn = row.tone == AppTones.warn;
     final value = row.value;
-    final status = row.status;
     final iconAsset = row.iconAsset;
-    final placeholder = row.placeholderIcon;
     return Stack(
       fit: StackFit.expand,
       children: [
@@ -784,8 +813,6 @@ class _FeedCard extends StatelessWidget {
                         fit: BoxFit.contain,
                         errorBuilder: (_, _, _) => const SizedBox.shrink(),
                       )
-                    : placeholder != null
-                    ? Icon(placeholder, size: 22, color: _muted)
                     : null,
               ),
               const SizedBox(width: 8),
@@ -801,14 +828,7 @@ class _FeedCard extends StatelessWidget {
                   ),
                 ),
               ),
-              if (status != null) ...[
-                const SizedBox(width: 8),
-                BaChip(
-                  key: ValueKey('scan-dock-feed-chip-${row.id}'),
-                  label: status.label,
-                  tone: status.tone,
-                ),
-              ] else if (value != null) ...[
+              if (value != null) ...[
                 const SizedBox(width: 8),
                 Text(
                   value,

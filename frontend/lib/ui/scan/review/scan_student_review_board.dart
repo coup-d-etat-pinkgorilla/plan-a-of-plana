@@ -27,6 +27,7 @@ import '../../kit/buttons.dart';
 import '../../kit/diagonal_row.dart';
 import '../../kit/diagonal_scroll_viewport.dart';
 import '../../kit/hatch.dart';
+import '../../kit/ime_caret.dart';
 import '../../kit/info_popover.dart';
 import '../../kit/kit_pressable.dart';
 import '../../kit/section_frame.dart';
@@ -61,6 +62,7 @@ export 'scan_review_board_actions.dart';
 export 'scan_review_board_logic.dart';
 
 part 'scan_review_detail_section.dart';
+part 'scan_named_student_picker.dart';
 part 'scan_review_list_section.dart';
 part 'scan_review_reconciliation_section.dart';
 
@@ -130,11 +132,21 @@ class ScanStudentReviewBoard extends StatefulWidget {
     this.expiredCandidateIds = const {},
     this.resolvedLabels = const {},
     this.finishEnabled = true,
+    this.onNamedRead,
+    this.canReadNamed,
+    this.namedReadSource,
+    this.namedStudentId,
+    this.namedFailure,
   });
 
   /// W1(㉖): 남은 할 일이 없을 때 '검토 마침' 줄을 단다(actions가 [ScanStudentReviewFinishActions]일 때만). 복원한 검토 대기
   /// 보드는 저장된 행이 곧 할 일이고 레일에 `검토 대기 닫기`가 있어 끈다.
   final bool finishEnabled;
+  final Future<void> Function(ScannerCandidate, String)? onNamedRead;
+  final bool Function(ScannerCandidate)? canReadNamed;
+  final String? namedReadSource;
+  final String? namedStudentId;
+  final String? Function(ScannerCandidate)? namedFailure;
 
   /// R-102: 끊긴 엔진의 세션 후보(보내면 `session_not_found`). 아이템 보드의 R-25b-UI1처럼 고치기 · 재검증 · 직접 고르기 ·
   /// 적용 · 보류를 끈다(처리 중과 같은 잠금). 안내 글자는 바깥이 [candidateErrors]로 넘긴다(그래서 일괄 대상에서도 빠진다).
@@ -372,6 +384,19 @@ class _ScanStudentReviewBoardState extends State<ScanStudentReviewBoard> {
   @override
   void didUpdateWidget(ScanStudentReviewBoard oldWidget) {
     super.didUpdateWidget(oldWidget);
+    final oldSource = oldWidget.namedReadSource;
+    if (oldSource != null &&
+        widget.namedReadSource == null &&
+        _selectedId == oldSource) {
+      final added = widget.candidates
+          .where(
+            (c) =>
+                c.selectedIdentity != null &&
+                !oldWidget.candidates.any((old) => old.id == c.id),
+          )
+          .firstOrNull;
+      if (added != null) _selectedId = added.id;
+    }
     final ids = widget.candidates.map((item) => item.id).toSet();
     for (final state in <Map<String, Object?>>[
       _drafts,
@@ -436,7 +461,7 @@ class _ScanStudentReviewBoardState extends State<ScanStudentReviewBoard> {
     return math.max(revision, chain);
   }
 
-  bool get _applying => _progress != null;
+  bool get _applying => _progress != null || widget.namedReadSource != null;
 
   bool _busy(String id) =>
       _applying ||
@@ -647,6 +672,18 @@ class _ScanStudentReviewBoardState extends State<ScanStudentReviewBoard> {
       final keepBulk =
           category == ScanReviewCategory.unchanged &&
           (keepTargets.isNotEmpty || _keepRunning || _keepOutcome != null);
+      if (category == ScanReviewCategory.needsReview) {
+        final manual = {
+          for (final row in rows)
+            if (row.candidate.selectedIdentity != null) row.id: row,
+        };
+        if (manual.isNotEmpty) {
+          rows.removeWhere((row) => manual.containsKey(row.id));
+          for (final candidate in widget.candidates) {
+            if (manual[candidate.id] case final row?) rows.add(row);
+          }
+        }
+      }
       if (rows.isEmpty && !always && !bulk && !verifiedBulk) return;
       items.add(_HeaderItem(category, rows));
       if (bulk) items.addAll(const [_BulkItem(), _CalcScopeItem()]);
@@ -696,6 +733,44 @@ class _ScanStudentReviewBoardState extends State<ScanStudentReviewBoard> {
     _selectedId = id;
     _detailView = ScanReviewDetailView.scanned;
   });
+
+  bool _namedRow(ScanReviewEntry entry) =>
+      (entry.candidate.selectedIdentity != null &&
+          !(entry.candidate.selectedIdentity!.status == 'verified' &&
+              (entry.candidate.reviewRequired ||
+                  entry.lowConfidence ||
+                  !entry.calcMatched))) ||
+      (entry.candidate.unidentifiedStudent && widget.onNamedRead != null);
+
+  bool _canPick(ScanReviewEntry entry) =>
+      widget.onNamedRead != null &&
+      !_busy(entry.id) &&
+      !_keepRunning &&
+      _busyLocal.isEmpty &&
+      !widget.discardLockedIds.contains(entry.id) &&
+      (widget.canReadNamed?.call(entry.candidate) ?? true);
+
+  Future<void> _pickStudent(ScanReviewEntry entry) async {
+    if (!_canPick(entry)) return;
+    _select(entry.id);
+    final student = await showDialog<StudentCatalogEntry>(
+      context: context,
+      builder: (context) => _NamedStudentPicker(catalog: widget.catalog),
+    );
+    if (!mounted ||
+        student == null ||
+        !_canPick(entry) ||
+        !widget.candidates.any(
+          (c) =>
+              c.id == entry.id &&
+              c.sessionId == entry.candidate.sessionId &&
+              c.generation == entry.candidate.generation &&
+              c.revision == entry.candidate.revision,
+        )) {
+      return;
+    }
+    await widget.onNamedRead!(entry.candidate, student.studentId);
+  }
 
   void _toggleExpanded(String id) => setState(() {
     if (!_expanded.remove(id)) _expanded.add(id);

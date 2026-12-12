@@ -26,14 +26,15 @@ const portraitPackFlagName = 'portrait_pack.flag';
 /// 런처가 남기는 초상 팩 결과(`{"schemaVersion":1,"outcome":"installed|present|failed","checkedAt":…}`).
 const portraitPackResultName = 'portrait_pack_last_result.json';
 
-/// 런처가 팩을 두는 자리(사용자 폴더 기준 — 백엔드 `core/jp_portrait_supplement.py` `PACK`과 같다).
-const portraitPackRelativePath = 'ui-assets/packs/jp-portrait-eleven.zip';
+/// 런처가 팩을 두는 자리(사용자 폴더 기준 — 백엔드 `core/jp_portrait_supplement.py` `PACK2`와 같다).
+/// ㉘ E1: 2판(초상 · 엘레프). 1판 `jp-portrait-eleven.zip`은 백엔드가 2판이 없을 때만 읽고, 앱은 2판이 있어야 '받음'으로 본다.
+const portraitPackRelativePath = 'ui-assets/packs/jp-portrait-eleph.zip';
 
 /// 팩 크기(백엔드 · 런처와 같다). 앱은 크기만 보고, 바이트 검사는 런처와 백엔드가 한다.
-const portraitPackBytes = 675005;
+const portraitPackBytes = 1178008;
 
-/// 팩에 든 학생 수(코코로 · 코토네 · 안나 · 츠무기 · 카스미(수영복) · 에리나).
-const portraitPackStudentCount = 11;
+/// 팩에 든 학생 수(㉘ E1 2판: 한국 서버에 아직 없는 9명 — 초상 9 + 엘레프 9).
+const portraitPackStudentCount = 9;
 
 /// R2 (EV 12-07 18:52 · ㉕-c): 런처가 실패 결과에 남기는 까닭(`reason` — 팩이 안 올라옴 · 연결 · 다른 파일 · 저장 · 앱 채널
 /// 파일의 팩 항목 꼴). ㉕-c 전 앱은 `outcome`만 읽는다.

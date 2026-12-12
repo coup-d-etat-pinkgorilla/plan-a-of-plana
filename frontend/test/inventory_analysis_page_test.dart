@@ -99,16 +99,17 @@ void main() {
     expect(find.byKey(const ValueKey('inventory-kind')), findsNothing);
     expect(find.byKey(const ValueKey('inventory-view-shortage')), findsNothing);
     expect(find.text('비교 기준'), findsOneWidget);
-    expect(find.text('활성 계획의 학생·목표에 필요한 양과 비교합니다'), findsOneWidget);
+    expect(find.byKey(const ValueKey('inventory-compare-info')), findsOneWidget);
+    expect(find.text('활성 계획의 학생·목표에 필요한 양과 비교합니다'), findsNothing);
     final plan = tester.widget<SkewSegmented<String>>(
       find.byKey(const ValueKey('inventory-compare-plan')),
     );
     expect(plan.selected, 'plan');
-    // FD-097: 이론상 전체 요구량은 비활성, 넘치는 재화 정리는 숨김.
+    // M5: 이론상 전체 요구량을 열 수 있다.
     final theory = tester.widget<SkewSegmented<String>>(
       find.byKey(const ValueKey('inventory-compare-theory')),
     );
-    expect(theory.onChanged, isNull);
+    expect(theory.onChanged, isNotNull);
     expect(find.text('과잉 재화'), findsNothing);
     expect(find.text('넘치는 재화 정리'), findsNothing);
     // 티어별 충족률(FE6-e): 켜져 있고 고르지 않은 모양이다(여는 동작은 inventory_tiers_page_test.dart).
@@ -119,7 +120,10 @@ void main() {
     expect(tiers.variant, RailButtonVariant.ghost);
     expect(find.text('기술 노트 · BD · 오파츠'), findsOneWidget);
     for (final focus in InventoryAnalysisFocus.values) {
-      expect(find.text(focus.label), findsOneWidget);
+      expect(
+        find.descendant(of: find.byKey(ValueKey('inventory-analysis-focus-${focus.name}')), matching: find.text(focus.label)),
+        findsOneWidget,
+      );
     }
 
     // 강조: 버튼 → 섹션 외곽선, 다시 누르면 풀림. 장비 설계도는 S4를 설계도로 돌린다.
@@ -236,7 +240,7 @@ void main() {
     addTearDown(service.dispose);
     final controller = await _openAnalysis(tester, service);
 
-    expect(find.text('오파츠 · 보유율 × 수요'), findsOneWidget);
+    expect(find.text('오파츠 · 보유율 × 수요'), findsNWidgets(2)); // 제목과 사이드바
     expect(find.text('왼쪽 위 = 핵심 병목'), findsOneWidget);
     // FE6-d: "확장"이 켜지고 시안 aria-label을 가진다(확장 동작은 inventory_opa_page_test.dart).
     final expand = tester.widget<TonalButton>(
@@ -333,7 +337,7 @@ void main() {
     expect(_inside('inventory-top-shortage-2', '트리니티 BD (상급)'), findsOneWidget);
 
     // S5(FE6-f): 기간 순증감 상위(행 값은 inventory_history_page_test). seg를 바꾸면 캡션이 기간을 따른다.
-    expect(find.text('최근 변화'), findsOneWidget);
+    expect(find.text('최근 변화'), findsNWidgets(2)); // 제목과 사이드바
     expect(find.byKey(const ValueKey('inventory-analysis-changes-empty')), findsNothing);
     expect(find.text('주간 순증감 상위 (오른쪽 증가 · 왼쪽 감소)'), findsOneWidget);
     await _tapSegment(tester, 'inventory-change-window', '4주');

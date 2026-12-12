@@ -127,6 +127,8 @@ class PanelIdentity:
     student_ref: str
     attributes: dict[str, str]
     portrait: Image.Image
+    # N1 (1.0.1): a student the user named; same_student then compares the five attributes.
+    selected: bool = False
 
     def __iter__(self):
         # Recovery and existing callers close each retained crop on release.
@@ -259,7 +261,30 @@ class StudentPanelRecognizer:
             return None
         return found.student_ref
 
-    def identity(self, frame):
+    def _selected_attributes(self, frame, selected_ref):
+        """N1 (1.0.1): the five attributes on screen when all equal the named student's metadata, else None."""
+        from core.student_identity_override import check_axes
+        from core.student_identity_recovery import StudentIdentityRecognizer
+        from core.student_matcher_adapter import StudentMatcherAdapter
+
+        if self._identity_reader is None:
+            self._identity_reader = StudentIdentityRecognizer(self._catalog)
+            self._canonical_ref = lru_cache(maxsize=1024)(StudentMatcherAdapter._canonical_student_ref)
+        try:
+            self._identity_reader.attributes(frame)
+        except (OSError, ValueError, KeyError, TypeError, ScannerError):
+            return None
+        if check_axes(selected_ref, self._identity_reader.last_attribute_observations)[0] != "match":
+            return None
+        return dict(self._identity_reader.last_attributes)
+
+    def identity(self, frame, selected_ref=None):
+        if selected_ref is not None:
+            # N1 (1.0.1): a named student has no portrait identity; its baseline is its five matching attributes.
+            attributes = self._selected_attributes(frame, selected_ref)
+            if attributes is None:
+                raise ScannerError("panel_student_changed", "selected student could not be verified")
+            return PanelIdentity(selected_ref, attributes, ratio_crop(frame, self.portrait_region), True)
         ref = self._student_ref(frame)
         if ref is None:
             raise ScannerError("panel_student_changed", "starting student could not be verified")
@@ -269,6 +294,9 @@ class StudentPanelRecognizer:
         with ratio_crop(frame, self.portrait_region) as current:
             if color_similarity(current, baseline.portrait) < rt.value("student.panel.same_student.portrait_color"):
                 return False
+        if getattr(baseline, "selected", False):
+            # N1 (1.0.1): the return screen shows the same five attributes, all equal to the named student's.
+            return self._selected_attributes(frame, baseline.student_ref) == baseline.attributes
         if self._student_ref(frame) != baseline.student_ref:
             return False
         current_attributes = self._identity_reader.last_attributes
@@ -361,7 +389,10 @@ class StudentPanelRecovery:
         try:
             if self.state != "basic":
                 raise ScannerError("panel_wrong_start", "open requires verified basic tab")
-            self.baseline = self.recognizer.identity(frame)
+            selected = target.get("student_identity_override")
+            # N1 (1.0.1): a named student starts from its five attributes, not from a portrait identity.
+            self.baseline = (self.recognizer.identity(frame, selected_ref=selected["student_id"])
+                             if isinstance(selected, dict) else self.recognizer.identity(frame))
             if target.panel_student_ref is not None and getattr(self.baseline, "student_ref", None) != target.panel_student_ref:
                 self.interrupt()
                 raise ScannerError("panel_student_changed", "student changed before opening the growth panel")

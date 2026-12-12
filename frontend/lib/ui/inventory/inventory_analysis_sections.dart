@@ -1,6 +1,6 @@
 // 인벤토리 분석 모드 섹션(FE6-c, 시안 Inventory-Analysis, E 보고서 §3).
 //
-// - A 사이드바 분석 메뉴: "비교 기준"(계획 요구량 / 이론상 전체 요구량은 비활성, FD-097) · 설명 · "이 화면에 보이는 분석"
+// - A 사이드바 분석 메뉴: "비교 기준"(계획 요구량 / 이론상 전체 요구량) · 도움말 · "이 화면에 보이는 분석"
 //   버튼 4개(누르면 그 섹션 외곽을 분홍으로 강조하고 버튼이 선택 상태가 된다. 다시 누르면 푼다. "장비 설계도"는 S4를
 //   설계도 보기로 돌린다) · "따로 여는 화면"(티어별 충족률 FE6-e: 누르면 선택(분홍) 상태로 티어 화면을 열고 다시 누르면
 //   닫는다. 열려 있는 동안 분석 버튼 4개는 고르지 않은 모양이고, 누르면 분석으로 돌아간다. 넘치는 재화 정리는 숨김
@@ -18,10 +18,6 @@
 // `inventoryOpaTimeline.morph`로 점이 움직인다). S4 부족 상위 묶음은 섹션이 짧으면 바닥 여백(행 간격과 같은 4)을 지키도록
 // 위로 올리고 히트맵 자리를 그만큼 줄인다(I9). 부족 상위 행의 초상 줄은 슬롯 오른쪽부터 놓는다(I11, 티어 화면 T5도 같은 행).
 part of 'inventory_workspace.dart';
-
-/// U8(12-08): 꺼 둔 '이론상 전체 요구량' 칸의 까닭(FD-097).
-const inventoryCompareTheoryReason =
-    '이론상 전체 요구량은 아직 계산하지 않습니다 · 지금은 활성 계획의 요구량과만 비교합니다';
 
 const _analysisFocusSections = {
   InventoryAnalysisFocus.schools: inventoryAnalysisSchoolsSectionId,
@@ -41,80 +37,117 @@ extension _InventoryAnalysisSidebar on InventoryWorkspace {
     final tiersOpen = controller.tiersOpen;
     const segHeight = InventoryAnalysisMetrics.compareSegHeight;
     final segTop = top + InventoryAnalysisMetrics.compareSegTop;
-    final noteTop = top + InventoryAnalysisMetrics.compareNoteTop;
+    final scope = controller.theoryScope;
+    final result = controller.theory;
+    final hasWarning =
+        result != null &&
+        (result.incomplete.isNotEmpty || result.excludedCount > 0);
+    final shift = scope == null
+        ? 0.0
+        : hasWarning
+        ? 60.0
+        : 10.0;
+    final warningY = top + 182;
     return [
       _sideCaption(
         top + InventoryAnalysisMetrics.compareCaptionTop,
         width,
         '비교 기준',
       ),
+      Positioned(left: 80, top: top + 74, child: const _ComparisonHelp()),
       Positioned(
         left: InventoryMetrics.sidebarTextLeft,
         top: segTop,
         width: width(segTop),
         height: segHeight,
-        child: _Fit(
-          minWidth: 300,
-          minHeight: segHeight,
-          // U7(12-08): 좌측 트림 칸의 사선 모서리가 칸 밖으로 나간다 — 목록 줄(㉔ FU1)처럼 자르지 않는다.
-          clip: false,
+        child: FittedBox(
+          fit: BoxFit.scaleDown,
+          alignment: Alignment.centerLeft,
           child: Row(
             children: [
-              SkewSegmented<String>(
-                key: const ValueKey('inventory-compare-plan'),
-                segments: const [SkewSegment(value: 'plan', label: '계획 요구량')],
-                selected: 'plan',
-                onChanged: (_) {},
-                height: segHeight,
-                fontSize: AppType.bodySmallSize,
-                // IV1 I7: 왼쪽 버튼은 좌측 트림.
-                trimFirstLeft: true,
-              ),
-              const SizedBox(width: 6),
-              // FD-097: 이론상 전체 요구량은 이번 범위 밖이라 꺼 둔다. U8(12-08): 까닭을 마우스를 올리면 보인다.
-              Tooltip(
-                key: const ValueKey('inventory-compare-theory-reason'),
-                message: inventoryCompareTheoryReason,
-                excludeFromSemantics: true,
-                child: Semantics(
-                  label: inventoryCompareTheoryReason,
-                  child: const SkewSegmented<String>(
-                    key: ValueKey('inventory-compare-theory'),
-                    segments: [
-                      SkewSegment(value: 'theory', label: '이론상 전체 요구량'),
-                    ],
-                    selected: null,
-                    onChanged: null,
-                    height: segHeight,
-                    fontSize: AppType.bodySmallSize,
+              for (final theory in [false, true]) ...[
+                if (theory) const SizedBox(width: 6),
+                SkewSegmented<String>(
+                  key: ValueKey(
+                    theory
+                        ? 'inventory-compare-theory'
+                        : 'inventory-compare-plan',
                   ),
+                  segments: [
+                    SkewSegment(
+                      value: theory ? 'theory' : 'plan',
+                      label: theory ? '이론상 전체 요구량' : '계획 요구량',
+                    ),
+                  ],
+                  selected: theory == (scope != null)
+                      ? (theory ? 'theory' : 'plan')
+                      : null,
+                  onChanged: !theory || controller.canCompareTheory
+                      ? (_) => controller.setTheoryScope(
+                          theory ? scope ?? TheoryScope.all : null,
+                        )
+                      : null,
+                  height: segHeight,
+                  fontSize: 13,
+                  horizontalPadding: 14,
+                  surfaceStyle: true,
+                  trimFirstLeft: !theory,
                 ),
-              ),
+              ],
             ],
           ),
         ),
       ),
-      Positioned(
-        left: InventoryMetrics.sidebarTextLeft,
-        top: noteTop,
-        width: width(noteTop),
-        height: 16,
-        child: Text(
-          '활성 계획의 학생·목표에 필요한 양과 비교합니다',
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-          style: _muted,
+      if (scope != null)
+        Positioned(
+          top: top + 142,
+          left: 20,
+          width: width(top + 142),
+          height: 28,
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: Alignment.centerLeft,
+            child: Row(
+              children: [
+                const Text('보기', style: _muted),
+                const SizedBox(width: 10),
+                SkewSegmented<TheoryScope>(
+                  key: const ValueKey('inventory-theory-scope'),
+                  segments: [
+                    for (final s in TheoryScope.values)
+                      SkewSegment(value: s, label: s.label),
+                  ],
+                  selected: scope,
+                  onChanged: controller.canCompareTheory
+                      ? controller.setTheoryScope
+                      : null,
+                  height: 28,
+                  fontSize: 12,
+                  horizontalPadding: 12,
+                  surfaceStyle: true,
+                ),
+              ],
+            ),
+          ),
         ),
-      ),
+      if (hasWarning)
+        Positioned(
+          top: warningY,
+          left: 24,
+          width: math.max(0, width(warningY) - 2),
+          height: 34,
+          child: _TheoryWarning(key: ValueKey(scope), result: result),
+        ),
       _sideCaption(
-        top + InventoryAnalysisMetrics.focusCaptionTop,
+        top + shift + InventoryAnalysisMetrics.focusCaptionTop,
         width,
         '이 화면에 보이는 분석',
       ),
       for (final (index, focus) in InventoryAnalysisFocus.values.indexed)
         Positioned.fromRect(
           rect: row(
-            InventoryAnalysisMetrics.focusButtonTop +
+            shift +
+                InventoryAnalysisMetrics.focusButtonTop +
                 index * InventoryAnalysisMetrics.focusButtonPitch,
             InventoryAnalysisMetrics.focusButtonHeight,
           ),
@@ -137,14 +170,14 @@ extension _InventoryAnalysisSidebar on InventoryWorkspace {
           ),
         ),
       _sideCaption(
-        top + InventoryAnalysisMetrics.screenCaptionTop,
+        top + shift + InventoryAnalysisMetrics.screenCaptionTop,
         width,
         '따로 여는 화면',
       ),
       // 티어별 충족률 화면(FE6-e). "넘치는 재화 정리"는 FD-097로 숨긴다.
       Positioned.fromRect(
         rect: row(
-          InventoryAnalysisMetrics.screenButtonTop,
+          shift + InventoryAnalysisMetrics.screenButtonTop,
           InventoryAnalysisMetrics.screenButtonHeight,
         ),
         child: _Fit(
@@ -311,6 +344,7 @@ class _InventoryAnalysisSections extends StatelessWidget {
     }
     if (controller.catalogError case final error?) return error;
     if (controller.profileError case final error?) return error;
+    if (controller.theoryScope != null) return controller.theoryError;
     if (controller.loaded && !controller.loading && !controller.hasPlan) {
       return '저장된 계획이 없습니다. 계획 탭에서 계획을 저장하면 분석이 보입니다.';
     }
@@ -318,7 +352,8 @@ class _InventoryAnalysisSections extends StatelessWidget {
     return null;
   }
 
-  bool get _waiting => !controller.loaded || controller.loading;
+  bool get _waiting =>
+      !controller.loaded || controller.loading || controller.theoryLoading;
 
   /// 섹션 [id] 하나의 내용(섹션 교체 모션이 섹션마다 따로 움직일 때 쓴다).
   Widget content(String id) => switch (id) {
@@ -380,6 +415,32 @@ class _InventoryAnalysisSections extends StatelessWidget {
     final y = quad.top + InventoryAnalysisMetrics.titleTop;
     const height = InventoryAnalysisMetrics.titleHeight;
     final x = quad.leftAt(y + height) + left;
+    final theory = !controller.tiersOpen && controller.theoryScope != null;
+    final header = Padding(
+      padding: EdgeInsets.only(left: inner, right: innerRight),
+      child: Row(
+        children: [
+          const TitleBar(width: 7, height: 22),
+          const SizedBox(width: 16),
+          Expanded(
+            child: Text(
+              title,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: kitDisplayStyle(AppType.panelTitleSize),
+            ),
+          ),
+          ...trailing,
+          if (theory) ...[
+            const SizedBox(width: 12),
+            BaChip(
+              label: '이론상 · ${controller.theoryScope!.label}',
+              tone: AppTones.pink,
+            ),
+          ],
+        ],
+      ),
+    );
     return Positioned(
       left: x,
       top: y,
@@ -388,28 +449,19 @@ class _InventoryAnalysisSections extends StatelessWidget {
         quad.rightAt(y) - InventoryAnalysisMetrics.titleRight - x,
       ),
       height: height,
-      child: _Fit(
-        minWidth: minWidth,
-        minHeight: height,
-        child: Padding(
-          padding: EdgeInsets.only(left: inner, right: innerRight),
-          child: Row(
-            children: [
-              const TitleBar(width: 7, height: 22),
-              const SizedBox(width: 16),
-              Expanded(
-                child: Text(
-                  title,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: kitDisplayStyle(AppType.panelTitleSize),
+      child: theory
+          ? LayoutBuilder(
+              builder: (context, constraints) => FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: Alignment.centerLeft,
+                child: SizedBox(
+                  width: math.max(constraints.maxWidth, minWidth + 150),
+                  height: height,
+                  child: header,
                 ),
               ),
-              ...trailing,
-            ],
-          ),
-        ),
-      ),
+            )
+          : _Fit(minWidth: minWidth, minHeight: height, child: header),
     );
   }
 
@@ -474,7 +526,9 @@ class _InventoryAnalysisSections extends StatelessWidget {
         _notice(
           quad,
           'inventory-schools-empty',
-          '계획에 쓰는 BD · 기술 노트가 없습니다.',
+          controller.theoryScope == null
+              ? '계획에 쓰는 BD · 기술 노트가 없습니다.'
+              : 'BD · 기술 노트가 없습니다.',
         ),
       );
       return Stack(clipBehavior: Clip.none, children: children);
@@ -509,7 +563,9 @@ class _InventoryAnalysisSections extends StatelessWidget {
               key: ValueKey('inventory-school-${rows[index].school}'),
               row: rows[index],
               studentName: controller.studentName,
-              onOpenPlan: () => onOpenPlan(null),
+              onOpenPlan: controller.theoryScope == null
+                  ? () => onOpenPlan(null)
+                  : null,
             ),
           ),
         ),
@@ -674,8 +730,8 @@ class _InventoryAnalysisSections extends StatelessWidget {
                   child: _AnalysisNotice(
                     key: const ValueKey('inventory-ooparts-empty'),
                     text: analysis.unknownKinds > 0
-                        ? '계획에 쓰는 오파츠의 보유를 모릅니다.'
-                        : '계획에 쓰는 오파츠가 없습니다.',
+                        ? '${controller.theoryScope == null ? '계획에 쓰는 ' : ''}오파츠의 보유를 모릅니다.'
+                        : '${controller.theoryScope == null ? '계획에 쓰는 ' : ''}오파츠가 없습니다.',
                     detail: analysis.unknownKinds > 0
                         ? '인벤토리를 스캔하면 보유율이 보입니다.'
                         : null,
@@ -749,7 +805,11 @@ class _InventoryAnalysisSections extends StatelessWidget {
     const bottomGap =
         InventoryAnalysisMetrics.topRowPitch -
         InventoryAnalysisMetrics.topRowHeight;
-    final topRows = math.max(1, heatmap.top.length);
+    final theory = controller.theoryScope != null;
+    final top = theory
+        ? controller.theoryTopShortages
+        : [for (final row in heatmap.top) row.view];
+    final topRows = math.max(1, top.length);
     final topBottom =
         InventoryAnalysisMetrics.topRowsTop +
         (topRows - 1) * InventoryAnalysisMetrics.topRowPitch +
@@ -773,7 +833,7 @@ class _InventoryAnalysisSections extends StatelessWidget {
           height: areaHeight,
           child: _AnalysisNotice(
             key: const ValueKey('inventory-heatmap-empty'),
-            text: '계획에 쓰는 ${kind.label}가 없습니다.',
+            text: '${theory ? '' : '계획에 쓰는 '}${kind.label}가 없습니다.',
           ),
         ),
       );
@@ -847,7 +907,6 @@ class _InventoryAnalysisSections extends StatelessWidget {
         ),
       ),
     );
-    final top = heatmap.top;
     if (top.isEmpty) {
       final y = quad.top + InventoryAnalysisMetrics.topRowsTop - lift;
       final left = quad.leftAt(y + InventoryAnalysisMetrics.topRowHeight) + 40;
@@ -887,14 +946,16 @@ class _InventoryAnalysisSections extends StatelessWidget {
             quad.rightAt(y) - InventoryAnalysisMetrics.topRowRight - left,
           ),
           height: height,
-          child: _Fit(
-            minWidth: 640,
-            minHeight: height,
-            child: _TopShortageRow(
-              key: ValueKey('inventory-top-shortage-$index'),
-              shortage: shortage,
-            ),
-          ),
+          child: theory
+              ? _TheoryShortageRow(view: shortage)
+              : _Fit(
+                  minWidth: 640,
+                  minHeight: height,
+                  child: _TopShortageRow(
+                    key: ValueKey('inventory-top-shortage-$index'),
+                    shortage: heatmap.top[index],
+                  ),
+                ),
         ),
       );
     }
@@ -1316,10 +1377,11 @@ class _SchoolRow extends StatelessWidget {
 
   final InventorySchoolRow row;
   final String Function(String) studentName;
-  final VoidCallback onOpenPlan;
+  final VoidCallback? onOpenPlan;
 
   /// 학생 한 줄의 종류별 글자(`상급 BD 12`). 모자라지 않으면 `—`.
-  static String needText(InventoryStudentNeed? need, String kind) => need == null
+  static String needText(InventoryStudentNeed? need, String kind) =>
+      need == null
       ? '—'
       : '${inventoryNoteTierLabel(need.tier)} $kind ${inventoryAmount(need.amount)}';
 
@@ -1328,7 +1390,11 @@ class _SchoolRow extends StatelessWidget {
     final label = row.label;
     final students = row.students;
     final unknown = row.unknownKinds;
-    final chip = BaChip(label: '계획 ${students.length}명', tone: AppTones.gray);
+    final studentLabel = onOpenPlan == null ? '학생' : '계획 학생';
+    final chip = BaChip(
+      label: '${onOpenPlan == null ? '학생' : '계획'} ${students.length}명',
+      tone: AppTones.gray,
+    );
     return DiagonalRow(
       variant: DiagonalRowVariant.plain,
       child: _Fit(
@@ -1389,12 +1455,12 @@ class _SchoolRow extends StatelessWidget {
               else
                 AnchoredFlyout(
                   key: ValueKey('inventory-school-flyout-${row.school}'),
-                  semanticLabel: '$label 계획 학생 ${students.length}명 보기',
-                  panelLabel: '$label 계획 학생',
+                  semanticLabel: '$label $studentLabel ${students.length}명 보기',
+                  panelLabel: '$label $studentLabel',
                   preset: FlyoutPreset.down,
                   children: [
                     FlyoutHeader(
-                      '$label · 계획 학생 ${students.length}명',
+                      '$label · $studentLabel ${students.length}명',
                       note: '부족 필요량 · ',
                       noteSpans: const [
                         TextSpan(
@@ -1420,12 +1486,14 @@ class _SchoolRow extends StatelessWidget {
                       text: students.length > 5
                           ? '… 외 ${students.length - 5}명'
                           : null,
-                      trailing: KitPressable(
-                        onPressed: onOpenPlan,
-                        semanticLabel: '계획에서 보기',
-                        builder: (context, state) =>
-                            const FlyoutLink('계획에서 보기 →'),
-                      ),
+                      trailing: onOpenPlan == null
+                          ? null
+                          : KitPressable(
+                              onPressed: onOpenPlan,
+                              semanticLabel: '계획에서 보기',
+                              builder: (context, state) =>
+                                  const FlyoutLink('계획에서 보기 →'),
+                            ),
                     ),
                   ],
                   child: chip,

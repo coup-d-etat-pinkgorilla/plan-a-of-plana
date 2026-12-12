@@ -40,6 +40,9 @@
       "$ref": "#/$defs/planShortages"
     },
     {
+      "$ref": "#/$defs/theoryShortages"
+    },
+    {
       "$ref": "#/$defs/inventoryAcquisition"
     }
   ],
@@ -118,6 +121,7 @@
                   "planning.scenario.compare",
                   "planning.inventory.catalog",
                   "planning.plan.shortages",
+                  "planning.theory.shortages",
                   "planning.inventory.acquisition.get"
                 ]
               }
@@ -339,6 +343,34 @@
           "properties": {
             "method": {
               "const": "planning.plan.shortages"
+            },
+            "payload": {
+              "properties": {
+                "error": {
+                  "properties": {
+                    "code": {
+                      "enum": [
+                        "invalid_payload",
+                        "shortage_calculation_failed"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "theoryShortages": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/errorEnvelope"
+        },
+        {
+          "properties": {
+            "method": {
+              "const": "planning.theory.shortages"
             },
             "payload": {
               "properties": {

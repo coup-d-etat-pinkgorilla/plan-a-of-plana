@@ -32,6 +32,8 @@ import 'scan_reasons.dart';
 import 'scan_repository_sync.dart';
 import 'scan_resolution_prepare.dart' show ScanResolutionBlock;
 
+part 'scan_named_student_read.dart';
+
 /// F2N(XB cf-handoff-v2 · wire-trace): 무이미지 배포에서 스캐너 필수 인식 자료(native catalog)가 불완전하면 백엔드가
 /// 실제 스캐너를 만들기 전에 기존 스캐너 오류 `asset_manifest_invalid`로 막는다(`scanner.target.list` · 시작 등).
 const scannerRecognitionAssetsMissingCode = 'asset_manifest_invalid';
@@ -272,6 +274,9 @@ class ScanSessionController extends ChangeNotifier {
   String? _outcome;
   Map<String, dynamic>? _terminalError;
   final Map<String, ScannerCandidate> _candidates = {};
+  _NamedRead? _namedRead;
+  final _namedRows = <String, _NamedResult>{};
+  final _namedFailures = <String, String>{};
   final List<ScannerRecentSummary> _recent = [];
   final Set<String> _busyCandidateIds = {};
   final Map<String, String> _candidateErrors = {};
@@ -1118,6 +1123,11 @@ class ScanSessionController extends ChangeNotifier {
         _expiredSessionKeys.add(_sessionKey(session.id, session.generation));
       }
     }
+    for (final result in _namedRows.values) {
+      _expiredSessionKeys.add(
+        _sessionKey(result.session.id, result.session.generation),
+      );
+    }
     _expiredSessionKeys.addAll(_restoredSessionKeys);
   }
 
@@ -1393,6 +1403,12 @@ class ScanSessionController extends ChangeNotifier {
     final shownOwned = shown != null && sessions.contains(shown.id);
     final closeCompanion = _companionActive && shownOwned;
     _update(() {
+      _namedRows.removeWhere((_, result) => result.profileId == profileId);
+      _namedFailures.removeWhere((key, _) => owned(key));
+      if (_namedRead?.profileId == profileId) {
+        _namedRead = null;
+        if (_stage == ScanSessionStage.starting) _stage = ScanSessionStage.idle;
+      }
       _recent.removeWhere((item) => sessions.contains(item.sessionId));
       _recentDetails.removeWhere((key, _) => owned(key));
       _resolvedCandidates.removeWhere((key, _) => owned(key));
@@ -1453,10 +1469,13 @@ class ScanSessionController extends ChangeNotifier {
 
   // ---- 세션 ----
 
-  Future<void> start() async {
+  Future<void> start() => _start();
+
+  Future<void> _start({_NamedRead? named}) async {
     final scanner = _scanner;
     final target = selectedTarget;
     if (!canStart || scanner == null || target == null) return;
+    final mode = named == null ? _studentScanMode : StudentScanMode.single;
     // IFG3: 아이템 시작 버튼 시점 앱 상태(grant 시점과 비교하려고 상태 갱신 · 현재값 다시 읽기보다 먼저 남긴다).
     if (_kind == ScannerKind.inventory) {
       _recordDiagnostic(
@@ -1479,6 +1498,7 @@ class ScanSessionController extends ChangeNotifier {
         _itemQueue = null;
       }
       _stashPendingReview();
+      _namedRead = named;
       _stage = ScanSessionStage.starting;
       _session = null;
       _sessionError = null;
@@ -1511,8 +1531,7 @@ class ScanSessionController extends ChangeNotifier {
     // 않는다. 대기 중 dispose면 창 붙이기도 세션 시작도 하지 않는다(큐 첫 종류는 아직 붙이지 않았고, 이미 붙어 있으면 복귀는
     // dispose가 했다).
     final fullStudent =
-        _kind == ScannerKind.student &&
-        _studentScanMode == StudentScanMode.full;
+        _kind == ScannerKind.student && mode == StudentScanMode.full;
     if (_kind == ScannerKind.inventory || fullStudent) {
       try {
         await _grantForeground();
@@ -1535,8 +1554,7 @@ class ScanSessionController extends ChangeNotifier {
     var queueEnded = false;
     final queue = _itemQueue;
     final dockStudent =
-        _kind == ScannerKind.student &&
-        _studentScanMode == StudentScanMode.full;
+        _kind == ScannerKind.student && mode == StudentScanMode.full;
     final dockInventory =
         _kind == ScannerKind.inventory && queue != null && queue.index == 0;
     if ((dockStudent || dockInventory) && !_companionActive && _dockAvailable) {
@@ -1559,15 +1577,33 @@ class ScanSessionController extends ChangeNotifier {
     }
     try {
       final profileId = _profile?.id;
-      final session = await scanner.startScannerSession(
-        _kind,
-        target.id,
-        profileId: profileId,
-        studentScanMode: _studentScanMode,
-        inventoryScanProfile: _kind == ScannerKind.inventory
-            ? _inventoryScanProfile
-            : null,
-      );
+      if (named != null &&
+          (!identical(_namedRead, named) ||
+              _profile?.id != named.profileId ||
+              !connected ||
+              selectedTarget?.id != target.id)) {
+        _update(() => _finishNamedRead(named));
+        return;
+      }
+      final session = named != null
+          ? await (_service as NamedStudentScanner).startNamedStudentScan(
+              target.id,
+              named.studentId,
+              profileId: named.profileId,
+            )
+          : await scanner.startScannerSession(
+              _kind,
+              target.id,
+              profileId: profileId,
+              studentScanMode: mode,
+              inventoryScanProfile: _kind == ScannerKind.inventory
+                  ? _inventoryScanProfile
+                  : null,
+            );
+      if (named != null && (_disposed || !identical(_namedRead, named))) {
+        await scanner.cancelScannerSession(session);
+        return;
+      }
       if (_disposed) return;
       _update(() {
         _session = session;
@@ -1602,6 +1638,10 @@ class ScanSessionController extends ChangeNotifier {
       if (queueEnded) await _continueQueue();
     } catch (error) {
       if (_disposed) return;
+      if (named != null) {
+        _update(() => _finishNamedRead(named, startError: error));
+        return;
+      }
       var queueFailed = false;
       final resolution = ScanResolutionBlock.fromError(error);
       _update(() {
@@ -1982,7 +2022,7 @@ class ScanSessionController extends ChangeNotifier {
     var queueEnded = false;
     try {
       final snapshot = await scanner.scannerSnapshot(session);
-      if (_disposed) return;
+      if (_disposed || !identical(_session, session)) return;
       // R-42(XB 회신 #9): 입력 제어 집계는 화면에 보이지 않고 진단 기록에만 남긴다.
       if (snapshot.inputControlDiagnostics case final diagnostics?) {
         _recordDiagnostic(diagnostics.diagnosticLine);
@@ -2019,7 +2059,21 @@ class ScanSessionController extends ChangeNotifier {
           _inputSection = _stage == ScanSessionStage.terminal ? null : section;
           _armingLeaseId = null;
         }
-        if (_stage == ScanSessionStage.terminal) _recordRecent();
+        if (_stage == ScanSessionStage.terminal) {
+          final named = _namedRead != null;
+          _recordRecent();
+          if (!named) {
+            // The snapshot belongs to the original scan. Reapply its review-only
+            // substitutions after recording the unmodified session history.
+            for (final source in _candidates.values.toList()) {
+              final replacement = _namedRows[_candidateKey(source)]?.candidate;
+              if (replacement != null) {
+                _candidates.remove(source.id);
+                _keepCandidate(replacement);
+              }
+            }
+          }
+        }
         queueEnded = _settleQueueOnTerminal();
       });
       // 스냅숏으로 바뀐 진행 · 일시정지를 진행 창에도 보인다(FE8-f1 버그 표 3).
@@ -2287,6 +2341,10 @@ class ScanSessionController extends ChangeNotifier {
   }
 
   void _keepCandidate(ScannerCandidate candidate) {
+    final child = _namedResultOf(candidate);
+    if (child != null && child.candidate.revision < candidate.revision) {
+      child.candidate = candidate;
+    }
     final current = _candidates[candidate.id];
     if (current == null || candidate.revision > current.revision) {
       _candidates[candidate.id] = candidate;
@@ -2298,6 +2356,11 @@ class ScanSessionController extends ChangeNotifier {
   /// 최근 기록에도 적어 둔다(아이템 결과 검토 보드의 다른 종류 후보 · 다른 기록을 열었다 돌아와도, 적용으로 지금 후보에서
   /// 빠진 뒤 최근 결과를 다시 열어도 잃지 않는다). 최근 기록을 바꿨으면 true. _update 안에서 부른다.
   bool _keepRevised(ScannerCandidate candidate) {
+    final child = _namedResultOf(candidate);
+    if (child != null && child.candidate.revision < candidate.revision) {
+      child.candidate = candidate;
+      if (_isShownCandidate(candidate)) _keepCandidate(candidate);
+    }
     final shown = _session;
     if (shown != null &&
         shown.id == candidate.sessionId &&
@@ -2530,6 +2593,10 @@ class ScanSessionController extends ChangeNotifier {
 
   ScannerSession? _sessionFor(ScannerCandidate candidate) {
     if (sessionExpiredOf(candidate)) return null;
+    final named = _namedResultOf(candidate);
+    if (named != null) {
+      return named.profileId == _profile?.id ? named.session : null;
+    }
     final active = _session;
     if (active != null &&
         active.id == candidate.sessionId &&
@@ -2812,6 +2879,10 @@ class ScanSessionController extends ChangeNotifier {
   /// true. _update 안에서 부른다.
   bool _releaseStudentCandidateImages(ScannerCandidate candidate) {
     if (candidate.kind != ScannerKind.student) return false;
+    final child = _namedResultOf(candidate);
+    if (child != null) {
+      child.candidate = scannerCandidateWithoutReviewImages(child.candidate);
+    }
     bool sameSession(String sessionId, int generation) =>
         sessionId == candidate.sessionId && generation == candidate.generation;
     final shown = _candidates[candidate.id];
@@ -3610,6 +3681,11 @@ class ScanSessionController extends ChangeNotifier {
   }
 
   void _recordRecent() {
+    final named = _namedRead;
+    if (named != null) {
+      _finishNamedRead(named);
+      return;
+    }
     final session = _session;
     final target = selectedTarget;
     if (session == null) return;
@@ -3669,6 +3745,12 @@ class ScanSessionController extends ChangeNotifier {
       _sessionKey(session.id, session.generation),
       for (final item in _recent) _sessionKey(item.sessionId, item.generation),
     };
+    final sourceKeys = {
+      for (final item in _recent)
+        for (final row in item.candidates) _candidateKey(row),
+    };
+    _namedRows.removeWhere((key, _) => !sourceKeys.contains(key));
+    _namedFailures.removeWhere((key, _) => !sourceKeys.contains(key));
     _recentDetails.removeWhere((key, _) => !kept.contains(key));
     _endStudents.removeWhere((key, _) => !kept.contains(key));
     _endTerminations.removeWhere((key, _) => !kept.contains(key));
@@ -3769,7 +3851,9 @@ class ScanSessionController extends ChangeNotifier {
     // 미식별 슬롯 · identity 상태는 후보 열쇠로 두므로 기록을 바꿔 열어도 지우지 않는다(FE8-g5b).
     _candidateErrors.clear();
     _candidates.clear();
-    for (final candidate in latest.candidates) {
+    for (final original in latest.candidates) {
+      final candidate =
+          _namedRows[_candidateKey(original)]?.candidate ?? original;
       if (_resolvedCandidates[_candidateKey(candidate)] == null) {
         _keepCandidate(candidate);
       }
@@ -3780,6 +3864,7 @@ class ScanSessionController extends ChangeNotifier {
   /// 최근 기록을 지금 화면에 연다. 지금 보이는 세션의 오른 revision을 먼저 그 기록에 적어 두고, 여는 기록도 최신본을 쓴다
   /// (FE8-g5b: 레일 최근 스캔 행으로 학생 · 아이템 검토를 오가도 미식별 지정으로 오른 revision을 잃지 않는다).
   void openRecent(ScannerRecentSummary item) {
+    if (_namedRead != null) return;
     final recentTargetId = _recentTargetId(item);
     _update(() {
       _stashPendingReview();
@@ -3806,8 +3891,10 @@ class ScanSessionController extends ChangeNotifier {
       _terminalError = latest.terminalError;
       _candidateErrors.clear();
       _candidates.clear();
-      for (final candidate in latest.candidates) {
-        _keepCandidate(candidate);
+      for (final original in latest.candidates) {
+        _keepCandidate(
+          _namedRows[_candidateKey(original)]?.candidate ?? original,
+        );
       }
       _sessionError = null;
     });

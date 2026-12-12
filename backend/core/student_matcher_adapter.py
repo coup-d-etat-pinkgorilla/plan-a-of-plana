@@ -40,6 +40,7 @@ from core.student_equipment_recovery import (
     resolve_equipment_menu,
 )
 from core.student_identity_recovery import StudentIdentityRecognizer
+from core import student_identity_override as identity_override
 from core.studio_numeric_bank import source_digit_mask
 from core.session_calibration import SessionCalibrationStore
 from core.student_fallback_evidence import weapon_fallback_review_details
@@ -720,6 +721,9 @@ class StudentMatcherAdapter:
         diagnostic_capture_attempts = 0
         self.last_identity_filter_evidence = None
         filter_attempts = []
+        # N1 (1.0.1): the student the user named for this single scan replaces only the portrait match.
+        selected = target.get("student_identity_override")
+        self.last_selected_identity, selected_error = None, None
         while attempts < max_attempts:
             if cancel.is_set():
                 raise ScannerError('cancelled', 'identity capture cancelled')
@@ -744,6 +748,7 @@ class StudentMatcherAdapter:
                     if (
                         not entered
                         and attempts == 0
+                        and selected is None  # N1: no entry input; the first list student may be another student
                         and ScanContext.of(target).first_student is not False
                         and self.entry_recovery is not None
                     ):
@@ -774,6 +779,13 @@ class StudentMatcherAdapter:
                     self.last_identity_filter_evidence = {
                         **filter_note, "capture_attempts": list(filter_attempts),
                     }
+                if selected is not None:
+                    try:
+                        identity, self.last_selected_identity = identity_override.selected_identity(
+                            selected["student_id"], identity,
+                            getattr(self.identity_recognizer, "last_attribute_observations", None) or {})
+                    except ScannerError as error:
+                        identity, selected_error = None, error
                 if trace is not None:getattr(self,"_diagnostic_identity",lambda identity:None)(identity)
                 if identity is not None:
                     return frame, identity
@@ -783,6 +795,8 @@ class StudentMatcherAdapter:
             frame.close()
             if attempts < max_attempts and cancel.wait(0.6):
                 raise ScannerError('cancelled', 'identity retry cancelled')
+        if selected_error is not None:
+            raise selected_error  # N1: never identity_unconfirmed, which would become an unidentified card again
         raise ScannerError(
             'identity_unconfirmed',
             'student identity unresolved after bounded captures',
@@ -1139,6 +1153,9 @@ class StudentMatcherAdapter:
             {field: observation.source for field, observation in kept.items()}
         )
         evidence = [
+            # N1 (1.0.1): a student the user named keeps an uncertain row until it is confirmed in review.
+            identity_override.evidence_row(student_ref, getattr(self, "last_selected_identity", None) or {})
+            if identity.source == identity_override.SOURCE else
             {
                 "field": "student_id",
                 "status": "ok",
@@ -1158,7 +1175,7 @@ class StudentMatcherAdapter:
         evidence.extend(
             self._evidence_rows(self.equipment_recognizer.last_position_binary_shadow)
         )
-        review_required = any(
+        review_required = identity.source == identity_override.SOURCE or any(
             observation.status not in {"ok", "inferred", "skipped"}
             for observation in observations.values()
         )
@@ -1399,7 +1416,12 @@ class StudentMatcherAdapter:
             seen.add(student_id)
             previous_student_id = student_id
             results.extend(rows)
-            progress(len(results), None, "scanner.student.full.collected")
+            if (getattr(progress, 'supports_feedback', False) and len(rows) == 1
+                    and rows[0].get('payload', {}).get('student_id', '') is None):
+                progress(len(results), None, "scanner.student.full.collected",
+                         {"student_id": None, "outcome": "unidentified"})
+            else:
+                progress(len(results), None, "scanner.student.full.collected")
             if not walker.step():
                 break
             progress(len(results), None, "scanner.student.full.navigating")

@@ -816,6 +816,20 @@
       },
       "additionalProperties": false
     },
+    "studentIdentityOverride": {
+      "$comment": "N1 (1.0.1): the student the user named; only for a single student scan without filters.",
+      "type": "object",
+      "required": [
+        "student_id"
+      ],
+      "properties": {
+        "student_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9_]{1,128}$"
+        }
+      },
+      "additionalProperties": false
+    },
     "baseRequest": {
       "type": "object",
       "required": [
@@ -1384,6 +1398,9 @@
                     "student_identity_filters": {
                       "$ref": "#/$defs/studentIdentityFilters"
                     },
+                    "student_identity_override": {
+                      "$ref": "#/$defs/studentIdentityOverride"
+                    },
                     "include_diagnostics": {
                       "type": "boolean"
                     },
@@ -1461,6 +1478,29 @@
                               "inventory"
                             ]
                           }
+                        }
+                      }
+                    },
+                    {
+                      "$comment": "N1 (1.0.1): a named student only for a single student scan without filters.",
+                      "if": {
+                        "required": [
+                          "student_identity_override"
+                        ]
+                      },
+                      "then": {
+                        "properties": {
+                          "scan_kind": {
+                            "const": "student"
+                          },
+                          "student_scan_mode": {
+                            "const": "single"
+                          }
+                        },
+                        "not": {
+                          "required": [
+                            "student_identity_filters"
+                          ]
                         }
                       }
                     }
@@ -2866,7 +2906,10 @@
               "minLength": 1
             },
             "student_id": {
-              "type": "string",
+              "type": [
+                "string",
+                "null"
+              ],
               "minLength": 1
             },
             "field": {
@@ -2890,7 +2933,8 @@
               "enum": [
                 "completed",
                 "cancelled",
-                "failed"
+                "failed",
+                "unidentified"
               ]
             },
             "error": {
@@ -3454,6 +3498,56 @@
                       "student",
                       "inventory"
                     ]
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "student_id"
+                    ],
+                    "properties": {
+                      "student_id": {
+                        "const": null
+                      }
+                    }
+                  },
+                  {
+                    "required": [
+                      "outcome"
+                    ],
+                    "properties": {
+                      "outcome": {
+                        "const": "unidentified"
+                      }
+                    }
+                  }
+                ]
+              },
+              "then": {
+                "required": [
+                  "student_id",
+                  "outcome",
+                  "message_key"
+                ],
+                "properties": {
+                  "event_kind": {
+                    "const": "progress"
+                  },
+                  "scan_kind": {
+                    "const": "student"
+                  },
+                  "student_id": {
+                    "const": null
+                  },
+                  "outcome": {
+                    "const": "unidentified"
+                  },
+                  "message_key": {
+                    "const": "scanner.student.full.collected"
                   }
                 }
               }

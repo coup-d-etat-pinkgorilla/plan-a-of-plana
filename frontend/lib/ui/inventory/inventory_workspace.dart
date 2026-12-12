@@ -40,6 +40,7 @@ import 'package:flutter/rendering.dart' show RenderAbstractViewport;
 
 import '../../app/theme.dart';
 import '../../services/app_service.dart';
+import '../../services/theory_shortages.dart';
 import '../geometry/diagonal_geometry.dart';
 import '../kit/anchored_flyout.dart';
 import '../kit/ba_chip.dart';
@@ -58,6 +59,7 @@ import '../kit/scroll_viewport_fog.dart';
 import '../kit/section_morph.dart';
 import '../kit/shortage_flyout.dart';
 import '../kit/skew_bar.dart';
+import '../kit/skew_box.dart';
 import '../kit/portrait_strip.dart';
 import '../kit/skew_controls.dart';
 import '../kit/stat_chart.dart';
@@ -83,6 +85,7 @@ import '../tutorial/tutorial_script.dart';
 import '../tutorial_targets/tutorial_hooks.dart';
 
 part 'inventory_analysis_sections.dart';
+part 'inventory_theory_widgets.dart';
 part 'inventory_opa_sections.dart';
 part 'inventory_tiers_sections.dart';
 

@@ -304,6 +304,8 @@ abstract final class ScanDockMetrics {
   static const feedGap = 16.0;
   static const feedPitch = 41.0;
   static const feedRowHeight = 33.0;
+  static const studentFeedRowHeight = 44.0;
+  static const studentFeedPitch = studentFeedRowHeight + 8;
   static const feedBottom = 898.0;
   static const feedBottomWithNotice = 848.0;
 

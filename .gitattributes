@@ -89,6 +89,7 @@ frontend/lib/ui/pages/home_page.dart -text
 frontend/lib/ui/pages/settings_page.dart -text
 frontend/lib/ui/pages/statistics_page.dart -text
 frontend/lib/ui/scan/scan_item_queue.dart -text
+frontend/lib/ui/scan/scan_named_student_read.dart -text
 frontend/lib/ui/scan/scan_reasons.dart -text
 frontend/lib/ui/scan/scan_run_logic.dart -text
 frontend/lib/ui/scan/scan_run_sections.dart -text

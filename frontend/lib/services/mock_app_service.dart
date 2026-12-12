@@ -20,6 +20,7 @@ import 'mock_tutorial_practice.dart';
 import 'plana_assets_service.dart';
 import 'planning_protocol_client.dart';
 import 'scanner_service.dart';
+import 'theory_shortages.dart';
 import 'scenario_service.dart';
 import 'tactical_service.dart';
 import 'tactical_v2_service.dart';
@@ -92,6 +93,7 @@ class MockAppService
         PlanningStudentBondCalculationService,
         PlanningDocumentService,
         ResourceAcquisitionService,
+        TheoryShortageService,
         PlanningScenarioRepositoryService,
         PlanningScenarioComparisonService,
         MockScenarioController,
@@ -2542,6 +2544,81 @@ class MockAppService
       'methods': const <Object>[],
       'acquisition_revision': mockEmptyResourceAcquisitionRevision,
     });
+  }
+
+  @override
+  Future<TheoryShortages> calculateTheoryShortages({
+    required TheoryScope scope,
+    required List<Map<String, dynamic>> currentStudents,
+    required Map<String, dynamic> inventory,
+  }) async {
+    // Mock previews use the existing mock calculators. The released app prices both
+    // scopes in Python with the account's confirmed current state.
+    final catalog = await listStudents();
+    final owned = {
+      for (final student in currentStudents) student['student_id'],
+    };
+    final students = catalog
+        .where((s) => scope == TheoryScope.all || owned.contains(s.studentId))
+        .toList();
+    final excluded = owned.difference({
+      for (final student in catalog) student.studentId,
+    });
+    final plan = {
+      'version': 1,
+      'goals': [
+        for (final s in students)
+          {'student_id': s.studentId, 'target_level': 90},
+      ],
+    };
+    final rows = <InventoryShortageRow>[];
+    if (students.isNotEmpty) {
+      final resources = await calculateShortages(
+        currentStudents: currentStudents,
+        plan: plan,
+        inventory: inventory,
+      );
+      rows.addAll(resources.rows.where((r) => r.resourceKey != 'credits'));
+      final totals = await calculatePlan(
+        currentStudents: currentStudents,
+        plan: plan,
+      );
+      final amount = totals['credits'] as int;
+      final credit = (inventory['entries'] as List)
+          .whereType<Map>()
+          .where((e) => (e['item_id'] ?? e['key']) == 'credits')
+          .firstOrNull;
+      final holding = int.tryParse(credit?['quantity'] as String? ?? '');
+      rows.add(
+        InventoryShortageRow(
+          resourceKey: 'credits',
+          itemId: null,
+          displayName: '크레딧',
+          category: 'credits',
+          requiredAmount: amount,
+          owned: holding,
+          shortage: holding == null
+              ? null
+              : (amount - holding).clamp(0, amount),
+          affectedStudentIds: [for (final s in students) s.studentId],
+          resolved: true,
+        ),
+      );
+    }
+    const incompleteIds = {
+      'hatsune_miku',
+      'misaka_mikoto',
+      'saten_ruiko',
+      'shoukouhou_misaki',
+    };
+    return TheoryShortages(scope, InventoryShortageResult(rows, const []), [
+      for (final s in students.where(
+        (s) => incompleteIds.contains(s.studentId),
+      ))
+        TheoryIncompleteStudent(s.studentId, s.displayName, const [
+          'skill_rows',
+        ]),
+    ], excluded.length);
   }
 
   @override

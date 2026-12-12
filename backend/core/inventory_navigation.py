@@ -4,6 +4,7 @@ from dataclasses import dataclass
 import math
 from threading import Event
 from PIL import Image, ImageChops, ImageStat
+from core import inventory_scroll_recovery as scroll_recovery
 from core.inventory_catalog import CATALOG, ITEM_SCAN_PROFILES
 from core import recognition_thresholds as rt
 from core.scanner_session import ScannerError
@@ -760,7 +761,7 @@ class InventoryNavigation:
                 shift,residual=self.measure_shift(before,after,source)
                 self.trace.append(dict(wheel_shift_px=round(shift*after.height),residual=residual,attempt=attempt))
                 if residual>rt.value('inventory.shift.max_residual'):
-                    raise ScannerError('inventory_scroll_unverified',f'wheel shift unmatched residual={residual:.2f}')
+                    raise scroll_recovery.UnmatchedPageShift('wheel', residual)
                 if shift>rt.value('inventory.shift.no_motion'):
                     self._wheel_sources=getattr(self,'_wheel_sources',set())|{source}
                     return PageMove(after,shift)
@@ -801,7 +802,7 @@ class InventoryNavigation:
                     raise
                 self.trace.append(dict(shift_px=round(shift*after.height),requested_px=round(requested*after.height,1),residual=residual,attempt=attempt))
                 if residual>rt.value('inventory.shift.max_residual'):
-                    after.close();raise ScannerError('inventory_scroll_unverified',f'list shift unmatched residual={residual:.2f}')
+                    after.close();raise scroll_recovery.UnmatchedPageShift('list', residual)
                 if shift<=rt.value('inventory.shift.no_motion'):
                     if attempt==2:
                         if source in getattr(self,'_scan_slots',{}):
@@ -821,7 +822,7 @@ class InventoryNavigation:
                 raise
             self.trace.append(dict(shift_px=round(shift*after.height),residual=residual,attempt=attempt))
             if residual>rt.value('inventory.shift.max_residual'):
-                after.close();raise ScannerError('inventory_scroll_unverified',f'list shift unmatched residual={residual:.2f}')
+                after.close();raise scroll_recovery.UnmatchedPageShift('list', residual)
             if shift<=rt.value('inventory.shift.no_motion'):
                 if attempt==2:
                     if source in getattr(self,'_scan_slots',{}):

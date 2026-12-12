@@ -172,7 +172,7 @@ void main() {
     expect(back.dx, lessThan(0)); // 왼쪽에서 돌아오는 중
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('inventory-mode-analysis')), findsOneWidget);
-    expect(find.text('종류 × 티어 충족률'), findsOneWidget);
+    expect(find.text('종류 × 티어 충족률'), findsNWidgets(2)); // 제목과 사이드바
     expect(
       tester.getSize(find.byKey(const ValueKey('inventory-oopart-scatter'))).width,
       closeTo(1012, 0.01),

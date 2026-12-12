@@ -257,7 +257,10 @@ class _ListSection extends StatelessWidget {
             key: ValueKey('scan-review-list-${filter.name}'),
             keyPrefix: 'scan-review-list-${filter.name}',
             itemCount: view.items.length,
-            itemHeight: (index) => view.items[index].height,
+            itemHeight: (index) => switch (view.items[index]) {
+              _RowItem(:final entry) when board._namedRow(entry) => 44,
+              final item => item.height,
+            },
             itemGap: ScanReviewMetrics.rowGap,
             verticalInset: 0,
             horizontalInset: ScanReviewMetrics.listHorizontalInset,
@@ -345,11 +348,23 @@ class _ListSection extends StatelessWidget {
         ScanReviewMetrics.subHeaderExtraInset,
         ScanReviewMetrics.subHeaderBottomPad,
       ),
-      child: _GroupHeader(
-        key: const ValueKey('scan-review-group-unidentified'),
-        title: scanReviewUnidentifiedTitle(rows.length),
-        note: scanReviewUnidentifiedNote,
-      ),
+      child: board.widget.onNamedRead != null
+          ? Row(
+              key: const ValueKey('scan-review-group-unidentified'),
+              children: [
+                Text(
+                  scanReviewUnidentifiedTitle(rows.length),
+                  style: _body(13, weight: FontWeight.w700),
+                ),
+                const SizedBox(width: 8),
+                _unknownHelp,
+              ],
+            )
+          : _GroupHeader(
+              key: const ValueKey('scan-review-group-unidentified'),
+              title: scanReviewUnidentifiedTitle(rows.length),
+              note: scanReviewUnidentifiedNote,
+            ),
     ),
     _FinishItem() => _FinishRow(board: board, view: view),
     _BulkItem() => _BulkRow(board: board, view: view),
@@ -372,6 +387,11 @@ class _ListSection extends StatelessWidget {
           ),
         ),
       ),
+    ),
+    _RowItem(:final entry) when board._namedRow(entry) => _NamedReviewRow(
+      entry: entry,
+      board: board,
+      selected: entry.id == selectedId,
     ),
     _RowItem(:final entry, :final expanded) =>
       item.reviewRow

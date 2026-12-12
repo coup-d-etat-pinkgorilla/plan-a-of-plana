@@ -235,29 +235,59 @@ void main() {
       expect(lines.clipIds, ['src:Idle_01', 'hold:00', 'hold:07']);
     });
 
-    test('앱 상수(사용자 선택): 모든 장면 · 줄에 맞고, 이름 붙인 22 bank를 다 쓰며 깜빡임 bank다', () {
+    test('앱 상수(사용자 선택): 모든 장면 · 줄에 맞고, TU에서 고른 줄별 표정으로 깜빡인다', () {
       const choice = planaExpressionChoice;
       expect(choice.blink, isTrue);
       expect(planaHoldLabels, hasLength(22));
       expect(choice.lines.keys.toSet(), tutorialScenes.keys.toSet());
-      final used = <String>{};
+      const expectedLines = {
+        'plana-01': '03 06 18 02 03',
+        'plana-02': '03 15',
+        'plana-03': '02 02',
+        'plana-04': '08 04 11 02 15',
+        'plana-05': '16 09',
+        'plana-06': '99 11',
+        'plana-07': '02 13',
+        'plana-08': '02 05 03 02',
+        'plana-08c': '02 02 15',
+        'plana-08g': '99 02 02',
+        'plana-08d': '02 15 99',
+        'plana-08e': '02 03 03',
+        'plana-08f': '18 02 03',
+        'plana-09': '03 03 03',
+        'plana-09c': '16 02 15',
+        'plana-09d': '02 02 03',
+        'plana-10': '99 02',
+        'plana-11': '17 02 14',
+        'plana-quit': '13 12',
+      };
       for (final entry in choice.lines.entries) {
         expect(
           entry.value,
           hasLength(tutorialScenes[entry.key]!.lines.length),
           reason: entry.key,
         );
+        expect(
+          entry.value.join(' '),
+          expectedLines[entry.key],
+          reason: entry.key,
+        );
         for (final source in entry.value) {
           expect(planaHoldLabels, contains(source), reason: entry.key);
-          used.add(source!);
         }
       }
       for (final source in choice.sourceClips.values) {
         expect(planaHoldLabels, contains(source));
       }
-      expect(used, planaHoldLabels.keys.toSet());
       expect(choice.clipIds.first, planaIdleClipId);
-      expect(choice.clipIds, hasLength(23));
+      final expectedSources = {
+        ...choice.sourceClips.values,
+        for (final row in expectedLines.values) ...row.split(' '),
+      };
+      expect(
+        choice.clipIds.skip(1),
+        unorderedEquals(expectedSources.map((source) => 'blink:$source')),
+      );
       expect(choice.clipIds.skip(1), everyElement(startsWith('blink:')));
     });
   });

@@ -95,7 +95,7 @@ class ScannerProtocolV1:
         if method == "scanner.session.start":
             if not {"scan_kind", "target_id"}.issubset(payload) or not set(payload).issubset({
                 "scan_kind", "target_id", "profile_id", "student_scan_mode", "inventory_scan_profile", "include_diagnostics", "student_identity_filters", "input_policy", "resume_effect_version",
-                "inventory_events_version",
+                "inventory_events_version", "student_identity_override",
             }):
                 raise ScannerError("invalid_payload", "start payload has invalid fields")
             from core.cooperative_input import POLICY
@@ -118,6 +118,11 @@ class ScannerProtocolV1:
                 if type(events) is not int or events != 1:
                     raise ScannerError('invalid_payload', 'unsupported inventory events version')
                 options['inventory_events_version'] = events
+            if 'student_identity_override' in payload:
+                # N1 (1.0.1): as in the schema, no null and no filters key; the service checks the rest.
+                if type(payload['student_identity_override']) is not dict or 'student_identity_filters' in payload:
+                    raise ScannerError('invalid_payload', 'student_identity_override needs an object and no filters')
+                options['student_identity_override'] = payload['student_identity_override']
             selection_kwargs = ({"student_identity_filters": payload["student_identity_filters"]}
                                 if "student_identity_filters" in payload else {})
             return self.service.start(

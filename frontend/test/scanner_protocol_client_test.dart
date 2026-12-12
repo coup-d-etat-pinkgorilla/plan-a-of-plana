@@ -167,6 +167,92 @@ void main() {
   );
 
   test(
+    'N1 named read sends a single student and retains input-policy negotiation',
+    () async {
+      final process = _ScannerFakeProcess();
+      final transport = PlanningProtocolClient(() async => process);
+      final scanner = ScannerProtocolClient(
+        transport,
+        proposeSessionInput: true,
+      );
+      await transport.start();
+      final future = scanner.startNamedStudentScan(
+        'window',
+        'aru',
+        profileId: 'profile',
+      );
+      final request = jsonDecode(process.writes.single) as Map<String, dynamic>;
+      expect(request['method'], 'scanner.session.start');
+      expect(request['payload'], {
+        'scan_kind': 'student',
+        'target_id': 'window',
+        'profile_id': 'profile',
+        'student_scan_mode': 'single',
+        'student_identity_override': {'student_id': 'aru'},
+        'include_diagnostics': true,
+        'input_policy': scannerSessionInputPolicy,
+        'resume_effect_version': 1,
+      });
+      process.respond(request, {
+        'session_id': 'named',
+        'generation': 2,
+        'scan_kind': 'student',
+        'input_policy': scannerSessionInputPolicy,
+        'resume_effect_version': 1,
+      });
+      expect((await future).sessionInput, isTrue);
+      await scanner.dispose();
+      await transport.dispose();
+    },
+  );
+
+  // ㉘ (MMC 12-11 19:11): N1의 미식별 진행 두 열쇠는 받고, 그 밖의 꼴은 여전히 거절한다.
+  test('student full progress accepts the unidentified keys only', () async {
+    final process = _ScannerFakeProcess();
+    final transport = PlanningProtocolClient(() async => process);
+    final scanner = ScannerProtocolClient(transport);
+    final accepted = <ScannerEvent>[];
+    final errors = <Object>[];
+    final subscription = scanner.scannerEvents.listen(
+      accepted.add,
+      onError: errors.add,
+    );
+    await transport.start();
+    final started = scanner.startScannerSession(ScannerKind.student, 'w1');
+    final request = jsonDecode(process.writes.single) as Map<String, dynamic>;
+    process.respond(request, {
+      'session_id': 's1',
+      'generation': 1,
+      'scan_kind': 'student',
+      'input_policy': scannerCooperativeInputPolicy,
+      'resume_effect_version': 1,
+    });
+    await started;
+    Map<String, Object?> progress(int sequence, Map<String, Object?> extra) => {
+      'session_id': 's1',
+      'generation': 1,
+      'sequence': sequence,
+      'scan_kind': 'student',
+      'event_kind': 'progress',
+      'current': sequence,
+      'total': null,
+      'message_key': 'scanner.student.full.collected',
+      ...extra,
+    };
+    process.event(progress(1, {}));
+    process.event(progress(2, {'student_id': null, 'outcome': 'unidentified'}));
+    await Future<void>.delayed(Duration.zero);
+    expect(accepted.map((item) => item.sequence), [1, 2]);
+    expect(errors, isEmpty);
+    process.event(progress(3, {'student_id': 'aru', 'outcome': 'unidentified'}));
+    await Future<void>.delayed(Duration.zero);
+    expect(accepted.map((item) => item.sequence), [1, 2]);
+    await subscription.cancel();
+    await scanner.dispose();
+    await transport.dispose();
+  });
+
+  test(
     'target readiness review and commit APIs use strict scanner methods',
     () async {
       final process = _ScannerFakeProcess();
